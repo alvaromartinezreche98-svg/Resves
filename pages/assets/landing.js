@@ -213,7 +213,7 @@
   let carryR = null, carryOn = false, wiFlyer = null;
   /* the photo's resting width = the title's last line ("Ready when you are.") */
   const sizeSlot = () => { const hb = wi && wi.querySelector('#included-title .wi__half--b > *'); if (hb) wi.style.setProperty('--slot-w', `${Math.round(hb.getBoundingClientRect().width)}px`); };
-  sizeSlot(); addEventListener('resize', sizeSlot); addEventListener('load', sizeSlot);
+  sizeSlot(); addEventListener('resize', () => requestAnimationFrame(sizeSlot)); addEventListener('load', sizeSlot);
   if (document.fonts) document.fonts.ready.then(sizeSlot);
   if (carry && thumbImg && slotIn) {
     const ci = carry.querySelector('img');
@@ -238,7 +238,6 @@
     wi.style.setProperty('--wg', wg);
     st.setProperty('--bx', bx);
   };
-  addEventListener('resize', () => { moveD = null; carryR = null; });
   if (wi) {
     /* the intro plays once its title is well on screen (not while the section is still arriving) */
     const wIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wi.classList.add('is-in'); setTimeout(() => wi.classList.add('is-settled'), M.image + M.stagger * 14); wIO.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
@@ -540,7 +539,24 @@
   const setModes = () => {
     const pin = !reduce && tall.matches;
     hero.classList.toggle('is-pinned', pin);
-    if (!pin) { clearMedia(); if (ogMap) ogMap.removeAttribute('style'); if (ogWhere) ogWhere.removeAttribute('style'); ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; }); }
+    if (!pin) {
+      clearMedia();
+      /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
+      [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
+      ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; });
+      ogPics.forEach((el) => el.removeAttribute('style'));
+      wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
+      if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
+      wiSlides.forEach((el) => { ['--a', '--w'].forEach((v) => el.style.removeProperty(v)); el.classList.remove('is-current'); });
+      if (wiStage) wiStage.removeAttribute('style');
+      if (wi) { wi.style.removeProperty('--wg'); wi.classList.remove('is-carrying', 'is-po', 'is-po-on', 'is-og', 'is-landed', 'is-zooming', 'is-intro-gone'); }
+      [wiFlyer, flyer].forEach((el) => el && (el.style.display = 'none'));
+      if (thumb) thumb.classList.remove('is-carried');
+      if (hiddenPic) { hiddenPic.style.visibility = ''; hiddenPic = null; }
+      if (tmSlot) { tmSlot.style.removeProperty('--slot-o'); tmSlot.style.removeProperty('--tg'); }
+      hStage.removeAttribute('style'); next.classList.add('is-on');
+    }
+    moveD = null; carryR = null; ogMapRect = null;
     if (wi) wi.classList.toggle('is-pinned', pin);
     placeAnchor(); placeHeroAnchor();
     hTarget = null; render();
@@ -548,7 +564,8 @@
   setModes();
   tall.addEventListener('change', setModes);
   addEventListener('scroll', onScrollAll, { passive: true });
-  addEventListener('resize', () => { hTarget = null; placeAnchor(); placeHeroAnchor(); onScrollAll(); });
+  let resizeRaf = 0;
+  addEventListener('resize', () => { if (resizeRaf) return; resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; hTarget = null; moveD = null; carryR = null; placeAnchor(); placeHeroAnchor(); render(); }); });
   addEventListener('load', () => { hTarget = null; placeAnchor(); placeHeroAnchor(); onScrollAll(); });
 
   /* ---------- 05 · Reviews carousel: current card in front, the others at the sides.
@@ -574,18 +591,21 @@
     const pause = (on) => { const now = performance.now(); if (on && !hold) held += now - t0; if (!on && hold) t0 = now; hold = on; };
     tm.addEventListener('pointerenter', () => pause(true)); tm.addEventListener('pointerleave', () => pause(false));
     tm.addEventListener('focusin', () => pause(true)); tm.addEventListener('focusout', () => pause(false));
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) t0 = performance.now() - held; }, { threshold: 0.3 }).observe(tm);
-    if (!reduce) {
-      const loop = (now) => {
-        if (seen && !hold) {
-          const prog = Math.min(1, (held + now - t0) / 7000);
-          cards[cur].style.setProperty('--tp', prog.toFixed(4));
-          if (prog >= 1) go(cur + 1);
-        }
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-    }
+    /* the progress loop runs only while the carousel is on screen (it ran every frame for the whole visit) */
+    let raf = 0;
+    const loop = (now) => {
+      raf = 0;
+      if (!seen || document.hidden) return;
+      if (!hold) {
+        const prog = Math.min(1, (held + now - t0) / 7000);
+        cards[cur].style.setProperty('--tp', prog.toFixed(4));
+        if (prog >= 1) go(cur + 1);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const run = () => { if (!reduce && !raf && seen && !document.hidden) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { t0 = performance.now() - held; run(); } }, { threshold: 0.3 }).observe(tm);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { t0 = performance.now() - held; run(); } });
   }
   /* Back to top */
   const toTop = document.querySelector('[data-to-top]');

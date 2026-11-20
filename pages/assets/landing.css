@@ -2879,3 +2879,8 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 }
 @media (min-width: 900px) { :root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 2.7vw, 5.6svh); } }
 @media (min-width: 900px) { :root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3.3vw, 6.6svh); line-height: 1.02; } }
+/* phones: two buttons share a row only when both labels fit on one line (PT labels stacked into three lines) */
+@media (max-width: 899px) {
+  .lp :is(.uh__actions, .un .actions) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); width: 100%; }
+  .lp :is(.uh__actions, .un .actions) .btn { white-space: nowrap; }
+}
