@@ -40,6 +40,8 @@
   --erro-600:   #9E2F25;  /* 6.14 on papel                                  */
   --ok-600:     #3D5A34;  /* 6.54 on papel                                  */
   --whatsapp:   #1F7A4D;  /* white on it 5.32                               */
+  --salvia-300: #C9D3B8;  /* sage: icon tint, map park                     */
+  --salvia-700: #4F5E45;  /* sage text: map park label 5.76 on map ground   */
 
   /* ---------- Roles: components read only these ---------- */
   --color-bg:             #EDE6D8;            /* primary light background */
@@ -138,13 +140,13 @@
   --space-5: 1.5rem;   /*  24 */
   --space-6: 2rem;     /*  32 */
   --space-7: 3rem;     /*  48 */
-  --space-8: 4.5rem;   /*  72 */
-  --space-9: 7rem;     /* 112 */
-  --space-10: 10rem;   /* 160 */
-  --space-11: 14rem;   /* 224 */
-  --space-12: 18rem;   /* 288 */
-  /* Sections float in air: 112px on phones up to 288px on wide screens. */
-  --section-y: clamp(var(--space-9), 5rem + 10vw, var(--space-12));   /* 112 → 224 at 1440 → 288 */
+  --space-8: 4rem;     /*  64 */
+  --space-9: 6rem;     /*  96 */
+  --space-10: 8rem;    /* 128 */
+  --space-11: 10rem;   /* 160 */
+  --space-12: 12rem;   /* 192 */
+  /* One section rhythm: 64px on phones → 128px on wide screens (inset at the top AND bottom of every section). */
+  --section-y: clamp(var(--space-8), 2.5rem + 5vw, var(--space-10));   /* 64 → 112 at 1440 → 128 */
   --headline-gap: clamp(var(--space-7), 2rem + 4vw, var(--space-9));  /* air under a section headline */
 
   /* ---------- Layout ---------- */
@@ -245,6 +247,112 @@
   --lh-display: 1.05; --lh-head: 1.08; --lh-sub: 1.25; --lh-body: 1.6;
   --tr-display: -0.03em; --tr-head: -0.025em; --tr-sub: -0.01em; --tr-meta: 0.1em;
   --measure-copy: 52ch;   --measure-tight: 34ch;
+}
+
+/* ==========================================================================
+   SEMANTIC TOKENS — the single source of truth (design-system pass, Nov 2026)
+   Components and page styles read ONLY these (and the motion tokens above).
+   Raw colour values may appear in this file only (tools/check_tokens.py).
+   Contrast ratios: WCAG 2.2, see docs/design-system-audit.md.
+   ========================================================================== */
+:root {
+  /* ---------- Colour: primitives added for the landing ---------- */
+  --cream-100:  #F3EDE2;  /* page paper                                     */
+  --cream-200:  #EBE3D4;  /* the deeper step (alternate sections)           */
+  --cream-50:   #FBF8F2;  /* card / raised surface                          */
+  --map-ground: #EFE9DE;  /* the drawn map's ground                         */
+  --gold-700:   #8A5A0E;  /* accent words on light: 5.08 on cream-100, 4.64 on cream-200 */
+  --white:      #FFFFFF;
+  --amber-900:  #7A5200;  /* warm shadow tint under yellow buttons         */
+  --oak-900:    #3D3223;  /* warm photo scrim                              */
+  --oak-300:    #D0BA9A;  /* oak hairline                                  */
+  --map-ink:    #4A4237;  /* small text on the map: 8.18 on map ground     */
+  --whatsapp-700: #19673F; /* WhatsApp hover                               */
+  --black:      #000000;
+
+  /* ---------- Colour: roles ---------- */
+  --color-bg:             var(--cream-100);
+  --color-bg-alt:         var(--cream-200);
+  --color-surface:        var(--cream-50);       /* cards, boxes, form card     */
+  --color-surface-dark:   var(--azul-900);       /* navy band, pricing highlight */
+  --color-surface-darkest:var(--azul-950);       /* footer                      */
+  --color-text:           var(--ink);            /* 14.49 on bg                 */
+  --color-text-body:      #4A4742;               /* 8.12 on bg                  */
+  --color-text-muted:     var(--pedra-600);      /* 5.42 on bg, 4.95 on bg-alt  */
+  --color-text-on-dark:   #F6F2EA;               /* 10.4 on surface-dark        */
+  --color-text-muted-on-dark: #9AA8B4;           /* 4.79 on surface-dark, 6.17 on darkest */
+  --color-accent:         var(--sol-500);        /* the ONE yellow: button fills, accents on dark */
+  --color-accent-hover:   var(--sol-600);
+  --color-on-accent:      var(--ink);            /* 9.71 on accent              */
+  --color-accent-text:    var(--gold-700);       /* the ONE gold: accent words on light */
+  --color-border:         color-mix(in srgb, var(--ink) 12%, transparent);
+  --color-border-strong:  var(--ink);
+  --color-border-on-dark: color-mix(in srgb, var(--color-text-on-dark) 16%, transparent);
+  --color-scrim:          var(--azul-950);       /* photo overlays (alpha applied where used) */
+  --color-focus:          var(--ink);
+  --color-focus-on-dark:  var(--sol-500);
+  --color-whatsapp:       var(--whatsapp);
+  /* legacy names, kept as aliases so older rules resolve to the same values */
+  --color-card:           var(--color-surface);
+  --color-line:           var(--color-border);
+  --color-line-on-dark:   var(--color-border-on-dark);
+  --color-muted-on-dark:  var(--color-text-muted-on-dark);
+  --color-dark:           var(--color-surface-dark);
+  --color-dark-deep:      var(--color-surface-darkest);
+  --color-action:         var(--color-accent);
+  --color-action-hover:   var(--color-accent-hover);
+  --color-on-action:      var(--color-on-accent);
+
+  /* ---------- Type: roles (fluid, min 12px) ---------- */
+  /* Families: --font-display (Plus Jakarta Sans) headings, --font-text (Inter) body; Google Fonts load with display=swap. */
+  --fs-display: clamp(2.5rem, 1rem + 5vw, 6rem);                       /* hero H1: 40 → 88 at 1440 → 96 */
+  --fs-h2:      min(clamp(2rem, 1.05rem + 3.4vw, 4.25rem), 7.4vh);     /* every section H2: 32 → 66; capped so pinned one-screen scenes fit */
+  --fs-h3:      clamp(1.5rem, 0.95rem + 1.1vw, 2rem);                  /* card titles: 24 → 31 → 32 */
+  --fs-lead:    clamp(1.125rem, 0.95rem + 0.55vw, 1.5rem);             /* large intro paragraphs: 18 → 23 → 24 */
+  --fs-body:    clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);              /* 16 → 17 */
+  --fs-small:   0.875rem;                                              /* 14: meta, fine print, buttons small */
+  --fs-eyebrow: 0.75rem;                                               /* 12: uppercase labels, counters */
+  --fs-figure:  clamp(2.75rem, 1.4rem + 3vw, 4.5rem);                  /* m² figures */
+  --fs-price:   clamp(1.5rem, 1rem + 1vw, 2.125rem);
+  --fs-aside-ratio: 0.4em;                                             /* .heading-aside: small words inside headings */
+
+  --lh-display: 1.0;   --lh-h2: 1.05;  --lh-h3: 1.1;  --lh-lead: 1.35;  --lh-body: 1.6;  --lh-small: 1.5;  --lh-eyebrow: 1.3;
+  --ls-display: -0.03em; --ls-h2: -0.03em; --ls-h3: -0.02em; --ls-lead: -0.01em; --ls-body: 0; --ls-eyebrow: 0.1em;
+  --fw-display: 600; --fw-h3: 600; --fw-lead: 500; --fw-body: 400; --fw-ui: 500; --fw-aside: 400;
+
+  /* ---------- Layout ---------- */
+  --container-max: var(--page-max);
+  --gutter:        var(--page-gutter);
+
+  /* ---------- Shape ---------- */
+  --radius-sm:   12px;
+  --radius-md:   18px;
+  --radius-lg:   24px;
+  /* --radius-pill: 999px (above) */
+  --shadow-card:  inset 0 0 0 1px var(--color-border), 0 30px 60px -45px color-mix(in srgb, var(--ink) 40%, transparent);
+  --shadow-card-hover: inset 0 0 0 1px var(--color-border), 0 40px 70px -40px color-mix(in srgb, var(--ink) 45%, transparent);
+  --shadow-glass: 0 24px 48px -32px color-mix(in srgb, var(--ink) 45%, transparent);
+  /* the one glass-card recipe (What's included boxes, Location cards, testimonial card) */
+  --glass-bg:     color-mix(in srgb, var(--color-surface) 86%, transparent);
+  --glass-blur:   blur(14px) saturate(1.1);
+  --glass-border: inset 0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent);
+
+  /* ---------- Buttons ---------- */
+  --btn-h:      52px;      /* ≥ 44px touch target */
+  --btn-h-sm:   44px;
+  --btn-px:     var(--space-6);
+  --btn-px-sm:  var(--space-5);
+  --btn-radius: var(--radius-pill);
+  --btn-font:   500 var(--fs-body)/1 var(--font-text);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);   /* 2px ring, 2px offset */
+
+  /* ---------- Icons ---------- */
+  --icon-size:    24px;    /* UI icons: arrows, pins, buttons */
+  --icon-feature: clamp(42px, 5.8vh, 54px);   /* illustrated feature icons (What's included, Location) */
+  --icon-stroke:  1.75;    /* one stroke for every icon, kept constant at any size (non-scaling-stroke) */
+  --icon-tint-sun:   var(--sol-500);
+  --icon-tint-sage:  var(--salvia-300);
+  --icon-tint-sand:  #DFC59A;
 }
 
 @media (prefers-reduced-motion: reduce) {

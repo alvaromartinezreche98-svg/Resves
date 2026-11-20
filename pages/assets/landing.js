@@ -160,13 +160,12 @@
      still says light / dark for the header's text colour. */
   const toned = [...document.querySelectorAll('[data-tone]')].filter((el) => el !== document.body);
   const wi = document.querySelector('[data-wi]');
+  /* tones come from the design tokens (tokens.css): page, the deeper step, footer navy */
+  const tokenHex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const TONES = [
-    /* design-system warm range: papel-50 → linho-100 → linho-200 → sand (linho-200 · carvalho-400)
-       → carvalho-700 → carvalho-700 deepening toward ink at the footer */
-    /* v63 lighter paper: two warm off-whites one step apart (F3EDE2 page, EBE3D4 the deeper step) */
-    ['.sf-hero', '#F3EDE2'], ['#included', '#F3EDE2'], ['#offices', '#EBE3D4'], ['#location', '#F3EDE2'],
-    ['#community', '#EBE3D4'], ['#faq', '#F3EDE2'], ['#quote', '#EBE3D4'], ['.uf', '#10293A'],
-  ].map(([q, hex]) => [document.querySelector(q), [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]).filter(([el]) => el);
+    ['.sf-hero', '--color-bg'], ['#included', '--color-bg'], ['#offices', '--color-bg-alt'], ['#location', '--color-bg'],
+    ['#community', '--color-bg-alt'], ['#faq', '--color-bg'], ['#quote', '--color-bg-alt'], ['.uf', '--color-surface-darkest'],
+  ].map(([q, tok]) => { const hex = tokenHex(tok); return [document.querySelector(q), [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]; }).filter(([el]) => el);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';
   const renderTone = () => {

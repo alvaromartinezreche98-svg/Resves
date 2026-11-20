@@ -59,7 +59,7 @@
   --btn-bg: var(--color-action);
   --btn-fg: var(--color-on-action);
   /* A physical key: light catches the top edge, a darker lip sits below. */
-  --btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), inset 0 -2px 0 rgb(122 82 0 / 0.16), var(--shadow-btn);
+  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 38%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--amber-900) 16%, transparent), var(--shadow-btn);
   min-height: 56px;
   padding: var(--space-3) calc(var(--space-6) + 2px) var(--space-3) var(--space-6);
   font-weight: var(--weight-semibold);
@@ -68,12 +68,12 @@
 .btn--primary.btn--sm { min-height: 46px; padding: var(--space-2) var(--space-5); }
 .btn--primary:is(:hover, .is-hover) {
   --btn-bg: var(--color-action-hover);
-  --btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -2px 0 rgb(122 82 0 / 0.18), var(--shadow-btn-hover);
+  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 32%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--amber-900) 18%, transparent), var(--shadow-btn-hover);
   transform: translateY(-2px);
 }
 .btn--primary:is(:active, .is-active) {
   --btn-bg: var(--sol-600);
-  --btn-shadow: inset 0 2px 5px rgb(122 82 0 / 0.28), 0 0 0 rgb(0 0 0 / 0);
+  --btn-shadow: inset 0 2px 5px color-mix(in srgb, var(--amber-900) 28%, transparent), 0 0 0 color-mix(in srgb, var(--black) 0%, transparent);
 }
 
 /* Secondary (fill): deep blue, paper text 10.9:1. Light grounds only. */
@@ -99,7 +99,7 @@
   transform: none;
   cursor: not-allowed;
 }
-:is(.on-dark, .section--dark) .btn:is([disabled], [aria-disabled="true"]) { --btn-bg: rgb(242 235 223 / 0.12); --btn-fg: var(--azul-200); }
+:is(.on-dark, .section--dark) .btn:is([disabled], [aria-disabled="true"]) { --btn-bg: color-mix(in srgb, var(--color-bg) 12%, transparent); --btn-fg: var(--azul-200); }
 
 /* Ghost / text link: underline draws in from the left. */
 .link {
@@ -145,7 +145,7 @@
   padding: 0;
   border-radius: 50%;
   background: var(--whatsapp);
-  color: #fff;
+  color: var(--white);
   box-shadow: var(--shadow-float);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -165,7 +165,7 @@
 }
 @media (hover: hover) { .fab-wa:hover .fab-wa__label { opacity: 1; transform: translate(0, -50%); } }
 .fab-wa:focus-visible .fab-wa__label { opacity: 1; transform: translate(0, -50%); }
-.fab-wa:is(:hover, .is-hover) { background: #19673F; box-shadow: 0 2px 6px rgb(29 29 27 / 0.14), 0 18px 36px -10px rgb(31 122 77 / 0.55); }
+.fab-wa:is(:hover, .is-hover) { background: var(--whatsapp-700); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-text) 14%, transparent), 0 18px 36px -10px color-mix(in srgb, var(--color-whatsapp) 55%, transparent); }
 .fab-wa:active { transform: translateY(calc(-1 * var(--fab-lift))) scale(0.94); transition-duration: var(--dur-press); }
 .fab-wa:is(:focus-visible, .is-focus) { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 767px) {
@@ -203,7 +203,7 @@
 .badge--full      { --badge-dot: var(--pedra-300); color: var(--pedra-600); }
 .badge--pending   { background: transparent; box-shadow: inset 0 0 0 1px var(--pedra-500); color: var(--pedra-600); }
 .badge--pending::before { background: none; box-shadow: inset 0 0 0 1.5px var(--pedra-500); }
-:is(.on-dark, .section--dark) .badge { background: rgb(242 235 223 / 0.1); color: var(--papel-50); --badge-dot: var(--sol-500); }
+:is(.on-dark, .section--dark) .badge { background: color-mix(in srgb, var(--color-bg) 10%, transparent); color: var(--papel-50); --badge-dot: var(--sol-500); }
 
 /* ==========================================================================
    3. Cards
@@ -280,7 +280,7 @@
   content: "";
   position: absolute;
   left: 0; right: 0; top: 7px;
-  border-top: 1px dashed rgb(29 29 27 / 0.28);
+  border-top: 1px dashed color-mix(in srgb, var(--color-text) 28%, transparent);
 }
 .dim__span {
   position: absolute;
@@ -310,7 +310,7 @@
 .spec dd small { display: block; font-size: var(--text-caption); font-weight: var(--weight-regular); color: var(--color-text-muted); }
 .office-card .actions { margin-top: auto; padding-top: var(--space-2); }
 
-.office-card--full { background: rgb(232 222 205 / 0.45); box-shadow: none; }
+.office-card--full { background: color-mix(in srgb, var(--linho-100) 45%, transparent); box-shadow: none; }
 
 /* ---------- Membership plan card ---------- */
 .plan-card {
@@ -342,7 +342,7 @@
 .plan-card .actions { margin-top: auto; }
 /* Featured plan sits on brand blue; yellow tick marks are allowed here. */
 .plan-card--dark { background: var(--color-dark); color: var(--color-text-on-dark); --color-text-muted: var(--color-muted-on-dark); --color-line: var(--color-line-on-dark); }
-.plan-card--dark:is(:hover, .is-hover) { background: var(--azul-950); box-shadow: inset 0 0 0 1px rgb(249 186 36 / 0.35), var(--shadow-btn-blue); }
+.plan-card--dark:is(:hover, .is-hover) { background: var(--azul-950); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent), var(--shadow-btn-blue); }
 .plan-card--dark .checklist li::before { background: var(--color-accent-on-dark); }
 
 /* ==========================================================================
@@ -376,8 +376,8 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   border-radius: inherit;
   pointer-events: none;
   box-shadow:
-    inset 0 0 0 1px rgb(251 247 240 / 0.22),
-    inset 0 26px 48px -28px rgb(29 29 27 / 0.45);
+    inset 0 0 0 1px color-mix(in srgb, var(--color-surface) 22%, transparent),
+    inset 0 26px 48px -28px color-mix(in srgb, var(--color-text) 45%, transparent);
 }
 .figure { display: grid; gap: var(--space-3); }
 .figure figcaption {
@@ -473,8 +473,8 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent);
-          mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--black) 12px, var(--black) calc(100% - 28px), transparent);
+          mask-image: linear-gradient(90deg, transparent 0, var(--black) 12px, var(--black) calc(100% - 28px), transparent);
   padding-inline: 12px 28px;
   margin-inline: -12px 0;
 }
@@ -568,7 +568,7 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
 .field__input::placeholder { color: var(--pedra-600); opacity: 1; }
 .field__input:is(:hover, .is-hover) { border-bottom-color: var(--ink); }
 .field__input:is(:focus, .is-focus) { outline: none; border-bottom-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
-.field__input:is(:focus-visible, .is-focus) { background: linear-gradient(transparent 70%, rgb(29 29 27 / 0.03)); }
+.field__input:is(:focus-visible, .is-focus) { background: linear-gradient(transparent 70%, color-mix(in srgb, var(--color-text) 3%, transparent)); }
 textarea.field__input { min-height: 7.5rem; resize: vertical; padding-top: var(--space-3); }
 select.field__input {
   padding-right: var(--space-7);
@@ -631,7 +631,7 @@ input[type="date"].field__input::-webkit-date-and-time-value, input[type="time"]
   overflow: auto;
   overscroll-behavior: contain;
 }
-.modal::backdrop { background: rgb(16 41 58 / 0.55); }
+.modal::backdrop { background: color-mix(in srgb, var(--color-surface-darkest) 55%, transparent); }
 .modal[open] { animation: modal-in var(--dur-base) var(--ease-out); }
 .modal[open]::backdrop { animation: fade-in var(--dur-base) var(--ease-out); }
 .modal.is-closing { animation: modal-out 180ms var(--ease-in-out) forwards; }
