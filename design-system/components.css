@@ -17,10 +17,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  min-height: 52px;
-  padding: 0 var(--space-6);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-px);
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--btn-radius);
   background: var(--btn-bg);
   color: var(--btn-fg);
   box-shadow: inset 0 0 0 1.5px var(--btn-ring), var(--btn-shadow);
@@ -48,10 +48,10 @@
 .btn:is(:hover, .is-hover) .btn__icon--arrow { transform: translateX(3px); }
 .btn:is(:active, .is-active) { transform: scale(var(--press-scale-btn)); transition-duration: var(--dur-press); }
 .btn--primary:is(:active, .is-active), .btn--secondary:is(:active, .is-active) { --btn-shadow: var(--shadow-btn); }
-.btn:is(:focus-visible, .is-focus) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:is(:focus-visible, .is-focus) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .on-dark .btn:is(:focus-visible, .is-focus), .section--dark .btn:is(:focus-visible, .is-focus) { outline-color: var(--color-focus-on-dark); }
 
-.btn--sm { min-height: var(--tap-min); padding: var(--space-2) var(--space-5); font-size: var(--text-sm); }
+.btn--sm { min-height: var(--btn-h-sm); padding: var(--space-2) var(--btn-px-sm); font-size: var(--fs-small); }
 .btn--block { width: 100%; }
 
 /* Primary: the only yellow on a page. Ink text, 9.71:1. */
@@ -65,7 +65,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: 0.01em;
 }
-.btn--primary.btn--sm { min-height: 46px; padding: var(--space-2) var(--space-5); }
+.btn--primary.btn--sm { min-height: var(--btn-h-sm); padding: var(--space-2) var(--btn-px-sm); }
 .btn--primary:is(:hover, .is-hover) {
   --btn-bg: var(--color-action-hover);
   --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 32%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--amber-900) 18%, transparent), var(--shadow-btn-hover);
@@ -85,7 +85,9 @@
 }
 
 /* Secondary (outline): ink ring that fills on hover. Works on any ground. */
-.btn--outline { --btn-ring: var(--color-line-strong); }
+.btn--outline { --btn-ring: var(--color-border-strong); }   /* = the "secondary" button */
+.btn--on-dark { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
+.btn--on-dark:is(:hover, .is-hover) { --btn-bg: var(--color-text-on-dark); --btn-fg: var(--color-text); --btn-ring: var(--color-text-on-dark); }
 .btn--outline:is(:hover, .is-hover) { --btn-bg: var(--ink); --btn-fg: var(--papel-0); --btn-ring: var(--ink); }
 :is(.on-dark, .section--dark) .btn--outline { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
 :is(.on-dark, .section--dark) .btn--outline:is(:hover, .is-hover) { --btn-bg: var(--papel-50); --btn-fg: var(--ink); --btn-ring: var(--papel-50); }

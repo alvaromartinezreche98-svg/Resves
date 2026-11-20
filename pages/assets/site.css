@@ -14,7 +14,7 @@
 }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--color-line), 0 10px 30px -24px color-mix(in srgb, var(--carvalho-700) 45%, transparent); }
 .site-header__inner { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-h); }
-.site-logo { display: inline-flex; flex: none; color: var(--ink); border-radius: 4px; }
+.site-logo { display: inline-flex; flex: none; color: var(--ink); border-radius: var(--radius-xs); }
 .site-logo svg { width: auto; height: 44px; aspect-ratio: 490.9 / 410.6; }
 .site-nav { margin-left: auto; }
 .site-nav ul { display: flex; gap: clamp(var(--space-4), 2.2vw, var(--space-6)); margin: 0; padding: 0; list-style: none; }
@@ -318,7 +318,7 @@ select.field__input { background-color: var(--color-raised); color: var(--color-
   width: 2.3em; height: 0.82em;
   margin-inline: 0.06em;
   vertical-align: -0.08em;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--linho-200);
 }
