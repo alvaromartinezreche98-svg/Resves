@@ -63,8 +63,8 @@ T = [
 
   # ---------- 01 hero (client PT page 1)
   ('data-acf="hero_label">Private Offices · Lisbon<', 'data-acf="hero_label">Escritórios Privados · Lisboa<'),
-  ('<span>Your <small class="uh__sm">next</small> office</span>', '<span>O seu <small class="uh__sm">próximo</small> escritório</span>'),
-  ('<em><small class="uh__sm">in</small> <span class="uh__hl">Lisbon</span></em>', '<em><small class="uh__sm">em</small> <span class="uh__hl">Lisboa</span></em>'),
+  ('<span>Your <small class="heading-aside">next</small> office</span>', '<span>O seu <small class="heading-aside">próximo</small> escritório</span>'),
+  ('<em><small class="heading-aside">in</small> <span class="uh__hl">Lisbon</span></em>', '<em><small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span></em>'),
   ('data-acf="hero_cta">Book a visit<', 'data-acf="hero_cta">Marque uma visita<'),
   ('A <mark class="uh__mark">private</mark> space for your team.<br>Everything else, taken care of.',
    'Um espaço <mark class="uh__mark">privado</mark> para a sua equipa.<br>Tratamos de todo o resto.'),
@@ -72,8 +72,8 @@ T = [
   ('<span class="visually-hidden">Pause the slideshow</span>', '<span class="visually-hidden">Pausar a apresentação</span>'),
 
   # ---------- 02 intro (client PT page 1, same sentence split as EN)
-  ('<span class="un__t1"><span class="w" style="--w:0">Discover</span> <span class="w" style="--w:1">fully</span> <span class="w" style="--w:2">equipped</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">private</span> <span class="w" style="--w:4">offices</span></span></span> <em class="un__t3"><small class="tw-sm w" style="--w:5">in the heart of</small> <span class="w" style="--w:6">Lisbon.</span></em>',
-   '<span class="un__t1"><span class="w" style="--w:0">Descubra</span> <span class="w" style="--w:1">os</span> <span class="w" style="--w:2">nossos</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">escritórios</span> <span class="w" style="--w:4">privados,</span></span></span> <em class="un__t3"><small class="tw-sm w" style="--w:5">totalmente equipados e no coração de</small> <span class="w" style="--w:6">Lisboa.</span></em>'),
+  ('<span class="un__t1"><span class="w" style="--w:0">Discover</span> <span class="w" style="--w:1">fully</span> <span class="w" style="--w:2">equipped</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">private</span> <span class="w" style="--w:4">offices</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">in the heart of</small> <span class="w" style="--w:6">Lisbon.</span></em>',
+   '<span class="un__t1"><span class="w" style="--w:0">Descubra</span> <span class="w" style="--w:1">os</span> <span class="w" style="--w:2">nossos</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">escritórios</span> <span class="w" style="--w:4">privados,</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">totalmente equipados e no coração de</small> <span class="w" style="--w:6">Lisboa.</span></em>'),
   ('data-acf="hero_note">Explore our office options and find the right fit for your team.<', 'data-acf="hero_note">Explore os nossos espaços e encontre a solução ideal para a sua equipa.<'),
   ('data-acf="intro_text">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.<',
    'data-acf="intro_text">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.<'),
@@ -83,10 +83,10 @@ T = [
 
   # ---------- 03 what's included (client PT page 2)
   ('All-inclusive · Ready from day one · No hidden hassles', 'Tudo incluído · Pronto a utilizar · Sem complicações'),
-  ('<small class="tw-sm">Your</small> <span class="tw-hl">office.</span> <em>Ready <small class="tw-sm">when you are.</small></em>',
-   '<small class="tw-sm">O seu</small> <span class="tw-hl">escritório.</span> <em>Pronto <small class="tw-sm">a recebê-lo.</small></em>'),
-  ('<span><small class="tw-sm">Your</small> <span class="tw-hl">office.</span></span>', '<span><small class="tw-sm">O seu</small> <span class="tw-hl">escritório.</span></span>'),
-  ('<em>Ready <small class="tw-sm">when you are.</small></em>', '<em>Pronto <small class="tw-sm">a recebê-lo.</small></em>'),
+  ('<small class="heading-aside">Your</small> <span class="tw-hl">office.</span> <em>Ready <small class="heading-aside">when you are.</small></em>',
+   '<small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span> <em>Pronto <small class="heading-aside">a recebê-lo.</small></em>'),
+  ('<span><small class="heading-aside">Your</small> <span class="tw-hl">office.</span></span>', '<span><small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span></span>'),
+  ('<em>Ready <small class="heading-aside">when you are.</small></em>', '<em>Pronto <small class="heading-aside">a recebê-lo.</small></em>'),
   ('Everything you need to work, grow and feel at home.', 'Tudo o que precisa para trabalhar, crescer e sentir-se em casa.'),
   ('Forget the hassle of setting up and managing an office. Our private spaces come with the essentials already in place, so you can focus on your business while we handle the workspace.',
    'Esqueça as preocupações com a instalação e gestão de um escritório. Os nossos espaços privados estão equipados com tudo o que precisa para começar a trabalhar desde o primeiro dia. Concentre-se no seu negócio — nós tratamos do espaço.'),
@@ -117,8 +117,8 @@ T = [
   # ---------- offices (client PT page 3)
   ('data-acf="offices_label">Find your fit · Different sizes · Competitive pricing<', 'data-acf="offices_label">Encontre o espaço ideal · Diferentes dimensões · Preços competitivos<'),
   ('<span>The right <span class="po2__slot"', '<span>O espaço <span class="po2__slot"'),
-  ('</span><span class="tw-hl">space</span></span></span> <span class="sx__l2 po2__l2"><span><small class="tw-sm">for your</small> team</span></span>',
-   '</span><span class="tw-hl">certo</span></span></span> <span class="sx__l2 po2__l2"><span><small class="tw-sm">para a sua</small> equipa</span></span>'),
+  ('</span><span class="tw-hl">space</span></span></span> <span class="sx__l2 po2__l2"><span><small class="heading-aside">for your</small> team</span></span>',
+   '</span><span class="tw-hl">certo</span></span></span> <span class="sx__l2 po2__l2"><span><small class="heading-aside">para a sua</small> equipa</span></span>'),
   ('data-acf="offices_subtitle">Room to focus. Space to grow.<', 'data-acf="offices_subtitle">Espaço para se concentrar. Liberdade para crescer.<'),
   ('data-acf="offices_text">Whether you\'re a small team looking for a private base or a growing company in need of more room, we have different office sizes to match your needs.<',
    'data-acf="offices_text">Seja uma pequena equipa à procura de um espaço privado ou uma empresa em crescimento que precisa de mais espaço, temos diferentes soluções para responder às necessidades do seu negócio.<'),
@@ -154,8 +154,8 @@ T = [
 
   # ---------- location (client PT page 4)
   ('data-acf="location_label">Central Lisbon · Easy access · Local lifestyle<', 'data-acf="location_label">Lisboa central · Fácil acesso · Vida de bairro<'),
-  ('data-acf="location_title">Work <small class="tw-sm">in the</small> heart <em><small class="tw-sm">of</small> <span class="tw-hl">Lisbon</span></em>',
-   'data-acf="location_title">Trabalhe <small class="tw-sm">no</small> coração <em><small class="tw-sm">de</small> <span class="tw-hl">Lisboa</span></em>'),
+  ('data-acf="location_title">Work <small class="heading-aside">in the</small> heart <em><small class="heading-aside">of</small> <span class="tw-hl">Lisbon</span></em>',
+   'data-acf="location_title">Trabalhe <small class="heading-aside">no</small> coração <em><small class="heading-aside">de</small> <span class="tw-hl">Lisboa</span></em>'),
   ('data-acf="location_subtitle">A great location makes all the difference.<', 'data-acf="location_subtitle">Uma boa localização faz toda a diferença.<'),
   ('data-acf="location_text">Set in one of Lisbon\'s most welcoming neighbourhoods, Resvés gives your team the convenience of a central location with the charm of a local community.<',
    'data-acf="location_text">Situado num dos bairros mais acolhedores de Lisboa, o Resvés oferece à sua equipa a conveniência de uma localização central, sem perder o charme e a tranquilidade de um verdadeiro bairro lisboeta.<'),
@@ -172,8 +172,8 @@ T = [
   # ---------- community (client PT page 5; the reviews stay in English, as in the client copy)
   ('data-acf="community_label">More than an office · A place to connect<', 'data-acf="community_label">Mais do que um escritório · Um espaço para criar ligações<'),
   ('<span>Your own <span class="tm__slot"', '<span>O seu espaço <span class="tm__slot"'),
-  ('</span>space,</span></span> <span class="sx__l2"><span><small class="tw-sm">a</small> <span class="tw-hl">community</span> <small class="tw-sm">around you.</small></span></span>',
-   '</span>privado,</span></span> <span class="sx__l2"><span><small class="tw-sm">com uma</small> <span class="tw-hl">comunidade</span> <small class="tw-sm">à sua volta.</small></span></span>'),
+  ('</span>space,</span></span> <span class="sx__l2"><span><small class="heading-aside">a</small> <span class="tw-hl">community</span> <small class="heading-aside">around you.</small></span></span>',
+   '</span>privado,</span></span> <span class="sx__l2"><span><small class="heading-aside">com uma</small> <span class="tw-hl">comunidade</span> <small class="heading-aside">à sua volta.</small></span></span>'),
   ('<p>Enjoy the privacy and focus of your own office while staying connected to everything happening around you.</p>',
    '<p>Desfrute da privacidade e tranquilidade do seu próprio escritório, sem perder a ligação a tudo o que acontece à sua volta.</p>'),
   ('<p>At Resvés, you\'ll find more than a place to work. You\'ll become part of an international community of people sharing ideas, experiences and opportunities.</p>',
@@ -193,8 +193,8 @@ T = [
 
   # ---------- FAQ (client PT page 6)
   ('data-acf="faq_label">Good to know<', 'data-acf="faq_label">Informações úteis<'),
-  ('<span class="sx__l1"><span>Everything</span></span> <span class="sx__l2"><span><small class="tw-sm">you need to</small> <span class="tw-hl">know</span></span></span>',
-   '<span class="sx__l1"><span>Tudo</span></span> <span class="sx__l2"><span><small class="tw-sm">o que precisa de</small> <span class="tw-hl">saber</span></span></span>'),
+  ('<span class="sx__l1"><span>Everything</span></span> <span class="sx__l2"><span><small class="heading-aside">you need to</small> <span class="tw-hl">know</span></span></span>',
+   '<span class="sx__l1"><span>Tudo</span></span> <span class="sx__l2"><span><small class="heading-aside">o que precisa de</small> <span class="tw-hl">saber</span></span></span>'),
   ('data-acf="faq_intro">A few things you might be wondering before making your move.<', 'data-acf="faq_intro">Tem dúvidas antes de escolher o seu novo escritório? Estamos aqui para ajudar.<'),
   ('>What office sizes are available?<', '>Que dimensões de escritórios estão disponíveis?<'),
   ('<p>We offer private offices in sizes from 17 m² to 70 m², suitable for teams with different space needs.</p>',
@@ -216,8 +216,8 @@ T = [
 
   # ---------- quote form (client PT page 7)
   ('data-acf="quote_label">Your next chapter starts here<', 'data-acf="quote_label">O seu próximo capítulo começa aqui<'),
-  ('<span class="qm__l1"><span>Let\'s find your team</span></span> <span class="qm__l2"><span><small class="tw-sm">a new</small> <span class="tw-hl">home.</span></span></span>',
-   '<span class="qm__l1"><span>Encontremos um novo espaço</span></span> <span class="qm__l2"><span><small class="tw-sm">para a sua</small> <span class="tw-hl">equipa.</span></span></span>'),
+  ('<span class="qm__l1"><span>Let\'s find your team</span></span> <span class="qm__l2"><span><small class="heading-aside">a new</small> <span class="tw-hl">home.</span></span></span>',
+   '<span class="qm__l1"><span>Encontremos um novo espaço</span></span> <span class="qm__l2"><span><small class="heading-aside">para a sua</small> <span class="tw-hl">equipa.</span></span></span>'),
   ('data-acf="quote_subtitle">Your next office in Lisbon is closer than you think.<', 'data-acf="quote_subtitle">O seu próximo escritório em Lisboa está mais perto do que imagina.<'),
   ('data-acf="quote_text">Tell us a little about your team and what you\'re looking for. We\'ll get back to you with the best available options and a tailored quote.<',
    'data-acf="quote_text">Conte-nos um pouco sobre a sua equipa e aquilo que procura. Entraremos em contacto consigo para apresentar as melhores opções disponíveis e uma proposta ajustada às suas necessidades.<'),
@@ -245,8 +245,8 @@ T = [
 
   # ---------- footer (ours; built from the client lines)
   ('>Resvés Cowork · Campo de Ourique, Lisbon<', '>Resvés Cowork · Campo de Ourique, Lisboa<'),
-  ('<span class="ft__l1"><span>Your next <span class="tw-hl">chapter</span></span></span> <span class="ft__l2"><span><small class="tw-sm">starts</small> here.</span></span>',
-   '<span class="ft__l1"><span>O seu próximo <span class="tw-hl">capítulo</span></span></span> <span class="ft__l2"><span><small class="tw-sm">começa</small> aqui.</span></span>'),
+  ('<span class="ft__l1"><span>Your next <span class="tw-hl">chapter</span></span></span> <span class="ft__l2"><span><small class="heading-aside">starts</small> here.</span></span>',
+   '<span class="ft__l1"><span>O seu próximo <span class="tw-hl">capítulo</span></span></span> <span class="ft__l2"><span><small class="heading-aside">começa</small> aqui.</span></span>'),
   ('<p class="ft__desc">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.</p>',
    '<p class="ft__desc">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.</p>'),
   ('data-open-dialog="visit" data-plan="private-office">Book a visit<svg', 'data-open-dialog="visit" data-plan="private-office">Marque uma visita<svg'),

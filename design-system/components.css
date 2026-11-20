@@ -25,7 +25,7 @@
   color: var(--btn-fg);
   box-shadow: inset 0 0 0 1.5px var(--btn-ring), var(--btn-shadow);
   font-family: var(--font-text);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: var(--weight-medium);
   letter-spacing: 0.005em;
   line-height: 1.15;
@@ -492,7 +492,7 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.anchor-nav__link span { font-size: 0.6875rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.anchor-nav__link span { font-size: var(--fs-eyebrow); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
 .anchor-nav__link:hover, .anchor-nav__link[aria-current="true"] { color: var(--color-text); }
 .anchor-nav__link:focus-visible { outline-offset: -2px; }
 .anchor-nav__bar {           /* moved by JS under the active link */
@@ -529,10 +529,10 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
 }
 .quote-bar.is-visible { transform: none; visibility: visible; transition: transform var(--dur-base) var(--ease-out), visibility 0s; }
 .quote-bar__info { display: grid; line-height: 1.25; min-width: 0; }
-.quote-bar__info .label { color: var(--color-muted-on-dark); font-size: 0.6875rem; }
+.quote-bar__info .label { color: var(--color-muted-on-dark); font-size: var(--fs-eyebrow); }
 .quote-bar__price { font-size: var(--text-sm); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
 .quote-bar__price b { white-space: nowrap; }
-.quote-bar__price b { font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--weight-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.quote-bar__price b { font-family: var(--font-display); font-size: var(--fs-lead); font-weight: var(--weight-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .quote-bar .btn { flex: none; }
 .quote-bar .btn:focus-visible { outline-color: var(--color-focus-on-dark); }
 @media (max-width: 767px) { .quote-bar { display: flex; } }
@@ -582,7 +582,7 @@ input[type="date"].field__input::-webkit-date-and-time-value, input[type="time"]
 .field__input::-webkit-date-and-time-value { text-align: left; }
 .field__hint { font-size: var(--text-caption); color: var(--color-text-muted); }
 .field__error { display: none; align-items: center; gap: var(--space-2); font-size: var(--text-caption); font-weight: var(--weight-medium); color: var(--color-error); }
-.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--color-error); color: var(--papel-0); font-size: 11px; font-weight: 700; }
+.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--color-error); color: var(--papel-0); font-size: var(--fs-eyebrow); font-weight: 700; }
 .field.is-invalid .field__input, .field__input[aria-invalid="true"] { border-bottom-color: var(--color-error); }
 .field.is-invalid .field__input:focus { box-shadow: 0 2px 0 var(--color-error); }
 .field.is-invalid .field__error { display: inline-flex; }

@@ -368,7 +368,7 @@ select.field__input { background-color: var(--color-raised); color: var(--color-
 }
 .has-cine .site-header.is-solid { background: var(--color-bg); }
 .site-header__inner { min-height: 5rem; }
-.site-nav a { font-size: 1rem; }
+.site-nav a { font-size: var(--fs-body); }
 .has-cine .site-header:not(.is-solid) { color: var(--papel-50); }
 .has-cine .site-header:not(.is-solid) .site-logo,
 .has-cine .site-header:not(.is-solid) .lang a,
