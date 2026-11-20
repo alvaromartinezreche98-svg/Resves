@@ -175,21 +175,23 @@
       const next = TONES[i + 1];
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
-      if (line < nTop) {
-        const bl = next[0].classList.contains('uf') ? innerHeight * 0.14 : blend;   /* the dark footer brings its own ground: no long grey blend over the form */
-        const t = smooth(clamp((line - (nTop - bl)) / bl));
+      const isFoot = next[0].classList.contains('uf');
+      /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
+      const at = isFoot ? scrollY + header.offsetHeight : line;
+      if (at < nTop) {
+        const bl = isFoot ? header.offsetHeight : blend;
+        const t = smooth(clamp((at - (nTop - bl)) / bl));
         col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
         break;
       }
     }
     const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;
     if (v !== lastTone) { lastTone = v; document.body.style.setProperty('--tone', v); }
-    const lineV = innerHeight * 0.65;
+    /* the header takes the tone of the section actually under it (so its text flips exactly when the
+       dark footer reaches it, never over a light section) */
+    const lineV = header.offsetHeight * 0.6;
     let tone = 'paper';
     for (const el of toned) { if (el.getBoundingClientRect().top <= lineV) tone = el.dataset.tone; }
-    /* the header follows the colour it actually sits on: dark text until the blend is dark enough */
-    const lum = (0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]) / 255;
-    tone = lum < 0.4 ? 'dark' : (tone === 'dark' ? 'linen' : tone);
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
 

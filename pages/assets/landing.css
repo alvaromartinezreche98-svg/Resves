@@ -2602,3 +2602,30 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
   .lp .un__t3 { white-space: nowrap; }   /* the intro statement's last line keeps "… de LISBOA." together */
 }
 @media (min-width: 900px) { .lp .tm .tm__title.tm__title { grid-template-columns: minmax(0, 1fr); max-width: 100%; } .lp .tm .tm__main { min-width: 0; } }
+
+/* ==========================================================================
+   v71 COLOUR / CONTRAST (WCAG AA) — values from tokens.css only
+   ========================================================================== */
+/* intro paragraph: unlit words were ink at 28% (1.79:1); now muted text (5.42:1), lit words full ink */
+@media (min-width: 900px) { .sf-hero.is-pinned .un__text .wd { color: var(--color-text-muted); } .sf-hero.is-pinned .un__text .wd.is-lit { color: var(--color-text); } }
+/* What's included lists: items further down rested at 60–90% opacity (looked disabled).
+   The stagger now only applies while a group arrives; at rest every row is full strength. */
+.wi.is-pinned .wi__num, .wi.is-pinned .wi__h, .wi.is-pinned .wi__list li, .wi.is-pinned .wi__next {
+  opacity: clamp(0, calc(var(--a, 0) * 2.2 - 1.1 - var(--k, 0) * 0.1 * (1 - var(--a, 0)) + var(--a, 0) * 0.6), 1);
+}
+/* language switch: the inactive language is a muted colour at full opacity (was 55%: 3.63:1) */
+.lp .lang a, .lp .lp-header .lang a, .lp .lp-header.is-stuck .lang a { opacity: 1; color: var(--color-text-muted); }
+.lp .lang a[aria-current="true"], .lp .lp-header .lang a[aria-current="true"], .lp .lp-header.is-stuck .lang a[aria-current="true"] { color: var(--color-text); }
+.lp .lp-header:not(.is-stuck) .lang a, body.lp[data-tone="dark"] .lp-header.is-stuck .lang a, .lp .ft .lang a { color: var(--color-text-muted-on-dark); }
+.lp .lp-header:not(.is-stuck) .lang a { color: color-mix(in srgb, var(--color-text-on-dark) 80%, transparent); }
+.lp .lp-header:not(.is-stuck) .lang a[aria-current="true"], body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp .ft .lang a[aria-current="true"] { color: var(--color-text-on-dark); }
+/* eyebrows, sign-off, footer fine print: one muted colour per ground, no opacity */
+.lp :is(.label, .og__label, .po2__name, .tm__label, .wi__num, .qm__sign, .og__n, .tm__count) { color: var(--color-text-muted); opacity: 1; }
+.lp .po2__col--combined .po2__name, .lp .ft :is(.label, .ft__h, .ft__legal, .ft__muted) { color: var(--color-text-muted-on-dark); opacity: 1; }
+.lp .ft :is(.ft__links a, .ft__col a, .ft__back) { color: var(--color-text-on-dark); }
+/* map labels: ink or map-ink on the map ground (8+:1), never faded */
+.lp .og__mk { color: var(--color-text); }
+.lp .og__mk small, .lp .og__osm { color: var(--map-ink); opacity: 1; }
+.lp .og__mk--park { color: var(--salvia-700); }
+/* the quote section keeps its own ground, so the page tone turning navy for the footer never sits behind its text */
+.lp .qm { background-color: var(--color-bg-alt); }
