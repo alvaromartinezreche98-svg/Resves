@@ -2766,3 +2766,54 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
   .lp .sf-hero:not(.is-pinned) .sf-hero__copy { position: relative; inset: auto; height: auto; }
   .lp .sf-hero:not(.is-pinned) .uh__inner { padding-bottom: calc(var(--space-5) + 40px + var(--space-5)); }
 }
+
+/* ==========================================================================
+   v76 Address on the map: a callout card anchored to the Resvés pin (the map
+   itself links to Google Maps); header menu centred on the page axis
+   ========================================================================== */
+.lp .og__mk--home { flex-direction: row; transform: translate(-50%, -50%); }
+.og__card {
+  position: absolute; left: var(--px); top: var(--py); z-index: 2;
+  transform: translate(-50%, calc(-100% - 22px));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: 2px; align-items: end;
+  width: max-content; max-width: min(19rem, 86%); padding: var(--space-4) var(--space-5);
+  background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card); text-align: left; white-space: normal;
+}
+.og__card::after {      /* the pointer down to the pin */
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; translate: -50% 0; rotate: 45deg;
+  background: var(--color-surface); box-shadow: 4px 4px 8px -4px color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+.og__card > :not(.og__card-go) { grid-column: 1; }
+.og__card-brand { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-lead); line-height: 1.1; letter-spacing: var(--ls-h3); }
+.og__card-brand small { font-family: var(--font-text); font-weight: var(--fw-ui); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted); margin-left: 4px; }
+.lp .og__card .og__find { margin: var(--space-2) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.lp .og__card .og__addr { display: block; font-style: normal; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--color-text-body); }
+.og__card-go { grid-column: 2; grid-row: 1 / span 4; align-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-on-accent); transition: transform var(--m-ui) var(--m-ease-ui); }
+.og__card-go svg { width: 16px; height: 16px; rotate: -45deg; }
+.og__map:hover .og__card-go, .og__map:focus-visible .og__card-go { transform: scale(1.08); }
+.og__map:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md); }
+@media (prefers-reduced-motion: reduce) { .og__map:hover .og__card-go { transform: none; } }
+
+/* header: three columns with equal outer tracks, so the menu sits exactly on the page centre */
+@media (min-width: 900px) {
+  .lp-header:not(.is-stuck) .lp-header__inner, .lp-header.is-stuck .lp-header__inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .lp-header .lp-header__end { justify-self: end; }
+}
+/* the card opens to the LEFT of the pin (the Rato metro marker stays visible to its right; phones keep it on screen) */
+.og__card { transform: translate(calc(-100% + 36px), calc(-100% - 22px)); }
+.og__card::after { left: calc(100% - 36px); }
+.og__mk--metro.og__mk--right { transform: translate(-11px, -50%); }
+/* Rato: label under its dot (left of it the card, right of it the photo) */
+.lp .og__mk--metro.og__mk--right { flex-direction: column; gap: 4px; transform: translate(-50%, -11px); text-align: center; }
+/* the card never reaches past the map's faded left edge, where the copy column ends (pin at 68% → card ≤ 58%) */
+.og__card { max-width: min(19rem, 58%); }
+@media (max-width: 899px) { .og__card { max-width: min(19rem, 64%); } }
+/* compact card: the arrow sits beside the name, the address uses the full width (two clean lines) */
+.og__card { max-width: none; width: 14.5rem; padding: var(--space-3) var(--space-4) var(--space-4); align-items: center; }
+.og__card > :not(.og__card-go) { grid-column: 1 / -1; }
+.og__card .og__card-brand { grid-column: 1; grid-row: 1; }
+.og__card-go { grid-column: 2; grid-row: 1; width: 32px; height: 32px; }
+.lp .og__card .og__addr { white-space: nowrap; }
+.og__card-brand small { display: none; }

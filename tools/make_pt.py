@@ -162,12 +162,12 @@ T = [
   ('<p class="og__text">Everything you need is just around the corner, from cafés and restaurants to green spaces and everyday essentials.</p>',
    '<p class="og__text">Tudo o que precisa está a poucos minutos de distância: cafés, restaurantes, espaços verdes e serviços essenciais para o dia a dia.</p>'),
   ('data-acf="location_find_title">Find us here<', 'data-acf="location_find_title">Visite-nos<'),
+  ('aria-label="Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon"', 'aria-label="Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa"'),
   ('Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', 'Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa'),
   ('<span class="og__t">5-minute walk to Rato metro station.</span>', '<span class="og__t">A 5 minutos a pé da estação de metro do Rato.</span>'),
   ('<span class="og__t">Steps away from local cafés and restaurants.</span>', '<span class="og__t">A poucos passos de cafés e restaurantes locais.</span>'),
   ('<span class="og__t">Close to Jardim da Estrela and Campo de Ourique Market.</span>', '<span class="og__t">Próximo do Jardim da Estrela e do Mercado de Campo de Ourique.</span>'),
   ('<span class="og__t">Parking options available nearby.</span>', '<span class="og__t">Várias opções de estacionamento nas imediações.</span>'),
-  ('rel="noopener">Open in Google Maps<', 'rel="noopener">Abrir no Google Maps<'),
 
   # ---------- community (client PT page 5; the reviews stay in English, as in the client copy)
   ('data-acf="community_label">More than an office · A place to connect<', 'data-acf="community_label">Mais do que um escritório · Um espaço para criar ligações<'),
