@@ -2965,3 +2965,8 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 /* dividers on light grounds share one border role */
 .lp :is(.wi__list li, .faq__item, .fq .fq__box, .po2__price, .og__card .og__find, .uh__offer) { border-color: var(--color-border); }
 .lp .uh__offer { border-color: color-mix(in srgb, var(--color-text-on-dark) 30%, transparent); }
+/* v80 the carried photo: the same space above (to the label) as below (to the title's cap line) */
+.wi.is-pinned .wi__slot { height: calc(var(--slot-h) * var(--wg, 0)); margin-top: calc((var(--space-7) - var(--space-5)) * var(--wg, 0));
+  margin-bottom: calc((var(--space-7) - 0.16em) * var(--wg, 0)); }
+.wi.is-pinned .wi__slot i { top: 0; transform: none; }
+.wi.is-pinned .wi__slot { margin-top: calc(var(--space-3) * var(--wg, 0)); margin-bottom: calc((var(--space-7) + 2px - 0.16em) * var(--wg, 0)); }
