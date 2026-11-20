@@ -292,6 +292,12 @@
   --color-focus:          var(--ink);
   --color-focus-on-dark:  var(--sol-500);
   --color-whatsapp:       var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-700);
+  --color-success:        var(--ok-600);
+  /* shadows: one warm-neutral base, one for gold buttons, one for navy */
+  --color-shadow:         var(--ink);
+  --color-shadow-accent:  var(--amber-900);
+  --color-shadow-dark:    var(--azul-950);
   /* legacy names, kept as aliases so older rules resolve to the same values */
   --color-card:           var(--color-surface);
   --color-line:           var(--color-border);

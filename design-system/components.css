@@ -59,7 +59,7 @@
   --btn-bg: var(--color-action);
   --btn-fg: var(--color-on-action);
   /* A physical key: light catches the top edge, a darker lip sits below. */
-  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 38%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--amber-900) 16%, transparent), var(--shadow-btn);
+  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text-on-dark) 38%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--color-shadow-accent) 16%, transparent), var(--shadow-btn);
   min-height: 56px;
   padding: var(--space-3) calc(var(--space-6) + 2px) var(--space-3) var(--space-6);
   font-weight: var(--weight-semibold);
@@ -68,12 +68,12 @@
 .btn--primary.btn--sm { min-height: var(--btn-h-sm); padding: var(--space-2) var(--btn-px-sm); }
 .btn--primary:is(:hover, .is-hover) {
   --btn-bg: var(--color-action-hover);
-  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 32%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--amber-900) 18%, transparent), var(--shadow-btn-hover);
+  --btn-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text-on-dark) 32%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--color-shadow-accent) 18%, transparent), var(--shadow-btn-hover);
   transform: translateY(-2px);
 }
 .btn--primary:is(:active, .is-active) {
-  --btn-bg: var(--sol-600);
-  --btn-shadow: inset 0 2px 5px color-mix(in srgb, var(--amber-900) 28%, transparent), 0 0 0 color-mix(in srgb, var(--black) 0%, transparent);
+  --btn-bg: var(--color-accent-hover);
+  --btn-shadow: inset 0 2px 5px color-mix(in srgb, var(--color-shadow-accent) 28%, transparent), 0 0 0 color-mix(in srgb, var(--color-shadow) 0%, transparent);
 }
 
 /* Secondary (fill): deep blue, paper text 10.9:1. Light grounds only. */
@@ -88,20 +88,20 @@
 .btn--outline { --btn-ring: var(--color-border-strong); }   /* = the "secondary" button */
 .btn--on-dark { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
 .btn--on-dark:is(:hover, .is-hover) { --btn-bg: var(--color-text-on-dark); --btn-fg: var(--color-text); --btn-ring: var(--color-text-on-dark); }
-.btn--outline:is(:hover, .is-hover) { --btn-bg: var(--ink); --btn-fg: var(--papel-0); --btn-ring: var(--ink); }
+.btn--outline:is(:hover, .is-hover) { --btn-bg: var(--color-text); --btn-fg: var(--color-text-on-dark); --btn-ring: var(--color-border-strong); }
 :is(.on-dark, .section--dark) .btn--outline { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
-:is(.on-dark, .section--dark) .btn--outline:is(:hover, .is-hover) { --btn-bg: var(--papel-50); --btn-fg: var(--ink); --btn-ring: var(--papel-50); }
+:is(.on-dark, .section--dark) .btn--outline:is(:hover, .is-hover) { --btn-bg: var(--color-surface); --btn-fg: var(--color-text); --btn-ring: var(--color-text-on-dark); }
 
 /* Disabled: concrete, never yellow. 4.75:1 so it is still readable. */
 .btn:is([disabled], [aria-disabled="true"]) {
-  --btn-bg: var(--linho-200);
-  --btn-fg: var(--pedra-600);
+  --btn-bg: var(--color-bg-alt);
+  --btn-fg: var(--color-text-muted);
   --btn-ring: transparent;
   --btn-shadow: 0 0 transparent;   /* "none" would void the ring in the list below */
   transform: none;
   cursor: not-allowed;
 }
-:is(.on-dark, .section--dark) .btn:is([disabled], [aria-disabled="true"]) { --btn-bg: color-mix(in srgb, var(--color-bg) 12%, transparent); --btn-fg: var(--azul-200); }
+:is(.on-dark, .section--dark) .btn:is([disabled], [aria-disabled="true"]) { --btn-bg: color-mix(in srgb, var(--color-bg) 12%, transparent); --btn-fg: var(--color-text-muted-on-dark); }
 
 /* Ghost / text link: underline draws in from the left. */
 .link {
@@ -124,7 +124,7 @@
 .link .btn__icon { width: 1rem; height: 1rem; }
 .link:is(:hover, .is-hover) .btn__icon--arrow { transform: translateX(3px); }
 .link:is(:focus-visible, .is-focus) { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
-.link[aria-disabled="true"] { color: var(--pedra-600); background: none; cursor: not-allowed; }
+.link[aria-disabled="true"] { color: var(--color-text-muted); background: none; cursor: not-allowed; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 
@@ -146,8 +146,8 @@
   height: 48px;
   padding: 0;
   border-radius: 50%;
-  background: var(--whatsapp);
-  color: var(--white);
+  background: var(--color-whatsapp);
+  color: var(--color-text-on-dark);
   box-shadow: var(--shadow-float);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -161,15 +161,15 @@
 .fab-wa__label {
   position: absolute; right: calc(100% + 10px); top: 50%;
   padding: 6px 12px; border-radius: var(--radius-pill);
-  background: var(--ink); color: var(--papel-50); font-size: var(--text-caption); white-space: nowrap;
+  background: var(--color-text); color: var(--color-text-on-dark); font-size: var(--text-caption); white-space: nowrap;
   opacity: 0; transform: translate(6px, -50%); pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) { .fab-wa:hover .fab-wa__label { opacity: 1; transform: translate(0, -50%); } }
 .fab-wa:focus-visible .fab-wa__label { opacity: 1; transform: translate(0, -50%); }
-.fab-wa:is(:hover, .is-hover) { background: var(--whatsapp-700); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-text) 14%, transparent), 0 18px 36px -10px color-mix(in srgb, var(--color-whatsapp) 55%, transparent); }
+.fab-wa:is(:hover, .is-hover) { background: var(--color-whatsapp-hover); box-shadow: 0 2px 6px color-mix(in srgb, var(--color-text) 14%, transparent), 0 18px 36px -10px color-mix(in srgb, var(--color-whatsapp) 55%, transparent); }
 .fab-wa:active { transform: translateY(calc(-1 * var(--fab-lift))) scale(0.94); transition-duration: var(--dur-press); }
-.fab-wa:is(:focus-visible, .is-focus) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.fab-wa:is(:focus-visible, .is-focus) { outline: 2px solid var(--color-border-strong); outline-offset: 3px; }
 @media (max-width: 767px) {
   /* Stacking rule: the button's bottom edge sits 16px above the bar's top
      edge. --quote-bar-actual is the bar's measured height (JS), safe area
@@ -190,8 +190,8 @@
   min-height: 28px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--papel-0);
-  color: var(--ink);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
   letter-spacing: 0.01em;
@@ -199,13 +199,13 @@
   padding-block: 5px;
   max-width: 100%;
 }
-.badge::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--badge-dot, var(--azul-900)); }
-.badge--available { --badge-dot: var(--ok-600); }
-.badge--soon      { --badge-dot: var(--azul-900); }
-.badge--full      { --badge-dot: var(--pedra-300); color: var(--pedra-600); }
-.badge--pending   { background: transparent; box-shadow: inset 0 0 0 1px var(--pedra-500); color: var(--pedra-600); }
-.badge--pending::before { background: none; box-shadow: inset 0 0 0 1.5px var(--pedra-500); }
-:is(.on-dark, .section--dark) .badge { background: color-mix(in srgb, var(--color-bg) 10%, transparent); color: var(--papel-50); --badge-dot: var(--sol-500); }
+.badge::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--badge-dot, var(--color-surface-dark)); }
+.badge--available { --badge-dot: var(--color-success); }
+.badge--soon      { --badge-dot: var(--color-surface-dark); }
+.badge--full      { --badge-dot: var(--color-border-strong); color: var(--color-text-muted); }
+.badge--pending   { background: transparent; box-shadow: inset 0 0 0 1px var(--color-text-muted); color: var(--color-text-muted); }
+.badge--pending::before { background: none; box-shadow: inset 0 0 0 1.5px var(--color-text-muted); }
+:is(.on-dark, .section--dark) .badge { background: color-mix(in srgb, var(--color-bg) 10%, transparent); color: var(--color-text-on-dark); --badge-dot: var(--color-accent); }
 
 /* ==========================================================================
    3. Cards
@@ -276,7 +276,7 @@
   --span: 1;
   position: relative;
   height: 15px;
-  color: var(--ink);
+  color: var(--color-text);
 }
 .dim::before {                 /* track: full scale, dashed, decoration */
   content: "";
@@ -312,7 +312,7 @@
 .spec dd small { display: block; font-size: var(--text-caption); font-weight: var(--weight-regular); color: var(--color-text-muted); }
 .office-card .actions { margin-top: auto; padding-top: var(--space-2); }
 
-.office-card--full { background: color-mix(in srgb, var(--linho-100) 45%, transparent); box-shadow: none; }
+.office-card--full { background: color-mix(in srgb, var(--color-bg-alt) 45%, transparent); box-shadow: none; }
 
 /* ---------- Membership plan card ---------- */
 .plan-card {
@@ -344,7 +344,7 @@
 .plan-card .actions { margin-top: auto; }
 /* Featured plan sits on brand blue; yellow tick marks are allowed here. */
 .plan-card--dark { background: var(--color-dark); color: var(--color-text-on-dark); --color-text-muted: var(--color-muted-on-dark); --color-line: var(--color-line-on-dark); }
-.plan-card--dark:is(:hover, .is-hover) { background: var(--azul-950); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent), var(--shadow-btn-blue); }
+.plan-card--dark:is(:hover, .is-hover) { background: var(--color-surface-darkest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent), var(--shadow-btn-blue); }
 .plan-card--dark .checklist li::before { background: var(--color-accent-on-dark); }
 
 /* ==========================================================================
@@ -356,7 +356,7 @@
   overflow: hidden;
   aspect-ratio: var(--ratio);
   border-radius: var(--radius-xs);
-  background: var(--linho-200);
+  background: var(--color-bg-alt);
 }
 .frame img, .frame video { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
 a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.03); }
@@ -475,8 +475,8 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--black) 12px, var(--black) calc(100% - 28px), transparent);
-          mask-image: linear-gradient(90deg, transparent 0, var(--black) 12px, var(--black) calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--color-text) 12px, var(--color-text) calc(100% - 28px), transparent);
+          mask-image: linear-gradient(90deg, transparent 0, var(--color-text) 12px, var(--color-text) calc(100% - 28px), transparent);
   padding-inline: 12px 28px;
   margin-inline: -12px 0;
 }
@@ -502,7 +502,7 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   left: 0; bottom: 0;
   height: 2px;
   width: var(--bar-w, 0px);
-  background: var(--ink);
+  background: var(--color-text);
   transform: translateX(var(--bar-x, 0px));
   transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
 }
@@ -567,9 +567,9 @@ a.frame:is(:hover, .is-hover) img, .frame--zoom:hover img { transform: scale(1.0
   color-scheme: light;
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.field__input::placeholder { color: var(--pedra-600); opacity: 1; }
-.field__input:is(:hover, .is-hover) { border-bottom-color: var(--ink); }
-.field__input:is(:focus, .is-focus) { outline: none; border-bottom-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+.field__input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.field__input:is(:hover, .is-hover) { border-bottom-color: var(--color-border-strong); }
+.field__input:is(:focus, .is-focus) { outline: none; border-bottom-color: var(--color-border-strong); box-shadow: 0 2px 0 var(--color-shadow); }
 .field__input:is(:focus-visible, .is-focus) { background: linear-gradient(transparent 70%, color-mix(in srgb, var(--color-text) 3%, transparent)); }
 textarea.field__input { min-height: 7.5rem; resize: vertical; padding-top: var(--space-3); }
 select.field__input {
@@ -584,17 +584,17 @@ input[type="date"].field__input::-webkit-date-and-time-value, input[type="time"]
 .field__input::-webkit-date-and-time-value { text-align: left; }
 .field__hint { font-size: var(--text-caption); color: var(--color-text-muted); }
 .field__error { display: none; align-items: center; gap: var(--space-2); font-size: var(--text-caption); font-weight: var(--weight-medium); color: var(--color-error); }
-.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--color-error); color: var(--papel-0); font-size: var(--fs-eyebrow); font-weight: 700; }
+.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--color-error); color: var(--color-text-on-dark); font-size: var(--fs-eyebrow); font-weight: 700; }
 .field.is-invalid .field__input, .field__input[aria-invalid="true"] { border-bottom-color: var(--color-error); }
 .field.is-invalid .field__input:focus { box-shadow: 0 2px 0 var(--color-error); }
 .field.is-invalid .field__error { display: inline-flex; }
-.field__input:disabled { color: var(--pedra-600); border-bottom-style: dashed; border-bottom-color: var(--pedra-300); cursor: not-allowed; }
+.field__input:disabled { color: var(--color-text-muted); border-bottom-style: dashed; border-bottom-color: var(--color-border); cursor: not-allowed; }
 
 /* Checkbox */
 .check { display: grid; grid-template-columns: 24px 1fr; gap: var(--space-3); align-items: start; font-size: var(--text-sm); cursor: pointer; }
 .check input {
   width: 24px; height: 24px; margin: 0;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--color-border-strong);
   border-radius: 7px;
   background: transparent center / 14px no-repeat;
   -webkit-appearance: none;
@@ -604,17 +604,17 @@ input[type="date"].field__input::-webkit-date-and-time-value, input[type="time"]
 }
 .check input:active { transform: scale(0.92); }
 .check input:checked {
-  background-color: var(--ink);
+  background-color: var(--color-text);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23FBF7F0' stroke-width='2'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
 }
-.check input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.check input:focus-visible { outline: 2px solid var(--color-border-strong); outline-offset: 3px; }
 .check.is-invalid input { border-color: var(--color-error); }
 .check.is-invalid .field__error { display: inline-flex; grid-column: 2; }
 .check .field__error { grid-column: 2; }
 
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .form__note { font-size: var(--text-caption); color: var(--color-text-muted); max-width: 44ch; }
-.form__status { padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--linho-100); font-size: var(--text-sm); }
+.form__status { padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg-alt); font-size: var(--text-sm); }
 .form__status[hidden] { display: none; }
 
 /* ==========================================================================

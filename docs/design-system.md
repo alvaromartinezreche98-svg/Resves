@@ -20,6 +20,10 @@ is generated from the EN page by `tools/make_pt.py`; never edit `pages/pt/` by h
 - Borders: `--color-border` (light), `--color-border-on-dark`. Focus: `--color-focus` / `--color-focus-on-dark`.
 - Translucent variants are written `color-mix(in srgb, var(--token) N%, transparent)` — never a new raw value.
 - Never fade text with `opacity` to make it "secondary"; use the muted token.
+- Page and component CSS reference **role** tokens only (`--color-*`), never palette primitives (`--ink`, `--papel-*`, `--azul-*`, `--sol-*`…); `tools/semantic_colors.py` maps any that slip in, by property.
+- Navy: `--color-surface-dark` for every navy surface (featured card, avatars, map pins, quote bar), `--color-surface-darkest` for the footer only. Flat — no gradients on surfaces (gradients are reserved for photo scrims and masks).
+- Gold (`--color-accent`): primary buttons, the accent word on dark, the featured price, focus on dark. On light grounds the accent word is `--color-accent-text`.
+- Shadows: `--color-shadow` (warm neutral), `--color-shadow-accent` (under gold buttons), `--color-shadow-dark` (navy).
 
 **Typography** — two families: `--font-display` (Plus Jakarta Sans, headings, figures) and
 `--font-text` (Inter, body, UI); Google Fonts load with `display=swap`.

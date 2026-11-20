@@ -41,7 +41,7 @@ body::after {               /* paper grain, above backgrounds, never blocks */
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
 }
-::selection { background: var(--sol-500); color: var(--ink); }
+::selection { background: var(--color-accent); color: var(--color-text); }
 
 /* ---------- Headings ---------- */
 h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
