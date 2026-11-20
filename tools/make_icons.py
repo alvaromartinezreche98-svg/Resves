@@ -7,10 +7,10 @@ usage: python3 tools/make_icons.py pages/private-offices.html
 """
 import re, sys
 
-Y, G, S = '#F9BA24', '#C9D3B8', '#DFC59A'          # sun yellow, salvia-300, sand
+Y, G, S = 'var(--icon-tint-sun)', 'var(--icon-tint-sage)', 'var(--icon-tint-sand)'   # tokens.css
 
 def blk(x, y, w, h, k=4, c=Y):                    # slanted block: top edge shifted right by k
-    return f'<path fill="{c}" stroke="none" d="M{x + k} {y}h{w}l-{k} {h}h-{w}z"/>'
+    return f'<path style="fill:{c}" stroke="none" d="M{x + k} {y}h{w}l-{k} {h}h-{w}z"/>'
 
 ICONS = {
   'desk': blk(17, 9, 15, 13, 3, Y) + '<rect x="15" y="8" width="18" height="12" rx="2"/><path d="M24 20v4M6 24h36M10 24v16M38 24v16M28 24v7h10"/><path d="M31 28h4"/>',
@@ -36,7 +36,7 @@ ICONS = {
 def build():
     out = ['<!-- wi-icons:start -->']
     for k, body in ICONS.items():
-        out.append(f'  <symbol id="wi-{k}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
+        out.append(f'  <symbol id="wi-{k}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
     out.append('  <!-- wi-icons:end -->')
     return '\n'.join(out)
 
