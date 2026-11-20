@@ -2817,3 +2817,65 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .og__card-go { grid-column: 2; grid-row: 1; width: 32px; height: 32px; }
 .lp .og__card .og__addr { white-space: nowrap; }
 .og__card-brand small { display: none; }
+
+/* ==========================================================================
+   v77 INTRO (section 02) — same three columns and arch, on one grid:
+   [ title + photo/caption ] gap [ arch, centred ] gap [ paragraph, price, actions ]
+   The title never reaches the arch; the outer columns share the arch's top and bottom.
+   ========================================================================== */
+@media (min-width: 900px) {
+  .sf-hero.is-pinned .sf-next.un {
+    --un-g: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2));   /* content edge */
+    --un-fw: min(24vw, 26rem, 52svh);                                        /* arch width */
+    --un-gap: clamp(var(--space-6), 3vw, var(--space-8));
+    --un-top: calc(var(--header-h) + var(--space-7));
+    --un-bot: var(--space-8);
+  }
+  .sf-hero.is-pinned .un__frame { left: calc(50% - var(--un-fw) / 2); width: var(--un-fw); top: var(--un-top); bottom: var(--un-bot); }
+  /* left column: title at the top of the arch, photo + caption at its foot */
+  .sf-hero.is-pinned .un__title {
+    left: var(--un-g); top: var(--un-top); width: calc(50% - var(--un-fw) / 2 - var(--un-gap) - var(--un-g));
+    font-size: min(var(--fs-h2), 4.4vw);
+  }
+  .lp .sf-hero.is-pinned .un__t3 { white-space: normal; }
+  .sf-hero.is-pinned .un__thumb { left: var(--un-g); bottom: calc(var(--un-bot) + 3.5rem + var(--space-4)); top: auto;
+    width: min(calc(50% - var(--un-fw) / 2 - var(--un-gap) - var(--un-g)), 22rem); aspect-ratio: 16 / 10; }
+  .sf-hero.is-pinned .sf-next .un__caption { left: var(--un-g); top: auto; bottom: var(--un-bot); max-width: 30ch; }
+  /* right column: centred on the arch's height */
+  .sf-hero.is-pinned .un__side {
+    left: calc(50% + var(--un-fw) / 2 + var(--un-gap)); right: var(--un-g); top: var(--un-top); bottom: var(--un-bot);
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-6);
+  }
+  .lp .sf-hero.is-pinned .un__text { max-width: 30ch; }
+}
+/* price: the figure leads, "from" and the unit read as its labels */
+.lp .un .lp-price { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: var(--space-3); row-gap: 2px; }
+.lp .un .lp-price__from { grid-column: 1 / -1; font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted); }
+.lp .un .lp-price b { grid-column: 1; line-height: 1; }
+.lp .un .lp-price__per { grid-column: 2; font-size: var(--fs-small); color: var(--color-text-muted); }
+/* actions: two equal buttons, one height */
+.lp .un .actions { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: var(--space-3); }
+.lp .un .actions .btn { min-height: var(--btn-h); min-width: 11.5rem; }
+/* tablet and phone: arch first, then the copy; title full width, image never cropped oddly */
+@media (max-width: 899px) {
+  .lp .sf-hero:not(.is-pinned) .un { gap: var(--space-5); }
+  .lp .sf-hero:not(.is-pinned) .un__frame { width: 100%; max-width: 32rem; aspect-ratio: 4 / 5; justify-self: center; }
+  .lp .sf-hero:not(.is-pinned) .un__thumb { width: min(100%, 20rem); }
+  .lp .un .actions { grid-template-columns: 1fr 1fr; width: 100%; }
+  .lp .un .actions .btn { min-width: 0; padding-inline: var(--space-3); }
+}
+@media (max-width: 380px) { .lp .un .actions { grid-template-columns: 1fr; } }
+@media (min-width: 900px) {
+  .sf-hero.is-pinned .sf-next.un { --un-fw: min(22vw, 24rem, 50svh); }
+  .sf-hero.is-pinned .un__title { font-size: min(var(--fs-h2), 3.1vw, 6.4svh); }
+  .sf-hero.is-pinned .un__thumb { width: min(calc(50% - var(--un-fw) / 2 - var(--un-gap) - var(--un-g)), 20rem); max-height: 28svh; }
+}
+.lp .un .actions { display: flex; flex-wrap: wrap; }
+.lp .un .actions .btn { min-width: 0; white-space: nowrap; text-wrap: nowrap; }
+@media (max-width: 899px) { .lp .un .actions { display: grid; } .lp .un .actions .btn { white-space: normal; } }
+@media (min-width: 900px) {
+  .sf-hero.is-pinned .un__title { font-size: min(var(--fs-h2), 2.7vw, 5.6svh); }
+  .sf-hero.is-pinned .un__thumb { max-height: 22svh; }
+}
+@media (min-width: 900px) { :root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 2.7vw, 5.6svh); } }
+@media (min-width: 900px) { :root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3.3vw, 6.6svh); line-height: 1.02; } }
