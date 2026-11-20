@@ -36,6 +36,9 @@ def drop_videos(html):
     return html
 
 def main(out):
+    import subprocess
+    if subprocess.run([sys.executable, str(ROOT / 'tools' / 'check_tokens.py')]).returncode:
+        sys.exit('stage: fix the token check first')
     out = pathlib.Path(out)
     if out.exists():
         for p in out.iterdir():

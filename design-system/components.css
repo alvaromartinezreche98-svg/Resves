@@ -11,7 +11,7 @@
   --btn-bg: transparent;
   --btn-fg: var(--color-text);
   --btn-ring: transparent;
-  --btn-shadow: 0 0 #0000;   /* "none" would void the ring in the list below */
+  --btn-shadow: 0 0 transparent;   /* "none" would void the ring in the list below */
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -97,7 +97,7 @@
   --btn-bg: var(--linho-200);
   --btn-fg: var(--pedra-600);
   --btn-ring: transparent;
-  --btn-shadow: 0 0 #0000;   /* "none" would void the ring in the list below */
+  --btn-shadow: 0 0 transparent;   /* "none" would void the ring in the list below */
   transform: none;
   cursor: not-allowed;
 }

@@ -376,7 +376,7 @@ select.field__input { background-color: var(--color-raised); color: var(--color-
 .has-cine .site-header:not(.is-solid) .lang a:not([aria-current]) { color: color-mix(in srgb, var(--color-bg) 78%, transparent); }
 .has-cine .site-header:not(.is-solid) .lang a:hover { background: color-mix(in srgb, var(--color-bg) 14%, transparent); }
 .has-cine .site-header:not(.is-solid) .site-header__cta {
-  --btn-bg: transparent; --btn-fg: var(--papel-50); --btn-ring: var(--papel-50); --btn-shadow: 0 0 #0000;
+  --btn-bg: transparent; --btn-fg: var(--papel-50); --btn-ring: var(--papel-50); --btn-shadow: 0 0 transparent;
 }
 .has-cine .site-header:not(.is-solid) .site-header__cta:hover { --btn-bg: var(--papel-50); --btn-fg: var(--ink); transform: none; }
 .has-cine .site-header:not(.is-solid) .menu-btn { box-shadow: inset 0 0 0 1.5px var(--papel-50); color: var(--papel-50); }

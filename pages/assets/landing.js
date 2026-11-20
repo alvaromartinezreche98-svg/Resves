@@ -185,7 +185,7 @@
         break;
       }
     }
-    const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;
+    const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
     if (v !== lastTone) { lastTone = v; document.body.style.setProperty('--tone', v); }
     /* the header takes the tone of the section actually under it (so its text flips exactly when the
        dark footer reaches it, never over a light section) */
