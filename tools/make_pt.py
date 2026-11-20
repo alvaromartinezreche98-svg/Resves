@@ -68,7 +68,7 @@ T = [
   ('data-acf="hero_cta">Book a visit<', 'data-acf="hero_cta">Marque uma visita<'),
   ('A <mark class="uh__mark">private</mark> space for your team.<br>Everything else, taken care of.',
    'Um espaço <mark class="uh__mark">privado</mark> para a sua equipa.<br>Tratamos de todo o resto.'),
-  ('data-acf="hero_price">From <b>€1,100</b> / office / month + VAT<', 'data-acf="hero_price">Desde <b>1.100 €</b> / escritório / mês + IVA<'),
+  ('data-acf="hero_price"><span class="uh__from">From</span> <b>€1,100</b> <span class="uh__per">/ office / month + VAT</span>', 'data-acf="hero_price"><span class="uh__from">Desde</span> <b>1.100 €</b> <span class="uh__per">/ escritório / mês + IVA</span>'),
   ('<span class="visually-hidden">Pause the slideshow</span>', '<span class="visually-hidden">Pausar a apresentação</span>'),
 
   # ---------- 02 intro (client PT page 1, same sentence split as EN)

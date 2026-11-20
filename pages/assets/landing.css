@@ -2686,3 +2686,83 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 
 /* v74 What's included: the carried photo rests ABOVE the title, as wide as the title's last line */
 .wi.is-pinned .wi__slot { width: var(--slot-w); margin-bottom: calc(var(--space-4) * var(--wg, 0)); }
+
+/* ==========================================================================
+   v75 HERO REFINEMENT — same image, copy and palette; one grid, clearer hierarchy
+   - everything on the page gutter (the title block was centred, the foot at the gutter)
+   - headline strongest; "LISBON" keeps the yellow but one weight lighter so it answers "OFFICE"
+   - supporting line, price and the two actions as one group at the bottom-left
+   - header: logo, links and actions on one line over the image
+   ========================================================================== */
+/* header over the image */
+@media (min-width: 900px) {
+  .lp-header:not(.is-stuck) .lp-header__inner { align-items: center; padding-block: var(--space-5); }
+  .lp-header:not(.is-stuck) .site-logo svg { height: clamp(48px, 2rem + 1.6vw, 64px); }
+  .lp-header:not(.is-stuck) .lp-nav { grid-column: 2; grid-row: 1; justify-self: center; }
+  .lp-header:not(.is-stuck) .lp-nav ul { display: flex; gap: clamp(var(--space-5), 2.6vw, var(--space-7)); }
+  .lp-header:not(.is-stuck) .lp-nav a { min-height: var(--tap-min); text-shadow: 0 1px 12px color-mix(in srgb, var(--color-scrim) 40%, transparent); }
+  .lp-header__end { display: flex; align-items: center; gap: var(--space-5); }
+}
+/* title block on the gutter, full content width: line 1 left, line 2 right, the rule between */
+.lp .uh__block { width: 100%; align-self: stretch; }
+.lp .uh__kicker { margin-bottom: var(--space-5); }
+.lp .uh__title .uh__l2 em { font-weight: var(--fw-lead); }
+.lp .uh__rule { background: color-mix(in srgb, var(--color-text-on-dark) 45%, transparent); }
+/* the offer group */
+.lp .uh__foot { display: grid; gap: var(--space-5); max-width: none; }
+.lp .uh__sub { max-width: 26ch; line-height: var(--lh-lead); }
+.lp .uh__offer { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-5) var(--space-7);
+  padding-top: var(--space-5); border-top: 1px solid color-mix(in srgb, var(--color-text-on-dark) 30%, transparent); }
+.lp .uh__price { display: grid; grid-template-columns: auto; row-gap: 2px; margin: 0; padding: 0; border: 0; width: auto;
+  font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-on-dark); }
+.lp .uh__price b { font-family: var(--font-display); font-size: var(--fs-price); font-weight: var(--fw-display); line-height: 1; letter-spacing: var(--ls-h3);
+  text-transform: none; color: var(--color-accent); }
+.lp .uh__from, .lp .uh__per { color: color-mix(in srgb, var(--color-text-on-dark) 85%, transparent); }
+.lp .uh__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.lp .uh__actions .btn--on-dark { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* controls sit on the same bottom line as the offer group */
+@media (min-width: 900px) {
+  .lp .uh__foot { left: 0; right: 0; bottom: clamp(var(--space-6), 6vh, var(--space-8)); }
+  .lp .uh__offer { width: max-content; max-width: 100%; }
+  .lp .hs-ctrl { bottom: calc(clamp(var(--space-6), 6vh, var(--space-8)) + (var(--btn-h) - 40px) / 2); }
+}
+/* phones and tablets: title, then the group; buttons share the row */
+@media (max-width: 899px) {
+  .lp .uh__offer { gap: var(--space-4); }
+  .lp .uh__actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .lp .uh__actions .btn { padding-inline: var(--space-3); }
+}
+@media (max-width: 380px) { .lp .uh__actions { grid-template-columns: 1fr; } }
+/* title: one column, line 2 on the right edge of the content width; size capped by height so the
+   group never collides with it on short screens, and by width so the longer PT line fits */
+.lp .uh__title { grid-template-columns: minmax(0, 1fr); width: 100%; font-size: min(var(--fs-display), 11.5vh, 7.4vw); }
+.lp .uh__title .uh__l1 { grid-column: 1; justify-self: start; }
+.lp .uh__title .uh__l2 { grid-column: 1; justify-self: end; }
+.lp .uh__title .uh__rule { grid-column: 1; }
+/* desktop: the copy flows top to bottom (title block, then the offer group), anchored to the bottom */
+@media (min-width: 900px) {
+  .lp .uh__inner { justify-content: flex-end; gap: clamp(var(--space-6), 6vh, var(--space-8));
+    padding-top: calc(var(--header-h) + var(--space-8)); padding-bottom: clamp(var(--space-6), 6vh, var(--space-8)); }
+  .lp .uh__block { align-self: stretch; }
+  .lp .uh__foot { position: relative; inset: auto; }
+}
+/* phones: the hero's links run as one row under the logo (stacked they crowded the title) */
+@media (max-width: 899px) {
+  .lp-header:not(.is-stuck) .lp-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+  .lp-header:not(.is-stuck) .lp-nav a { min-height: var(--tap-min); font-size: var(--fs-eyebrow); }
+  .lp .uh__title { font-size: min(var(--fs-display), 10.5vw); }
+}
+@media (max-width: 899px) {
+  .lp-header:not(.is-stuck) .lp-nav { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); }
+  .lp-header:not(.is-stuck) .lp-nav::-webkit-scrollbar { display: none; }
+  .lp-header:not(.is-stuck) .lp-nav ul { flex-wrap: nowrap; }
+}
+/* phones: the hero grows with its content instead of pushing the title under the header on short screens */
+@media (max-width: 899px) {
+  .lp .sf-hero:not(.is-pinned) :is(.sf-hero__stage, .sf-hero__top) { height: auto; min-height: 100svh; }
+  .lp .sf-hero:not(.is-pinned) .uh__inner { min-height: 100svh; height: auto; box-sizing: border-box; padding-top: calc(var(--space-12) - var(--space-4)); justify-content: flex-end; }
+}
+@media (max-width: 899px) {
+  .lp .sf-hero:not(.is-pinned) .sf-hero__copy { position: relative; inset: auto; height: auto; }
+  .lp .sf-hero:not(.is-pinned) .uh__inner { padding-bottom: calc(var(--space-5) + 40px + var(--space-5)); }
+}
