@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Resvés Cowork — base (v3). Loads after tokens.css.
+   Fonts: the preview loads Google Fonts; production self-hosts
+   /fonts/PlusJakartaSans-*.woff2 and /fonts/Inter-*.woff2.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--anchor-h) + var(--space-4));
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img, picture, video, svg { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+p, h1, h2, h3, h4, h5, h6, li, dd, figcaption, blockquote { overflow-wrap: break-word; }
+:where(ul, ol)[role="list"] { list-style: none; padding: 0; }
+
+body {
+  position: relative;
+  min-height: 100svh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+body::after {               /* paper grain, above backgrounds, never blocks */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+::selection { background: var(--sol-500); color: var(--ink); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-heading);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+h1, .h1 { font-weight: var(--weight-display); font-size: var(--text-h1); line-height: var(--leading-h1); letter-spacing: var(--tracking-h1); }
+h2, .h2 { font-weight: var(--weight-display); font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); }
+h3, .h3 { font-size: var(--text-h3); }
+h4, .h4 { font-size: var(--text-h4); }
+h5, .h5 { font-family: var(--font-text); font-size: var(--text-h5); font-weight: var(--weight-medium); line-height: var(--leading-snug); letter-spacing: -0.005em; }
+h6, .h6 { font-family: var(--font-text); font-size: var(--text-h6); font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
+/* Italic serif for the one emphasised word in a headline. Never a colour. */
+/* The accent: one to three words drop from 800 to 400 — the place, the
+   feeling. Never the whole line, a number or a price; never a colour. */
+:is(h1, h2, h3, h4, .h1, .h2, .h3, .h4) :is(em, .accent) { font-style: normal; font-weight: var(--weight-accent); letter-spacing: var(--tracking-accent); }
+
+/* ---------- Bilingual wrapping ----------
+   Portuguese runs ~20% longer than English (Escritórios privados vs
+   Private offices). Headlines balance their lines; long single words
+   never overflow; on phones only, PT headlines may hyphenate, at least
+   4 letters each side, so “Escri-tórios” never splits as “E-scritórios”.
+   Authors glue short words to the next one with &nbsp; (de, em, a, o,
+   para) so no line ends on a preposition. */
+:is(h1, h2, h3, h4, .h1, .h2, .h3, .h4) { overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual; }
+@media (max-width: 599px) {
+  :is(h1, h2, h3, .h1, .h2, .h3):lang(pt) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 9 4 4; }
+}
+.nowrap { white-space: nowrap; }
+
+p { max-width: var(--measure); text-wrap: pretty; }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.small { font-size: var(--text-sm); }
+.caption { font-size: var(--text-caption); line-height: 1.5; color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+
+/* Architectural label: small uppercase sans with wide tracking. */
+.label {
+  font-family: var(--font-text);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- Links ---------- */
+a { color: inherit; }
+a:not([class]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-wood);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out), text-decoration-thickness var(--dur-fast) var(--ease-out);
+}
+a:not([class]):hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+/* ---------- Focus: always visible, 2px ink ring with 3px offset ---------- */
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .section--dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+/* ---------- Layout ---------- */
+.container { width: min(100% - 2 * var(--page-gutter), var(--page-max)); margin-inline: auto; }
+.section { position: relative; padding-block: var(--section-y); }
+.section--linen { background: var(--color-surface); }
+/* .section--dark paints the blue band; .on-dark only switches text, lines
+   and focus to their on-dark values (for text over photos or video). */
+.section--dark { background: var(--color-dark); }
+.section--dark, .on-dark {
+  color: var(--color-text-on-dark);
+  --color-text-muted: var(--color-muted-on-dark);
+  --color-line: var(--color-line-on-dark);
+}
+.section--dark a:not([class]), .on-dark a:not([class]) { text-decoration-color: var(--color-accent-on-dark); }
+.stack > * + * { margin-top: var(--stack, var(--space-4)); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+/* a.skip-link beats .btn (position: relative), which would keep it in the flow and push the page down */
+a.skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100; }
+a.skip-link:focus { top: var(--space-4); }
+
+/* ---------- Scroll reveal (only when JS adds .js) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Headlines that fit their column ----------
+   Put .fit on a card or column whose width is not the viewport's: H1–H3
+   inside scale to the column (cqi), never larger than the global scale,
+   and PT headlines may hyphenate once the column is narrower than 420px. */
+.fit { container-type: inline-size; }
+.fit :is(h1, .h1) { font-size: min(var(--text-h1), 16cqi); }
+.fit :is(h2, .h2) { font-size: min(var(--text-h2), 13.5cqi); }
+.fit :is(h3, .h3) { font-size: min(var(--text-h3), 9.5cqi); }
+@container (max-width: 420px) {
+  :is(h1, h2, h3, .h1, .h2, .h3):lang(pt) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 9 4 4; }
+}

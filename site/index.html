@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resvés Cowork | Coworking space and private offices in Lisbon</title>
+<meta name="description" content="A locally-owned coworking space in Campo de Ourique, Lisbon. Hot desks, dedicated desks and private offices, a 5-minute walk from Rato metro.">
+<!-- Preview: fonts from Google. Production self-hosts them (see theme/assets/css/base.css). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme/assets/css/tokens.css">
+<link rel="stylesheet" href="../theme/assets/css/base.css">
+<link rel="stylesheet" href="../theme/assets/css/components.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Header -->
+<header class="site-header h-header-over" data-header>
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#top" aria-label="Resvés Cowork, home"><img src="../media-from-site/logo/Resves_Coworking_logo.svg" alt="" width="54" height="45"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#offices">Private offices</a>
+      <a href="#work">Memberships</a>
+      <a href="#space">The space</a>
+      <a href="#community">Community</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="cluster h-header-actions">
+      <span class="lang-switch"><a href="#" aria-current="true" lang="en">EN</a><a href="#" lang="pt">PT</a></span>
+      <button class="btn btn--primary h-header-cta" type="button" data-open-visit>Book a visit</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 Hero: full screen, video background -->
+<section class="h-stage" id="top" aria-labelledby="hero-title">
+  <div class="h-stage__media" aria-hidden="true">
+    <video class="h-stage__video" autoplay muted loop playsinline preload="auto" poster="../media-from-site/web/main-floor-skylight.jpg" data-hero-video>
+      <source src="../media-from-site/video/RESVES-LastVersion.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="container h-stage__inner">
+    <div class="h-stage__main">
+      <p class="h-stage__place" data-reveal="1">Campo de Ourique, Lisboa</p>
+      <h1 class="h-stage__title" id="hero-title" data-reveal="1">Your best coworking space in Lisbon</h1>
+      <p class="h-stage__lead" data-reveal="2">Work independently, not alone.</p>
+      <div class="cluster h-stage__actions" data-reveal="3">
+        <button class="btn btn--primary" type="button" data-open-visit>Book a visit</button>
+        <a class="h-stage__round" href="#work" aria-label="See memberships and prices">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="h-stage__cards" data-reveal="3">
+      <a class="h-glass h-glass--photo" href="#offices">
+        <picture><source srcset="../media-from-site/web/private-office-whiteboard.webp" type="image/webp"><img src="../media-from-site/web/private-office-whiteboard.jpg" alt="" loading="eager"></picture>
+        <span class="h-glass__label">Private offices</span>
+        <span class="h-glass__value">from €1,100 a month</span>
+      </a>
+      <div class="h-glass-col">
+        <a class="h-glass h-glass--row" href="#work">
+          <span class="h-glass__label">Desks</span>
+          <span class="h-glass__value">from €25 a day</span>
+          <svg class="h-glass__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <a class="h-glass h-glass--rating" href="#community">
+          <span class="h-glass__big">4.9</span>
+          <span class="h-glass__label">on Google, from 143 reviews</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="h-stage__chapters" aria-label="On this page">
+      <a href="#space"><img src="../media-from-site/web/main-floor-skylight.jpg" alt="" loading="eager"><span><b>01</b>The space</span></a>
+      <a href="#work"><img src="../media-from-site/web/open-space-wide.jpg" alt="" loading="eager"><span><b>02</b>Ways to work</span></a>
+      <a href="#community"><img src="../media-from-site/web/community-street-lunch-2022.jpg" alt="" loading="eager"><span><b>03</b>The people</span></a>
+    </nav>
+  </div>
+
+  <button class="h-stage__pause" type="button" aria-pressed="false" data-video-toggle>
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>
+    <span data-video-toggle-label>Pause video</span>
+  </button>
+</section>
+
+<section class="h-facts-band" aria-label="At a glance">
+  <div class="container">
+    <ul class="facts h-hero__facts">
+      <li class="facts__item"><span class="facts__value">4.9</span><span class="facts__label">on Google, 143 reviews</span></li>
+      <li class="facts__item"><span class="facts__value">2019</span><span class="facts__label">locally owned since February</span></li>
+      <li class="facts__item"><span class="facts__value">84</span><span class="facts__label">desks on two floors</span></li>
+      <li class="facts__item"><span class="facts__value">5 min</span><span class="facts__label">walk from Rato metro</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 Statement: arched band -->
+<section class="h-statement" aria-labelledby="statement-title">
+  <div class="container h-statement__inner">
+    <p class="h-statement__kicker">Our values</p>
+    <h2 class="h-statement__title" id="statement-title">It’s all about the people.</h2>
+    <p class="h-statement__text">We often hear from our members that the energy here feels special. We say it’s because of the people. If you value collaboration, respect, honesty, creativity, growth and a good laugh, you will be welcomed here.</p>
+  </div>
+</section>
+
+<!-- 03 About -->
+<section class="section h-about" id="about">
+  <div class="container">
+    <div class="h-about__intro">
+      <h2 class="h-about__title reveal">A small coworking, run by the people who opened it.</h2>
+      <div class="h-about__copy reveal">
+        <p class="t-lead">Resvés is a locally-owned coworking space for those who value collaboration, authenticity and creativity.</p>
+        <p class="t-muted">The space is designed to celebrate natural light and quirky artwork, where each corner is filled with small details to promote productivity and a sense of community.</p>
+      </div>
+    </div>
+    <div class="h-pillars">
+      <article class="h-pillar reveal">
+        <h3>Locally owned</h3>
+        <p>Not a chain. Opened in February 2019 on Rua Saraiva de Carvalho.</p>
+      </article>
+      <article class="h-pillar reveal">
+        <h3>84 desks</h3>
+        <p>Small enough that people know each other’s names.</p>
+      </article>
+      <article class="h-pillar reveal">
+        <h3>Two floors</h3>
+        <p>An open floor upstairs. Four private offices on the floor below.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Gallery: drag strip -->
+<section class="h-gallery" aria-labelledby="gallery-title">
+  <div class="container h-gallery__head">
+    <h2 id="gallery-title" class="t-h3">Inside Resvés</h2>
+    <p class="t-muted h-gallery__hint">Drag or scroll sideways</p>
+  </div>
+  <div class="h-gallery__track" data-drag tabindex="0" aria-label="Photos of the space, scrolls sideways">
+    <figure class="h-shot h-shot--wide"><picture><source srcset="../media-from-site/web/main-floor-skylight.webp" type="image/webp"><img src="../media-from-site/web/main-floor-skylight.jpg" alt="The main floor under the skylight, with a wall of hanging plants" loading="lazy" draggable="false"></picture><figcaption>The main floor</figcaption></figure>
+    <figure class="h-shot h-shot--arch"><picture><source srcset="../media-from-site/web/stairs-net-plants.webp" type="image/webp"><img src="../media-from-site/web/stairs-net-plants.jpg" alt="The stairs between the two floors, with plants and a rope net" loading="lazy" draggable="false"></picture><figcaption>Between the two floors</figcaption></figure>
+    <figure class="h-shot"><picture><source srcset="../media-from-site/web/kitchen-coffee-corner.webp" type="image/webp"><img src="../media-from-site/web/kitchen-coffee-corner.jpg" alt="The shared kitchen with the coffee station and a cork board" loading="lazy" draggable="false"></picture><figcaption>The kitchen</figcaption></figure>
+    <figure class="h-shot h-shot--tall"><picture><source srcset="../media-from-site/web/phone-booths-art.webp" type="image/webp"><img src="../media-from-site/web/phone-booths-art.jpg" alt="Two glass phone booths beside a wall of painted portraits" loading="lazy" draggable="false"></picture><figcaption>Phone booths</figcaption></figure>
+    <figure class="h-shot h-shot--wide"><picture><source srcset="../media-from-site/web/members-at-desk-art.webp" type="image/webp"><img src="../media-from-site/web/members-at-desk-art.jpg" alt="Two members working at a long oak desk under original artwork" loading="lazy" draggable="false"></picture><figcaption>A working morning</figcaption></figure>
+    <figure class="h-shot"><picture><source srcset="../media-from-site/web/plant-wall-art.webp" type="image/webp"><img src="../media-from-site/web/plant-wall-art.jpg" alt="Hanging plants and small framed prints above a desk" loading="lazy" draggable="false"></picture><figcaption>Art and plants</figcaption></figure>
+    <figure class="h-shot h-shot--arch"><picture><source srcset="../media-from-site/web/reception-team.webp" type="image/webp"><img src="../media-from-site/web/reception-team.jpg" alt="The wooden reception desk with a member of the Resvés team" loading="lazy" draggable="false"></picture><figcaption>The front desk</figcaption></figure>
+  </div>
+  <span class="h-drag-cursor" aria-hidden="true" data-drag-cursor>Drag</span>
+</section>
+
+<!-- 05 Ways to work -->
+<section class="section section--linen section--panel h-work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="work-title">Coworking is all about flexibility.</h2>
+      <p>Choose a membership that fits how you work. If you don’t find what you’re looking for, talk to us.</p>
+    </div>
+
+    <article class="h-offices" id="offices">
+      <picture class="h-offices__media">
+        <source srcset="../media-from-site/web/private-office-whiteboard.webp" type="image/webp">
+        <img src="../media-from-site/web/private-office-whiteboard.jpg" alt="A private office with oak desks, black chairs and a whiteboard" loading="lazy">
+      </picture>
+      <div class="h-offices__body">
+        <p class="plan__name">Private offices</p>
+        <p class="plan__area">17–70<small>m²</small></p>
+        <div class="plan__dim" aria-hidden="true"></div>
+        <div class="plan__meta"><span class="plan__desks">Four offices, teams of 6 to 20</span><span class="plan__price">from €1,100 <span>/ month + VAT</span></span></div>
+        <p class="t-muted">A private space for your team. Furnished, with 24/7 access, the meeting room and phone booths included.</p>
+        <div class="cluster h-offices__actions">
+          <a class="btn btn--primary" href="#">See the offices</a>
+          <button class="btn btn--text" type="button" data-open-visit>Book a visit</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="h-plans">
+      <article class="h-plan">
+        <h3 class="h-plan__name">Hot desk</h3>
+        <p class="h-plan__price">from €25 <span>/ day</span></p>
+        <p class="h-plan__text">Any free desk, Monday to Friday, 9:00 to 18:00.</p>
+        <ul class="h-plan__list"><li>4-day pass €88</li><li>8-day pass €150</li><li>Monthly €205</li></ul>
+        <a class="btn btn--text" href="#">Buy a pass</a>
+      </article>
+      <article class="h-plan">
+        <h3 class="h-plan__name">Dedicated desk</h3>
+        <p class="h-plan__price">from €255 <span>/ month</span></p>
+        <p class="h-plan__text">A desk of your own, with 24/7 access. Bring your monitor or rent one from us.</p>
+        <ul class="h-plan__list"><li>Cosy €255</li><li>Sunny €295</li></ul>
+        <button class="btn btn--text" type="button" data-open-visit>Book a visit</button>
+      </article>
+      <article class="h-plan">
+        <h3 class="h-plan__name">Team spaces</h3>
+        <p class="h-plan__price">On request</p>
+        <p class="h-plan__text">For remote or hybrid teams spending a few days or weeks in Lisbon.</p>
+        <button class="btn btn--text" type="button" data-open-visit>Ask about dates</button>
+      </article>
+      <article class="h-plan">
+        <h3 class="h-plan__name">Virtual office</h3>
+        <p class="h-plan__price">€540 <span>/ year</span></p>
+        <p class="h-plan__text">Register your company at our address in Campo de Ourique. We receive your mail and parcels.</p>
+        <a class="btn btn--text" href="#">Buy online</a>
+      </article>
+    </div>
+    <p class="t-legal h-work__vat">Prices are shown without VAT.</p>
+  </div>
+</section>
+
+<!-- 06 Video -->
+<section class="section h-video" aria-labelledby="video-title">
+  <div class="container">
+    <div class="h-video__frame">
+      <picture>
+        <source srcset="../media-from-site/web/open-space-wide.webp" type="image/webp">
+        <img src="../media-from-site/web/open-space-wide.jpg" alt="" loading="lazy">
+      </picture>
+      <div class="h-video__content">
+        <h2 id="video-title" class="h-video__title">Fewer distractions, more collaboration.</h2>
+        <button class="h-video__play" type="button" data-open-video>
+          <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg>
+          Watch the film <span>1 min</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 The space: tabs -->
+<section class="section h-space" id="space" aria-labelledby="space-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="space-title">The space</h2>
+      <p>Two floors on Rua Saraiva de Carvalho, with everything you need for a full working day.</p>
+    </div>
+    <div class="h-tabs" data-tabs>
+      <div class="h-tabs__list" role="tablist" aria-label="Parts of the space">
+        <button class="h-tab" role="tab" id="tab-booths" aria-controls="panel-booths" aria-selected="true">
+          <span class="h-tab__name">Phone booths</span>
+          <span class="h-tab__text">Step out of the open floor for a call, without leaving the building.</span>
+        </button>
+        <button class="h-tab" role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="false" tabindex="-1">
+          <span class="h-tab__name">Meeting room</span>
+          <span class="h-tab__text">Members book it in the portal. Guests pay €20 an hour + VAT.</span>
+        </button>
+        <button class="h-tab" role="tab" id="tab-kitchen" aria-controls="panel-kitchen" aria-selected="false" tabindex="-1">
+          <span class="h-tab__name">Kitchen and coffee</span>
+          <span class="h-tab__text">A fully equipped kitchen, with coffee and tea for everyone.</span>
+        </button>
+        <button class="h-tab" role="tab" id="tab-lounge" aria-controls="panel-lounge" aria-selected="false" tabindex="-1">
+          <span class="h-tab__name">Lounges</span>
+          <span class="h-tab__text">Sofas by the front window for a break away from your desk.</span>
+        </button>
+        <button class="h-tab" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">
+          <span class="h-tab__name">Workshops and events</span>
+          <span class="h-tab__text">Host up to 20 people, with a projector and whiteboard. Price on request.</span>
+        </button>
+      </div>
+      <div class="h-tabs__panels">
+        <figure class="h-tabs__panel" role="tabpanel" id="panel-booths" aria-labelledby="tab-booths"><picture><source srcset="../media-from-site/web/phone-booths-art.webp" type="image/webp"><img src="../media-from-site/web/phone-booths-art.jpg" alt="Two glass phone booths" loading="lazy"></picture></figure>
+        <figure class="h-tabs__panel" role="tabpanel" id="panel-meeting" aria-labelledby="tab-meeting" hidden><picture><source srcset="../media-from-site/web/meeting-room.webp" type="image/webp"><img src="../media-from-site/web/meeting-room.jpg" alt="The meeting room with a round table and yellow chairs" loading="lazy"></picture></figure>
+        <figure class="h-tabs__panel" role="tabpanel" id="panel-kitchen" aria-labelledby="tab-kitchen" hidden><picture><source srcset="../media-from-site/web/kitchen-coffee-corner.webp" type="image/webp"><img src="../media-from-site/web/kitchen-coffee-corner.jpg" alt="The shared kitchen and coffee station" loading="lazy"></picture></figure>
+        <figure class="h-tabs__panel" role="tabpanel" id="panel-lounge" aria-labelledby="tab-lounge" hidden><picture><source srcset="../media-from-site/web/lounge-window-plants.webp" type="image/webp"><img src="../media-from-site/web/lounge-window-plants.jpg" alt="The lounge by the front window" loading="lazy"></picture></figure>
+        <figure class="h-tabs__panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden><picture><source srcset="../media-from-site/web/workshop-event-2022.webp" type="image/webp"><img src="../media-from-site/web/workshop-event-2022.jpg" alt="A workshop at Resvés with a projector and a full room" loading="lazy"></picture></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Included -->
+<section class="section section--soft section--panel h-included" aria-labelledby="included-title">
+  <div class="container h-included__grid">
+    <h2 id="included-title" class="t-h3">The small things that make a working day easy.</h2>
+    <ul class="h-included__list">
+      <li><b>24/7 access</b><span>For dedicated desks and private offices</span></li>
+      <li><b>High-speed internet</b><span>Across both floors</span></li>
+      <li><b>Ergonomic chairs</b><span>And premium oak worktables</span></li>
+      <li><b>Printer and mail</b><span>Print credits, letters and parcels received</span></li>
+      <li><b>Coffee and tea</b><span>In the shared kitchen</span></li>
+      <li><b>Lockers</b><span>Keep your things at Resvés</span></li>
+      <li><b>Dogs welcome</b><span>Bring your dog to work</span></li>
+      <li><b>A team on site</b><span>Monday to Friday, 9:00 to 18:00</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 09 Neighbourhood -->
+<section class="section h-place" id="location" aria-labelledby="place-title">
+  <div class="container h-place__grid">
+    <figure class="h-place__media reveal">
+      <picture><source srcset="../media-from-site/web/community-outside-window-2022.webp" type="image/webp"><img src="../media-from-site/web/community-outside-window-2022.jpg" alt="Members sitting outside the front window of Resvés, on Rua Saraiva de Carvalho" loading="lazy"></picture>
+    </figure>
+    <div class="h-place__text">
+      <h2 id="place-title" class="t-h3 reveal">Lunch at the market, back at your desk by two.</h2>
+      <p class="t-muted reveal">Set on a quiet street of Campo de Ourique, with cafés, restaurants and green spaces around the corner.</p>
+      <ul class="h-walks">
+        <li><span>Rato metro</span><b>5 min walk</b></li>
+        <li><span>Jardim da Estrela</span><b>Close by</b></li>
+        <li><span>Mercado de Campo de Ourique</span><b>Close by</b></li>
+        <li><span>Parking</span><b>Options nearby</b></li>
+      </ul>
+      <address class="h-place__address">Rua Saraiva de Carvalho 1C<br>1250-240 Lisboa</address>
+      <a class="btn btn--text" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Community -->
+<section class="section section--dark section--panel h-community" id="community" aria-labelledby="community-title">
+  <div class="container">
+    <div class="h-community__head">
+      <h2 id="community-title">Work independently, not alone.</h2>
+      <div class="h-community__photos">
+        <picture class="h-community__p1"><source srcset="../media-from-site/web/community-street-lunch-2022.webp" type="image/webp"><img src="../media-from-site/web/community-street-lunch-2022.jpg" alt="Members having lunch together at a long table outside" loading="lazy"></picture>
+        <picture class="h-community__p2"><source srcset="../media-from-site/web/community-music-night-2022.webp" type="image/webp"><img src="../media-from-site/web/community-music-night-2022.jpg" alt="Two members at an evening at Resvés, one playing guitar" loading="lazy"></picture>
+      </div>
+    </div>
+    <div class="h-quotes">
+      <figure class="quote reveal"><blockquote class="quote__text">“It was nice to have a stable place to work, with a proper desk, chair and lots of light. The social events soon became my favourite events.”</blockquote><figcaption class="quote__who">Amr Elbeleidy<span>Frontend developer</span></figcaption></figure>
+      <figure class="quote reveal"><blockquote class="quote__text">“A fantastic place to meet like-minded freelancers, creatives and other self-employed people.”</blockquote><figcaption class="quote__who">Kayleigh Bergwerff<span>Public relations and copywriting</span></figcaption></figure>
+      <figure class="quote reveal"><blockquote class="quote__text">“Resvés made working remotely so much better.”</blockquote><figcaption class="quote__who">Tally Portnoi<span>Engineer</span></figcaption></figure>
+    </div>
+    <div class="h-community__foot">
+      <p class="h-rating"><span class="h-rating__value">4.9</span><span>on Google, from 143 reviews</span></p>
+      <a href="https://www.google.com/maps/search/Resv%C3%A9s+Cowork" target="_blank" rel="noopener">Read the reviews on Google</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 12 Visit + footer: one full-bleed stage, glass footer over a moving background -->
+<div class="h-end" data-end>
+  <div class="h-end__bg" aria-hidden="true" data-end-bg>
+    <video class="h-end__video" muted loop playsinline preload="metadata" poster="../media-from-site/web/main-floor-skylight.jpg" data-end-video>
+      <source src="../media-from-site/video/RESVES-LastVersion.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <section class="h-end__cta" id="visit" aria-labelledby="visit-title">
+    <div class="container h-end__cta-inner" data-end-cta>
+      <p class="h-end__kicker">Rua Saraiva de Carvalho 1C, Campo de Ourique</p>
+      <h2 id="visit-title" class="h-end__title">Come by for a coffee and we’ll show you around.</h2>
+      <p class="h-end__text">A short visit is the easiest way to see which desk or office fits you. The team is here Monday to Friday, 9:00 to 18:00.</p>
+      <div class="cluster h-end__actions">
+        <button class="btn btn--primary" type="button" data-open-visit>Book a visit</button>
+        <a class="h-end__ghost" href="https://wa.me/351932034939" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="h-foot" aria-label="Site footer">
+    <div class="h-foot__wrap">
+      <p class="h-foot__word" aria-hidden="true" data-end-word>Resvés</p>
+      <div class="h-foot__panel" data-end-panel>
+        <div class="h-foot__brand">
+          <img class="h-foot__logo" src="../media-from-site/logo/Resves_Coworking_logo.svg" alt="Resvés Cowork" width="64" height="54">
+          <ul class="h-foot__social" aria-label="Resvés on social media">
+            <li><a href="https://www.instagram.com/resvescowork/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg></a></li>
+            <li><a href="https://wa.me/351932034939" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.3 18.6z"/><path d="M9.2 8.6c.2 2.6 2.4 4.9 5.2 5.4"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="h-foot__col" aria-label="Explore">
+          <p class="h-foot__head">Explore</p>
+          <a href="#offices">Private offices</a>
+          <a href="#work">Memberships</a>
+          <a href="#space">The space</a>
+          <a href="#community">Community</a>
+          <a href="#location">Location</a>
+        </nav>
+
+        <div class="h-foot__col">
+          <p class="h-foot__head">Visit</p>
+          <address>Rua Saraiva de Carvalho 1C<br>1250-240 Lisboa</address>
+          <p>Team on site<br>Monday to Friday, 9:00 to 18:00</p>
+          <a href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" target="_blank" rel="noopener">Directions</a>
+        </div>
+
+        <div class="h-foot__contact">
+          <p class="h-foot__label">Email</p>
+          <a class="h-foot__big" href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a>
+          <p class="h-foot__label">Phone and WhatsApp</p>
+          <a class="h-foot__big" href="tel:+351932034939">+351 932 034 939</a>
+          <p class="h-foot__note">Prices on this site are shown without VAT.</p>
+        </div>
+      </div>
+
+      <div class="h-foot__legal">
+        <span>© 2026 Resvés Cowork</span>
+        <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
+        <a href="#">Privacy policy</a>
+        <span>Legal name and NIF to come</span>
+        <span class="h-foot__lang"><a href="#" aria-current="true" lang="en">English</a> / <a href="#" lang="pt">Português</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<a class="whatsapp" href="https://wa.me/351932034939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+
+<!-- Book a visit -->
+<dialog class="h-modal" id="visit-dialog" aria-labelledby="visit-dialog-title">
+  <div class="h-modal__card">
+    <div class="h-modal__top">
+      <h2 id="visit-dialog-title" class="t-h3">Book a visit</h2>
+      <button class="h-modal__close" type="button" aria-label="Close" data-close><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+    </div>
+    <div data-visit-form-wrap>
+      <p class="t-muted">Tell us when suits you and we’ll confirm by email. It takes about twenty minutes, with a coffee.</p>
+      <form class="form form--2col h-modal__form" data-visit-form novalidate>
+        <div class="field"><label class="field__label" for="v-name">Name</label><input class="field__input" id="v-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label class="field__label" for="v-email">Email</label><input class="field__input" id="v-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label class="field__label" for="v-plan">What are you looking for?</label>
+          <select class="field__input" id="v-plan" name="plan"><option>A private office</option><option>A dedicated desk</option><option>A hot desk</option><option>A team space</option><option>Something else</option></select></div>
+        <div class="field"><label class="field__label" for="v-team">How many people?</label><input class="field__input" id="v-team" name="team" inputmode="numeric" value="1"></div>
+        <div class="field field--full"><label class="field__label" for="v-day">Preferred day and time</label><input class="field__input" id="v-day" name="day" placeholder="Monday to Friday, 9:00 to 18:00"></div>
+        <div class="form__actions cluster"><button class="btn btn--primary" type="submit">Book my visit</button><a class="btn btn--text" href="https://wa.me/351932034939" target="_blank" rel="noopener">Or ask on WhatsApp</a></div>
+      </form>
+    </div>
+    <div class="h-modal__done" data-visit-done hidden>
+      <p class="t-lead">Thank you. We’ll email you to confirm your visit.</p>
+      <button class="btn btn--secondary" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Video -->
+<dialog class="h-modal h-modal--video" id="video-dialog" aria-label="Resvés film">
+  <button class="h-modal__close h-modal__close--float" type="button" aria-label="Close the film" data-close><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  <video src="../media-from-site/video/RESVES-LastVersion.mp4" controls playsinline preload="none" poster="../media-from-site/web/open-space-wide.jpg"></video>
+</dialog>
+
+<script src="home.js"></script>
+</body>
+</html>

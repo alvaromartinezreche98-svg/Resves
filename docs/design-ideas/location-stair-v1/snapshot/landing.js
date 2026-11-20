@@ -1,0 +1,805 @@
+/* Resvés Cowork — Private offices landing. Loads after design-system/components.js. */
+(() => {
+  const root = document.documentElement;
+  const header = document.querySelector('[data-lp-header]');
+  const cta = header.querySelector('.lp-header__cta');
+  /* ?motion=1 forces the motion on for testing on machines with OS animations off */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=1/.test(location.search);
+
+  /* Header: transparent over the hero, a paper bar once the page moves.
+     FLIP morph: measure, switch layout, then animate every piece from its
+     old box to its new one (logo scales, links glide in a short stagger). */
+  const morphEls = () => [header.querySelector('.site-logo'), ...header.querySelectorAll('.lp-nav a'), header.querySelector('.lp-header__end')];
+  /* Motion tokens come from tokens.css (--m-*), so CSS and JS share one language */
+  const tok = getComputedStyle(document.documentElement);
+  const ms = (name, fb) => { const v = tok.getPropertyValue(name).trim(); return v ? parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) : fb; };
+  const M = {
+    ease: tok.getPropertyValue('--m-ease').trim() || 'cubic-bezier(0.22, 1, 0.36, 1)',
+    io: tok.getPropertyValue('--m-ease-io').trim() || 'cubic-bezier(0.76, 0, 0.24, 1)',
+    swap: ms('--m-swap', 700), image: ms('--m-image', 1300), stagger: ms('--m-stagger', 80),
+  };
+  const EASE = M.ease;
+  let stuck = null;
+  const setStuck = (v) => {
+    if (v === stuck) return;
+    const first = stuck === null; stuck = v;
+    if (first || reduce) { header.classList.toggle('is-stuck', v); return; }
+    const els = morphEls();
+    els.forEach((el) => el.getAnimations().forEach((an) => an.finish()));
+    const before = els.map((el) => el.getBoundingClientRect());
+    header.classList.toggle('is-stuck', v);
+    els.forEach((el, i) => {
+      const a = before[i], b = el.getBoundingClientRect();
+      if (!b.width || !b.height) return;
+      const dx = a.left - b.left, dy = a.top - b.top;
+      const scale = el.classList.contains('site-logo') ? a.height / b.height : 1;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && scale === 1) return;
+      el.animate(
+        [{ transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+         { transformOrigin: '0 0', transform: 'none' }],
+        { duration: M.swap, easing: EASE, delay: el.closest('.lp-nav') ? (i - 1) * (M.stagger / 2) : 0, fill: 'backwards' }
+      );
+    });
+  };
+  const onScroll = () => setStuck(scrollY > 80);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  /* One yellow per view: the header's Get a quote stays outline while a
+     page CTA or the quote form is on screen (a faded-out hero does not count). */
+  const seen = new Set();
+  const setCta = () => {
+    /* CTAs waiting inside the pinned hero only count once the hero has given way */
+    const quiet = [...seen].some((el) => !el.closest('.is-gone') && !el.closest('.sf-hero.is-pinned:not(.is-past)') && !el.closest('.wi.is-pinned:not(.is-po-on) .po2'));
+    cta.classList.toggle('btn--primary', !quiet);
+    cta.classList.toggle('btn--outline', quiet);
+  };
+  addEventListener('ctas:update', setCta);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    setCta();
+  }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` });
+  document.querySelectorAll('[data-page-cta], #quote').forEach((el) => io.observe(el));
+
+  /* Header links: mark the section on screen */
+  const links = [...header.querySelectorAll('.lp-nav a')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id || e.target.querySelector('[id]')?.id;
+      links.forEach((a) => (a.getAttribute('href') === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  /* the three header links all point into the What's included stage: renderWi marks them */
+
+  /* "Request a quote" on an office card: carry the office into the form */
+  const field = document.querySelector('[data-office-field]');
+  document.querySelectorAll('[data-office]').forEach((a) => a.addEventListener('click', () => { if (field) field.value = a.dataset.office; }));
+
+  /* Siblings that reveal together, 70ms apart */
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (el.style.getPropertyValue('--i')) return;
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    if (sibs.length > 1) el.style.setProperty('--i', sibs.indexOf(el));
+  });
+
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const tall = matchMedia('(min-width: 900px) and (min-height: 640px)');
+
+  /* ---------- 01 → 02 · Hero: entrance; on scroll the title splits and fades,
+     then the picture (slides keep running) shrinks into the small frame at
+     the start of the introduction statement, whose copy rises in. ---------- */
+  const hero = document.querySelector('[data-sf-hero]');
+  if (!hero) return;
+  const heroReady = () => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-ready')));
+  if (document.documentElement.classList.contains('is-preloading')) addEventListener('preloader:done', heroReady, { once: true });
+  else heroReady();
+  const hStage = hero.querySelector('.sf-hero__stage');
+  const hMedia = hero.querySelector('[data-hero-media]');
+  const hSlot = hero.querySelector('[data-oc-slot]');
+  const hAnchor = hero.querySelector('.sf-hero__anchor');
+  const next = hero.querySelector('.sf-next');
+  let hTarget = null, litN = -1;
+  /* split the intro paragraph into words once */
+  const words = [];
+  hero.querySelectorAll('[data-words]').forEach((el) => {
+    const parts = el.textContent.split(/(\s+)/);
+    el.textContent = '';
+    parts.forEach((t) => { if (/^\s+$/.test(t) || !t) { el.append(t); return; } const w = document.createElement('span'); w.className = 'wd'; w.textContent = t; el.append(w); words.push(w); });
+  });
+  const measureHero = () => {
+    const s = hStage.getBoundingClientRect();
+    hStage.style.setProperty('--s1', '1');
+    const t = hSlot.getBoundingClientRect();
+    hTarget = { x: t.left - s.left, y: t.top - s.top, w: t.width, h: t.height, W: s.width, H: s.height };
+  };
+  const placeHeroAnchor = () => {
+    hAnchor.style.top = hero.classList.contains('is-pinned') ? `${hero.offsetHeight - innerHeight}px` : `${next.offsetTop}px`;
+  };
+  const clearMedia = () => { hMedia.style.left = hMedia.style.top = hMedia.style.width = hMedia.style.height = ''; };
+  const renderHero = () => {
+    if (!hero.classList.contains('is-pinned')) return;
+    if (!hTarget) measureHero();
+    const p = clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - hStage.offsetHeight));
+    const st = hStage.style;
+    const past = p > 0.3;
+    if (past !== hero.classList.contains('is-past')) { hero.classList.toggle('is-past', past); dispatchEvent(new Event('ctas:update')); }
+    const c = ease(clamp(p / 0.3));                                      /* title splits and fades */
+    st.setProperty('--split', (c * innerWidth * 0.06).toFixed(1));
+    st.setProperty('--copy-o', (1 - c).toFixed(3));
+    st.setProperty('--foot-o', (1 - clamp(p / 0.2)).toFixed(3));
+    const m = ease(clamp((p - 0.08) / 0.62));                            /* picture shrinks 8% → 70% */
+    hMedia.style.left = `${lerp(0, hTarget.x, m)}px`;
+    hMedia.style.top = `${lerp(0, hTarget.y, m)}px`;
+    hMedia.style.width = `${lerp(hTarget.W, hTarget.w, m)}px`;
+    hMedia.style.height = `${lerp(hTarget.H, hTarget.h, m)}px`;
+    st.setProperty('--mr', `${lerp(0, 20, ease(clamp(m * 3)))}px`);
+    st.setProperty('--mrt', `${lerp(0, hTarget.w / 2, ease(m)).toFixed(1)}px`);   /* top rounds into an arch, like the preloader */
+    st.setProperty('--shade-o', (1 - clamp((m - 0.5) / 0.4)).toFixed(3));
+    [0.4, 0.5, 0.56, 0.62].forEach((s0, i) => st.setProperty(`--s${i + 1}`, ease(clamp((p - s0) / 0.2)).toFixed(3)));
+    /* the intro plays its entrance (title word by word from the left, then the photo, then its line) once it arrives */
+    if (p > 0.42 && !next.classList.contains('is-on')) next.classList.add('is-on');
+    else if (p < 0.3 && next.classList.contains('is-on')) next.classList.remove('is-on');
+    /* the paragraph on the right lights up word by word (ref: uptown) */
+    const lit = Math.round(clamp((p - 0.66) / 0.3) * words.length);
+    if (lit !== litN) { litN = lit; words.forEach((w, i) => w.classList.toggle('is-lit', i < lit)); }
+  };
+  /* Static mode: the introduction fades up as it arrives */
+  const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  next.querySelectorAll('.sf-reveal').forEach((el) => revealIO.observe(el));
+  const unIO = new IntersectionObserver(([e]) => { if (e.isIntersecting && !hero.classList.contains('is-pinned')) { next.classList.add('is-on'); unIO.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+  const unTitle = next.querySelector('.un__title'); if (unTitle) unIO.observe(unTitle);
+
+  /* ---------- Page tone (ref: samandnatt.com) ----------
+     One background for the whole page, coloured by the scroll position:
+     every section has its own tone, each a step deeper than the last
+     (cream → linen → sand → blue → deepest blue at the footer). A tone
+     holds while its section is read and blends into the next only over
+     the last half screen before that section arrives. body[data-tone]
+     still says light / dark for the header's text colour. */
+  const toned = [...document.querySelectorAll('[data-tone]')].filter((el) => el !== document.body);
+  const wi = document.querySelector('[data-wi]');
+  const TONES = [
+    /* design-system warm range: papel-50 → linho-100 → linho-200 → sand (linho-200 · carvalho-400)
+       → carvalho-700 → carvalho-700 deepening toward ink at the footer */
+    ['.sf-hero', '#F2EBDF'], ['#included', '#E8DECD'], ['#offices', '#DDD0BA'], ['#location', '#D0BA9A'],
+    ['#community', '#E8DECD'], ['#faq', '#F2EBDF'], ['#quote', '#183C51'], ['.uf', '#10293A'],
+  ].map(([q, hex]) => [document.querySelector(q), [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]).filter(([el]) => el);
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  let lastTone = '';
+  const renderTone = () => {
+    const line = scrollY + innerHeight * 0.55, blend = innerHeight * 0.5;
+    let col = TONES[0][1];
+    for (let i = 0; i < TONES.length; i++) {
+      const next = TONES[i + 1];
+      if (!next) { col = TONES[i][1]; break; }
+      const nTop = top(next[0]);
+      if (line < nTop) {
+        const bl = next[0].id === 'quote' ? innerHeight * 0.12 : blend;   /* the map section brings its own ground: a short blend only */
+        const t = smooth(clamp((line - (nTop - bl)) / bl));
+        col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
+        break;
+      }
+    }
+    const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;
+    if (v !== lastTone) { lastTone = v; document.body.style.setProperty('--tone', v); }
+    const lineV = innerHeight * 0.65;
+    let tone = 'paper';
+    for (const el of toned) { if (el.getBoundingClientRect().top <= lineV) tone = el.dataset.tone; }
+    /* the header follows the colour it actually sits on: dark text until the blend is dark enough */
+    const lum = (0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]) / 255;
+    tone = lum < 0.4 ? 'dark' : (tone === 'dark' ? 'linen' : tone);
+    if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
+  };
+
+  /* ---------- 03 · What's included: centred statement, then one group per scroll step ---------- */
+  const wiStage = wi && wi.querySelector('.wi__stage');
+  const wiSlides = wi ? [...wi.querySelectorAll('[data-wi-slide]')] : [];
+  const wiDots = wi ? [...wi.querySelectorAll('.wi__dots i')] : [];
+  const wiZoom = wi && wi.querySelector('.wi__zoom');
+  const wiLast = wi && wi.querySelector('[data-wi-last]');
+  /* the statement does not leave: label, title and lead travel left into the box (then hand over to the box's copy) */
+  const wiMove = wi ? [['.wi__intro > .label', '.wi__lbox .label'], ['#included-title', '.wi__lbox-title'], ['.wi__intro .wi__lead', '.wi__lbox-lead']]
+    .map(([a, b]) => [wi.querySelector(a), wi.querySelector(b)]).filter(([a, b]) => a && b) : [];
+  const wiText = wi && wi.querySelector('.wi__intro .wi__text');
+  let moveD = null;
+  const measureMove = () => {
+    const st = wiStage.style, bx = st.getPropertyValue('--bx');
+    st.setProperty('--bx', '1');                                       /* the box where it rests */
+    wiMove.forEach(([a, b]) => { a.style.translate = ''; b.style.translate = ''; });
+    if (wiText) wiText.style.translate = '';
+    moveD = wiMove.map(([a, b]) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return { x: B.left - A.left, y: B.top - A.top }; });
+    st.setProperty('--bx', bx);
+  };
+  addEventListener('resize', () => { moveD = null; });
+  if (wi) {
+    /* the intro plays once its title is well on screen (not while the section is still arriving) */
+    const wIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wi.classList.add('is-in'); setTimeout(() => wi.classList.add('is-settled'), M.image + M.stagger * 14); wIO.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    wIO.observe(wi.querySelector('.wi__title'));
+    const sIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); sIO.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    wiSlides.forEach((el) => sIO.observe(el));
+  }
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const og = wi && wi.querySelector('[data-og]');
+  const ogPanels = og ? [...og.querySelectorAll('[data-og-panel]')] : [];
+  const ogFirst = og && og.querySelector('[data-og-first]');
+  const ogCount = og && og.querySelector('[data-og-count]');
+  const anchors = wi ? Object.fromEntries([...wi.querySelectorAll('[data-anchor]')].map((a) => [a.dataset.anchor, a])) : {};
+  const po = wi && wi.querySelector('.po2');
+  const poSlot = wi && wi.querySelector('[data-po-slot]');
+  /* Scroll map of the pinned stage (share of the pinned range):
+     4 → 36%  the four groups slide in
+     38 → 47% the last photo shrinks into the frame before the pricing title
+     47 → 55% pricing holds
+     55 → 63% that photo grows into the Location centre frame
+     66 → 96% location, three slides, one per step */
+  const SEG = { s0: 0.04, s1: 0.36, a0: 0.38, a1: 0.47, b0: 0.55, b1: 0.63, o0: 0.66, o1: 0.96 };
+  const steps = (t, n) => {                                             /* rests on each step */
+    const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
+    return Math.min(n, i + smooth(clamp((x - i - 0.15) / 0.7)));
+  };
+  const placeAnchor = () => {
+    if (!wi) return;
+    const pinned = wi.classList.contains('is-pinned'), range = wi.offsetHeight - innerHeight;
+    if (anchors.offices) anchors.offices.style.top = pinned ? `${(SEG.a1 + 0.01) * range}px` : `${po.offsetTop}px`;
+    if (anchors.location) anchors.location.style.top = pinned ? `${(SEG.b1 + 0.01) * range}px` : `${og.offsetTop}px`;
+  };
+  /* ---------- Location stair: prev (above-left) · frame (centre) · next (below-right) ----------
+     Each photo k sits at r = k − step: r 0 = the frame, r 1 = next thumb,
+     r −1 = previous thumb, beyond that it slides out and fades. A step is a
+     1.1 s tween, so the photos move one stair at a time (ref: stillform). */
+  const ogPics = og ? [...og.querySelectorAll('[data-og-pic]')] : [];
+  let stairT = 0, stairFrom = 0, stairTo = 0, stairStart = 0, stairM = 0, stairRaf = 0;
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   /* = --m-ease-io family */
+  const stairRects = () => {
+    const W = wiStage.clientWidth, H = wiStage.clientHeight, head = header.offsetHeight;
+    const gap = Math.max(16, W * 0.02);
+    const top = head + 24, bottom = 48;
+    const tw = W * 0.095, thh = tw * 1.25;
+    const fw = W * 0.34;                                                    /* the frame sits on the true centre */
+    const frame = { x: (W - fw) / 2, y: top, w: fw, h: H - top - bottom, r: 22, o: 1 };
+    const sg = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;   /* --space-6: the copy column's gap */
+    const next = { x: frame.x + fw + sg, y: H - bottom - thh, w: tw, h: thh, r: 14, o: 1 };     /* on the copy's left edge */
+    const prev = { x: frame.x - tw - sg, y: top, w: tw, h: thh, r: 14, o: 1 };                  /* the same gap on the left */
+    return {
+      frame, next, prev,
+      far: { ...next, x: next.x + W * 0.1, y: next.y + H * 0.12, o: 0 },
+      gone: { ...prev, x: prev.x - W * 0.08, y: prev.y - H * 0.18, o: 0 },
+    };
+  };
+  const mix = (A, B, t) => ({ x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), w: lerp(A.w, B.w, t), h: lerp(A.h, B.h, t), r: lerp(A.r, B.r, t), o: lerp(A.o, B.o, t) });
+  const renderStair = () => {
+    if (!og || !wi.classList.contains('is-pinned')) return;
+    const R = stairRects();
+    ogPics.forEach((el, k) => {
+      const r = k - stairT;
+      let q;
+      if (r >= 1) q = mix(R.next, R.far, clamp(r - 1));
+      else if (r >= 0) q = mix(R.frame, R.next, r);
+      else if (r >= -1) q = mix(R.frame, R.prev, -r);
+      else q = mix(R.prev, R.gone, clamp(-r - 1));
+      Object.assign(el.style, { left: `${q.x}px`, top: `${q.y}px`, width: `${q.w}px`, height: `${q.h}px` });
+      el.style.setProperty('--pr', `${q.r}px`);
+      el.style.setProperty('--ps', (1 + Math.min(1, Math.abs(r)) * 0.08).toFixed(3));
+      el.style.setProperty('--po', (k === 0 && stairT < 0.01 ? 1 : q.o * clamp((stairM - 0.4) / 0.6 + (k === 0 ? 1 : 0))).toFixed(3));
+    });
+    ogPanels.forEach((el, k) => {
+      const b = k === 0 ? Math.min(clamp((stairM - 0.45) / 0.55), clamp(1 - stairT * 1.6)) : clamp(1 - Math.abs(stairT - k) * 1.6);
+      el.style.setProperty('--b', b.toFixed(3));
+      el.classList.toggle('is-current', b > 0.5);
+    });
+    if (ogCount) ogCount.textContent = String(Math.round(stairT) + 1).padStart(2, '0');
+  };
+  const stairTick = (now) => {
+    const t = clamp((now - stairStart) / Math.max(1, M.image * 0.9));      /* one stair ≈ 1.2 s */
+    stairT = lerp(stairFrom, stairTo, inOut(t));
+    renderStair();
+    stairRaf = t < 1 ? requestAnimationFrame(stairTick) : 0;
+  };
+  const stairGo = (target) => {
+    if (target === stairTo) return;
+    if (reduce) { stairT = stairTo = target; return; }
+    stairFrom = stairT; stairTo = target; stairStart = performance.now();
+    if (!stairRaf) stairRaf = requestAnimationFrame(stairTick);
+  };
+
+  /* Location → Community: the Location photo on screen shrinks into the small frame at the start
+     of the Community title while the page leaves the stage (scroll-driven, reversible) */
+  const tmSlot = document.querySelector('[data-tm-slot]');
+  const tmSlotImg = tmSlot && tmSlot.querySelector('img');
+  let flyer = null, flyK = -1, hiddenPic = null;
+  const flyRadius = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  const renderFly = () => {
+    if (!tmSlot || !ogPics.length) return;
+    const pinned = wi.classList.contains('is-pinned');
+    const k = Math.max(0, Math.min(ogPics.length - 1, Math.round(stairT)));
+    const pic = ogPics[k], img = pic.querySelector('img');
+    if (k !== flyK && img && tmSlotImg) { flyK = k; tmSlotImg.srcset = img.getAttribute('srcset') || ''; tmSlotImg.src = img.getAttribute('src'); }
+    const vh = innerHeight, wb = wi.getBoundingClientRect().bottom;
+    const t = pinned ? clamp((vh * 1.05 - wb) / (vh * 0.45)) : 1;   /* lands before the Community copy is on screen */
+    const flying = pinned && t > 0 && t < 1 && !reduce;
+    tmSlot.style.setProperty('--slot-o', t >= 1 || !pinned || reduce ? '1' : '0');
+    if (hiddenPic && (hiddenPic !== pic || !flying)) { hiddenPic.style.visibility = ''; hiddenPic = null; }
+    if (!flying) { if (flyer) flyer.style.display = 'none'; return; }
+    if (!flyer) {
+      flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true');
+      flyer.append(document.createElement('img')); document.body.append(flyer);
+    }
+    const fi = flyer.firstChild;
+    if (fi.getAttribute('src') !== img.getAttribute('src')) { fi.srcset = img.getAttribute('srcset') || ''; fi.src = img.getAttribute('src'); }
+    const A = pic.getBoundingClientRect(), B = tmSlot.getBoundingClientRect(), e = inOut(t);
+    Object.assign(flyer.style, {
+      display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`,
+      width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`,
+      borderRadius: `${lerp(flyRadius(pic), flyRadius(tmSlot), e)}px`,
+    });
+    pic.style.visibility = 'hidden'; hiddenPic = pic;
+  };
+  const renderWi = () => {
+    if (!wi) return;
+    /* leaving: the light stage dissolves while the page turns blue (same window as the tone blend) */
+    const exitT = smooth(clamp((innerHeight * 1.05 - wi.getBoundingClientRect().bottom) / (innerHeight * 0.5)));
+    wi.style.setProperty('--exit-o', (1 - exitT).toFixed(3));
+    renderFly();
+    if (!wi.classList.contains('is-pinned')) return;
+    const p = clamp(-wi.getBoundingClientRect().top / (wi.offsetHeight - wiStage.offsetHeight));
+    const st = wiStage.style;
+    const n = wiSlides.length - 1;                                      /* 4 */
+    const pos = steps((p - SEG.s0) / (SEG.s1 - SEG.s0), n);
+    st.setProperty('--pos', pos.toFixed(4));
+    st.setProperty('--ia', (1 - clamp(pos * 2.4)).toFixed(3));
+    wi.classList.toggle('is-intro-gone', pos * 2.4 >= 1);
+    /* --a: the group's text (in the right box); --w: its photo wiping up over the previous one */
+    wiSlides.forEach((el, k) => {
+      if (!k) return;
+      el.style.setProperty('--a', clamp(1 - Math.abs(pos - k)).toFixed(3));
+      el.style.setProperty('--w', clamp(pos - (k - 1)).toFixed(3));
+      el.classList.toggle('is-current', Math.round(pos) === k);
+    });
+    st.setProperty('--bx', ease(clamp((pos - 0.35) / 0.55)).toFixed(3));        /* the two boxes arrive with group 1 */
+    if (wiMove.length) {
+      if (!moveD) measureMove();
+      /* both copies travel the same path (statement → box); they cross-fade on the way, so the text
+         re-sets itself from centred to the box's left column while it moves */
+      const k = ease(clamp(pos / 0.8)), sw = smooth(clamp((k - 0.3) / 0.45));
+      wiMove.forEach(([el, box], i) => {
+        el.style.translate = `${(moveD[i].x * k).toFixed(1)}px ${(moveD[i].y * k).toFixed(1)}px`;
+        el.style.setProperty('--mo', (1 - sw).toFixed(3));
+        box.style.translate = `${(-moveD[i].x * (1 - k)).toFixed(1)}px ${(-moveD[i].y * (1 - k)).toFixed(1)}px`;
+      });
+      st.setProperty('--lbc', sw.toFixed(3));
+      if (wiText) { wiText.style.translate = `${(moveD[0].x * k * 0.6).toFixed(1)}px 0px`; wiText.style.setProperty('--mo', (1 - clamp(k / 0.35)).toFixed(3)); }
+    }
+    const on = Math.round(pos) - 1;
+    wiDots.forEach((d, k) => d.classList.toggle('is-on', k === on));
+    renderStair();                                                     /* places the frame the last photo flies to */
+    /* last photo → pricing title frame (A) → Location centre frame (B) */
+    const mA = ease(clamp((p - SEG.a0) / (SEG.a1 - SEG.a0)));
+    const mB = ease(clamp((p - SEG.b0) / (SEG.b1 - SEG.b0)));
+    const m = mB;                                                      /* Location's own entrance */
+    st.setProperty('--dots-o', pos > 0.4 && mA === 0 ? '1' : '0');
+    if (mA > 0 && mB < 1) {
+      const s = wiStage.getBoundingClientRect();
+      const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
+      const L = box(wiLast), S = box(poSlot), F = box(ogFirst);
+      const q = mB > 0
+        ? { x: lerp(S.x, F.x, mB), y: lerp(S.y, F.y, mB), w: lerp(S.w, F.w, mB), h: lerp(S.h, F.h, mB), r: lerp(10, 22, mB) }
+        : { x: lerp(L.x, S.x, mA), y: lerp(L.y, S.y, mA), w: lerp(L.w, S.w, mA), h: lerp(L.h, S.h, mA), r: lerp(22, 10, mA) };
+      Object.assign(wiZoom.style, { left: `${q.x}px`, top: `${q.y}px`, width: `${q.w}px`, height: `${q.h}px` });
+      st.setProperty('--zr', `${q.r}px`);
+      wiZoom.classList.add('is-on');
+    } else wiZoom.classList.remove('is-on');
+    wi.classList.toggle('is-zooming', mA > 0);
+    st.setProperty('--last-o', (1 - clamp(mA * 2.5)).toFixed(3));
+    st.setProperty('--track-o', (1 - clamp(mA * 1.5)).toFixed(3));
+    /* pricing fades in around the frame, then gives way to Location */
+    const poO = clamp((mA - 0.35) / 0.65) * (1 - clamp(mB * 2.2));
+    st.setProperty('--po-o', poO.toFixed(3));
+    wi.classList.toggle('is-po', poO > 0);
+    if ((poO > 0.5) !== wi.classList.contains('is-po-on')) { wi.classList.toggle('is-po-on', poO > 0.5); dispatchEvent(new Event('ctas:update')); }
+    wi.classList.toggle('is-og', mB > 0);
+    wi.classList.toggle('is-landed', mB >= 1);
+    /* location slides: scroll picks the step, the step itself plays as a short animation */
+    const nOg = ogPanels.length - 1;
+    const raw = clamp((p - SEG.o0) / (SEG.o1 - SEG.o0)) * nOg;
+    stairGo(Math.min(nOg, Math.floor(raw + 0.5)));
+    st.setProperty('--og-o', clamp((m - 0.4) / 0.6).toFixed(3));
+    stairM = m;
+    renderStair();
+    /* header link: the offices part of the stage belongs to "Private offices" */
+    { /* header link: which part of the stage is on screen, nothing once it has gone */
+      const r = wi.getBoundingClientRect();
+      const inView = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.5;
+      const want = !inView ? '' : p >= SEG.b0 ? '#location' : p >= SEG.a0 ? '#offices' : '#included';
+      links.forEach((l) => (l.getAttribute('href') === want ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    }
+  };
+
+  let ticking = false;
+  const render = () => { ticking = false; renderHero(); renderTone(); renderWi(); };
+  const onScrollAll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
+  const setModes = () => {
+    const pin = !reduce && tall.matches;
+    hero.classList.toggle('is-pinned', pin);
+    if (!pin) clearMedia();
+    if (wi) wi.classList.toggle('is-pinned', pin);
+    placeAnchor(); placeHeroAnchor();
+    hTarget = null; render();
+  };
+  setModes();
+  tall.addEventListener('change', setModes);
+  addEventListener('scroll', onScrollAll, { passive: true });
+  addEventListener('resize', () => { hTarget = null; placeAnchor(); placeHeroAnchor(); onScrollAll(); });
+  addEventListener('load', () => { hTarget = null; placeAnchor(); placeHeroAnchor(); onScrollAll(); });
+
+  /* ---------- 05 · Reviews carousel: current card in front, the others at the sides.
+     Advances every 7 s (the line under the card fills); pauses on hover / focus;
+     no autoplay with reduced motion. ---------- */
+  const tm = document.querySelector('[data-tm]');
+  if (tm) {
+    const cards = [...tm.querySelectorAll('[data-tc]')];
+    const count = tm.querySelector('[data-tm-count]');
+    const n = cards.length;
+    let cur = 0, t0 = performance.now(), held = 0, hold = false, seen = false;
+    const place = () => cards.forEach((c, k) => {
+      let d = ((k - cur) % n + n) % n; if (d > n / 2) d -= n;
+      c.dataset.pos = String(d);
+      c.setAttribute('aria-hidden', String(d !== 0));
+      c.style.setProperty('--tp', '0');
+    });
+    const go = (k) => { cur = (k + n) % n; place(); count.textContent = String(cur + 1).padStart(2, '0'); t0 = performance.now(); held = 0; };
+    place();
+    tm.querySelector('[data-tm-prev]').addEventListener('click', () => go(cur - 1));
+    tm.querySelector('[data-tm-next]').addEventListener('click', () => go(cur + 1));
+    tm.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+    const pause = (on) => { const now = performance.now(); if (on && !hold) held += now - t0; if (!on && hold) t0 = now; hold = on; };
+    tm.addEventListener('pointerenter', () => pause(true)); tm.addEventListener('pointerleave', () => pause(false));
+    tm.addEventListener('focusin', () => pause(true)); tm.addEventListener('focusout', () => pause(false));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) t0 = performance.now() - held; }, { threshold: 0.3 }).observe(tm);
+    if (!reduce) {
+      const loop = (now) => {
+        if (seen && !hold) {
+          const prog = Math.min(1, (held + now - t0) / 7000);
+          cards[cur].style.setProperty('--tp', prog.toFixed(4));
+          if (prog >= 1) go(cur + 1);
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+  /* Back to top */
+  const toTop = document.querySelector('[data-to-top]');
+  if (toTop) toTop.addEventListener('click', () => { (window.resvesScrollTo || ((y) => scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })))(0); header.querySelector('.site-logo').focus({ preventScroll: true }); });
+
+  /* ---------- Hero slideshow: photo · clip · photo · clip ----------
+     Crossfade with a slow settle (CSS). The next clip is seeked to its
+     first frame one slide ahead, so it never flashes black or a stray
+     frame; if it is still not ready when its turn comes, the current
+     slide simply holds a little longer. Pause stops timer and clip
+     (WCAG 2.2.2). Clips load after the page; skipped on Save-Data / 2G. */
+  const conn = navigator.connection || {};
+  const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  let slides = [...hero.querySelectorAll('[data-hs]')];
+  const bars = [...hero.querySelectorAll('[data-hs-bar]')];
+  if (lowData) {
+    slides.forEach((s, k) => { if (s.querySelector('video')) { s.remove(); bars[k] && bars[k].remove(); } });
+    slides = slides.filter((s) => s.isConnected);
+  }
+  const barsLive = bars.filter((b) => b.isConnected);
+  const toggle = hero.querySelector('[data-hs-toggle]');
+  const label = toggle.querySelector('.visually-hidden');
+  const vidOf = (s) => s.querySelector('video');
+  const startOf = (v) => parseFloat(v.dataset.start || '0');
+  const ready = (v) => !v || (v.src && v.readyState >= 3 && Math.abs(v.currentTime - startOf(v)) < 0.35);
+  const cue = (s) => {                                       /* first frame on screen, paused */
+    const v = vidOf(s); if (!v || !v.src) return;
+    v.pause();
+    if (Math.abs(v.currentTime - startOf(v)) > 0.05) v.currentTime = startOf(v);
+  };
+  /* a clip never runs past its own cut (data-len, source seconds): it loops back to its start */
+  const keepInCut = (v) => v.addEventListener('timeupdate', () => {
+    const len = parseFloat(v.dataset.len || '0');
+    if (len && v.currentTime > startOf(v) + len) v.currentTime = startOf(v);
+  });
+  const loadOne = (s) => {
+    const v = vidOf(s); if (!v || v.src) return;
+    v.src = v.dataset.srcMp4 || v.dataset.tempSrc;
+    v.preload = 'auto';
+    const rate = parseFloat(v.dataset.rate || '1');
+    v.defaultPlaybackRate = rate; v.playbackRate = rate;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = startOf(v); }, { once: true });
+    v.addEventListener('error', () => { s.dataset.broken = '1'; }, { once: true });
+    keepInCut(v);
+  };
+  const loadClips = () => slides.forEach(loadOne);
+  /* the opening slide is a clip: it loads first, straight away (the preloader waits for it) */
+  const first = slides[0], fv = vidOf(first);
+  if (fv) loadOne(first);
+  if (document.readyState === 'complete') setTimeout(loadClips, 300); else addEventListener('load', () => setTimeout(loadClips, 300), { once: true });
+  let idx = 0, t0 = performance.now(), done = 0, paused = false, visible = true, frozen = false, started = !fv, wasRun = false;
+  /* the slideshow starts with the opening clip: when the preloader sets it playing, or once it can play */
+  const begin = () => {
+    if (started) return;
+    started = true;
+    const v = vidOf(first) || fv;
+    if (v && v.src && !paused) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+  };
+  if (fv) {
+    if (root.classList.contains('is-preloading')) addEventListener('preloader:play', begin, { once: true });
+    else {
+      const poll = () => { if (started) return; if (ready(fv) || first.dataset.broken) begin(); else requestAnimationFrame(poll); };
+      requestAnimationFrame(poll);
+      setTimeout(begin, 6000);
+    }
+  }
+  const dur = () => parseFloat(slides[idx].dataset.duration || '4') * 1000;
+  const nextIndex = (k) => {
+    let n = k % slides.length, guard = 0;
+    while (slides[n].dataset.broken && guard++ < slides.length) n = (n + 1) % slides.length;
+    return n;
+  };
+  const go = (next) => {
+    const prev = slides[idx];
+    slides.forEach((s) => s.classList.remove('is-prev'));
+    prev.classList.remove('is-on'); prev.classList.add('is-prev');
+    const pv = vidOf(prev);
+    if (pv) setTimeout(() => { if (!prev.classList.contains('is-on')) cue(prev); }, M.image + 200);   /* rewind once hidden */
+    idx = next;
+    const cur = slides[idx], v = vidOf(cur);
+    if (v) v.style.animation = v.style.transform = '';
+    if (v && v.src) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+    cur.classList.add('is-on');
+    cue(slides[nextIndex(idx + 1)]);                         /* get the one after ready now */
+    t0 = performance.now(); done = 0;
+  };
+  const paint = (prog) => barsLive.forEach((b, k) => b.style.setProperty('--p', k < idx ? '1' : k === idx ? prog.toFixed(4) : '0'));
+  const tick = (now) => {
+    const run = started && !paused && visible && !frozen && !root.classList.contains('is-preloading');
+    if (run !== wasRun) { if (run) t0 = now; else done += now - t0; wasRun = run; }
+    if (run) {
+      const prog = Math.min(1, (done + now - t0) / dur());
+      paint(prog);
+      if (prog >= 1) {
+        const n = nextIndex(idx + 1);
+        if (ready(vidOf(slides[n])) || now - t0 > dur() + 2500) go(n);       /* hold up to 2.5 s for a slow clip */
+        else cue(slides[n]);
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const hold = (on) => {                                                   /* pause / resume the clip (the timer follows tick) */
+    const v = vidOf(slides[idx]);
+    if (v && v.src) { if (on) v.pause(); else v.play().catch(() => {}); }
+  };
+  /* Scrolling away from the top keeps the slide that is on screen: that picture or clip
+     is the one that travels into the frame beside the intro title (a clip keeps playing).
+     Pinned layout: the hero media itself shrinks into the frame. Static layout: the
+     frame takes a copy of the current slide. */
+  const slot = hero.querySelector('[data-oc-slot]');
+  const syncSlot = () => {
+    if (!slot || hero.classList.contains('is-pinned')) return;
+    const cur = slides[idx], v = vidOf(cur), im = cur.querySelector('img');
+    const sImg = slot.querySelector('img');
+    let sVid = slot.querySelector('video');
+    if (v && v.src && !cur.dataset.broken) {
+      if (!sVid) {
+        sVid = document.createElement('video');
+        sVid.muted = true; sVid.playsInline = true; sVid.loop = false; sVid.preload = 'auto';
+        sVid.setAttribute('muted', ''); sVid.setAttribute('playsinline', ''); sVid.setAttribute('aria-hidden', 'true'); sVid.tabIndex = -1;
+        keepInCut(sVid); slot.append(sVid);
+      }
+      sVid.dataset.start = v.dataset.start || '0'; sVid.dataset.len = v.dataset.len || '';
+      if (v.poster) sVid.poster = v.poster;
+      const t = v.currentTime, rate = parseFloat(v.dataset.rate || '1');
+      const run = () => { sVid.currentTime = t; sVid.defaultPlaybackRate = rate; sVid.playbackRate = rate; sVid.play().catch(() => {}); };
+      if (sVid.getAttribute('src') !== v.getAttribute('src')) { sVid.src = v.getAttribute('src'); sVid.addEventListener('loadedmetadata', run, { once: true }); } else run();
+      sVid.style.display = ''; if (sImg) sImg.style.display = 'none';
+    } else if (im && sImg) {
+      if (sVid) { sVid.pause(); sVid.style.display = 'none'; }
+      sImg.style.display = '';
+      if (sImg.getAttribute('src') !== im.getAttribute('src')) { sImg.srcset = im.getAttribute('srcset') || ''; sImg.src = im.getAttribute('src'); }
+    }
+  };
+  addEventListener('scroll', () => {
+    const on = scrollY > 2;
+    if (on !== frozen) { frozen = on; if (on) syncSlot(); }
+  }, { passive: true });
+
+  toggle.addEventListener('click', () => {
+    paused = !paused; hold(paused);
+    toggle.setAttribute('aria-pressed', String(paused));
+    label.textContent = paused ? 'Play the slideshow' : 'Pause the slideshow';
+  });
+  new IntersectionObserver(([e]) => {
+    const was = visible; visible = e.isIntersecting;
+    if (!paused && was !== visible) hold(!visible);
+  }).observe(hero);
+})();
+
+/* ---------- Community + FAQ: play their entrance once on screen ---------- */
+(() => {
+  const els = document.querySelectorAll('.tm, .fq');
+  if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+  els.forEach((el) => io.observe(el));
+})();
+
+/* ---------- Quote section: plays its entrance once it is on screen ---------- */
+(() => {
+  const qm = document.querySelector('.qm');
+  if (!qm || !('IntersectionObserver' in window)) { if (qm) qm.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { qm.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
+  io.observe(qm);
+})();
+
+/* ---------- Footer: plays its entrance once it is on screen ---------- */
+(() => {
+  const ft = document.querySelector('.ft');
+  if (!ft || !('IntersectionObserver' in window)) { if (ft) ft.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ft.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.25 });
+  io.observe(ft);
+})();
+
+/* ---------- Section titles: the yellow block behind each key word wipes in when it is seen ---------- */
+(() => {
+  const marks = document.querySelectorAll('.tw-mark');
+  if (!marks.length) return;
+  if (!('IntersectionObserver' in window)) { marks.forEach((m) => m.classList.add('is-lit')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target, r = el.getBoundingClientRect();
+    if (r.width === 0 || getComputedStyle(el.closest('[class]')).visibility === 'hidden') return;
+    el.classList.add('is-lit'); io.unobserve(el);
+  }), { rootMargin: '0px 0px -15% 0px' });
+  marks.forEach((m) => io.observe(m));
+})();
+
+/* ---------- Preloader → hero reveal ----------
+   Paper ground; "Resvés" rises letter by letter while an arch, pinned to the
+   bottom edge, grows up out of it. The arch holds the hero's opening clip: the
+   same <video>, lent for the intro (one download, no jump), showing its poster
+   until the clip can play. Once it can, the clip starts and the arch opens to
+   the full screen; the video goes back to its slide and the hero copy rises. */
+(() => {
+  const root = document.documentElement;
+  const pre = document.querySelector('.preloader');
+  if (!pre || !root.classList.contains('is-preloading')) return;
+  const frame = pre.querySelector('.preloader__frame');
+  const ring = pre.querySelector('.preloader__ring');
+  const slide = document.querySelector('[data-sf-hero] [data-hs].is-on');
+  const v = slide && slide.querySelector('video');
+  const img = slide && !v && slide.querySelector('img');
+  const media = v || (img && img.cloneNode());
+  const still = frame.querySelector('.preloader__still');   /* a whole office in the arch until the clip takes over */
+  const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  scrollTo(0, 0);
+
+  /* The arch: centred, standing on the bottom edge */
+  const arch = () => {
+    const vw = innerWidth, vh = innerHeight;
+    const w = Math.min(vw * (vw < 600 ? 0.62 : 0.3), 400);
+    const h = Math.min(w * 1.25, vh * 0.52);
+    const l = (vw - w) / 2;
+    return { vh, l, r: vw - l - w, w, h, R: w / 2 };
+  };
+  const clip = (a, hh) => `inset(${(a.vh - hh).toFixed(1)}px ${a.r.toFixed(1)}px 0px ${a.l.toFixed(1)}px round ${a.R}px ${a.R}px 0px 0px)`;
+  let a = arch(), opening = false;
+  const placeRing = () => Object.assign(ring.style, { left: `${a.l - 7}px`, top: `${a.vh - a.h - 7}px`, width: `${a.w + 14}px`, height: `${a.h + 14}px` });
+  const archRect = () => ({ left: `${a.l}px`, top: `${a.vh - a.h}px`, width: `${a.w}px`, height: `${a.h}px` });
+  const placeStill = () => { if (still) Object.assign(still.style, archRect()); };
+  placeRing(); placeStill();
+  ring.style.transform = `translateY(${a.h + 14}px)`;                 /* starts below the edge with the arch */
+  frame.style.clipPath = clip(a, 0);
+  if (media) { media.classList.add('preloader__media'); frame.prepend(media); }
+  addEventListener('resize', () => { if (opening) return; a = arch(); placeRing(); placeStill(); frame.getAnimations().forEach((x) => x.cancel()); frame.style.clipPath = clip(a, a.h); });
+
+  const startOf = () => parseFloat((v && v.dataset.start) || '0');
+  const ready = () => !v || (slide && slide.dataset.broken) || (v.readyState >= 3 && Math.abs(v.currentTime - startOf()) < 0.35);
+
+  const open = () => {
+    opening = true;
+    a = arch();
+    pre.classList.add('is-leaving');                                  /* word + ring out */
+    if (v && !slide.dataset.broken) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+    dispatchEvent(new Event('preloader:play'));                       /* the slideshow's clock starts with the clip */
+    frame.getAnimations().forEach((x) => x.cancel());
+    if (still) still.animate(                                         /* the photo opens with the arch and hands over to the clip */
+      [{ ...archRect(), opacity: 1, offset: 0 }, { opacity: v ? 0 : 1, offset: 0.6 }, { left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, opacity: v ? 0 : 1, offset: 1 }],
+      { duration: 1000, easing: EASE, fill: 'forwards' }
+    );
+    const anim = frame.animate(
+      [{ clipPath: clip(a, a.h) }, { clipPath: `inset(0px 0px 0px 0px round 0px 0px 0px 0px)` }],
+      { duration: 1000, easing: EASE, fill: 'forwards' }
+    );
+    anim.onfinish = () => {
+      if (v) {                                                        /* back to its slide in the same task: it keeps playing */
+        v.classList.remove('preloader__media');
+        v.style.animation = 'none'; v.style.transform = 'none';       /* no settle-zoom jump on hand-over */
+        slide.prepend(v);
+      }
+      pre.classList.add('is-open');
+      root.classList.remove('is-preloading');                         /* scroll unlocked now */
+      try { sessionStorage.setItem('resves-intro', '1'); } catch (e) {}
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      dispatchEvent(new Event('preloader:done'));                     /* hero copy rises */
+      const shade = document.querySelector('.sf-hero__shade');
+      if (shade) shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+      pre.remove();
+    };
+  };
+
+  const go = () => {
+    pre.classList.add('is-in');                                       /* letters: ~0–880ms */
+    frame.animate([{ clipPath: clip(a, 0) }, { clipPath: clip(a, a.h) }], { duration: 1100, easing: RISE, fill: 'forwards' });
+    ring.animate([{ transform: `translateY(${a.h + 14}px)` }, { transform: 'none' }], { duration: 1100, easing: RISE, fill: 'forwards' });
+    const t0 = performance.now();
+    const wait = (now) => {                                           /* at least the rise; the clip must be able to play (cap 7 s) */
+      const el = now - t0;
+      if ((el >= 1700 && ready()) || el >= 7000) open(); else requestAnimationFrame(wait);
+    };
+    requestAnimationFrame(wait);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(go));
+})();
+
+/* ---------- Smooth scroll (ref: stillform.homes) ----------
+   Mouse wheel and touchpad ease toward their target instead of jumping;
+   the page still scrolls natively underneath (window.scrollTo), so sticky
+   pins, observers and anchors keep working. Off for touch screens,
+   reduced motion, zoom gestures, open dialogs, the intro, and anything
+   that scrolls on its own (textareas, the nav row on phones). */
+(() => {
+  const root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return;   /* touch screens keep native momentum */
+  root.classList.add('has-smooth');
+  const LERP = 0.085;                                       /* lower = softer, longer glide */
+  let target = scrollY, current = scrollY, running = false, ours = false;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const clamp = (v) => Math.max(0, Math.min(max(), v));
+  const step = () => {
+    target = clamp(target);                                                /* the page may have changed height */
+    current += (target - current) * LERP;
+    if (Math.abs(target - current) < 0.4) current = target;
+    ours = true; scrollTo(0, current);
+    if (current !== target) requestAnimationFrame(step); else running = false;
+  };
+  const run = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+  window.resvesScrollTo = (y) => { if (!running) current = scrollY; target = clamp(y); run(); };
+  const ownScroll = (el) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      if (n.matches && n.matches('textarea, select, iframe, dialog, [data-native-scroll]')) return true;
+      const s = getComputedStyle(n);
+      if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 1) return true;
+    }
+    return false;
+  };
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.defaultPrevented || root.classList.contains('is-preloading') || document.querySelector('dialog[open]') || ownScroll(e.target)) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                 /* sideways gestures stay native */
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    if (!running) target = current = scrollY;                              /* never resume from a stale target */
+    target = clamp(target + e.deltaY * unit);
+    run();
+  }, { passive: false });
+  /* keyboard, scrollbar drag, find-in-page: follow the native position */
+  addEventListener('scroll', () => { if (ours) { ours = false; return; } if (!running) { target = current = scrollY; } }, { passive: true });
+  addEventListener('keydown', () => { if (running) { running = false; target = current = scrollY; } });
+  addEventListener('resize', () => { target = clamp(target); });
+  /* in-page links glide too */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1); if (!id) return;
+    const el = document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    const mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    window.resvesScrollTo(el.getBoundingClientRect().top + scrollY - mt);
+    history.pushState(null, '', '#' + id);
+    setTimeout(() => el.focus && el.focus({ preventScroll: true }), 900);
+  });
+})();

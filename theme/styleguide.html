@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resvés design system</title>
+<!-- Preview only. Production self-hosts these fonts (see base.css). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  /* styleguide-only helpers */
+  .ph { display: grid; place-items: center; color: var(--pedra-600); font-size: var(--text-sm);
+        background: linear-gradient(160deg, var(--linho-200), var(--carvalho-100) 60%, var(--salvia-100)); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--space-5); }
+  .swatch__chip { height: 6rem; border-radius: var(--radius-card); }
+  .swatch p { font-size: var(--text-sm); margin-top: var(--space-3); }
+  .swatch code { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
+  .type-specimen { display: grid; gap: var(--space-7); }
+  .type-specimen code { display: block; margin-bottom: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+</style>
+</head>
+<body class="has-sticky-cta">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#"><img src="https://resvescowork.pt/wp-content/uploads/2022/03/Resves_Coworking_logo.svg" alt="Resvés Cowork"></a>
+    <nav class="site-nav" aria-label="Offices page">
+      <a href="#offices" aria-current="page">Private offices</a>
+      <a href="#included">What's included</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="cluster">
+      <span class="lang-switch"><a href="#" aria-current="true">EN</a><a href="#">PT</a></span>
+      <a class="btn btn--primary" href="#quote">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: their copy, word for word -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title" data-reveal="1">Your next office in Lisbon</h1>
+      <div class="hero__body">
+        <div data-reveal="2">
+          <p class="hero__lead">A private space for your team. Everything else, taken care of.</p>
+          <p class="hero__text">Discover fully equipped private offices in the heart of Lisbon. Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.</p>
+          <p class="hero__price"><span>From</span><strong>€1,100</strong><span>/ office / month + VAT</span></p>
+          <div class="hero__actions cluster">
+            <a class="btn btn--primary" href="#quote">Get your quote</a>
+            <a class="btn btn--text" href="#offices">Explore our office options</a>
+          </div>
+        </div>
+        <div class="hero__media" data-reveal="3"><div class="ph">Office photo</div></div>
+      </div>
+      <div class="facts" style="margin-top: var(--space-8)">
+        <div class="facts__item"><span class="facts__value">4.9</span><span class="facts__label">on Google, 143 reviews</span></div>
+        <div class="facts__item"><span class="facts__value">2019</span><span class="facts__label">locally owned since</span></div>
+        <div class="facts__item"><span class="facts__value">5 min</span><span class="facts__label">walk from Rato metro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offices -->
+  <section class="section" id="offices">
+    <div class="container">
+      <div class="section-head">
+        <h2>The right space for your team</h2>
+        <p>Whether you're a small team looking for a private base or a growing company in need of more room, we have different office sizes to match your needs.</p>
+      </div>
+      <div class="grid grid--4">
+        <article class="plan">
+          <div class="plan__media"><div class="ph">Office 1</div></div>
+          <div class="plan__body">
+            <div class="plan__name">Office 1</div>
+            <div class="plan__area">17<small>m²</small></div>
+            <div class="plan__dim" aria-hidden="true"></div>
+            <div class="plan__meta"><span class="plan__desks">6 desks</span><span class="plan__price">€1,100 <span>/ month + VAT</span></span></div>
+            <p class="plan__text">A comfortable private office for a small team.</p>
+            <div class="plan__action"><a class="btn btn--text" href="#quote">Request a quote</a></div>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan__media"><div class="ph">Office 3</div></div>
+          <div class="plan__body">
+            <div class="plan__name">Office 3</div>
+            <div class="plan__area">25<small>m²</small></div>
+            <div class="plan__dim" aria-hidden="true"></div>
+            <div class="plan__meta"><span class="plan__desks">8 desks</span><span class="plan__price">€1,450 <span>/ month + VAT</span></span></div>
+            <p class="plan__text">More room for your team and everyday collaboration.</p>
+            <div class="plan__action"><a class="btn btn--text" href="#quote">Request a quote</a></div>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan__media"><div class="ph">Office 4</div></div>
+          <div class="plan__body">
+            <div class="plan__name">Office 4</div>
+            <div class="plan__area plan__area--unknown">Area to be confirmed</div>
+            <div class="plan__dim" aria-hidden="true"></div>
+            <div class="plan__meta"><span class="plan__desks">12 desks</span><span class="plan__price">€1,650 <span>/ month + VAT</span></span></div>
+            <p class="plan__text">A spacious environment for larger teams.</p>
+            <div class="plan__action"><a class="btn btn--text" href="#quote">Request a quote</a></div>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan__media"><div class="ph">Offices 3 + 4</div></div>
+          <div class="plan__body">
+            <div class="plan__name">Offices 3 + 4</div>
+            <div class="plan__area">70<small>m²</small></div>
+            <div class="plan__dim" aria-hidden="true"></div>
+            <div class="plan__meta"><span class="plan__desks">20 desks</span><span class="plan__price">€3,100 <span>/ month + VAT</span></span></div>
+            <p class="plan__text">A combined space for teams that need room to grow together.</p>
+            <div class="plan__action"><a class="btn btn--text" href="#quote">Request a quote</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Included: a linen panel with paper cards inside -->
+  <section class="section section--linen section--panel" id="included">
+    <div class="container">
+      <div class="section-head">
+        <h2>Your office. Ready when you are.</h2>
+        <p>Forget the hassle of setting up and managing an office. Our private spaces come with the essentials already in place, so you can focus on your business while we handle the workspace.</p>
+      </div>
+      <div class="grid grid--3 included">
+        <div><h4>Your office, fully equipped</h4>
+          <ul><li>Furnished office, ready to move in</li><li>Flexible layout, arranged to suit your team</li><li>High-speed internet</li><li>24/7 building access</li></ul></div>
+        <div><h4>Everything beyond your office</h4>
+          <ul><li>Shared kitchen with coffee and tea</li><li>Meeting room and phone booths</li><li>Printer and scanner credits</li><li>On-site team support</li></ul></div>
+        <div id="location"><h4>A location that makes life easier</h4>
+          <ul><li>5-minute walk from Rato metro</li><li>Close to Campo de Ourique Market and Jardim da Estrela</li><li>Parking options nearby</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Your own space, a community around you.</h2>
+        <p>At Resvés, you'll find more than a place to work. You'll become part of an international community of people sharing ideas, experiences and opportunities.</p>
+      </div>
+      <div class="grid grid--3">
+        <figure class="quote"><blockquote class="quote__text">“Literally the best coworking place! Super friendly, super easy, with a lot of sun and love.”</blockquote><figcaption class="quote__who">Anna L.<span>Google review</span></figcaption></figure>
+        <figure class="quote"><blockquote class="quote__text">“Great location and vibes, the best I've found in Lisbon by far.”</blockquote><figcaption class="quote__who">Tiago Moura<span>Google review</span></figcaption></figure>
+        <figure class="quote"><blockquote class="quote__text">“It feels like a second home.”</blockquote><figcaption class="quote__who">Basak Feyzioglu<span>Google review</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features: soft tiles, details from the current site and the questionnaire answers -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head"><h2 class="t-h3">The space, in detail</h2><p>What members use every day. Exact numbers come in when the rest of the questionnaire arrives.</p></div>
+      <div class="feature-list">
+        <div class="feature-list__row"><div class="feature-list__name">Central location</div><p class="feature-list__detail">A quiet street in Campo de Ourique, 5 minutes on foot from Rato metro.</p></div>
+        <div class="feature-list__row"><div class="feature-list__name">24/7 access</div><p class="feature-list__detail">For dedicated desks and private offices. The team is on site Monday to Friday, 9:00 to 18:00.</p></div>
+        <div class="feature-list__row"><div class="feature-list__name">Meeting room and phone booths</div><p class="feature-list__detail">Events and workshops for up to 20 people, with a projector.</p></div>
+        <div class="feature-list__row"><div class="feature-list__name">Coffee and tea</div><p class="feature-list__detail">In a fully equipped shared kitchen.</p></div>
+        <div class="feature-list__row"><div class="feature-list__name">Pet-friendly</div><p class="feature-list__detail">Dogs are welcome. House rules to follow.</p></div>
+        <div class="feature-list__row"><div class="feature-list__name">Lounge areas and terrace</div><p class="feature-list__detail">Somewhere to take a call or a break away from your desk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Everything you need to know</h2><p>A few things you might be wondering before making your move.</p></div>
+      <div class="faq">
+        <details class="faq__item" open><summary class="faq__q">What office sizes are available?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p class="faq__a">We offer private offices in sizes from 17 m² to 70 m², suitable for teams with different space needs.</p></div></details>
+        <details class="faq__item"><summary class="faq__q">What's included in the monthly price?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p class="faq__a">Our offices are furnished and include high-speed internet, utilities, daily cleaning and 24/7 building access. You also benefit from access to shared spaces, meeting rooms, phone booths and our coworking community.</p></div></details>
+        <details class="faq__item"><summary class="faq__q">What are the access hours?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p class="faq__a">Your team has 24/7 access to the building, so you can work whenever it suits you.</p></div></details>
+        <details class="faq__item"><summary class="faq__q">Can we visit the offices before deciding?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p class="faq__a">Absolutely! We'd be happy to show you around, introduce you to the space and help you find the right office for your team.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote form: paper panel on the sage band -->
+  <section class="section section--soft section--panel" id="quote">
+    <div class="container">
+      <div class="section-head"><h2>Let's find your team a new home.</h2><p>Tell us a little about your team and what you're looking for. We'll get back to you with the best available options and a tailored quote.</p></div>
+      <div class="form-panel">
+        <form class="form form--2col" onsubmit="return false">
+          <div class="field"><label class="field__label" for="n">Name</label><input class="field__input" id="n" autocomplete="name"></div>
+          <div class="field"><label class="field__label" for="e">Work email</label><input class="field__input" id="e" type="email" autocomplete="email"></div>
+          <div class="field"><label class="field__label" for="c">Company name <span class="t-muted">(optional)</span></label><input class="field__input" id="c" autocomplete="organization"></div>
+          <div class="field field--error"><label class="field__label" for="p">How many people are on your team?</label><input class="field__input" id="p" inputmode="numeric" aria-describedby="p-err"><span class="field__error" id="p-err">Add the number of people, for example 6.</span></div>
+          <div class="field field--full"><label class="field__label" for="w">When would you like to move in?</label><input class="field__input" id="w"></div>
+          <div class="field field--full"><label class="field__label" for="m">Tell us more about what you're looking for <span class="t-muted">(optional)</span></label><textarea class="field__input" id="m"></textarea></div>
+          <div class="form__actions cluster"><button class="btn btn--primary">Get my quote</button><span class="t-small t-muted">Looking forward to welcoming you to Resvés.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokens reference -->
+  <section class="section">
+    <div class="container stack" style="--stack-gap: var(--space-9)">
+      <div class="section-head" style="margin-bottom:0"><h2>Materials and type</h2><p>The palette and type scale, for the team. Not part of the site.</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background:var(--papel-50); box-shadow: inset 0 0 0 1px var(--color-line)"></div><p>Papel<code>#F2EBDF · page</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--linho-100)"></div><p>Linho<code>#E8DECD · cards</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--pedra-300)"></div><p>Pedra<code>#B8AE9F · raw concrete</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--carvalho-400)"></div><p>Carvalho<code>#C4A57A · light oak</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--barro-600)"></div><p>Barro<code>#9C4A2C · action</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--salvia-500)"></div><p>Sálvia<code>#95A285 · sage</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--musgo-800)"></div><p>Musgo<code>#323B2C · dark bands</code></p></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--tinta)"></div><p>Tinta<code>#2A241E · text</code></p></div>
+      </div>
+      <div class="type-specimen">
+        <div><code>h1 · Bodoni Moda 400 · 48–120px</code><p class="t-h1">Work independently, not alone.</p></div>
+        <div><code>h2 · Bodoni Moda italic</code><p class="t-h2 t-italic">It's all about the people</p></div>
+        <div><code>h4 · Hanken Grotesk 500</code><p class="t-h4">Fewer distractions, more collaboration.</p></div>
+        <div><code>body · Hanken Grotesk 400 · 18/1.65</code><p>Resvés is a locally-owned coworking space for those who value collaboration, authenticity and creativity. We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark section--panel section--tight">
+    <div class="container visit">
+      <h2 class="visit__title t-h3">Come by for a coffee and we'll show you around.</h2>
+      <div class="cluster"><a class="btn btn--primary" href="#">Book a visit</a><a class="btn btn--secondary" href="#">Message us on WhatsApp</a></div>
+    </div>
+  </section>
+  <div style="height: var(--space-4)"></div>
+</main>
+
+<footer class="site-footer is-dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div><p class="site-footer__title">Resvés Cowork</p><p>Rua Saraiva de Carvalho 1C<br>1250-240 Lisboa</p></div>
+      <div><p class="site-footer__title">Contact</p><p><a href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a><br>Team on site Monday to Friday, 9:00 to 18:00</p></div>
+      <div><p class="site-footer__title">Follow</p><p><a href="#">Instagram</a><br><a href="#">LinkedIn</a></p></div>
+      <div><p class="site-footer__title">Language</p><p><a href="#">English</a><br><a href="#">Português</a></p></div>
+    </div>
+    <div class="site-footer__legal"><a href="#">Privacy policy</a><a href="#">Livro de Reclamações</a><span>Legal name and NIF to come</span></div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+
+<div class="sticky-cta">
+  <div class="sticky-cta__price">From<strong>€1,100 / month</strong></div>
+  <a class="btn btn--primary" href="#quote">Get a quote</a>
+</div>
+<script src="assets/js/faq.js"></script>
+</body>
+</html>

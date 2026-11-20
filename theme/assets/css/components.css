@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Resvés Cowork — components (v2)
+   Ton-sur-ton surfaces instead of borders, soft uneven corners, arched
+   photos. No component sets its own outer margin.
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+/* Primary: a clay pill. On hover a slightly darker clay rises from below
+   and the pill settles a little, like pressing into soft material. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: 0.9rem 1.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft),
+    background-color var(--dur-base) var(--ease-soft),
+    color var(--dur-fast) var(--ease-soft);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform var(--dur-base) var(--ease-soft);
+}
+/* Hover and keyboard focus get the same feedback: the darker tone rises
+   from below, the button lifts 1px and its soft shadow spreads. */
+.btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+.btn:hover, .btn:focus-visible { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.98); transition-duration: var(--dur-fast); }
+
+.btn--primary { background: var(--color-action); color: var(--color-on-action); box-shadow: var(--shadow-btn); }
+.btn--primary::before { background: var(--color-action-hover); }
+.btn--primary:hover, .btn--primary:focus-visible { box-shadow: var(--shadow-btn-hover); }
+.btn--primary:active { box-shadow: var(--shadow-btn); }
+
+/* Secondary: linen pill, ton-sur-ton with the page. */
+.btn--secondary { background: var(--color-surface); color: var(--color-text); }
+.btn--secondary::before { background: var(--color-surface-hover); }
+.btn--secondary:hover, .btn--secondary:focus-visible { box-shadow: var(--shadow-btn-soft); }
+
+/* On dark bands clay sits too close to moss (1.9:1), so the primary
+   turns to paper with ink text (12.9:1) and warms to soft clay on hover. */
+.is-dark .btn--primary, .section--dark .btn--primary { background: var(--papel-50); color: var(--color-text); box-shadow: none; }
+.is-dark .btn--primary::before, .section--dark .btn--primary::before { background: var(--barro-100); }
+.is-dark .btn--primary:hover, .section--dark .btn--primary:hover,
+.is-dark .btn--primary:focus-visible, .section--dark .btn--primary:focus-visible { box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.45); }
+.is-dark .btn--secondary, .section--dark .btn--secondary { background: rgb(242 235 223 / 0.12); color: var(--color-text-on-dark); }
+.is-dark .btn--secondary::before, .section--dark .btn--secondary::before { background: rgb(242 235 223 / 0.2); }
+.is-dark .btn--secondary:hover, .section--dark .btn--secondary:hover { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:focus-visible, .btn:active { transform: none; }
+}
+
+/* Text action: words with a thick clay underline that grows on hover. */
+.btn--text {
+  min-height: auto;
+  padding: 0.25rem 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text);
+  overflow: visible;
+}
+.btn--text::before {
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-action);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  border-radius: 2px;
+}
+.btn--text:hover::before, .btn--text:focus-visible::before { transform: scaleX(1); }
+.btn--text:hover, .btn--text:focus-visible { transform: none; box-shadow: none; }
+
+.btn--block { width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+/* ---------- Site header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header-h); }
+.site-header__logo img { height: 2.75rem; width: auto; }
+.site-nav { display: none; }
+.site-nav a {
+  position: relative;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-fast) var(--ease-soft);
+}
+.site-nav a:hover { background: var(--color-surface); }
+.site-nav a[aria-current="page"] { background: var(--color-surface); }
+.lang-switch { display: inline-flex; padding: 0.25rem; border-radius: var(--radius-pill); background: var(--color-surface); font-size: var(--text-sm); }
+.lang-switch a { padding: 0.35rem 0.7rem; border-radius: var(--radius-pill); color: var(--color-text-muted); text-decoration: none; }
+.lang-switch [aria-current="true"] { background: var(--color-bg); color: var(--color-text); font-weight: var(--weight-semibold); }
+
+.menu-toggle {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  padding-inline: var(--space-4);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-sm); font-weight: var(--weight-medium);
+}
+.site-nav.is-open {
+  position: absolute; inset: var(--header-h) 0 auto; z-index: var(--z-menu);
+  display: grid; gap: var(--space-2);
+  margin-inline: var(--space-3);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+}
+.site-nav.is-open a { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-regular); padding: 0.25rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav.is-open { animation: soft-in var(--dur-base) var(--ease-soft); }
+}
+@keyframes soft-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (min-width: 1024px) {
+  .site-nav, .site-nav.is-open { position: static; display: flex; gap: var(--space-1); margin: 0; padding: 0; background: none; animation: none; }
+  .site-nav.is-open a { font-family: var(--font-text); font-size: var(--text-sm); font-weight: var(--weight-medium); padding: 0.5rem 0.9rem; }
+  .menu-toggle { display: none; }
+}
+
+/* ---------- Hero ---------- */
+/* Huge Bodoni headline across the top, then the lead and actions on the
+   left and an arched photo on the right, like a doorway into the space. */
+.hero { padding-block: clamp(var(--space-7), 7vw, var(--space-9)) var(--section-y); }
+.hero__title { max-width: 11ch; }
+.hero__body { display: grid; gap: var(--space-7); margin-top: clamp(var(--space-6), 5vw, var(--space-8)); }
+.hero__lead { font-family: var(--font-display); font-style: italic; font-size: var(--text-xl); line-height: var(--leading-quote); max-width: 22ch; }
+.hero__text { margin-top: var(--space-5); color: var(--color-text-muted); max-width: 44ch; }
+.hero__price { margin-top: var(--space-6); display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.hero__price strong { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-regular); }
+.hero__price span { color: var(--color-text-muted); font-size: var(--text-sm); }
+.hero__actions { margin-top: var(--space-6); }
+.hero__media img, .hero__media .ph { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-arch); }
+@media (min-width: 900px) {
+  .hero__body { grid-template-columns: 5fr 1fr 5fr; align-items: end; }
+  .hero__media { grid-column: 3; margin-top: calc(var(--space-9) * -1); }
+}
+
+/* One orchestrated moment: the headline settles, then the arch opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-reveal] { animation: settle var(--dur-slow) var(--ease-soft) both; }
+  .hero [data-reveal="2"] { animation-delay: 120ms; }
+  .hero [data-reveal="3"] { animation-delay: 240ms; }
+  .hero__media[data-reveal] { animation-name: arch-open; animation-duration: 1100ms; }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+@keyframes arch-open { from { clip-path: inset(100% 0 0 0 round 999px 999px 24px 24px); } to { clip-path: inset(0 0 0 0 round 999px 999px 24px 24px); } }
+
+/* ---------- Facts: three soft chips, no lines ---------- */
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.facts__item {
+  display: flex; align-items: baseline; gap: var(--space-2);
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+.facts__value { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1; }
+.facts__label { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* ---------- Office card (signature) ---------- */
+/* A linen card one tone off the page. The area is the headline in Bodoni,
+   an oak dimension line underneath, like a label on a floor plan. */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-rest);
+  transition:
+    background-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+/* Pointing at a card (or tabbing into its link) lifts it a few pixels. */
+.plan:hover, .plan:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); background: color-mix(in srgb, var(--linho-100) 70%, var(--papel-0)); }
+@media (prefers-reduced-motion: reduce) { .plan:hover, .plan:focus-within { transform: none; } }
+.plan__media img, .plan__media .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 20px 6px; }
+.plan__body { display: flex; flex-direction: column; gap: var(--space-4); padding-inline: var(--space-4); flex: 1; }
+.plan__name { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.plan__area {
+  font-family: var(--font-display);
+  font-size: var(--text-figure);
+  font-weight: var(--weight-regular);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.plan__area small { font-size: 0.32em; letter-spacing: 0; margin-left: 0.15em; }
+.plan__area--unknown { font-size: var(--text-xl); font-style: italic; color: var(--color-text-muted); line-height: 1.2; }
+.plan__dim { position: relative; height: 10px; border-inline: 2px solid var(--color-wood); }
+.plan__dim::after { content: ""; position: absolute; inset: 4px 0 auto; border-top: 2px solid var(--color-wood); }
+.plan__meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); font-size: var(--text-sm); }
+.plan__desks { color: var(--color-text-muted); }
+.plan__price { font-weight: var(--weight-semibold); }
+.plan__price span { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+.plan__text { color: var(--color-text-muted); }
+.plan__action { margin-top: auto; padding-top: var(--space-3); }
+
+/* ---------- Included: three linen panels ---------- */
+/* Paper cards floating on the linen band: one tone lighter, no edge. */
+.included > div {
+  padding: var(--space-6);
+  background: color-mix(in srgb, var(--papel-50) 75%, var(--papel-0));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-rest);
+}
+.included h4 { margin-bottom: var(--space-5); }
+.included ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.included li { display: flex; gap: var(--space-3); align-items: baseline; }
+.included li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem; height: 0.5rem;
+  border-radius: 50% 50% 50% 15%;
+  background: var(--salvia-500);
+  transform: translateY(-0.1em);
+}
+
+/* ---------- Feature list: soft tiles, no lines ---------- */
+.feature-list { display: grid; gap: var(--space-3); }
+.feature-list__row {
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  transition: background-color var(--dur-base) var(--ease-soft);
+}
+.feature-list__row:hover { background: var(--color-surface-hover); }
+.feature-list__name { font-weight: var(--weight-medium); }
+.feature-list__detail { color: var(--color-text-muted); margin-top: var(--space-1); }
+@media (min-width: 768px) { .feature-list { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Testimonial ---------- */
+.quote { display: flex; flex-direction: column; gap: var(--space-5); }
+.quote__text { font-family: var(--font-display); font-style: italic; font-size: var(--text-xl); line-height: var(--leading-quote); max-width: 26ch; }
+.quote__who { font-size: var(--text-sm); }
+.quote__who span { display: block; color: var(--color-text-muted); }
+.is-dark .quote__who span, .section--dark .quote__who span { color: var(--color-muted-on-dark); }
+
+/* ---------- FAQ: soft panels that open ---------- */
+.faq { display: grid; gap: var(--space-3); max-width: 56rem; }
+.faq__item { background: var(--color-surface); border-radius: var(--radius-panel); transition: background-color var(--dur-base) var(--ease-soft); }
+.faq__item:hover, .faq__item[open] { background: var(--color-surface-hover); }
+.faq__q {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::marker { content: ""; }
+
+/* Icon: two bars drawn in CSS. Closed = +. Open = the vertical bar turns
+   flat onto the horizontal one (−) while the whole disc turns half a turn. */
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition:
+    transform var(--dur-accordion) var(--ease-soft),
+    background-color var(--dur-accordion) var(--ease-soft),
+    color var(--dur-accordion) var(--ease-soft);
+}
+.faq__icon::before, .faq__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0.8rem; height: 2px;
+  margin: -1px 0 0 -0.4rem;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--dur-accordion) var(--ease-soft);
+}
+.faq__icon::after { transform: rotate(90deg); }
+
+/* "Open" is styled from data-state while JS animates, and from [open]
+   when JS is off, so the icon never disagrees with the panel. */
+.faq__item[open]:not([data-state="closing"]) .faq__icon,
+.faq__item[data-state="opening"] .faq__icon {
+  transform: rotate(180deg);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.faq__item[open]:not([data-state="closing"]) .faq__icon::after,
+.faq__item[data-state="opening"] .faq__icon::after { transform: rotate(0deg); }
+
+/* The body is what changes height; faq.js animates it. */
+.faq__body { overflow: hidden; }
+.faq__a { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-muted); }
+
+/* ---------- Forms: no boxes, a thick underline that warms on focus ---------- */
+.form { display: grid; gap: var(--space-7) var(--grid-gap); }
+.field { display: grid; gap: var(--space-2); }
+.field__label { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.field__hint { font-size: var(--text-xs); color: var(--color-text-muted); }
+.field__input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: var(--line-field) solid var(--color-field-line);
+  border-radius: 0;
+  font-size: var(--text-lg);
+  transition: border-color var(--dur-base) var(--ease-soft), background-color var(--dur-base) var(--ease-soft), padding var(--dur-base) var(--ease-soft), border-radius var(--dur-base) var(--ease-soft);
+}
+.field__input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.field__input:hover { border-bottom-color: var(--color-text); }
+/* On focus the line turns clay and a soft paper field grows in behind the text. */
+.field__input:focus { outline: none; }
+.field__input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-action);
+  background: var(--papel-0);
+  padding-left: 0.9rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+textarea.field__input { min-height: 7rem; resize: vertical; }
+.field--error .field__input { border-bottom-color: var(--color-error); }
+.field__error { font-size: var(--text-sm); color: var(--color-error); }
+.form__status--sent { color: var(--color-success); font-weight: var(--weight-medium); }
+@media (min-width: 768px) {
+  .form--2col { grid-template-columns: 1fr 1fr; }
+  .form--2col .field--full, .form--2col .form__actions { grid-column: 1 / -1; }
+}
+
+/* The form sits on its own paper panel inside the sage section. */
+.form-panel {
+  padding: clamp(var(--space-6), 5vw, var(--space-8));
+  background: var(--color-bg);
+  border-radius: var(--radius-panel);
+}
+
+/* ---------- Visit block ---------- */
+.visit { display: grid; gap: var(--space-7); }
+.visit__title { max-width: 16ch; }
+@media (min-width: 900px) {
+  .visit { grid-template-columns: 7fr 5fr; align-items: end; }
+  .visit .cluster { justify-content: flex-end; }
+}
+
+/* ---------- Tag ---------- */
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--carvalho-100);
+  color: var(--carvalho-700);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- WhatsApp ---------- */
+.whatsapp {
+  position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: var(--z-float);
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: 0.65rem 1.15rem 0.65rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-whatsapp);
+  color: #fff;
+  font-size: var(--text-sm); font-weight: var(--weight-medium);
+  text-decoration: none;
+  box-shadow: var(--shadow-float);
+  transition: transform var(--dur-base) var(--ease-soft);
+}
+.whatsapp svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.whatsapp:hover { transform: translateY(-2px); }
+
+/* ---------- Sticky quote bar (offices landing, phones only) ---------- */
+.sticky-cta { display: none; }
+@media (max-width: 767px) {
+  .sticky-cta {
+    position: fixed; inset: auto var(--space-2) var(--space-2); z-index: var(--z-sticky);
+    display: flex; align-items: center; gap: var(--space-3);
+    min-height: var(--sticky-cta-h);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+    background: var(--color-surface);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-float);
+  }
+  .sticky-cta__price { font-size: var(--text-xs); line-height: 1.3; color: var(--color-text-muted); }
+  .sticky-cta__price strong { display: block; font-size: var(--text-sm); color: var(--color-text); }
+  .sticky-cta .btn { flex: 1; }
+  .has-sticky-cta { padding-bottom: calc(var(--sticky-cta-h) + var(--space-4)); }
+  .has-sticky-cta .whatsapp { bottom: calc(var(--sticky-cta-h) + var(--space-5)); }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  background: var(--musgo-900);
+  color: var(--color-muted-on-dark);
+  font-size: var(--text-sm);
+  padding-block: var(--space-9) var(--space-6);
+}
+.site-footer a { color: var(--color-text-on-dark); }
+.site-footer__grid { display: grid; gap: var(--space-7); }
+.site-footer__title { color: var(--color-text-on-dark); font-weight: var(--weight-medium); margin-bottom: var(--space-3); }
+.site-footer__legal { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); font-size: var(--text-xs); }
+@media (min-width: 900px) { .site-footer__grid { grid-template-columns: 4fr 3fr 3fr 2fr; } }

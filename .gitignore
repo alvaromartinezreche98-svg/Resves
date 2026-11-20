@@ -1,0 +1,4 @@
+# client media originals and the old-site dump stay out of git (large, not shipped)
+*.zip
+media-from-site/
+screenshots/

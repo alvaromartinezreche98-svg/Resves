@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Resvés Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h12M10 4l5 5-5 5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l10 10M14 4L4 14"/></symbol>
+</svg>
+
+<div class="ds">
+  <aside class="ds-side">
+    <a class="ds-brand" href="#top">Resvés<small>Design system · v3</small></a>
+    <button class="ds-menu" type="button" aria-expanded="false" aria-controls="ds-nav">Sections<i aria-hidden="true"></i></button>
+    <nav aria-label="Sections">
+      <ul class="ds-nav" id="ds-nav">
+        <li><a href="#colour"><span>01</span>Colour</a></li>
+        <li><a href="#type"><span>02</span>Typography</a></li>
+        <li><a href="#tokens"><span>03</span>Space, shape, motion</a></li>
+        <li><a href="#buttons"><span>04</span>Buttons</a></li>
+        <li><a href="#cards"><span>05</span>Cards</a></li>
+        <li><a href="#media"><span>06</span>Media frames</a></li>
+        <li><a href="#interactive"><span>07</span>Interactive</a></li>
+        <li><a href="#forms"><span>08</span>Forms &amp; modal</a></li>
+        <li><a href="#responsive"><span>09</span>Responsive</a></li>
+        <li><a href="#rules"><span>10</span>Rules &amp; open items</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="ds-main" id="top">
+    <!-- ===================================================== Overview -->
+    <header class="ds-hero">
+      <div class="ds-wrap">
+        <p class="label muted">Phase 03 · 18 November 2026</p>
+        <h1 style="margin-top: var(--space-4)">Design system, <em>v3</em></h1>
+        <p class="lead" style="margin-top: var(--space-5); color: var(--color-text-muted)">Paper, linen, oak. Ink, deep blue, one sun. Exact in the numbers, quiet in the voice. Everything here is live.</p>
+        <dl class="ds-meta">
+          <div><dt>Display</dt><dd>Geist 600</dd></div>
+          <div><dt>Text &amp; UI</dt><dd>Hanken Grotesk</dd></div>
+          <div><dt>Action colour</dt><dd>Sun yellow, fill only</dd></div>
+          <div><dt>Status</dt><dd>Palette final after brand guide</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- ===================================================== 01 Colour -->
+    <section class="ds-sec" id="colour">
+      <div class="ds-wrap">
+        <p class="label section-head__index">01 Colour</p>
+        <h2>Materials and one sun</h2>
+        <p class="lead">Neutrals carry the page. Deep blue holds the dark bands. Yellow appears once, where you press. Click a token to copy it.</p>
+
+        <h3 class="ds-sub">Brand</h3>
+        <div class="swatches">
+          <div class="sw"><div class="sw__chip" style="background:var(--ink);color:var(--papel-50)">Aa</div><div class="sw__body"><b>Ink</b><span class="tok" data-copy="--ink">--ink</span> #1D1D1B<br>Text, dark UI, focus ring</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--azul-900);color:var(--papel-50)">Aa</div><div class="sw__body"><b>Deep blue</b><span class="tok" data-copy="--azul-900">--azul-900</span> #183C51<br>Dark bands, secondary fill</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--azul-950);color:var(--papel-50)">Aa</div><div class="sw__body"><b>Deep blue, base</b><span class="tok" data-copy="--azul-950">--azul-950</span> #10293A<br>Footer base, hover on dark</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--azul-800);color:var(--papel-50)">Aa</div><div class="sw__body"><b>Blue, hover</b><span class="tok" data-copy="--azul-800">--azul-800</span> #235069<br>Secondary button hover</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--sol-500);color:var(--ink)">Aa</div><div class="sw__body"><b>Sun yellow</b><span class="tok" data-copy="--sol-500">--sol-500</span> #F9BA24<br>Primary fill. Never text on paper</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--sol-600);color:var(--ink)">Aa</div><div class="sw__body"><b>Sun, hover</b><span class="tok" data-copy="--sol-600">--sol-600</span> #F0AA12<br>Primary hover, pressed</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--azul-200);color:var(--azul-900)">Aa</div><div class="sw__body"><b>Mist blue</b><span class="tok" data-copy="--azul-200">--azul-200</span> #C3D0D8<br>Muted text on blue only</div></div>
+        </div>
+
+        <h3 class="ds-sub">Warm neutrals</h3>
+        <div class="swatches">
+          <div class="sw sw--edge"><div class="sw__chip" style="background:var(--papel-0)">Aa</div><div class="sw__body"><b>Paper, raised</b><span class="tok" data-copy="--papel-0">--papel-0</span> #FBF7F0<br>Modals, form panels</div></div>
+          <div class="sw sw--edge"><div class="sw__chip" style="background:var(--papel-50)">Aa</div><div class="sw__body"><b>Paper</b><span class="tok" data-copy="--papel-50">--papel-50</span> #F2EBDF<br>Page, with grain</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--linho-100)">Aa</div><div class="sw__body"><b>Linen</b><span class="tok" data-copy="--linho-100">--linho-100</span> #E8DECD<br>Cards, quiet bands</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--linho-200)">Aa</div><div class="sw__body"><b>Linen, deep</b><span class="tok" data-copy="--linho-200">--linho-200</span> #DDD0BA<br>Card hover, disabled fill</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--carvalho-400)">Aa</div><div class="sw__body"><b>Light oak</b><span class="tok" data-copy="--carvalho-400">--carvalho-400</span> #C4A57A<br>Link underline, decoration</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--pedra-300)">Aa</div><div class="sw__body"><b>Concrete</b><span class="tok" data-copy="--pedra-300">--pedra-300</span> #B8AE9F<br>Decoration, disabled lines</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--pedra-500);color:var(--papel-0)">Aa</div><div class="sw__body"><b>Concrete, mid</b><span class="tok" data-copy="--pedra-500">--pedra-500</span> #847E75<br>Form field line (3.39:1)</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--pedra-600);color:var(--papel-0)">Aa</div><div class="sw__body"><b>Concrete, dark</b><span class="tok" data-copy="--pedra-600">--pedra-600</span> #5E564B<br>Muted text</div></div>
+        </div>
+
+        <h3 class="ds-sub">Feedback</h3>
+        <div class="swatches">
+          <div class="sw"><div class="sw__chip" style="background:var(--erro-600);color:var(--papel-0)">Aa</div><div class="sw__body"><b>Error</b><span class="tok" data-copy="--erro-600">--erro-600</span> #9E2F25</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--ok-600);color:var(--papel-0)">Aa</div><div class="sw__body"><b>Success, available</b><span class="tok" data-copy="--ok-600">--ok-600</span> #3D5A34</div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--whatsapp);color:#fff">Aa</div><div class="sw__body"><b>WhatsApp</b><span class="tok" data-copy="--whatsapp">--whatsapp</span> #1F7A4D<br>Floating button only</div></div>
+        </div>
+
+        <h3 class="ds-sub">Contrast, computed live from the tokens</h3>
+        <div class="ds-scroll">
+          <table class="ds-table" id="contrast">
+            <thead><tr><th>Sample</th><th>Pair</th><th>Ratio</th><th>WCAG</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr data-fg="--ink" data-bg="--sol-500" data-use="Primary button text"></tr>
+              <tr data-fg="--ink" data-bg="--sol-600" data-use="Primary button, hover"></tr>
+              <tr data-fg="--sol-500" data-bg="--azul-900" data-use="Yellow accents inside blue bands"></tr>
+              <tr data-fg="--papel-0" data-bg="--azul-900" data-use="Text on blue, secondary button"></tr>
+              <tr data-fg="--azul-200" data-bg="--azul-900" data-use="Muted text on blue"></tr>
+              <tr data-fg="--papel-50" data-bg="--azul-950" data-use="Footer text"></tr>
+              <tr data-fg="--ink" data-bg="--papel-50" data-use="Body text"></tr>
+              <tr data-fg="--pedra-600" data-bg="--papel-50" data-use="Muted text on paper"></tr>
+              <tr data-fg="--pedra-600" data-bg="--linho-200" data-use="Muted on hovered card, disabled button"></tr>
+              <tr data-fg="--azul-900" data-bg="--papel-50" data-use="Blue as text on paper"></tr>
+              <tr data-fg="--pedra-500" data-bg="--papel-50" data-use="Form underline (non-text, 3:1)" data-ui="1"></tr>
+              <tr data-fg="--erro-600" data-bg="--papel-0" data-use="Error message"></tr>
+              <tr data-fg="#FFFFFF" data-bg="--whatsapp" data-use="WhatsApp button"></tr>
+              <tr data-fg="--sol-500" data-bg="--papel-50" data-use="Forbidden: yellow text or thin line on paper" data-forbid="1"></tr>
+              <tr data-fg="--papel-0" data-bg="--sol-500" data-use="Forbidden: white text on yellow" data-forbid="1"></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 02 Typography -->
+    <section class="ds-sec" id="type">
+      <div class="ds-wrap">
+        <p class="label section-head__index">02 Typography</p>
+        <h2>Built bold, <em>read calm</em></h2>
+        <p class="lead">Geist for headlines and figures: a calm neo-grotesque, Swiss and unornamented. SemiBold set against Regular inside one line, never heavier. Hanken Grotesk for everything read or used. The contrast is scale and air.</p>
+
+        <h3 class="ds-sub">The pairing</h3>
+        <div class="demo demo--paper" style="padding-block: clamp(var(--space-7), 7vw, var(--space-9))">
+          <div class="spread">
+            <div class="spread__main">
+              <p class="label muted" style="margin-bottom: var(--space-5)">Private offices · Campo de Ourique</p>
+              <p class="h1">Your next office <em>in Lisbon</em></p>
+            </div>
+            <div class="spread__aside stack">
+              <p class="small muted">A furnished private office for your team, with everything included and a community around it.</p>
+              <p class="num" style="font-size: var(--text-sm)">From <span style="font-family: var(--font-display); font-weight: 800; font-size: var(--text-h4); letter-spacing: -0.03em; font-variant-numeric: tabular-nums">€1,100</span> / office / month + VAT</p>
+            </div>
+          </div>
+          <div class="ds-meta" style="margin-top: clamp(var(--space-7), 6vw, var(--space-8))">
+            <div><dt>Headline</dt><dd>Geist 600 · lh 0.96 · −0.045em</dd></div>
+            <div><dt>Accent</dt><dd>Geist 400 Regular, same size and colour</dd></div>
+            <div><dt>Text &amp; UI</dt><dd>Hanken Grotesk 400 / 500 / 600</dd></div>
+            <div><dt>Figures</dt><dd>Geist 600, tabular</dd></div>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">Weight accents</h3>
+        <div class="spread spread--flip">
+          <div class="spread__aside">
+            <ul class="checklist" style="border:0; padding:0">
+              <li>One to three words. The place, or the feeling.</li>
+              <li>At the end of the line, where the eye lands.</li>
+              <li>Never a whole headline, a number, a price or a button.</li>
+              <li>Never a colour change: the drop from 700 to 400 is the accent.</li>
+            </ul>
+          </div>
+          <div class="spread__main stack" style="--stack: var(--space-6)">
+            <p class="h2">Four offices, <em>one floor</em></p>
+            <p class="h3">Campo de Ourique, <em>five minutes from Rato</em></p>
+            <p class="h3" lang="pt-PT">Escritórios privados em&nbsp;<em>Campo de Ourique</em></p>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">European Portuguese and English glyphs</h3>
+        <div class="demo">
+          <p class="glyphs" lang="pt-PT">Espaços para equipas · <span style="font-weight:400">Sala de reuniões</span></p>
+          <p class="glyphs" style="letter-spacing:0.02em">ã õ ç á é í ó ú â ê ô <span style="font-weight:400">ã õ ç á é í ó ú â ê ô</span></p>
+          <p class="glyphs" style="font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); letter-spacing:-0.04em; line-height:1" lang="pt-PT">Ação Coração Equipas</p>
+          <p class="glyphs glyphs--sans" style="margin-top: var(--space-4)" lang="pt-PT">Secretária dedicada · Escritório virtual · Morada fiscal · A partir de 1100&nbsp;€ / mês + IVA · 0123456789 m²</p>
+        </div>
+
+        <h3 class="ds-sub">Bilingual wrapping</h3>
+        <div class="demo wrap-lab" id="wrap-lab">
+          <div class="wrap-lab__tools">
+            <label for="lab-w">Column width</label>
+            <input type="range" id="lab-w" min="280" max="720" step="4" value="360">
+            <output for="lab-w" id="lab-out" class="num">360px</output>
+          </div>
+          <div class="wrap-lab__cols">
+            <div class="wrap-lab__box fit" lang="en-GB"><p class="label">EN</p><h2>Private offices</h2><h3>Team spaces in Campo de&nbsp;Ourique</h3></div>
+            <div class="wrap-lab__box fit" lang="pt-PT"><p class="label">PT</p><h2>Escritórios privados</h2><h3>Espaços para equipas em Campo de&nbsp;Ourique</h3></div>
+          </div>
+          <p class="caption">Drag to narrow. Lines balance, short words stay with the next, headlines scale to their column. Portuguese may hyphenate when space runs out; English never does. Requires <code>lang="pt-PT"</code>.</p>
+        </div>
+
+        <h3 class="ds-sub">Scale</h3>
+        <div id="type-scale">
+          <div class="type-row"><div class="type-row__meta"><b>H1 · display</b><span data-size="h1"></span> · Geist 600 · lh 0.96 · −0.045em</div><div class="type-row__sample"><h1 data-measure="h1">Your next office <em>in Lisbon</em></h1></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>H2 · section</b><span data-size="h2"></span> · Geist 600 · lh 0.98 · −0.04em</div><div class="type-row__sample"><h2 data-measure="h2">Four offices, <em>one floor</em></h2></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>H3</b><span data-size="h3"></span> · Geist 500 · −0.025em</div><div class="type-row__sample"><h3 data-measure="h3">Campo de Ourique, <em>five minutes from Rato</em></h3></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>H4 · card title</b><span data-size="h4"></span> · Geist 500</div><div class="type-row__sample"><h4 data-measure="h4">Dedicated desk</h4></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>H5</b><span data-size="h5"></span> · Hanken 500</div><div class="type-row__sample"><h5 data-measure="h5">What sizes are the offices?</h5></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>H6</b><span data-size="h6"></span> · Hanken 600</div><div class="type-row__sample"><h6 data-measure="h6">Beyond your office</h6></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Lead</b><span data-size="lead"></span> · Hanken 400</div><div class="type-row__sample"><p class="lead" data-measure="lead">A furnished private office for your team, with everything included and a community around it.</p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Body</b><span data-size="body"></span> · Hanken 400 · lh 1.62 · 64ch</div><div class="type-row__sample"><p data-measure="body">Shared desks, lounges and phone booths, open Monday to Friday from 9:00 to 18:00. Dedicated desks and private offices have 24/7 access.</p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Small · UI</b><span data-size="small"></span> · Hanken 400</div><div class="type-row__sample"><p class="small" data-measure="small">Prices exclude VAT.</p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Caption</b><span data-size="caption"></span> · Hanken 400 · muted</div><div class="type-row__sample"><p class="caption" data-measure="caption">Fig. 03 — Main floor under the skylight.</p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Label</b><span data-size="label"></span> · Hanken 500 · +0.12em · caps</div><div class="type-row__sample"><p class="label" data-measure="label">Private offices · Campo de Ourique</p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Figure · area</b><span data-size="figure"></span> · Geist 600 · −0.05em · tabular</div><div class="type-row__sample"><p class="office-card__area" style="margin:0"><span class="office-card__figure" data-measure="figure">70</span><span class="office-card__unit">m²</span></p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Price</b><span data-size="price"></span> · Geist 600 tabular + Hanken</div><div class="type-row__sample"><p class="price"><span class="price__from">From</span><span class="price__amount" data-measure="price">€205</span><span class="price__per">/ month + VAT</span></p></div></div>
+          <div class="type-row"><div class="type-row__meta"><b>Dimension label</b><span data-size="dim"></span> · Hanken · tabular · caps</div><div class="type-row__sample" style="max-width: 24rem"><div class="dim" style="--span:.357" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label" data-measure="dim"><span>25 m²</span><span>scale 70 m²</span></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" id="tokens">
+      <div class="ds-wrap">
+        <p class="label section-head__index">03 Space, shape, elevation, motion</p>
+        <h2>Air first</h2>
+        <p class="lead">A 4px base, stretched at the top. Sections stand in 112 to 288px of air. Cards keep one tighter corner, like a cut on a floor plan.</p>
+
+        <h3 class="ds-sub">Spacing</h3>
+        <div id="space-list"></div>
+
+        <h3 class="ds-sub">Radius</h3>
+        <div class="shape-grid">
+          <div class="shape" style="border-radius:var(--radius-xs)">--radius-xs · photos</div>
+          <div class="shape" style="border-radius:var(--radius-sm)">--radius-sm · chips</div>
+          <div class="shape" style="border-radius:var(--radius-card)">--radius-card</div>
+          <div class="shape" style="border-radius:var(--radius-panel)">--radius-panel</div>
+          <div class="shape" style="border-radius:var(--radius-arch);height:9rem;justify-content:center">--radius-arch</div>
+          <div class="shape" style="border-radius:var(--radius-pill);height:3.25rem;align-items:center;justify-content:center">--radius-pill</div>
+        </div>
+
+        <h3 class="ds-sub">Elevation</h3>
+        <div class="shape-grid">
+          <div class="shape" style="background:var(--papel-0);border-radius:var(--radius-card);box-shadow:var(--shadow-rest)">--shadow-rest</div>
+          <div class="shape" style="background:var(--papel-0);border-radius:var(--radius-card);box-shadow:var(--shadow-lift)">--shadow-lift · card hover</div>
+          <div class="shape" style="background:var(--papel-0);border-radius:var(--radius-card);box-shadow:var(--shadow-float)">--shadow-float · FAB</div>
+        </div>
+
+        <h3 class="ds-sub">Motion</h3>
+        <div class="demo demo--paper">
+          <div class="ease-demo" id="ease-demo">
+            <div class="ease-track" data-ease="var(--ease-out)" data-dur="var(--dur-base)"><span class="ease-dot"></span></div>
+            <div class="ease-track" data-ease="var(--ease-soft)" data-dur="var(--dur-accordion)"><span class="ease-dot"></span></div>
+            <div class="ease-track" data-ease="var(--ease-out)" data-dur="var(--dur-reveal)"><span class="ease-dot"></span></div>
+          </div>
+          <div class="demo-row" style="margin-top: var(--space-5); justify-content: space-between">
+            <p class="small muted" style="max-width:52ch">Modal, bar and cards: 260ms. Accordion: 380ms. Reveal: 380ms, a 16px rise. Presses: 100ms. Nothing bounces; reduced motion stills it all.</p>
+            <button class="btn btn--outline btn--sm" type="button" id="ease-run">Play</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 04 Buttons -->
+    <section class="ds-sec" id="buttons">
+      <div class="ds-wrap">
+        <p class="label section-head__index">04 Buttons &amp; CTAs</p>
+        <h2>One yellow <em>per view</em></h2>
+        <p class="lead">One action in yellow: Book a visit across the site, Get a quote on Private offices. Everything else steps back. Primary stands 56px tall, lit along the top, and sinks to 0.97 when pressed.</p>
+
+        <div class="demo demo--paper">
+          <span class="demo__tag">On paper</span>
+          <div class="demo-row">
+            <button class="btn btn--primary" type="button" data-open-dialog="visit">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--secondary" type="button">See the offices</button>
+            <button class="btn btn--outline" type="button">Ask on WhatsApp</button>
+            <a class="link" href="#cards">All memberships<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="demo-row" style="margin-top: var(--space-5)">
+            <button class="btn btn--primary btn--sm" type="button">Get a quote</button>
+            <button class="btn btn--secondary btn--sm" type="button">Memberships</button>
+            <button class="btn btn--outline btn--sm" type="button">Ask on WhatsApp</button>
+          </div>
+        </div>
+        <div class="demo demo--dark on-dark">
+          <span class="demo__tag">On deep blue</span>
+          <div class="demo-row">
+            <button class="btn btn--primary" type="button">Get a quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--outline" type="button">Book a visit</button>
+            <a class="link" href="#cards">See all plans<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="small" style="margin-top: var(--space-5); color: var(--azul-200)">The blue fill is not used on blue. Outline is the secondary here.</p>
+        </div>
+
+        <h3 class="ds-sub">Português (PT-PT)</h3>
+        <div class="demo" lang="pt-PT">
+          <p class="lang-tag">Sobre papel</p>
+          <div class="demo-row">
+            <button class="btn btn--primary" type="button" data-open-dialog="visit">Agendar visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--secondary" type="button">Ver escritórios</button>
+            <button class="btn btn--outline" type="button">Falar no WhatsApp</button>
+            <a class="link" href="#cards">Todos os planos<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="demo demo--dark on-dark" lang="pt-PT">
+          <span class="demo__tag">Sobre azul</span>
+          <div class="demo-row">
+            <button class="btn btn--primary" type="button">Pedir proposta<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--outline" type="button">Agendar visita</button>
+            <a class="link" href="#cards">Ver todos os planos<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">Long labels in narrow columns</h3>
+        <div class="demo narrow-test" lang="pt-PT">
+          <div><button class="btn btn--primary" type="button">Pedir proposta personalizada</button><p class="caption">Primary, 216px column: wraps to two balanced lines, stays centred.</p></div>
+          <div><button class="btn btn--outline btn--sm" type="button">Saber disponibilidade</button><span class="badge badge--soon">Disponível a partir de jan. 2027</span><p class="caption">Badges wrap beside their dot.</p></div>
+          <div><a class="link" href="#cards">Ver escritórios disponíveis em Campo de Ourique<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="caption">Text links wrap; the arrow stays on the last line.</p></div>
+        </div>
+
+        <h3 class="ds-sub">States</h3>
+        <div class="demo demo--raised">
+          <div class="states">
+            <span class="h"></span><span class="h">Default</span><span class="h">Hover</span><span class="h">Focus</span><span class="h">Pressed</span><span class="h">Disabled</span>
+            <span class="h row-h">Primary</span>
+            <button class="btn btn--primary" type="button">Book a visit</button>
+            <button class="btn btn--primary is-hover" type="button" tabindex="-1">Book a visit</button>
+            <button class="btn btn--primary is-focus" type="button" tabindex="-1">Book a visit</button>
+            <button class="btn btn--primary is-active" type="button" tabindex="-1">Book a visit</button>
+            <button class="btn btn--primary" type="button" disabled>Book a visit</button>
+            <span class="h row-h">Secondary</span>
+            <button class="btn btn--secondary" type="button">See offices</button>
+            <button class="btn btn--secondary is-hover" type="button" tabindex="-1">See offices</button>
+            <button class="btn btn--secondary is-focus" type="button" tabindex="-1">See offices</button>
+            <button class="btn btn--secondary is-active" type="button" tabindex="-1">See offices</button>
+            <button class="btn btn--secondary" type="button" disabled>See offices</button>
+            <span class="h row-h">Outline</span>
+            <button class="btn btn--outline" type="button">WhatsApp</button>
+            <button class="btn btn--outline is-hover" type="button" tabindex="-1">WhatsApp</button>
+            <button class="btn btn--outline is-focus" type="button" tabindex="-1">WhatsApp</button>
+            <button class="btn btn--outline is-active" type="button" tabindex="-1">WhatsApp</button>
+            <button class="btn btn--outline" type="button" disabled>WhatsApp</button>
+            <span class="h row-h">Text link</span>
+            <a class="link" href="#buttons">All plans</a>
+            <a class="link is-hover" href="#buttons" tabindex="-1">All plans</a>
+            <a class="link is-focus" href="#buttons" tabindex="-1">All plans</a>
+            <a class="link" href="#buttons" tabindex="-1">All plans</a>
+            <a class="link" aria-disabled="true">All plans</a>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">Floating WhatsApp</h3>
+        <div class="demo demo--paper">
+          <div class="demo-row">
+            <a class="fab-wa" style="position:static" href="#whatsapp" aria-label="Ask on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab-wa__label">Ask on WhatsApp</span></a>
+            <a class="fab-wa is-hover" style="position:static" href="#whatsapp" tabindex="-1" aria-label="Ask on WhatsApp, hover"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab-wa__label">Ask on WhatsApp</span></a>
+            <p class="small muted" style="max-width: 46ch">A circle on phones, a labelled pill from 1024px. It rises above the quote bar whenever the bar appears. Number to follow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 05 Cards -->
+    <section class="ds-sec" id="cards">
+      <div class="ds-wrap">
+        <p class="label section-head__index">05 Cards</p>
+        <h2>Tactile, <em>grounded</em></h2>
+        <p class="lead">No borders. Linen, a low warm shadow, a 6px lift. Offices lead with their area, measured against the largest room.</p>
+
+        <h3 class="ds-sub">Office cards: confirmed, area pending, not available</h3>
+        <div class="office-grid">
+          <article class="office-card reveal" style="--i:0">
+            <div class="office-card__head"><h3 class="office-card__name">Office 1</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:.243" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>17 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Desks</dt><dd>6</dd></div><div><dt>Per month</dt><dd>€1,100<small>+ VAT</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Request a quote</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Book a visit</button></div>
+          </article>
+          <article class="office-card reveal" style="--i:1">
+            <div class="office-card__head"><h3 class="office-card__name">Office 3</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">25</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:.357" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>25 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Desks</dt><dd>8</dd></div><div><dt>Per month</dt><dd>€1,450<small>+ VAT</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Request a quote</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Book a visit</button></div>
+          </article>
+          <article class="office-card office-card--pending reveal" style="--i:2">
+            <div class="office-card__head"><h3 class="office-card__name">Office 4</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+            <p class="office-card__pending">Area on request</p>
+            <div><div class="dim" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span></span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Desks</dt><dd>12</dd></div><div><dt>Per month</dt><dd>€1,650<small>+ VAT</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Request a quote</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Book a visit</button></div>
+          </article>
+          <article class="office-card reveal" style="--i:3">
+            <div class="office-card__head"><h3 class="office-card__name">Offices 3 + 4</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">70</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:1" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>70 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Desks</dt><dd>20</dd></div><div><dt>Per month</dt><dd>€3,100<small>+ VAT</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Request a quote</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Book a visit</button></div>
+          </article>
+          <article class="office-card office-card--full reveal" style="--i:4">
+            <div class="office-card__head"><h3 class="office-card__name">Sunny · team space</h3><span class="badge badge--full">Not available</span></div>
+            <p class="office-card__area"><span class="office-card__figure">67</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:.957" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>67 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Desks</dt><dd>26</dd></div><div><dt>Per month</dt><dd>On request</dd></div></dl>
+            <div class="actions"><a class="link" href="#whatsapp">Ask about availability<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+        </div>
+
+        <h3 class="ds-sub">Escritórios (PT-PT)</h3>
+        <div class="office-grid" lang="pt-PT">
+          <article class="office-card reveal" style="--i:0">
+            <div class="office-card__head"><h3 class="office-card__name">Escritório 1</h3><span class="badge badge--soon">Disponível a partir de jan. 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:0.243" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>17 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Secretárias</dt><dd>6</dd></div><div><dt>Por mês</dt><dd>1100&nbsp;€<small>+ IVA</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Pedir proposta</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Agendar visita</button></div>
+          </article>
+          <article class="office-card reveal" style="--i:1">
+            <div class="office-card__head"><h3 class="office-card__name">Escritório 3</h3><span class="badge badge--soon">Disponível a partir de jan. 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">25</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:0.357" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>25 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Secretárias</dt><dd>8</dd></div><div><dt>Por mês</dt><dd>1450&nbsp;€<small>+ IVA</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Pedir proposta</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Agendar visita</button></div>
+          </article>
+          <article class="office-card office-card--pending reveal" style="--i:2">
+            <div class="office-card__head"><h3 class="office-card__name">Escritório 4</h3><span class="badge badge--soon">Disponível a partir de jan. 2027</span></div>
+            <p class="office-card__pending">Área sob consulta</p>
+            <div><div class="dim" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span></span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Secretárias</dt><dd>12</dd></div><div><dt>Por mês</dt><dd>1650&nbsp;€<small>+ IVA</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Pedir proposta</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Agendar visita</button></div>
+          </article>
+          <article class="office-card reveal" style="--i:3">
+            <div class="office-card__head"><h3 class="office-card__name">Escritórios 3 + 4</h3><span class="badge badge--soon">Disponível a partir de jan. 2027</span></div>
+            <p class="office-card__area"><span class="office-card__figure">70</span><span class="office-card__unit">m²</span></p>
+            <div><div class="dim" style="--span:1" aria-hidden="true"><span class="dim__span"></span></div><p class="dim-label"><span>70 m²</span><span>70</span></p></div>
+            <dl class="spec"><div><dt>Secretárias</dt><dd>20</dd></div><div><dt>Por mês</dt><dd>3100&nbsp;€<small>+ IVA</small></dd></div></dl>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button">Pedir proposta</button><button class="link" type="button" data-open-dialog="visit" data-plan="private-office">Agendar visita</button></div>
+          </article>
+        </div>
+
+        <h3 class="ds-sub">Availability badges</h3>
+        <div class="demo-row">
+          <span class="badge badge--available">Available now</span><span class="badge badge--soon">Free from Jan 2027</span><span class="badge badge--full">Not available</span><span class="badge badge--pending">To be confirmed</span>
+        </div>
+        <div class="demo-row" lang="pt-PT" style="margin-top: var(--space-4)">
+          <span class="badge badge--available">Disponível</span><span class="badge badge--soon">Disponível a partir de jan. 2027</span><span class="badge badge--full">Indisponível</span><span class="badge badge--pending">A confirmar</span>
+        </div>
+
+
+        <h3 class="ds-sub">Card states: rest, hover, pressed</h3>
+        <div class="card-states">
+          <div class="office-card"><div class="office-card__head"><span class="office-card__name">Office 1</span><span class="label muted">Rest</span></div><p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p><p class="small muted">Linen <code>#E8DECD</code>, a low warm shadow. No border.</p></div>
+          <div class="office-card is-hover"><div class="office-card__head"><span class="office-card__name">Office 1</span><span class="label muted">Hover</span></div><p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p><p class="small muted">−6px lift, 260ms ease-out, deepens to <code>#DDD0BA</code>, warm shadow grows. No border.</p></div>
+          <div class="office-card is-active"><div class="office-card__head"><span class="office-card__name">Office 1</span><span class="label muted">Pressed</span></div><p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p><p class="small muted">Settles to ×0.98 in 100ms. A button inside presses alone.</p></div>
+        </div>
+
+        <h3 class="ds-sub">Membership plan card</h3>
+        <div class="plan-grid">
+          <article class="plan-card reveal" style="--i:0">
+            <div><h3 class="plan-card__name">Monthly hot desk</h3><p class="plan-card__desc">Any free desk in the shared space.</p></div>
+            <p class="price"><span class="price__from">From</span><span class="price__amount">€205</span><span class="price__per">/ month + VAT</span></p>
+            <ul class="checklist"><li>Shared desks and lounges</li><li>Phone booths</li><li>Monday to Friday, 9:00–18:00</li></ul>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button" data-open-dialog="visit" data-plan="hot-desk">Book a visit</button><a class="link" href="#whatsapp">Ask on WhatsApp</a></div>
+          </article>
+          <article class="plan-card plan-card--dark on-dark reveal" style="--i:1">
+            <div><h3 class="plan-card__name">Dedicated desk</h3><p class="plan-card__desc">Your own desk, Cosy or Sunny room.</p></div>
+            <p class="price"><span class="price__from">From</span><span class="price__amount">€255</span><span class="price__per">/ month + VAT</span></p>
+            <ul class="checklist"><li>Your own desk and ergonomic chair</li><li>24/7 access</li><li>Bring your monitor or rent one</li></ul>
+            <div class="actions"><button class="btn btn--primary btn--sm" type="button" data-open-dialog="visit" data-plan="dedicated-desk">Book a visit</button><a class="link" href="#whatsapp">Ask on WhatsApp</a></div>
+          </article>
+          <article class="plan-card reveal" style="--i:2">
+            <div><h3 class="plan-card__name">Virtual office</h3><p class="plan-card__desc">A Lisbon address for your company.</p></div>
+            <p class="price"><span class="price__from">Per year</span><span class="price__amount">€540</span><span class="price__per">/ 12 months</span></p>
+            <ul class="checklist"><li>Company address</li><li>Mail and parcels</li></ul>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button" disabled title="Nexudus link pending">Buy online</button><a class="link" href="#whatsapp">Ask on WhatsApp</a></div>
+          </article>
+        </div>
+
+        <h3 class="ds-sub">Planos (PT-PT)</h3>
+        <div class="plan-grid" lang="pt-PT">
+          <article class="plan-card reveal" style="--i:0">
+            <div><h3 class="plan-card__name">Hot desk mensal</h3><p class="plan-card__desc">Qualquer secretária livre no espaço partilhado.</p></div>
+            <p class="price"><span class="price__from">A partir de</span><span class="price__amount">205&nbsp;€</span><span class="price__per">/ mês + IVA</span></p>
+            <ul class="checklist"><li>Secretárias partilhadas e lounges</li><li>Cabines telefónicas</li><li>De segunda a sexta, 9:00–18:00</li></ul>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button" data-open-dialog="visit" data-plan="hot-desk">Agendar visita</button><a class="link" href="#whatsapp">Falar no WhatsApp</a></div>
+          </article>
+          <article class="plan-card plan-card--dark on-dark reveal" style="--i:1">
+            <div><h3 class="plan-card__name">Secretária dedicada</h3><p class="plan-card__desc">Secretária própria, na sala Cosy ou Sunny.</p></div>
+            <p class="price"><span class="price__from">A partir de</span><span class="price__amount">255&nbsp;€</span><span class="price__per">/ mês + IVA</span></p>
+            <ul class="checklist"><li>Secretária e cadeira ergonómica próprias</li><li>Acesso 24/7</li><li>Monitor próprio ou alugado</li></ul>
+            <div class="actions"><button class="btn btn--primary btn--sm" type="button" data-open-dialog="visit" data-plan="dedicated-desk">Agendar visita</button><a class="link" href="#whatsapp">Falar no WhatsApp</a></div>
+          </article>
+          <article class="plan-card reveal" style="--i:2">
+            <div><h3 class="plan-card__name">Escritório virtual</h3><p class="plan-card__desc">Uma morada em Lisboa para empresas.</p></div>
+            <p class="price"><span class="price__from">Por ano</span><span class="price__amount">540&nbsp;€</span><span class="price__per">/ 12 meses</span></p>
+            <ul class="checklist"><li>Morada para a empresa</li><li>Correio e encomendas</li></ul>
+            <div class="actions"><button class="btn btn--outline btn--sm" type="button" disabled>Comprar online</button><a class="link" href="#whatsapp">Falar no WhatsApp</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 06 Media -->
+    <section class="ds-sec" id="media">
+      <div class="ds-wrap">
+        <p class="label section-head__index">06 Media frames</p>
+        <h2>Light, wood, <em>a doorway</em></h2>
+        <p class="lead">The arch is a Lisbon doorway: once or twice a page, for rooms, never faces. Everything else sits in a clean frame with a numbered caption.</p>
+        <div style="display:grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: end">
+          <figure class="figure reveal" style="--i:0"><div class="frame frame--arch frame--zoom"><img src="img/lounge-window-plants.webp" alt="Lounge by the window with plants" loading="lazy" width="1000" height="667"></div><figcaption><b>Arch</b><span><code>.frame--arch</code> · 4:5, crown a touch above a semicircle, oak surround 7px out</span></figcaption></figure>
+          <figure class="figure reveal" style="--i:1"><div class="frame frame--portrait frame--zoom"><img src="img/private-office-whiteboard.webp" alt="Private office with a whiteboard" loading="lazy" width="1200" height="800"></div><figcaption><b>Fig. 01</b><span><code>.frame--portrait</code> · 4px corners</span></figcaption></figure>
+          <figure class="figure reveal" style="--i:2"><div class="frame frame--sharp frame--zoom"><img src="img/kitchen-coffee-corner.webp" alt="Kitchen and coffee corner" loading="lazy" width="1200" height="800"></div><figcaption><b>Fig. 02</b><span><code>.frame--sharp</code> · 3:2, square corners</span></figcaption></figure>
+        </div>
+        <figure class="figure reveal" style="margin-top: var(--grid-gap)"><div class="frame frame--wide frame--zoom"><img src="img/open-space-yellow-ducts.webp" alt="Open coworking space with yellow ducts on the ceiling" loading="lazy" width="1400" height="933"></div><figcaption><b>Fig. 03</b><span><code>.frame--wide</code> · 16:9. The yellow in the space itself does the brand's work in photos.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== 07 Interactive -->
+    <section class="ds-sec" id="interactive">
+      <div class="ds-wrap">
+        <p class="label section-head__index">07 Interactive</p>
+        <h2>Accordion, anchors, <em>pinned bar</em></h2>
+
+        <h3 class="ds-sub">Accordion FAQ</h3>
+        <div class="demo demo--paper">
+          <div class="faq">
+            <details class="faq__item"><summary class="faq__q">What sizes are the offices?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="faq__a-inner"><p>From 17 m² for six people up to 70 m² for twenty, when Offices 3 and 4 are joined.</p></div></div></details>
+            <details class="faq__item"><summary class="faq__q">When can my team get in?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="faq__a-inner"><p>Private offices are open to your team 24 hours a day, 7 days a week.</p></div></div></details>
+            <details class="faq__item"><summary class="faq__q">How soon can we move in?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="faq__a-inner"><p>After payment, subject to availability. There is a two-month deposit and no minimum stay.</p></div></div></details>
+          </div>
+          <p class="caption" style="margin-top: var(--space-4)">Native <code>&lt;details&gt;</code>: works without script, reads cleanly with a screen reader. Script adds the 380ms height.</p>
+        </div>
+
+        <h3 class="ds-sub">In-page anchor bar</h3>
+        <div class="demo demo--paper" style="padding:0; overflow:hidden">
+          <div data-scroll-root style="height: 360px; overflow-y: auto; position: relative; scroll-padding-top: calc(var(--anchor-h) + 16px); scroll-behavior: smooth">
+            <nav class="anchor-nav" aria-label="On this page">
+              <div class="anchor-nav__inner" style="padding-inline: var(--space-6)">
+                <ul class="anchor-nav__list">
+                  <li><a class="anchor-nav__link" href="#an-1"><span>01</span>What's included</a></li>
+                  <li><a class="anchor-nav__link" href="#an-2"><span>02</span>The offices</a></li>
+                  <li><a class="anchor-nav__link" href="#an-3"><span>03</span>Location</a></li>
+                  <li><a class="anchor-nav__link" href="#an-4"><span>04</span>Questions</a></li>
+                  <li><a class="anchor-nav__link" href="#an-5"><span>05</span>Get a quote</a></li>
+                  <li class="anchor-nav__bar" role="presentation" aria-hidden="true"></li>
+                </ul>
+                <button class="btn btn--primary btn--sm anchor-nav__cta" type="button">Get a quote</button>
+              </div>
+            </nav>
+            <div style="padding: var(--space-6)">
+              <div id="an-1" style="height: 260px"><p class="label muted">01</p><p class="h4">What's included</p><p class="small muted">Scroll inside. The bar holds; the line follows the section in view.</p></div>
+              <div id="an-2" style="height: 260px"><p class="label muted">02</p><p class="h4">The offices</p></div>
+              <div id="an-3" style="height: 260px"><p class="label muted">03</p><p class="h4">Location</p></div>
+              <div id="an-4" style="height: 260px"><p class="label muted">04</p><p class="h4">Questions</p></div>
+              <div id="an-5" style="height: 360px"><p class="label muted">05</p><p class="h4">Get a quote</p></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">Pinned mobile quote bar + WhatsApp offset</h3>
+        <div class="phones" id="phones">
+          <div class="phone">
+            <div class="phone__screen">
+              <p class="label muted">Private offices</p>
+              <p class="h3" style="margin: var(--space-3) 0 var(--space-5)">Your next office <em>in Lisbon</em></p>
+              <div class="office-card" style="padding: var(--space-5)"><div class="office-card__head"><span class="office-card__name">Office 3</span><span class="badge badge--soon">Jan 2027</span></div><p class="office-card__area"><span class="office-card__figure" style="font-size:4.5rem">25</span><span class="office-card__unit">m²</span></p><div class="dim" style="--span:.357" aria-hidden="true"><span class="dim__span"></span></div></div>
+              <p class="small muted" style="margin-top: var(--space-5)">Shared desks, lounges and phone booths. Dedicated desks and private offices have 24/7 access.</p>
+            </div>
+            <span class="gap-mark" aria-hidden="true"><b>16px</b></span>
+            <div class="quote-bar quote-bar--inline" role="region" aria-label="Quick quote">
+              <div class="quote-bar__info"><span class="label">Private offices</span><span class="quote-bar__price">From <b>€1,100</b> / month + VAT</span></div>
+              <button class="btn btn--primary btn--sm" type="button">Get a quote</button>
+            </div>
+            <a class="fab-wa fab-wa--inline" href="#whatsapp" aria-label="Ask on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+          </div>
+          <div class="phone" lang="pt-PT">
+            <div class="phone__screen">
+              <p class="label muted">Escritórios privados</p>
+              <p class="h3" style="margin: var(--space-3) 0 var(--space-5)">Escritórios privados em&nbsp;<em>Campo de Ourique</em></p>
+              <div class="office-card" style="padding: var(--space-5)"><div class="office-card__head"><span class="office-card__name">Escritório 3</span><span class="badge badge--soon">jan. 2027</span></div><p class="office-card__area"><span class="office-card__figure" style="font-size:4.5rem">25</span><span class="office-card__unit">m²</span></p><div class="dim" style="--span:.357" aria-hidden="true"><span class="dim__span"></span></div></div>
+              <p class="small muted" style="margin-top: var(--space-5)">Secretárias dedicadas e escritórios privados com acesso 24/7.</p>
+            </div>
+            <span class="gap-mark" aria-hidden="true"><b>16px</b></span>
+            <div class="quote-bar quote-bar--inline" role="region" aria-label="Pedido rápido">
+              <div class="quote-bar__info"><span class="label">Escritórios privados</span><span class="quote-bar__price">A partir de <b>1100&nbsp;€</b> / mês + IVA</span></div>
+              <button class="btn btn--primary btn--sm" type="button">Pedir proposta</button>
+            </div>
+            <a class="fab-wa fab-wa--inline" href="#whatsapp" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+          </div>
+          <div class="phone-notes stack">
+            <button class="btn btn--secondary btn--sm" type="button" id="bar-toggle" aria-pressed="false">Show the quote bar</button>
+            <p class="check-readout" id="gap-readout" role="status">Bar hidden: button at 24px</p>
+            <p class="small"><b>Stacking rule.</b> While the bar shows, the WhatsApp button's bottom edge sits exactly 16px above the bar's top edge. The bar's real height is measured, so a two-line Portuguese bar or the iPhone home indicator never causes an overlap.</p>
+            <p class="small"><b>The bar.</b> Private offices, phones only. It rises once the hero has gone and steps aside while the quote form is in view. Deep blue, so the yellow stays the only yellow.</p>
+            <p class="caption">CSS: <code>--fab-lift: calc(var(--quote-bar-actual) + 16px − 24px − env(safe-area-inset-bottom))</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 08 Forms -->
+    <section class="ds-sec" id="forms">
+      <div class="ds-wrap">
+        <p class="label section-head__index">08 Forms &amp; modal</p>
+        <h2>Two forms, <em>a thick line</em></h2>
+        <p class="lead">One thick line per field, ink on focus. Labels stay visible. Optional is written, not starred. Dates open the device's own picker.</p>
+
+        <div class="demo-row" style="margin-bottom: var(--space-6)">
+          <button class="btn btn--primary" type="button" data-open-dialog="visit">Open "Book a visit"</button>
+          <button class="btn btn--outline" type="button" data-open-dialog="visit" data-plan="hot-desk">Open, prefilled: hot desk</button>
+          <button class="btn btn--outline" type="button" data-open-dialog="visit" data-plan="private-office">Open, prefilled: private office</button>
+        </div>
+
+        <h3 class="ds-sub">Field states</h3>
+        <div class="demo">
+          <div class="form-grid">
+            <div class="field"><label class="field__label" for="s1">Company <span class="opt">(optional)</span></label><input class="field__input" id="s1"><span class="field__hint">Default</span></div>
+            <div class="field"><label class="field__label" for="s2">Name</label><input class="field__input is-hover" id="s2" tabindex="-1"><span class="field__hint">Hover</span></div>
+            <div class="field"><label class="field__label" for="s3">Team size</label><input class="field__input is-focus" id="s3" type="number" value="6" tabindex="-1"><span class="field__hint">Focus · Office 1 seats 6</span></div>
+            <div class="field is-invalid"><label class="field__label" for="s4">Work email</label><input class="field__input" id="s4" type="email" value="team@" aria-invalid="true" aria-describedby="s4-e"><span class="field__error" id="s4-e">Please add an email we can reply to.</span></div>
+            <div class="field"><label class="field__label" for="s5">Service</label><input class="field__input" id="s5" value="Private office" disabled><span class="field__hint">Disabled (set by the page)</span></div>
+            <div class="field"><label class="field__label" for="s6">What are you looking for?</label><select class="field__input" id="s6"><option>Private office</option><option>Monthly hot desk</option><option>Dedicated desk</option><option>Team space</option></select></div>
+            <div class="field"><label class="field__label" for="s7">Move-in date</label><input class="field__input" id="s7" type="date" data-min-today></div>
+            <div class="field"><label class="field__label" for="s8">Preferred time</label><input class="field__input" id="s8" type="time" step="900"><span class="field__hint">Visit hours not confirmed yet: no limits set.</span></div>
+          </div>
+          <div class="demo-row" style="margin-top: var(--space-6); gap: var(--space-6)">
+            <label class="check"><input type="checkbox"><span>I agree to the privacy policy.</span></label>
+            <label class="check"><input type="checkbox" checked><span>I agree to the privacy policy.</span></label>
+            <label class="check is-invalid"><input type="checkbox" aria-invalid="true"><span>I agree to the privacy policy.</span><span class="field__error">Please accept to send.</span></label>
+          </div>
+        </div>
+
+        <h3 class="ds-sub">Quote request form</h3>
+        <div class="demo demo--dark on-dark">
+          <div style="display:grid; gap: var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))">
+            <div class="stack">
+              <p class="h3">Tell us about <em>your team</em></p>
+              <p class="muted">Fields from the client's offices copy. The hidden <code>service</code> field lets the same form serve team spaces and events.</p>
+            </div>
+            <div style="background:var(--papel-0); color:var(--ink); border-radius: var(--radius-panel); padding: clamp(var(--space-5), 3vw, var(--space-7)); --color-text-muted: var(--pedra-600); --color-line: rgb(29 29 27 / .12)">
+              <form class="form" data-validate novalidate action="/thank-you/quote/">
+                <input type="hidden" name="service" value="private-office">
+                <div class="form-grid">
+                  <div class="field"><label class="field__label" for="q-name">Name</label><input class="field__input" id="q-name" name="name" autocomplete="name" required aria-describedby="q-name-e"><span class="field__error" id="q-name-e">Please add your name.</span></div>
+                  <div class="field"><label class="field__label" for="q-email">Work email</label><input class="field__input" id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="q-email-e"><span class="field__error" id="q-email-e">Please add an email we can reply to.</span></div>
+                  <div class="field"><label class="field__label" for="q-co">Company <span class="opt">(optional)</span></label><input class="field__input" id="q-co" name="company" autocomplete="organization"></div>
+                  <div class="field"><label class="field__label" for="q-size">Team size</label><input class="field__input" id="q-size" name="team_size" type="number" inputmode="numeric" min="1" max="200" required aria-describedby="q-size-e"><span class="field__error" id="q-size-e">How many people?</span></div>
+                  <div class="field span-2"><label class="field__label" for="q-date">Move-in date</label><input class="field__input" id="q-date" name="move_in" type="date" data-min-today required aria-describedby="q-date-e"><span class="field__error" id="q-date-e">Pick a date.</span></div>
+                  <div class="field span-2"><label class="field__label" for="q-msg">Message <span class="opt">(optional)</span></label><textarea class="field__input" id="q-msg" name="message" rows="4"></textarea></div>
+                </div>
+                <label class="check"><input type="checkbox" name="privacy" required aria-describedby="q-pr-e"><span>I agree to the <a href="#rules">privacy policy</a>.</span><span class="field__error" id="q-pr-e">Please accept to send.</span></label>
+                <div class="form__foot"><button class="btn btn--primary" type="submit">Send request</button><p class="form__note">We reply by email with a proposal.</p></div>
+                <p class="form__status" role="status" tabindex="-1" hidden>Thank you. We will reply by email with a proposal.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 09 Responsive -->
+    <section class="ds-sec" id="responsive">
+      <div class="ds-wrap">
+        <p class="label section-head__index">09 Responsive</p>
+        <h2>Phone, tablet, <em>desktop</em></h2>
+        <p class="lead">The parts, assembled and loaded at real widths. Scroll the phone view to meet the quote bar. Layout comes next.</p>
+        <div class="vp-tools" role="group" aria-label="Viewport">
+          <button type="button" data-vp="390" aria-pressed="true">Phone 390</button>
+          <button type="button" data-vp="768" aria-pressed="false">Tablet 768</button>
+          <button type="button" data-vp="1280" aria-pressed="false">Desktop 1280</button>
+          <a class="link" href="examples/private-offices.html" target="_blank" rel="noopener">Open full page</a>
+        </div>
+        <div class="vp" id="vp"><iframe src="examples/private-offices.html" title="Component demo page" loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 10 Rules -->
+    <section class="ds-sec" id="rules">
+      <div class="ds-wrap">
+        <p class="label section-head__index">10 Rules &amp; open items</p>
+        <h2>What keeps it <em>honest</em></h2>
+        <div class="rules" style="margin-top: var(--space-7)">
+          <div class="rule rule--yes"><h3>Do</h3><ul>
+            <li>Yellow as a button fill with ink text, the pinned quote bar button, small accents on deep blue.</li>
+            <li>One yellow button per view. Book a visit site-wide; Get a quote on Private offices.</li>
+            <li>Borderless linen cards; hairlines only to separate.</li>
+            <li>Only confirmed facts and prices. Pending data shows a pending state, never a guess.</li>
+            <li>Visible focus on every control: ink ring on light, yellow ring on blue.</li>
+          </ul></div>
+          <div class="rule rule--no"><h3>Don't</h3><ul>
+            <li>Yellow text, icons, underlines or thin borders on paper or linen (1.47:1).</li>
+            <li>Clay or any second action colour.</li>
+            <li>Gradients, glass, giant blurred logos, decorative footer videos, cursor badges.</li>
+            <li>Slow or bouncy motion; reveals longer than 380ms.</li>
+            <li>"Free trial", countdowns, "last spots".</li>
+          </ul></div>
+        </div>
+        <h3 class="ds-sub">Open items</h3>
+        <div class="note"><b>Brand guide.</b> Colour, type and logo are final once it arrives.</div>
+        <div class="note"><b>Offices CTA (D2).</b> Both orders are supported. Demos follow the brief and the client copy.</div>
+        <div class="note"><b>WhatsApp and visit hours.</b> Still to come. The link and the time picker wait for them.</div>
+        <div class="note"><b>Office data.</b> Office 4's area (45 or 55 m²) is unresolved and shows as pending; desk counts await approval.</div>
+        <div class="note"><b>Buy online.</b> Shown disabled for reference. Live, it stays hidden until its Nexudus link exists.</div>
+        <div class="note"><b>Portuguese terms (Q35) and form of address (K13).</b> Samples avoid both "tu" and "você"; "Hot desk" follows the current site until the client decides.</div>
+        <div class="note"><b>Fonts.</b> Loaded from Google here; self-hosted in the theme.</div>
+
+        <h3 class="ds-sub">Files</h3>
+        <div class="files">
+          <div><code>tokens.css</code><span>Every colour, type size, space, radius, shadow and duration. Components read only role tokens.</span></div>
+          <div><code>base.css</code><span>Reset, paper grain, headings, text styles, layout, focus, scroll reveal.</span></div>
+          <div><code>components.css</code><span>Buttons, WhatsApp FAB, badges, office and plan cards, frames, FAQ, anchor bar, quote bar, forms, modal.</span></div>
+          <div><code>components.js</code><span>Reveal, accordion height, anchor scroll spy, quote bar logic, modal, inline validation. No dependencies.</span></div>
+          <div><code>examples/private-offices.html</code><span>Components assembled on one page for the responsive check.</span></div>
+          <div><code>docs.css</code>, <code>docs.js</code><span>This documentation page only. Not shipped.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Book a visit modal (shared by every trigger on this page) -->
+<dialog class="modal" id="visit" aria-labelledby="visit-title">
+  <div class="modal__head">
+    <div><p class="label muted">Rua Saraiva de Carvalho 1C · Lisboa</p><h2 class="modal__title" id="visit-title">Book a visit</h2></div>
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="modal__body">
+    <form class="form" data-validate novalidate action="/thank-you/visit/">
+      <div class="form-grid">
+        <div class="field"><label class="field__label" for="v-name">Name</label><input class="field__input" id="v-name" name="name" autocomplete="name" required aria-describedby="v-name-e"><span class="field__error" id="v-name-e">Please add your name.</span></div>
+        <div class="field"><label class="field__label" for="v-email">Email</label><input class="field__input" id="v-email" name="email" type="email" autocomplete="email" required aria-describedby="v-email-e"><span class="field__error" id="v-email-e">Please add an email.</span></div>
+        <div class="field"><label class="field__label" for="v-service">What are you looking for?</label>
+          <select class="field__input" id="v-service" name="service" required aria-describedby="v-service-e">
+            <option value="" disabled selected>Choose one</option>
+            <option value="day-pass">Day pass</option><option value="hot-desk">Monthly hot desk</option><option value="dedicated-desk">Dedicated desk</option><option value="private-office">Private office</option><option value="team-space">Team space</option><option value="virtual-office">Virtual office</option><option value="meeting-event">Meeting room or event</option><option value="not-sure">Not sure yet</option>
+          </select><span class="field__error" id="v-service-e">Choose what you need.</span></div>
+        <div class="field"><label class="field__label" for="v-size">Team size <span class="opt">(optional)</span></label><input class="field__input" id="v-size" name="team_size" type="number" inputmode="numeric" min="1" max="200"></div>
+        <div class="field"><label class="field__label" for="v-date">Preferred day</label><input class="field__input" id="v-date" name="date" type="date" data-min-today required aria-describedby="v-date-e"><span class="field__error" id="v-date-e">Pick a day.</span></div>
+        <div class="field"><label class="field__label" for="v-time">Preferred time</label><input class="field__input" id="v-time" name="time" type="time" step="900" required aria-describedby="v-time-e"><span class="field__error" id="v-time-e">Pick a time.</span></div>
+        <div class="field span-2"><label class="field__label" for="v-msg">Message <span class="opt">(optional)</span></label><textarea class="field__input" id="v-msg" name="message" rows="3"></textarea></div>
+      </div>
+      <label class="check"><input type="checkbox" name="privacy" required aria-describedby="v-pr-e"><span>I agree to the <a href="#rules">privacy policy</a>.</span><span class="field__error" id="v-pr-e">Please accept to send.</span></label>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Request visit</button><button class="link" type="button" data-close>Cancel</button></div>
+      <p class="form__status" role="status" tabindex="-1" hidden>Thank you. We will confirm your visit by email.</p>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="components.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

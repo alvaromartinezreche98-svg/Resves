@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Component demo — Private offices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  /* Demo scaffolding only — not page design (that is Phase 04). */
+  .demo-note { background: var(--ink); color: var(--papel-50); font-size: var(--text-caption); padding: var(--space-2) var(--page-gutter); text-align: center; }
+  .hero { padding-block: clamp(var(--space-7), 8vw, var(--space-9)) var(--space-7); }
+  .hero__grid { display: grid; gap: var(--space-7); align-items: end; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; } }
+  .hero__price { margin-top: var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .hero__price b { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; font-size: var(--text-h4); color: var(--color-text); letter-spacing: -0.02em; }
+  .incl { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .incl h3 { font-family: var(--font-text); font-size: var(--text-h6); font-weight: 600; margin-bottom: var(--space-3); }
+  .loc { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 900px) { .loc { grid-template-columns: 0.8fr 1.2fr; } }
+  .quote-wrap { display: grid; gap: var(--space-7); }
+  @media (min-width: 900px) { .quote-wrap { grid-template-columns: 0.8fr 1.2fr; } }
+  .quote-panel { background: var(--color-raised); color: var(--color-text); border-radius: var(--radius-panel); padding: clamp(var(--space-5), 4vw, var(--space-7)); --color-text-muted: var(--pedra-600); --color-line: rgb(29 29 27 / 0.12); }
+  .quote-panel :focus-visible { outline-color: var(--ink); }
+  @media (max-width: 767px) { body { padding-bottom: var(--quote-bar-h); } }
+</style>
+</head>
+<body class="has-quote-bar">
+<a class="skip-link btn btn--primary btn--sm" href="#main">Skip to content</a>
+<p class="demo-note">Component demo using confirmed content only. Not the page design.</p>
+
+<main id="main">
+  <header class="hero container" data-bar-start>
+    <div class="hero__grid">
+      <div>
+        <p class="label muted">Private offices · Campo de Ourique</p>
+        <h1 style="margin-top: var(--space-4)">Your next office <em>in Lisbon</em></h1>
+        <p class="hero__price num">From <b>€1,100</b> / office / month + VAT</p>
+        <div class="actions" style="margin-top: var(--space-6)">
+          <a class="btn btn--primary" href="#quote">Get a quote
+            <svg class="btn__icon btn__icon--arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <a class="btn btn--outline" href="/contact/" data-open-dialog="visit" data-plan="private-office">Book a visit</a>
+        </div>
+      </div>
+      <figure class="frame frame--arch" style="max-width: 26rem; justify-self: end; width: 100%">
+        <img src="../img/private-office-wood-door.webp" alt="Private office with a wooden door and desks for a small team" width="1000" height="667">
+      </figure>
+    </div>
+  </header>
+
+  <nav class="anchor-nav" aria-label="On this page">
+    <div class="container anchor-nav__inner">
+      <ul class="anchor-nav__list">
+        <li><a class="anchor-nav__link" href="#included"><span>01</span>What's included</a></li>
+        <li><a class="anchor-nav__link" href="#offices"><span>02</span>The offices</a></li>
+        <li><a class="anchor-nav__link" href="#location"><span>03</span>Location</a></li>
+        <li><a class="anchor-nav__link" href="#faq"><span>04</span>Questions</a></li>
+        <li><a class="anchor-nav__link" href="#quote"><span>05</span>Get a quote</a></li>
+        <li class="anchor-nav__bar" role="presentation" aria-hidden="true"></li>
+      </ul>
+      <a class="btn btn--primary btn--sm anchor-nav__cta" href="#quote">Get a quote</a>
+    </div>
+  </nav>
+
+  <section class="section" id="included">
+    <div class="container">
+      <div class="section-head reveal"><p class="label section-head__index">01 What's included</p><h2>One monthly price</h2></div>
+      <div class="incl">
+        <div class="reveal" style="--i:0"><h3>Your office</h3><ul class="checklist" style="border:0;padding:0"><li>Desks and ergonomic chairs</li><li>Free to decorate</li><li>24/7 access</li></ul></div>
+        <div class="reveal" style="--i:1"><h3>Beyond your office</h3><ul class="checklist" style="border:0;padding:0"><li>Fibre internet</li><li>Phone booths</li><li>Printing</li><li>Cleaning</li></ul></div>
+        <div class="reveal" style="--i:2"><h3>Community</h3><ul class="checklist" style="border:0;padding:0"><li>Community events</li></ul></div>
+        <div class="reveal" style="--i:3"><h3>Your company</h3><ul class="checklist" style="border:0;padding:0"><li>Company address and mail</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--linen" id="offices">
+    <div class="container">
+      <div class="section-head reveal"><p class="label section-head__index">02 The offices</p><h2>Four offices, <em>one floor</em></h2></div>
+      <div class="office-grid">
+        <article class="office-card reveal" style="--i:0">
+          <div class="office-card__head"><h3 class="office-card__name">Office 1</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+          <p class="office-card__area"><span class="office-card__figure">17</span><span class="office-card__unit">m²</span></p>
+          <div><div class="dim" style="--span:.243" aria-hidden="true"><span class="dim__span"></span></div></div>
+          <dl class="spec"><div><dt>Desks</dt><dd>6</dd></div><div><dt>Per month</dt><dd>€1,100<small>+ VAT</small></dd></div></dl>
+          <div class="actions"><a class="btn btn--outline btn--sm" href="#quote">Request a quote</a></div>
+        </article>
+        <article class="office-card reveal" style="--i:1">
+          <div class="office-card__head"><h3 class="office-card__name">Office 3</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+          <p class="office-card__area"><span class="office-card__figure">25</span><span class="office-card__unit">m²</span></p>
+          <div><div class="dim" style="--span:.357" aria-hidden="true"><span class="dim__span"></span></div></div>
+          <dl class="spec"><div><dt>Desks</dt><dd>8</dd></div><div><dt>Per month</dt><dd>€1,450<small>+ VAT</small></dd></div></dl>
+          <div class="actions"><a class="btn btn--outline btn--sm" href="#quote">Request a quote</a></div>
+        </article>
+        <article class="office-card office-card--pending reveal" style="--i:2">
+          <div class="office-card__head"><h3 class="office-card__name">Office 4</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+          <p class="office-card__pending">Area on request</p>
+          <div><div class="dim" aria-hidden="true"><span class="dim__span"></span></div></div>
+          <dl class="spec"><div><dt>Desks</dt><dd>12</dd></div><div><dt>Per month</dt><dd>€1,650<small>+ VAT</small></dd></div></dl>
+          <div class="actions"><a class="btn btn--outline btn--sm" href="#quote">Request a quote</a></div>
+        </article>
+        <article class="office-card reveal" style="--i:3">
+          <div class="office-card__head"><h3 class="office-card__name">Offices 3 + 4</h3><span class="badge badge--soon">Free from Jan 2027</span></div>
+          <p class="office-card__area"><span class="office-card__figure">70</span><span class="office-card__unit">m²</span></p>
+          <div><div class="dim" style="--span:1" aria-hidden="true"><span class="dim__span"></span></div></div>
+          <dl class="spec"><div><dt>Desks</dt><dd>20</dd></div><div><dt>Per month</dt><dd>€3,100<small>+ VAT</small></dd></div></dl>
+          <div class="actions"><a class="btn btn--outline btn--sm" href="#quote">Request a quote</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="location">
+    <div class="container loc">
+      <div class="stack reveal">
+        <p class="label section-head__index">03 Location</p>
+        <h2 class="h3">Campo de Ourique</h2>
+        <p class="muted">Rua Saraiva de Carvalho 1C, 1250-240 Lisboa. Five minutes from Rato.</p>
+        <a class="link" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C+Lisboa">Open in Google Maps
+          <svg class="btn__icon btn__icon--arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+      </div>
+      <figure class="figure reveal"><div class="frame"><img src="../img/main-floor-skylight.webp" alt="Main coworking floor under a skylight" width="1400" height="933" loading="lazy"></div>
+        <figcaption><b>Fig. 03</b><span>Main floor under the skylight.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section section--linen" id="faq">
+    <div class="container" style="max-width: 900px">
+      <div class="section-head reveal"><p class="label section-head__index">04 Questions</p><h2 class="h3">Before you ask</h2></div>
+      <div class="faq">
+        <details class="faq__item"><summary class="faq__q">What sizes are the offices?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><div class="faq__a-inner"><p>From 17 m² for six people up to 70 m² for twenty, when Offices 3 and 4 are joined.</p></div></div></details>
+        <details class="faq__item"><summary class="faq__q">When can my team get in?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><div class="faq__a-inner"><p>Offices are open to your team 24 hours a day, 7 days a week.</p></div></div></details>
+        <details class="faq__item"><summary class="faq__q">How soon can we move in?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><div class="faq__a-inner"><p>After payment, subject to availability. There is a two-month deposit and no minimum stay.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="quote" data-bar-stop>
+    <div class="container quote-wrap">
+      <div class="stack">
+        <p class="label section-head__index">05 Get a quote</p>
+        <h2 class="h3">Tell us about <em>your team</em></h2>
+        <p class="muted">We reply by email with a proposal.</p>
+      </div>
+      <div class="quote-panel">
+        <form class="form" data-validate novalidate action="/thank-you/quote/">
+          <input type="hidden" name="service" value="private-office">
+          <div class="form-grid">
+            <div class="field"><label class="field__label" for="q-name">Name</label><input class="field__input" id="q-name" name="name" autocomplete="name" required aria-describedby="q-name-e"><span class="field__error" id="q-name-e">Please add your name.</span></div>
+            <div class="field"><label class="field__label" for="q-email">Work email</label><input class="field__input" id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="q-email-e"><span class="field__error" id="q-email-e">Please add an email we can reply to.</span></div>
+            <div class="field"><label class="field__label" for="q-co">Company <span class="opt">(optional)</span></label><input class="field__input" id="q-co" name="company" autocomplete="organization"></div>
+            <div class="field"><label class="field__label" for="q-size">Team size</label><input class="field__input" id="q-size" name="team_size" type="number" inputmode="numeric" min="1" max="200" required aria-describedby="q-size-e"><span class="field__error" id="q-size-e">How many people?</span></div>
+            <div class="field span-2"><label class="field__label" for="q-date">Move-in date</label><input class="field__input" id="q-date" name="move_in" type="date" data-min-today required aria-describedby="q-date-e"><span class="field__error" id="q-date-e">Pick a date.</span></div>
+            <div class="field span-2"><label class="field__label" for="q-msg">Message <span class="opt">(optional)</span></label><textarea class="field__input" id="q-msg" name="message" rows="4"></textarea></div>
+          </div>
+          <label class="check"><input type="checkbox" name="privacy" required aria-describedby="q-pr-e"><span>I agree to the <a href="/privacy-policy/">privacy policy</a>.</span><span class="field__error" id="q-pr-e">Please accept to send.</span></label>
+          <div class="form__foot"><button class="btn btn--primary" type="submit">Send request</button></div>
+          <p class="form__status" role="status" tabindex="-1" hidden>Thank you. We will reply by email with a proposal.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="quote-bar" role="region" aria-label="Quick quote">
+  <div class="quote-bar__info"><span class="label">Private offices</span><span class="quote-bar__price">From <b>€1,100</b> / month + VAT</span></div>
+  <a class="btn btn--primary btn--sm" href="#quote">Get a quote</a>
+</div>
+
+<a class="fab-wa" href="#whatsapp" aria-label="Ask on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  <span class="fab-wa__label">Ask on WhatsApp</span>
+</a>
+
+<dialog class="modal" id="visit" aria-labelledby="visit-title">
+  <div class="modal__head">
+    <div><p class="label muted">Rua Saraiva de Carvalho 1C</p><h2 class="modal__title" id="visit-title">Book a visit</h2></div>
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+  </div>
+  <div class="modal__body">
+    <form class="form" data-validate novalidate action="/thank-you/visit/">
+      <div class="form-grid">
+        <div class="field"><label class="field__label" for="v-name">Name</label><input class="field__input" id="v-name" name="name" autocomplete="name" required aria-describedby="v-name-e"><span class="field__error" id="v-name-e">Please add your name.</span></div>
+        <div class="field"><label class="field__label" for="v-email">Email</label><input class="field__input" id="v-email" name="email" type="email" autocomplete="email" required aria-describedby="v-email-e"><span class="field__error" id="v-email-e">Please add an email.</span></div>
+        <div class="field"><label class="field__label" for="v-service">What are you looking for?</label>
+          <select class="field__input" id="v-service" name="service" required aria-describedby="v-service-e">
+            <option value="" disabled selected>Choose one</option>
+            <option value="day-pass">Day pass</option><option value="hot-desk">Monthly hot desk</option><option value="dedicated-desk">Dedicated desk</option><option value="private-office">Private office</option><option value="team-space">Team space</option><option value="virtual-office">Virtual office</option><option value="meeting-event">Meeting room or event</option><option value="not-sure">Not sure yet</option>
+          </select><span class="field__error" id="v-service-e">Choose what you need.</span></div>
+        <div class="field"><label class="field__label" for="v-size">Team size <span class="opt">(optional)</span></label><input class="field__input" id="v-size" name="team_size" type="number" inputmode="numeric" min="1" max="200"></div>
+        <div class="field"><label class="field__label" for="v-date">Preferred day</label><input class="field__input" id="v-date" name="date" type="date" data-min-today required aria-describedby="v-date-e"><span class="field__error" id="v-date-e">Pick a day.</span></div>
+        <div class="field"><label class="field__label" for="v-time">Preferred time</label><input class="field__input" id="v-time" name="time" type="time" step="900" required aria-describedby="v-time-e"><span class="field__error" id="v-time-e">Pick a time.</span></div>
+        <div class="field span-2"><label class="field__label" for="v-msg">Message <span class="opt">(optional)</span></label><textarea class="field__input" id="v-msg" name="message" rows="3"></textarea></div>
+      </div>
+      <label class="check"><input type="checkbox" name="privacy" required aria-describedby="v-pr-e"><span>I agree to the <a href="/privacy-policy/">privacy policy</a>.</span><span class="field__error" id="v-pr-e">Please accept to send.</span></label>
+      <div class="form__foot"><button class="btn btn--primary" type="submit">Request visit</button><button class="link" type="button" data-close>Cancel</button></div>
+      <p class="form__status" role="status" tabindex="-1" hidden>Thank you. We will confirm your visit by email.</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="../components.js"></script>
+</body>
+</html>
