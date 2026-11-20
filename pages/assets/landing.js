@@ -211,6 +211,10 @@
   const thumb = document.querySelector('[data-carry-src]');
   const thumbImg = thumb && thumb.querySelector('img');
   let carryR = null, carryOn = false, wiFlyer = null;
+  /* the photo's resting width = the title's last line ("Ready when you are.") */
+  const sizeSlot = () => { const hb = wi && wi.querySelector('#included-title .wi__half--b > *'); if (hb) wi.style.setProperty('--slot-w', `${Math.round(hb.getBoundingClientRect().width)}px`); };
+  sizeSlot(); addEventListener('resize', sizeSlot); addEventListener('load', sizeSlot);
+  if (document.fonts) document.fonts.ready.then(sizeSlot);
   if (carry && thumbImg && slotIn) {
     const ci = carry.querySelector('img');
     ci.srcset = thumbImg.getAttribute('srcset') || ''; ci.sizes = '(min-width: 900px) 36vw, 100vw'; ci.src = thumbImg.getAttribute('src');

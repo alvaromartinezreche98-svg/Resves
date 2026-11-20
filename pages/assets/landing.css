@@ -2593,7 +2593,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
   display: inline-block; vertical-align: top; margin: 0.12em 0 0; padding: 0;
   font-family: var(--font-display); font-size: var(--fs-aside-ratio); font-weight: var(--fw-aside); font-style: normal;
   line-height: 1; letter-spacing: 0.04em; text-transform: uppercase;
-  color: color-mix(in srgb, currentColor 78%, transparent); opacity: 1;
+  color: color-mix(in srgb, currentColor 78%, transparent);
 }
 /* one H2 size everywhere means the longer PT titles must be free to wrap instead of being clipped */
 @media (min-width: 900px) {
@@ -2683,3 +2683,6 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .lp :is(.og__where-ic, .og__addr svg, .qm__addr svg, .qm__alt svg, .tm__btn svg, .faq__icon svg) { width: var(--icon-size); height: var(--icon-size); }
 .lp .og__where { grid-template-columns: var(--icon-size) minmax(0, 1fr); }
 .lp :is(.wi__ic, .og__ic, .og__where-ic) { color: var(--color-text); }
+
+/* v74 What's included: the carried photo rests ABOVE the title, as wide as the title's last line */
+.wi.is-pinned .wi__slot { width: var(--slot-w); margin-bottom: calc(var(--space-4) * var(--wg, 0)); }
