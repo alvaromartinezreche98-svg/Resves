@@ -1168,11 +1168,12 @@
     built = 'full';
     if (tl) tl.kill();
     tl = g.timeline({ paused: true });
-    fulls.forEach((el, k) => g.set(el, { opacity: k ? 0 : 1, scale: k ? 1.08 : 1, transformOrigin: '60% 50%' }));
+    const SHUT = 'inset(100% 0% 0% 0%)', OPEN = 'inset(0% 0% 0% 0%)';
+    fulls.forEach((el, k) => g.set(el, { opacity: 1, clipPath: k ? SHUT : OPEN, scale: k ? 1.08 : 1, transformOrigin: '60% 50%' }));
     for (let k = 0; k < Math.min(N, fulls.length - 1); k++) {
-      tl.to(fulls[k + 1], { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, k + 0.15)     /* the next photo fades in, settling */
-        .to(fulls[k], { scale: 1.04, duration: 0.85, ease: 'none' }, k + 0.15)                       /* the current one drifts on under it */
-        .set(fulls[k], { opacity: 0 }, k + 0.9);
+      /* the next photo wipes up over the current one (no double exposure) while settling from 1.08 */
+      tl.fromTo(fulls[k + 1], { clipPath: SHUT, scale: 1.08 }, { clipPath: OPEN, scale: 1, duration: 0.7, ease: 'power3.inOut' }, k + 0.15)
+        .to(fulls[k], { scale: 1.04, duration: 0.85, ease: 'none' }, k + 0.15);                    /* the current one drifts on under it */
     }
     tl.progress(Math.min(1, Math.max(0, pos / N)));
   };
@@ -1213,6 +1214,10 @@
   };
   const render = () => {
     if (!wi.classList.contains('is-pinned')) return;
+    /* clean entry: the scene arrives on cream (statement + the flying picture), the photos fade in over the first
+       third of a screen of pinned scroll, so nothing of it sits under section 02 while that is still on screen */
+    const into = -wi.getBoundingClientRect().top;
+    ox.style.setProperty('--ox-in', Math.min(1, Math.max(0, into / (innerHeight * 0.34))).toFixed(3));
     if (g && !rm.matches) {
       build();
       tl.progress(Math.min(1, Math.max(0, pos / N)));
@@ -1221,6 +1226,7 @@
     } else plain();
   };
   window.resvesOx = (p) => { pos = p; render(); };
+  addEventListener('scroll', () => { if (wi.classList.contains('is-pinned')) { const t = wi.getBoundingClientRect().top; if (t > -innerHeight && t < innerHeight * 1.2) render(); } }, { passive: true });
 
   /* 02 → 03 (v93): the intro's centre picture (the arch) shrinks into the slot left of "office." while
      the section rises (its top 95% → 0 of the screen); scroll-driven, so it reverses; desktop with motion only */
