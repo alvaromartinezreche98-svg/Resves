@@ -320,26 +320,31 @@
   const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   /* = --m-ease-io family */
   /* Location (one screen, after section 02): a tall arched frame on the centre line,
      a small photo bottom-left under the title column; the third photo stays out. */
+  const ogTitle = document.querySelector('#location-title');
+  let ogFitW = 0;
   const stairRects = () => {
     const W = wiStage.clientWidth, H = wiStage.clientHeight, head = header.offsetHeight;
     const inner = header.querySelector('.container') || header;
     const gut = Math.max(16, inner.getBoundingClientRect().left + (parseFloat(getComputedStyle(inner).paddingLeft) || 0));
     const top = head + 24, bottom = 48;
-    /* the arched photo on the right edge of the page column, the map card beside it (bottom-aligned),
-       the copy column ends a gutter before the map */
-    /* arch: a quarter of the width on wide screens, a little narrower on small laptops */
-    const fw = Math.min(440, W * lerp(0.22, 0.25, clamp((W - 1024) / 416))), colH = H - top - bottom;
-    const frame = { x: W - gut - fw, y: top, w: fw, h: colH, r: fw / 2, o: 1 };
-    /* the map has no frame: a 2:3 drawing (markers are placed in % of it), as tall as the column
-       unless the copy column would fall under its minimum width (38%); then it shrinks and is centred
-       on the column's height. Its faded left 12% may sit under the copy. */
+    /* three equal columns on the page column (on request): copy · map · arched photo, one gap between them */
+    const gap = Math.max(24, W * 0.022), colH = H - top - bottom;
+    const colW = (W - gut * 2 - gap * 2) / 3;
+    const col = (k) => gut + k * (colW + gap);
+    const frame = { x: col(2), y: top, w: colW, h: colH, r: colW / 2, o: 1 };
+    /* the map (a 2:3 drawing, markers in % of it) fills the middle column as far as the height allows */
     const whereH = ogWhere ? ogWhere.offsetHeight : 0;
-    const mapR = frame.x - 32, copyMin = Math.max(400, (W - gut * 2) * 0.38);
-    const mw = Math.max(160, Math.min((colH - whereH - 16) * 2 / 3, (mapR - gut - copyMin) / 0.88)), mh = mw * 1.5;
-    ogMapRect = { x: mapR - mw, y: top + Math.max(0, (colH - whereH - 16 - mh) / 2), w: mw, h: mh };
-    wiStage.style.setProperty('--og-list-max', `${Math.round(ogMapRect.x + mw * 0.06 - gut - 28)}px`);   /* cards end before the address card */
-    if (ogWhere) Object.assign(ogWhere.style, { left: `${ogMapRect.x + mw * 0.06}px`, width: `${mw * 0.94}px`, top: `${H - bottom - whereH}px` });
-    wiStage.style.setProperty('--og-tr', `${Math.round(ogMapRect.x + mw * 0.12)}px`);
+    const mw = Math.max(160, Math.min(colW, (colH - whereH - 16) * 2 / 3)), mh = mw * 1.5;
+    ogMapRect = { x: col(1) + (colW - mw) / 2, y: top + Math.max(0, (colH - whereH - 16 - mh) / 2), w: mw, h: mh };
+    wiStage.style.setProperty('--og-list-max', `${Math.round(colW)}px`);
+    if (ogWhere) Object.assign(ogWhere.style, { left: `${col(1)}px`, width: `${colW}px`, top: `${H - bottom - whereH}px` });
+    wiStage.style.setProperty('--og-tr', `${Math.round(col(0) + colW)}px`);   /* the copy column ends where the first third ends */
+    if (ogTitle && Math.round(colW) !== ogFitW) {                       /* the heading fits its third (any language) */
+      ogFitW = Math.round(colW); ogTitle.style.fontSize = '';
+      const fs = parseFloat(getComputedStyle(ogTitle).fontSize);
+      const wide = Math.max(...[...ogTitle.querySelectorAll('span, em, small')].map((e) => e.getBoundingClientRect().width));
+      if (wide > colW) ogTitle.style.fontSize = `${(fs * colW / wide * 0.98).toFixed(1)}px`;
+    }
     const tw = Math.min(W * 0.15, 260), thh = tw * 0.66;
     const next = { x: gut, y: H - bottom - thh, w: tw, h: thh, r: 14, o: 0 };   /* the small photo is not shown */
     const prev = { ...next, o: 0 };
@@ -1216,6 +1221,42 @@
     } else plain();
   };
   window.resvesOx = (p) => { pos = p; render(); };
+
+  /* 02 → 03 (v93): the intro's centre picture (the arch) shrinks into the slot left of "office." while
+     the section rises (its top 95% → 0 of the screen); scroll-driven, so it reverses; desktop with motion only */
+  const slot = ox.querySelector('[data-ox-slot]');
+  const arch = document.querySelector('.un__frame');
+  if (slot && arch) {
+    const wide = matchMedia('(min-width: 900px)');
+    const heroMedia = document.querySelector('[data-sf-hero] [data-hero-media]');
+    let flyer = null, frameDone = 0;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const fly = () => {
+      frameDone = 0;
+      const on = wide.matches && !rm.matches;
+      const vh = innerHeight, t = Math.min(1, Math.max(0, (vh * 0.95 - wi.getBoundingClientRect().top) / (vh * 0.95)));
+      slot.classList.toggle('is-waiting', on && t < 1);
+      const flying = on && t > 0 && t < 1;
+      arch.style.visibility = flying ? 'hidden' : '';
+      if (heroMedia) heroMedia.style.visibility = flying ? 'hidden' : '';   /* the hero's own picture sits over the arch: it travels as the flyer */
+      if (!flying) { if (flyer) flyer.style.display = 'none'; return; }
+      if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ox-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
+      const on2 = heroMedia && heroMedia.querySelector('[data-hs].is-on');
+      const src = (on2 && (on2.querySelector('img') || on2.querySelector('video'))) || arch.querySelector('img'), fi = flyer.firstChild;
+      const srcUrl = src && (src.tagName === 'VIDEO' ? src.getAttribute('poster') : (src.currentSrc || src.src));
+      if (srcUrl && fi.getAttribute('src') !== srcUrl) { fi.src = srcUrl; const si = slot.querySelector('img'); if (si) si.src = srcUrl; }
+      const A = arch.getBoundingClientRect(), B = slot.getBoundingClientRect(), e = io(t);
+      const rA = parseFloat(getComputedStyle(arch).borderTopLeftRadius) || 0, rB = parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 4;
+      const rt = lerp(rA, rB, e), rb = lerp(parseFloat(getComputedStyle(arch).borderBottomLeftRadius) || 0, rB, e);
+      Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`,
+        width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`, borderRadius: `${rt}px ${rt}px ${rb}px ${rb}px` });
+    };
+    const queueFly = () => { if (!frameDone) frameDone = requestAnimationFrame(fly); };
+    addEventListener('scroll', queueFly, { passive: true });
+    addEventListener('resize', queueFly);
+    fly();
+  }
   addEventListener('resize', () => { built = ''; requestAnimationFrame(render); });
   rm.addEventListener('change', () => { items.forEach((it) => it.el.removeAttribute('style')); built = ''; render(); });
   /* GSAP: fetched once the section is within a screen (self-hosted next to the stylesheet; already there after the intro) */
