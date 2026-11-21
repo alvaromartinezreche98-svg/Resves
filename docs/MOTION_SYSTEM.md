@@ -42,8 +42,9 @@ The page is four scenes joined by hand-offs; each hand-off has one moving elemen
 1. **Intro → hero**: the preloader arch shows the hero's own first frame (full-screen still behind the arch's
    clip-path, no layout animation) and opens into the hero.
 2. **Hero → 02**: the hero picture shrinks into the arch of section 02 (hero scene).
-3. **02 → What's included**: that arch picture flies into the slot left of "office." while the scene arrives on
-   cream; the stage photos fade in only once the scene pins (`--ox-in`). Stages change by a wipe from below
+3. **02 → What's included** (v97, ref quietcubes.com): the intro's small photo (bottom left) grows to the centre and
+   on to fill the screen as the scene rises; at the pin it *is* stage 0's photo (same picture and crop, `--ox-in`),
+   then the cream wash and the statement arrive over it line by line (`--ox-txt`). The arch stays in section 02. Stages change by a wipe from below
    (clip-path), and the copy goes out before the next copy comes in (no overlap).
 4. **What's included → Offices → Location**: the lounge photo flies into the offices title frame, then into the
    Location arch (pinned stage). Location's card stack fades as the scene leaves (`--wi-exit`).

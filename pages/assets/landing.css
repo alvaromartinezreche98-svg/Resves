@@ -3838,12 +3838,6 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 .wi:not(.is-pinned) .ox__shade { display: none; }
 .ox__row .ox__full { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); }
 
-/* v93 02 → 03: the intro's centre picture shrinks into the slot left of "office." in the statement
-   (landing.js ox flight); the slot is empty until it lands */
-.ox__slot { display: inline-block; width: 1.55em; height: 0.72em; margin: 0 0.1em 0 0.02em; vertical-align: baseline;
-  overflow: hidden; border-radius: 0.1em; background: var(--color-bg-alt); }
-.ox__slot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 120ms linear; }
-.ox__slot.is-waiting img { opacity: 0; }
 .ox-flyer { position: fixed; z-index: 45; pointer-events: none; overflow: hidden; display: none; background: var(--color-bg-alt); }
 .ox-flyer img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* v93: the statement's lines fade in place (no slide from the sides), so the slot the picture flies into stays put */
@@ -3864,3 +3858,35 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 .preloader__still { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 /* v94 clean exit: Location's card stack fades as the scene leaves (no card left at the top over Community) */
 .wi.is-pinned .og__list { filter: opacity(calc(1 - var(--wi-exit, 0))); }   /* multiplies with the stack's own opacity */
+
+/* ==========================================================================
+   v97 (21 Nov, on request) — 02 → 03 like quietcubes.com · icon spacing · the scene's CTA · solid sticky bar
+   ========================================================================== */
+/* the intro's small photo grows to fill the screen (landing.js ox flight) and lands as stage 0's photo;
+   then the cream wash and the statement arrive over it, one line after another (--ox-txt: 0 → 1 over half a screen) */
+.wi.is-pinned .ox__shade { opacity: var(--ox-txt, 1); }
+:root:root body.lp .wi.is-pinned .ox__intro > * {
+  --r: clamp(0, calc(var(--ox-txt, 1) * 2.2 - var(--kk, 0) * 0.32), 1);
+  opacity: var(--r); translate: 0 calc((1 - var(--r)) * 36px); transform: none; transition: none;
+}
+.wi.is-pinned .ox__intro > :nth-child(2) { --kk: 1; }
+.wi.is-pinned .ox__intro > :nth-child(3) { --kk: 2; }
+.wi.is-pinned .ox__intro > :nth-child(4) { --kk: 3; }
+.ox-flyer { z-index: 40; box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--ink) 45%, transparent); }
+.ox-flyer img { object-position: 50% 50%; }
+
+/* feature lists: the gap between icon and text is the icon's own size + a step (the icon is --wi-ic wide) */
+.ox .wi__list li, .wi__list li { padding-left: calc(var(--wi-ic) + var(--space-4)); }
+
+/* the scene's last action is a real button of the system, sitting under its list (not a full-width underline) */
+.wi.is-pinned .ox .wi__next, .ox .wi__next { align-self: flex-start; justify-self: start; width: auto; margin-top: var(--space-4); background-image: none; }
+
+/* sticky header: a solid cream bar, the same ground the page starts on (no frosted see-through) */
+.lp-header.is-stuck::before, .lp-header.is-stuck.is-veiled::before,
+body.lp[data-tone="dark"] .lp-header.is-stuck::before, body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before {
+  opacity: 1; background: var(--color-bg); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.lp[data-tone="dark"] .lp-header.is-stuck { color: var(--color-text); }
+body.lp[data-tone="dark"] .lp-header.is-stuck .lang a { color: var(--color-text-muted); }
+body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"] { color: var(--color-text); }
+body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --btn-ring: var(--color-text); --btn-fg: var(--color-text); }

@@ -1154,7 +1154,7 @@
     st.append(row);
   });
   if (fulls.length) ox.querySelectorAll('[data-ox-stage]').forEach((st) => {
-    const f = fulls[+st.dataset.oxStage]; if (!f) return;
+    const f = fulls[+st.dataset.oxStage]; if (!f || f === fulls[0]) return;   /* stage 0's photo is the intro's own thumb, just above (v97) */
     const row = document.createElement('div'); row.className = 'ox__row'; row.setAttribute('aria-hidden', 'true');
     const c = f.cloneNode(); ['data-ox-full', 'data-wi-last', 'style'].forEach((a) => c.removeAttribute(a)); row.append(c); st.append(row);
   });
@@ -1213,10 +1213,10 @@
   };
   const render = () => {
     if (!wi.classList.contains('is-pinned')) return;
-    /* clean entry: the scene arrives on cream (statement + the flying picture), the photos fade in over the first
-       third of a screen of pinned scroll, so nothing of it sits under section 02 while that is still on screen */
+    /* clean entry (v97): nothing of the scene shows under section 02; the growing photo lands as stage 0 */
     const into = -wi.getBoundingClientRect().top;
-    ox.style.setProperty('--ox-in', Math.min(1, Math.max(0, into / (innerHeight * 0.34))).toFixed(3));
+    ox.style.setProperty('--ox-in', into >= 0 ? '1' : '0');               /* v97: the photo is there the moment the flyer lands */
+    ox.style.setProperty('--ox-txt', Math.min(1, Math.max(0, into / (innerHeight * 0.5))).toFixed(3));   /* then the wash + copy */
     if (g && !rm.matches) {
       build();
       tl.progress(Math.min(1, Math.max(0, pos / N)));
@@ -1227,35 +1227,35 @@
   window.resvesOx = (p) => { pos = p; render(); };
   addEventListener('scroll', () => { if (wi.classList.contains('is-pinned')) { const t = wi.getBoundingClientRect().top; if (t > -innerHeight && t < innerHeight * 1.2) render(); } }, { passive: true });
 
-  /* 02 → 03 (v93): the intro's centre picture (the arch) shrinks into the slot left of "office." while
-     the section rises (its top 95% → 0 of the screen); scroll-driven, so it reverses; desktop with motion only */
-  const slot = ox.querySelector('[data-ox-slot]');
-  const arch = document.querySelector('.un__frame');
-  if (slot && arch) {
+  /* 02 → 03 (v97, ref quietcubes.com): the intro's small photo (bottom left) grows out of its frame to the
+     centre and on to fill the screen while the section rises (its top 95% → 0 of the screen); at the pin it is
+     stage 0's own full-bleed photo (same picture, same crop), then the wash and the copy arrive over it (--ox-txt).
+     Scroll-driven, so it reverses; desktop with motion only (otherwise the photo simply sits in the stage). */
+  const thumb = document.querySelector('.un__thumb');
+  const full0 = fulls[0];
+  if (thumb && full0) {
     const wide = matchMedia('(min-width: 900px)');
-    const heroMedia = document.querySelector('[data-sf-hero] [data-hero-media]');
     let flyer = null, frameDone = 0;
     const lerp = (a, b, t) => a + (b - a) * t;
     const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const fly = () => {
       frameDone = 0;
-      const on = wide.matches && !rm.matches;
+      const on = wide.matches && !rm.matches && wi.classList.contains('is-pinned');
       const vh = innerHeight, t = Math.min(1, Math.max(0, (vh * 0.95 - wi.getBoundingClientRect().top) / (vh * 0.95)));
-      slot.classList.toggle('is-waiting', on && t < 1);
+      thumb.style.visibility = on && t > 0 ? 'hidden' : '';
       const flying = on && t > 0 && t < 1;
-      arch.style.visibility = flying ? 'hidden' : '';
-      if (heroMedia) heroMedia.style.visibility = flying ? 'hidden' : '';   /* the hero's own picture sits over the arch: it travels as the flyer */
       if (!flying) { if (flyer) flyer.style.display = 'none'; return; }
-      if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ox-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
-      const on2 = heroMedia && heroMedia.querySelector('[data-hs].is-on');
-      const src = (on2 && (on2.querySelector('img') || on2.querySelector('video'))) || arch.querySelector('img'), fi = flyer.firstChild;
-      const srcUrl = src && (src.tagName === 'VIDEO' ? src.getAttribute('poster') : (src.currentSrc || src.src));
-      if (srcUrl && fi.getAttribute('src') !== srcUrl) { fi.src = srcUrl; const si = slot.querySelector('img'); if (si) si.src = srcUrl; }
-      const A = arch.getBoundingClientRect(), B = slot.getBoundingClientRect(), e = io(t);
-      const rA = parseFloat(getComputedStyle(arch).borderTopLeftRadius) || 0, rB = parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 4;
-      const rt = lerp(rA, rB, e), rb = lerp(parseFloat(getComputedStyle(arch).borderBottomLeftRadius) || 0, rB, e);
-      Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`,
-        width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`, borderRadius: `${rt}px ${rt}px ${rb}px ${rb}px` });
+      if (!flyer) {
+        flyer = document.createElement('div'); flyer.className = 'ox-flyer'; flyer.setAttribute('aria-hidden', 'true');
+        const fi = document.createElement('img'); fi.alt = ''; fi.decoding = 'async';
+        fi.sizes = '100vw'; fi.srcset = full0.getAttribute('srcset') || ''; fi.src = full0.getAttribute('src');
+        flyer.append(fi); document.body.append(flyer);
+      }
+      const A = thumb.getBoundingClientRect(), S = stage.getBoundingClientRect(), e = io(t);
+      const rA = parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0;
+      Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, S.left, e)}px`, top: `${lerp(A.top, 0, e)}px`,
+        width: `${lerp(A.width, S.width, e)}px`, height: `${lerp(A.height, S.height, e)}px`, borderRadius: `${lerp(rA, 0, e)}px` });
+      flyer.firstChild.style.objectPosition = `${lerp(50, 60, e)}% 50%`;   /* ends on the stage photo's own crop */
     };
     const queueFly = () => { if (!frameDone) frameDone = requestAnimationFrame(fly); };
     addEventListener('scroll', queueFly, { passive: true });

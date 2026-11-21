@@ -86,7 +86,7 @@ T = [
 
   # ---------- 03 what's included (client PT page 2)
   ('All-inclusive · Ready from day one · No hidden hassles', 'Tudo incluído · Pronto a utilizar · Sem complicações'),
-  ('<span><small class="heading-aside">Your</small> <span class="ox__slot" data-ox-slot aria-hidden="true"><img src="img/hero/hero-office-door.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span> <span class="tw-hl">office.</span></span>', '<span><small class="heading-aside">O seu</small> <span class="ox__slot" data-ox-slot aria-hidden="true"><img src="img/hero/hero-office-door.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span> <span class="tw-hl">escritório.</span></span>'),
+  ('<span><small class="heading-aside">Your</small> <span class="tw-hl">office.</span></span>', '<span><small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span></span>'),
   ('<em>Ready <small class="heading-aside">when you are.</small></em>', '<em>Pronto <small class="heading-aside">a recebê-lo.</small></em>'),
   ('Everything you need to work, grow and feel at home.', 'Tudo o que precisa para trabalhar, crescer e sentir-se em casa.'),
   ('Forget the hassle of setting up and managing an office. Our private spaces come with the essentials already in place, so you can focus on your business while we handle the workspace.',
