@@ -1100,7 +1100,6 @@
   if (!root.classList.contains('m-js') || matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('m-js'); return; }
   root.classList.add('m-live');
   const els = [...document.querySelectorAll('[data-m]')];
-  if (!els.length) return;
   els.filter((el) => el.dataset.m === 'stagger').forEach((el) => {
     [...el.children].forEach((c, i) => c.style.setProperty('--m-i', Math.pow(Math.min(i, 8), 0.85).toFixed(2)));
   });
@@ -1110,8 +1109,14 @@
     if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   els.forEach((el) => io.observe(el));
+  /* highlights (v92): a key phrase is marked a beat after its line has arrived, once */
+  const marks = [...document.querySelectorAll('.mk')];
+  const mio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-lit'); mio.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -18% 0px', threshold: 1 });
+  marks.forEach((m) => mio.observe(m));
   /* back/forward cache: the page comes back as it was left, already revealed — nothing to redo */
-  addEventListener('pageshow', (e) => { if (e.persisted) els.forEach(show); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { els.forEach(show); marks.forEach((m) => m.classList.add('is-lit')); } });
 })();
 
 

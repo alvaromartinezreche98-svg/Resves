@@ -3978,3 +3978,22 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 :root:root body.lp .wi.is-pinned .ox #wi-g04 { font-size: min(var(--fs-h3), 4.2vh); text-transform: uppercase; }
 :root:root body.lp .wi:not(.is-pinned) .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: clamp(2.25rem, 1.2rem + 4vw, 3.5rem); line-height: 0.96; text-transform: uppercase; }
 .ox .wi__list li { padding-left: calc(32px + var(--space-4)); }
+
+/* ==========================================================================
+   v92 HIGHLIGHT — the hero's "private" treatment as a reusable mark (one key phrase per section, at most)
+   <mark class="mk">: a sun-yellow block wipes in left → right a beat after its line has arrived, the words
+   turn ink (10:1 on the yellow). Lit once by the motion observer (landing.js); without motion it is simply on.
+   ========================================================================== */
+.mk {
+  padding: 0 0.14em; margin: 0 -0.04em; border-radius: var(--radius-xs);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left center / 100% 100% no-repeat;
+  color: var(--color-on-accent); text-shadow: none;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .mk:not(.is-lit) { background-size: 0% 100%; color: inherit; }
+  .mk.is-lit {
+    transition: background-size var(--m-swap) var(--m-ease) var(--mk-d, 420ms),
+                color var(--m-ui) var(--m-ease-ui) calc(var(--mk-d, 420ms) + var(--m-swap) * 0.3);
+  }
+}

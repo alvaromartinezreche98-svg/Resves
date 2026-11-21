@@ -26,7 +26,7 @@ C = {
   nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
   h1_a='Your <small class="heading-aside">best</small> coworking', h1_b='<small class="heading-aside">space in</small> <span class="uh__hl">Lisbon</span>',
-  sub='Work independently,<br>not alone.',
+  sub='Work independently,<br><mark class="uh__mark">not alone.</mark>',
   facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
   hero_b2='Memberships &amp; Offices',
   intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
@@ -41,7 +41,7 @@ C = {
   about_alts=['White wall with hanging plants and small framed prints above a desk', 'Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions', 'Kitchen corner with a coffee station, yellow chairs and a wall of postcards'],
   about_link='See the features', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
   mb_label='Memberships', mb_title='Coworking <small class="heading-aside">is all about</small> <span class="tw-hl">flexibility.</span>',
-  mb_lead='Choose a membership that best fits your needs and if you don’t find what you’re looking for, contact us.',
+  mb_lead='Choose a membership that <mark class="mk">best fits your needs</mark> and if you don’t find what you’re looking for, contact us.',
   vat='(Prices do not include taxes)',
   plans=[
    dict(name='Hot Desk', line='Ideal for individuals who need a flexible desk.', text='Access to the shared hot desks, lounge areas and phone booths.',
@@ -74,7 +74,7 @@ C = {
           'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
           'If you value collaboration, respect, honesty, creativity, growth, and a good laugh — you will be welcomed here!'],
   ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
-  ct_lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
+  ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
   ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
   map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
@@ -92,7 +92,7 @@ C = {
   nav_label='Principal', cta='Marca uma visita',
   kicker='Coworking · Campo de Ourique, Lisboa',
   h1_a='O teu <small class="heading-aside">espaço de</small> coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',
-  sub='Trabalho independente,<br>não sozinho.',
+  sub='Trabalho independente,<br><mark class="uh__mark">não sozinho.</mark>',
   facts=['<b>4,9</b> no Google', 'Desde <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
   hero_b2='Memberships',
   intro_words=['O Resvés', 'é', 'um', 'espaço de coworking', 'fundado e gerido localmente,', 'pensado para quem valoriza a colaboração, autenticidade', 'e criatividade.'],
@@ -107,7 +107,7 @@ C = {
   about_alts=['Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária', 'Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas', 'Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais'],
   about_link='Ver características', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
   mb_label='Memberships', mb_title='Coworking <small class="heading-aside">é</small> <span class="tw-hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
-  mb_lead='Escolhe uma membership que se adequa a ti, e se não encontrares o que procuras, fala connosco.',
+  mb_lead='Escolhe uma membership que <mark class="mk">se adequa a ti</mark>, e se não encontrares o que procuras, fala connosco.',
   vat='(Os preços não incluem IVA)',
   plans=[
    dict(name='Hot Desk', line='Ideal para profissionais individuais que precisam de uma desk flexível.', text='Acesso a uma mesa partilhada, assim como às nossas zonas de lounge e phone booths.',
@@ -140,7 +140,7 @@ C = {
           'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
           'Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!'],
   ct_label='Contacto', ct_title='Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
-  ct_lead='Passa por cá para um café e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+  ct_lead='Passa por cá para <mark class="mk">um café</mark> e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
   ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
   map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
@@ -351,7 +351,7 @@ def build(lang):
       <div class="cx__copy on-dark">
         <p class="label cx__in" style="--k:0">{c["cx_label"]}</p>
         <h2 id="cx-title" class="cx__title cx__in" style="--k:1">{c["cx_title"]}</h2>
-        <p class="cx__text cx__in" style="--k:2">{c["values"][0]}</p>
+        <p class="cx__text cx__in" style="--k:2">{c["values"][0].replace('embraced and safe', '<mark class="mk">embraced and safe</mark>').replace('se sentem acolhidas', '<mark class="mk">se sentem acolhidas</mark>')}</p>
         <a class="link cx__in" style="--k:3" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>
       </div>
     </div>
