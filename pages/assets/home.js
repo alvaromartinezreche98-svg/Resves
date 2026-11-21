@@ -84,3 +84,56 @@
   mq.addEventListener('change', setMode); rm.addEventListener('change', setMode);
   setMode();
 })();
+
+/* Community & connection (home): the picture opens from a framed card to the full width as the section
+   pins; a light deep-green veil comes in and the line rises. Driven by the page scroll (the site's own
+   smooth scroll; no ScrollTrigger on this site). Reduced motion / no JS: the static full-width version. */
+(() => {
+  const cx = document.querySelector('[data-cx]');
+  if (!cx) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let live = false, raf = 0, last = '';
+  const render = () => {
+    raf = 0;
+    if (!live) return;
+    const r = cx.getBoundingClientRect();
+    const range = Math.max(1, r.height - innerHeight);
+    const p = -r.top / range;                                         /* < 0 while the section arrives */
+    const g = inOut(clamp(p / 0.55));                                 /* framed → full width over the first half */
+    const z = 1.12 - 0.12 * ease(clamp((p + 0.25) / 0.8));            /* the photo settles as it opens */
+    const v = clamp((p - 0.28) / 0.34);                               /* veil over the middle */
+    const c = clamp((p - 0.46) / 0.36);                               /* copy rises once the picture is (almost) full */
+    const key = `${g.toFixed(3)}|${z.toFixed(4)}|${v.toFixed(3)}|${c.toFixed(3)}`;
+    if (key === last) return; last = key;
+    cx.style.setProperty('--cx-g', g.toFixed(4));
+    cx.style.setProperty('--cx-z', z.toFixed(4));
+    cx.style.setProperty('--cx-v', v.toFixed(3));
+    cx.style.setProperty('--cx-c', c.toFixed(3));
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(render); };
+  const setMode = () => {
+    const want = !rm.matches;
+    if (want !== live) {
+      live = want; cx.classList.toggle('is-live', live);
+      if (!live) ['--cx-g', '--cx-z', '--cx-v', '--cx-c'].forEach((k) => cx.style.removeProperty(k));
+      last = '';
+    }
+    queue();
+  };
+  /* only work while the section is near the screen */
+  let near = false;
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) queue(); }, { rootMargin: '50% 0px 50% 0px' }).observe(cx);
+  addEventListener('scroll', () => { if (near) queue(); }, { passive: true });
+  addEventListener('resize', queue);
+  rm.addEventListener('change', setMode);
+  setMode();
+})();
+
+/* Clients & partners: hidden until the client confirms the logos (content map, Q29); ?logos=1 shows it in preview */
+(() => {
+  const lg = document.querySelector('#partners[data-pending]');
+  if (lg && /[?&]logos=1\b/.test(location.search)) lg.hidden = false;
+})();

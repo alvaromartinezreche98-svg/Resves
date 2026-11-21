@@ -228,3 +228,61 @@ body.lp .mb__card--featured :is(.mb__line, .mb__price b) { color: var(--color-te
 .vl__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vl__pic--b { position: absolute; width: 46%; aspect-ratio: 1; left: calc(var(--space-6) * -1); bottom: calc(var(--space-6) * -1); box-shadow: 0 0 0 6px var(--color-bg-alt); }
 @media (max-width: 899px) { .vl__pic { aspect-ratio: 3 / 2; } .vl__pic--b { display: none; } }
+
+/* ==========================================================================
+   05b COMMUNITY & CONNECTION — scroll scene (home.js [data-cx])
+   Static (no JS, reduced motion): a full-width picture, a light deep-green veil, the line over it.
+   .is-live: the section is ~2.6 screens tall and its stage sticks; the picture opens from a framed
+   card on cream (rounded, centred) to the full width while it settles from 1.12 to 1; the veil comes
+   in over the second half and the copy rises line by line. JS writes only four numbers:
+   --cx-g (grow 0→1), --cx-z (zoom), --cx-v (veil 0→1), --cx-c (copy 0→1).
+   ========================================================================== */
+.cx { position: relative; background: var(--color-bg); }
+.cx__stage { position: relative; display: grid; min-height: min(100svh, 56rem); overflow: hidden; }
+.cx__media { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.cx__media :is(picture, img) { display: block; width: 100%; height: 100%; }
+.cx__media img { object-fit: cover; object-position: 50% 55%; }
+/* the veil keeps the photo warm: a light deep-green wash, deeper only where the words sit */
+.cx__veil { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--color-scrim) 78%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 56%, transparent) 38%, color-mix(in srgb, var(--color-scrim) 22%, transparent) 62%, transparent 84%),
+    color-mix(in srgb, var(--color-scrim) 14%, transparent); }
+.cx__copy { position: relative; z-index: 1; align-self: end; display: grid; gap: var(--space-4); justify-items: start;
+  width: 100%; max-width: var(--page-max); margin-inline: auto; padding: var(--section-y) var(--page-gutter) clamp(var(--space-8), 10vh, var(--space-12));
+  color: var(--color-text-on-dark); }
+.cx__copy > * { margin: 0; }
+.cx__copy .label { color: var(--color-text-muted-on-dark); }
+.cx__title { font-size: clamp(2.5rem, 1.2rem + 4.6vw, 6rem); line-height: var(--lh-head); letter-spacing: var(--tr-display); color: var(--color-text-on-dark); max-width: 14ch; }
+.cx__title .heading-aside { color: var(--color-text-on-dark); }
+.cx__text { max-width: 42ch; font-size: var(--fs-lead); line-height: var(--lh-sub); color: color-mix(in srgb, var(--color-text-on-dark) 90%, transparent); }
+.cx__copy .link { color: var(--color-text-on-dark); }
+
+.cx.is-live { height: 260svh; }
+.cx.is-live .cx__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.cx.is-live .cx__media {
+  /* framed card (--cx-g 0) → full bleed (1): the crop and the corner radius shrink to nothing */
+  clip-path: inset(calc((1 - var(--cx-g, 0)) * var(--cx-ty)) calc((1 - var(--cx-g, 0)) * var(--cx-tx)) calc((1 - var(--cx-g, 0)) * var(--cx-ty))
+                    calc((1 - var(--cx-g, 0)) * var(--cx-tx)) round calc((1 - var(--cx-g, 0)) * var(--radius-lg)));
+  will-change: clip-path;
+  --cx-tx: 27vw; --cx-ty: 17vh;
+}
+.cx.is-live .cx__media img { transform: scale(var(--cx-z, 1.12)); will-change: transform; }
+.cx.is-live .cx__veil { opacity: var(--cx-v, 0); }
+.cx.is-live .cx__in {
+  --cx-i: clamp(0, calc(var(--cx-c, 0) * 2.6 - var(--k, 0) * 0.42), 1);
+  opacity: var(--cx-i); transform: translate3d(0, calc((1 - var(--cx-i)) * 28px), 0);
+}
+@media (max-width: 899px) { .cx.is-live .cx__media { --cx-tx: 8vw; --cx-ty: 19vh; } .cx.is-live { height: 230svh; } }
+
+/* ---------- clients & partners (hidden until the client confirms, Q29; ?logos=1 in preview) */
+.lgs__head { display: grid; gap: var(--space-4); justify-items: center; text-align: center; margin-bottom: var(--space-8); }
+.lgs__head > * { margin: 0; }
+.lgs__title { font-size: var(--fs-h2); line-height: var(--lh-head); letter-spacing: var(--tr-display); }
+.lgs__grid { list-style: none; margin: 0 auto; padding: 0; max-width: 64rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-6) clamp(var(--space-6), 4vw, var(--space-9)); }
+.lgs__grid li { display: flex; align-items: center; justify-content: center; }
+.lgs__grid img { width: auto; height: 3.25rem; max-width: 8.5rem; object-fit: contain; mix-blend-mode: multiply; opacity: 0.78; filter: grayscale(1);
+  transition: opacity var(--m-ui) var(--m-ease-ui); }
+@media (hover: hover) { .lgs__grid li:hover img { opacity: 1; } }
+@media (max-width: 599px) { .lgs__grid img { height: 2.5rem; max-width: 6.5rem; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lgs__grid img { filter: grayscale(1) invert(1); mix-blend-mode: screen; } }
+:root[data-theme="dark"] .lgs__grid img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }

@@ -65,6 +65,10 @@ C = {
             ('internet', 'High Speed Internet'), ('locker', 'Locker'), ('wellbeing', 'Wellbeing Program'), ('art-culture', 'Art &amp; Local Culture'), ('cleaning', 'Cleaning &amp; Disinfection')],
   cm_label='Community', cm_title_a='Work', cm_title_b='independently,', cm_title_c='<small class="heading-aside">not</small> <span class="tw-hl">alone.</span>',
   cm_quote='“It’s all about the people”',
+  cm_title_home=('Our', 'members,', '<small class="heading-aside">in their</small> <span class="tw-hl">words</span>'),
+  cx_label='Community', cx_title='Work <small class="heading-aside">independently.</small> <span class="tw-hl">Not alone.</span>',
+  cx_alt='Members at the long shared desks of Resvés, under the yellow ducts and the wall of hanging plants',
+  lg_label='Clients &amp; partners · As seen on', lg_title='In good <span class="tw-hl">company</span>',
   values_label='Our Values',
   values=['Our purpose is to create a space in which our people feel embraced and safe, giving them the foundation to produce, create, inspire and grow.',
           'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
@@ -127,6 +131,10 @@ C = {
             ('internet', 'Internet Rápida'), ('locker', 'Cacifos'), ('wellbeing', 'Programa de Bem-Estar'), ('art-culture', 'Arte e Cultura Local'), ('cleaning', 'Limpeza e Desinfeção')],
   cm_label='Comunidade', cm_title_a='Trabalho', cm_title_b='independente,', cm_title_c='<small class="heading-aside">não</small> <span class="tw-hl">sozinho.</span>',
   cm_quote='“It’s all about the people”',
+  cm_title_home=('Os nossos', 'membros,', '<small class="heading-aside">nas suas</small> <span class="tw-hl">palavras</span>'),
+  cx_label='Comunidade', cx_title='Trabalho <small class="heading-aside">independente.</small> <span class="tw-hl">Não sozinho.</span>',
+  cx_alt='Membros nas mesas partilhadas do Resvés, sob as condutas amarelas e a parede de plantas suspensas',
+  lg_label='Clientes e parceiros · Na imprensa', lg_title='Em boa <span class="tw-hl">companhia</span>',
   values_label='Os Nossos Valores',
   values=['O nosso objectivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.',
           'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
@@ -292,11 +300,12 @@ def build(lang):
     cm = src[cm_i:cm_j]
     cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
-        f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_a"]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
-        f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_b"]}</span></span> '
-        f'<span class="sx__l2"><span>{c["cm_title_c"]}</span></span></h2>'), cm, flags=re.S)
-    vals = ''.join(f'<p>{v}</p>' for v in c['values'])
-    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p><p class="label">{c["values_label"]}</p>{vals}<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>' + r'\g<2>', cm, count=1, flags=re.S)
+        f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
+        f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '
+        f'<span class="sx__l2"><span>{c["cm_title_home"][2]}</span></span></h2>'), cm, flags=re.S)
+    energy = c['values'][1][c['values'][1].index('We often' if lang == 'en' else 'Ouvimos'):]   # the client's own line about the people
+    vals = f'<p>{energy}</p>'
+    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p>{vals}<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>' + r'\g<2>', cm, count=1, flags=re.S)
     # ---------- contact: visit block + the drawn map
     map_i, map_j = section_between(src, '<a class="og__map"', '</a>')
     mp = src[map_i:map_j]
@@ -324,7 +333,41 @@ def build(lang):
       </div>
     </div>
   </section>'''
-    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + memberships + '\n' + features + '\n  ' + cm + '\n' + contact + '\n</main>\n')
+    # ---------- connection: the photo opens from a framed picture to the full width as the section pins
+    connection = f'''
+  <!-- ============================================ 05b · Community & connection (scroll scene; home.js data-cx).
+       The client's own 2025 photo grows from a framed picture on cream to the full width; a light deep-green
+       veil comes in and the line rises over it. Static full-width picture with phones in reduced motion / no JS. -->
+  <section class="cx" id="connection" data-cx data-tone="paper" aria-labelledby="cx-title">
+    <div class="cx__stage">
+      <figure class="cx__media" data-cx-media>
+        <picture>
+          <source media="(max-width: 599px)" srcset="{up}img/community-coworking-tall-900.webp">
+          <img src="{up}img/community-coworking-1600.webp" srcset="{up}img/community-coworking-800.webp 800w, {up}img/community-coworking-1600.webp 1600w, {up}img/community-coworking-2400.webp 2400w"
+               sizes="100vw" width="2400" height="1600" alt="{c["cx_alt"]}" loading="lazy" decoding="async">
+        </picture>
+        <span class="cx__veil" aria-hidden="true"></span>
+      </figure>
+      <div class="cx__copy on-dark">
+        <p class="label cx__in" style="--k:0">{c["cx_label"]}</p>
+        <h2 id="cx-title" class="cx__title cx__in" style="--k:1">{c["cx_title"]}</h2>
+        <p class="cx__text cx__in" style="--k:2">{c["values"][0]}</p>
+        <a class="link cx__in" style="--k:3" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>
+      </div>
+    </div>
+  </section>'''
+    # ---------- clients & partners: the logos of the old site's block. The content map keeps it hidden until
+    # the client confirms which are real (Q29); ?logos=1 shows it in preview (home.js).
+    logos = ''.join(f'\n        <li><img src="{up}img/logos/{k}.webp" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async"></li>' for k, n, w, h in [('creative-mornings', 'CreativeMornings', 360, 114), ('equitybee', 'EquityBee', 347, 74), ('hubble', 'Hubble', 360, 98), ('photoweb', 'Photoweb', 265, 72), ('studio-graphene', 'Studio Graphene', 360, 83), ('time-out', 'Time Out', 360, 137), ('vaimo', 'Vaimo', 360, 117), ('whisk-cafe', 'Whisk Cafe', 182, 160), ('beer-or-coffee', 'Beer or Coffee', 189, 160), ('coworker', 'Coworker', 360, 83), ('croissant', 'Croissant', 360, 74), ('espaco-de-arquitectura', 'Espaço de Arquitectura', 160, 160), ('made-of-lisboa', 'Made of Lisboa', 336, 160), ('mealpreppro', 'MealPrepPro', 360, 66), ('melon-optics', 'Melon Optics', 356, 106), ('moonpay', 'MoonPay', 360, 66), ('nit', 'NiT', 308, 160), ('sonder', 'Sonder', 160, 160), ('startup', 'Startup Guide', 250, 145), ('tedx', 'TEDx', 360, 105), ('todoist', 'Todoist', 360, 90), ('welink', 'Welink', 288, 117)])
+    partners = f'''
+  <section class="section lgs" id="partners" data-tone="paper" aria-labelledby="lgs-title" hidden data-pending="Q29: client to confirm the logos">
+    <div class="container">
+      <header class="lgs__head"><p class="label">{c["lg_label"]}</p><h2 id="lgs-title" class="lgs__title">{c["lg_title"]}</h2></header>
+      <ul class="lgs__grid">{logos}
+      </ul>
+    </div>
+  </section>'''
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + memberships + '\n' + features + '\n' + connection + '\n' + partners + '\n  ' + cm + '\n' + contact + '\n</main>\n')
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)
