@@ -3994,6 +3994,6 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
   html.m-js .mk:not(.is-lit) { background-size: 0% 100%; color: inherit; }
   .mk.is-lit {
     transition: background-size var(--m-swap) var(--m-ease) var(--mk-d, 420ms),
-                color var(--m-ui) var(--m-ease-ui) calc(var(--mk-d, 420ms) + var(--m-swap) * 0.3);
+                color 200ms linear calc(var(--mk-d, 420ms) + var(--m-swap) * 0.8);   /* the words turn ink only once the yellow is under them (dark theme too) */
   }
 }
