@@ -4322,3 +4322,65 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
   width: min(30vw, 400px); height: min(min(30vw, 400px) * 1.25, 52vh); object-fit: cover; object-position: 50% 60%;
 }
 @media (max-width: 599px) { :root:root body.lp .preloader__still--arch { width: min(62vw, 400px); height: min(min(62vw, 400px) * 1.25, 52vh); } }
+
+/* ==========================================================================
+   v109 (on request) — header call always solid yellow · "The right space" polish
+   ========================================================================== */
+/* the header's Get a quote: the brand's yellow call everywhere (landing.js no longer swaps it to outline) */
+:root:root body.lp .lp-header .lp-header__cta { --btn-bg: var(--color-accent); --btn-fg: var(--color-on-accent); --btn-ring: transparent; }
+@media (hover: hover) and (pointer: fine) { :root:root body.lp .lp-header .lp-header__cta:hover { --btn-bg: var(--color-accent-hover); --btn-fg: var(--color-on-accent); } }
+
+/* head: label → title → one line of lead + badge → the paragraph, on one centred axis */
+:root:root body.lp .po2__head { row-gap: var(--space-3); margin-bottom: clamp(var(--space-5), 3vh, var(--space-7)); }
+:root:root body.lp .po2__title { display: grid; gap: var(--space-3); justify-items: center; }
+:root:root body.lp .po2__title .label { margin: 0; }
+:root:root body.lp .po2 #offices-title { line-height: 0.95; }
+@media (min-width: 900px) {
+:root:root body.lp .po2__intro { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: var(--space-4); row-gap: var(--space-2); }
+:root:root body.lp .po2__intro .po2__lead { order: 1; margin: 0; }
+:root:root body.lp .po2__intro .po2__badge { order: 2; margin: 0; }
+:root:root body.lp .po2__intro .po2__text { order: 3; flex-basis: 100%; max-width: 60ch; margin: 0 auto; text-align: center; text-wrap: pretty; }
+}
+
+/* cards: one family — same padding, radius, hairline and shadow; the 70 m² card keeps its green and yellow */
+:root:root body.lp .po2 .po2__col {
+  padding: clamp(var(--space-5), 1.8vw, var(--space-6)); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px -48px color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+:root:root body.lp .po2 .po2__col--combined { border-color: var(--color-surface-dark); box-shadow: 0 30px 60px -48px color-mix(in srgb, var(--color-text) 40%, transparent); }
+:root:root body.lp .po2 .po2__desc { max-width: none; text-wrap: pretty; }
+:root:root body.lp .po2 .po2__price span { white-space: nowrap; }
+/* the call row: on a hairline at the foot of every card, label left, the round arrow right */
+:root:root body.lp .po2 .po2__link { align-self: end; width: 100%; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+:root:root body.lp .po2 .po2__col--combined .po2__link { border-top-color: var(--color-border-on-dark); }
+
+/* the closing bar: on a hairline under the cards, title left, the two calls right */
+:root:root body.lp .po2__foot { margin-top: clamp(var(--space-4), 2.5vh, var(--space-6)); padding-top: clamp(var(--space-4), 2.5vh, var(--space-5)); border-top: 1px solid var(--color-border); align-items: center; }
+:root:root body.lp .po2__foot .actions { flex-wrap: nowrap; }
+@media (max-width: 899px) { :root:root body.lp .po2__foot .actions { flex-wrap: wrap; } }
+/* v109 fit: the pinned slide is one screen tall — keep the rhythm, spend less height */
+:root:root body.lp .po2__head { margin-bottom: clamp(var(--space-3), 2.2vh, var(--space-6)); }
+:root:root body.lp .po2 .po2__col { padding: clamp(var(--space-4), 2.4vh, var(--space-6)) clamp(var(--space-5), 1.8vw, var(--space-6)); }
+:root:root body.lp .po2__foot { margin-top: clamp(var(--space-3), 2vh, var(--space-5)); padding-top: clamp(var(--space-3), 2vh, var(--space-5)); }
+@media (min-width: 900px) { :root:root body.lp .po2__intro .po2__text { max-width: 74ch; } }
+@media (min-width: 900px) { :root:root body.lp .po2 #offices-title { font-size: min(var(--fs-h2), 4.4vw, 8.2vh); } :root:root body.lp .po2 .po2__col { row-gap: clamp(var(--space-2), 1.3vh, var(--space-3)); } }
+@media (min-width: 900px) {
+  :root:root body.lp .po2 .po2__intro { max-width: none; width: 100%; }
+  :root:root body.lp .po2 .po2__fig { font-size: min(clamp(3rem, 1.6rem + 2.4vw, 4.5rem), 7vh); }
+  :root:root body.lp .po2 .po2__dim { margin-block: clamp(var(--space-1), 1vh, var(--space-3)); }
+}
+@media (min-width: 900px) { :root:root body.lp .po2__intro .po2__text { max-width: 92ch; } }
+@media (min-width: 900px) and (max-height: 800px) {
+  :root:root body.lp .po2 .po2__fig { font-size: min(clamp(3rem, 1.6rem + 2.4vw, 4.5rem), 6vh); }
+  :root:root body.lp .po2 .po2__col { padding-block: var(--space-3); }
+  :root:root body.lp .po2 .po2__link { padding-top: var(--space-2); }
+}
+@media (min-width: 900px) and (min-height: 801px) and (max-height: 1000px) {
+  :root:root body.lp .po2 .po2__fig { font-size: min(clamp(3rem, 1.6rem + 2.4vw, 4.5rem), 6.4vh); }
+  :root:root body.lp .po2 .po2__col { padding-block: var(--space-4); }
+}
+@media (min-width: 900px) and (max-height: 1000px) {
+  :root:root body.lp .po2__foot { margin-top: var(--space-3); padding-top: var(--space-3); }
+  :root:root body.lp .po2__head { margin-bottom: var(--space-3); }
+}
+@media (min-width: 900px) and (max-height: 1000px) { :root:root body.lp .po2 #offices-title { font-size: min(var(--fs-h2), 4.4vw, 7.2vh); } }

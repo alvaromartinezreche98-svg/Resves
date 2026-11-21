@@ -71,8 +71,8 @@
   const setCta = () => {
     /* CTAs waiting inside the pinned hero only count once the hero has given way */
     const quiet = [...seen].some((el) => !el.closest('.is-gone') && !el.closest('.sf-hero.is-pinned:not(.is-past)') && !el.closest('.wi.is-pinned:not(.is-po-on) .po2'));
-    cta.classList.toggle('btn--primary', !quiet);
-    cta.classList.toggle('btn--outline', quiet);
+    void quiet;   /* v109 (on request): the header's Get a quote is always the solid yellow call, whatever is on screen */
+    cta.classList.add('btn--primary'); cta.classList.remove('btn--outline');
   };
   addEventListener('ctas:update', setCta);
   const io = new IntersectionObserver((entries) => {
