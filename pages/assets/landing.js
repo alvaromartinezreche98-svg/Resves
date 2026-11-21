@@ -923,11 +923,15 @@
   const clip = (a, hh) => `inset(${(a.vh - hh).toFixed(1)}px ${a.r.toFixed(1)}px 0px ${a.l.toFixed(1)}px round ${a.R.toFixed(1)}px ${a.R.toFixed(1)}px 0px 0px)`;
   const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
   let a = arch(), opening = false, risen = false;
-  const placeRing = () => Object.assign(ring.style, { left: `${a.l - 7}px`, top: `${a.vh - a.h - 7}px`, width: `${a.w + 14}px`, height: `${a.h + 14}px` });
+  const RING = 10;                                                    /* the frame: 10px off the arch, concentric with its round top */
+  const placeRing = () => {
+    Object.assign(ring.style, { left: `${a.l - RING}px`, top: `${a.vh - a.h - RING}px`, width: `${a.w + RING * 2}px`, height: `${a.h + RING}px` });
+    if (mark) mark.style.setProperty('--pl-space', `${Math.round(a.vh - a.h - RING)}px`);   /* the mark centres in the room above the frame */
+  };
   const archRect = () => ({ left: `${a.l}px`, top: `${a.vh - a.h}px`, width: `${a.w}px`, height: `${a.h}px` });
   const placeStill = () => { if (still) Object.assign(still.style, archRect()); };
   placeRing(); placeStill();
-  ring.style.transform = `translateY(${a.h + 14}px)`;                 /* starts below the edge with the arch */
+  ring.style.transform = `translateY(${a.h + RING}px)`;                 /* starts below the edge with the arch */
   frame.style.clipPath = clip(a, 0);
   if (media) { media.classList.add('preloader__media'); frame.prepend(media); }
   addEventListener('resize', () => {
@@ -979,7 +983,9 @@
 
     g.set(letters, { y: 190 });                                       /* below each row's line (SVG units) */
     g.set(accent, { opacity: 0, y: -16 });
-    g.set(shapes, { fill: sun });
+    const green = tok.getPropertyValue('--color-primary').trim() || ink;
+    g.set(shapes[0], { fill: sun });                                  /* the cup in the brand yellow … */
+    if (shapes[1]) g.set(shapes[1], { fill: green });                 /* … the chair in deep green (sage in the dark theme) */
     const spread = () => Math.min(mark.offsetWidth * 0.62, innerWidth * 0.26);       /* side by side in flight, never on top of each other */
     objs.forEach((o, i) => g.set(o, { x: i ? spread() : -spread(), y: lift(), scale: 1.6, rotationY: i ? 320 : -320, rotationX: 28, transformPerspective: 760, transformOrigin: '50% 62%' }));
     mark.classList.add('is-set');
@@ -1005,9 +1011,9 @@
     /* clip-path is written by hand from a 0→1 progress (the browser shortens equal insets, which GSAP cannot tween) */
     const grow = { k: 0 };
     tl.to(grow, { k: 1, duration: 1.0, ease: 'power3.out', onUpdate: () => { frame.style.clipPath = clip(a, a.h * grow.k); } }, 1.35);
-    tl.fromTo(ring, { y: a.h + 14 }, { y: 0, duration: 1.0, ease: 'power3.out', onComplete: () => { risen = true; } }, 1.35);
+    tl.fromTo(ring, { y: a.h + RING, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: 'power3.out', onComplete: () => { risen = true; } }, 1.43);   /* the frame follows the arch a beat later */
 
-    tl.eventCallback('onComplete', () => whenReady(() => {
+    tl.eventCallback('onComplete', () => setTimeout(() => whenReady(() => {      /* a short hold: the finished mark reads before it leaves */
       opening = true;
       a = arch();
       play();
@@ -1015,14 +1021,14 @@
       const openClip = (k) => { const q = 1 - k, R = (a.R * q).toFixed(1);
         return `inset(${((a.vh - a.h) * q).toFixed(1)}px ${(a.r * q).toFixed(1)}px 0px ${(a.l * q).toFixed(1)}px round ${R}px ${R}px 0px 0px)`; };
       const out = g.timeline({ defaults: { ease: 'power4.inOut', duration: 1.0 }, onComplete: finish });
-      out.to(mark, { y: -28, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)      /* the mark lifts away as the arch opens: one move */
-        .to(ring, { opacity: 0, duration: 0.25, ease: 'none' }, 0)
+      out.to(mark, { y: -22, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 0)      /* the mark lifts away as the arch opens: one move */
+        .to(ring, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0)
         .to(opened, { k: 1, onUpdate: () => { frame.style.clipPath = openClip(opened.k); } }, 0);
       if (still) {
         out.fromTo(still, archRect(), { left: 0, top: 0, width: innerWidth, height: innerHeight }, 0);
         if (v) out.to(still, { opacity: 0, duration: 0.6, ease: 'none' }, 0);           /* the photo hands over to the clip */
       }
-    }));
+    }), 240));
   };
 
   /* ---- without GSAP (blocked or slow): the logo shows whole, the arch rises and opens (CSS-free WAAPI) ---- */
@@ -1032,7 +1038,7 @@
     mark.classList.add('is-set');
     const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
     frame.animate([{ clipPath: clip(a, 0) }, { clipPath: clip(a, a.h) }], { duration: 900, easing: RISE, fill: 'forwards' });
-    ring.animate([{ transform: `translateY(${a.h + 14}px)` }, { transform: 'none' }], { duration: 900, easing: RISE, fill: 'forwards' });
+    ring.animate([{ transform: `translateY(${a.h + RING}px)` }, { transform: 'none' }], { duration: 900, easing: RISE, fill: 'forwards' });
     setTimeout(() => whenReady(() => {
       opening = true; a = arch(); play(); risen = true;
       frame.getAnimations().forEach((x) => x.cancel());

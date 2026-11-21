@@ -3841,3 +3841,17 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
   :root:root body.lp #hero-title:has(.uh__slot) { font-size: min(calc((100vw - 2 * var(--page-gutter)) / 8.6), 15vh); }
   :root:root body.lp:lang(pt) #hero-title:has(.uh__slot) { font-size: min(calc((100vw - 2 * var(--page-gutter)) / 11.8), 12vh); }
 }
+
+/* ==========================================================================
+   v88 PRELOADER polish: the site's cream ground (not white), the frame around the arch
+   (1px, 10px off, concentric with the round top), the mark centred in the room above the frame.
+   ========================================================================== */
+html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { background: var(--color-bg); }
+.lp .preloader__ring {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent); border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+.lp .preloader__mark {
+  --mh: min(26vh, 52vw * 0.8364, 17rem, var(--pl-space, 100vh) * 0.56);
+  top: calc(var(--pl-space, 66vh) * 0.5 - var(--mh) / 2 + var(--header-h) * 0.18);
+}
