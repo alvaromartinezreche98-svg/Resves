@@ -3663,22 +3663,12 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .lp :is(.on-dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft) .label { color: var(--color-text-muted-on-dark); }
 .lp .mb__card--featured .label, .lp .po2__col--combined .po2__name { color: var(--color-accent); }
 
-/* outline (secondary) buttons on light grounds: deep green ring and text, fill green on hover */
-.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *) {
-  --btn-ring: var(--color-primary); --btn-fg: var(--color-primary);
-}
-.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *):is(:hover, .is-hover) {
-  --btn-bg: var(--color-primary); --btn-fg: var(--color-on-primary); --btn-ring: var(--color-primary);
-}
-.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *):is(:active, .is-active) {
-  --btn-bg: var(--color-primary-active); --btn-fg: var(--color-on-primary);
-}
-/* the yellow action: pressed state one step deeper */
-.lp .btn--primary:is(:active, .is-active) { --btn-bg: var(--color-accent-active); }
+/* (button colours: see v86) */
 
 /* text links on light grounds: green, clay on hover */
 .lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *) { color: var(--color-link); }
-.lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *):is(:hover, :focus-visible) { color: var(--color-link-hover); }
+@media (hover: hover) and (pointer: fine) { .lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *):hover { color: var(--color-link-hover); } }
+.lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *):focus-visible { color: var(--color-link-hover); }
 .lp :is(.lg__doc, .faq__a-inner, .mb__text, .fl__copy) a:not(.btn):not(.link) { color: var(--color-link); }
 
 /* accent words in headings: clay on light, yellow on green/photo (unchanged rule, new values) */
@@ -3726,3 +3716,98 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .lp .po2 .po2__col--combined .po2__link svg { background: var(--color-accent); color: var(--color-on-accent); }
 /* the pinned quote bar (phones) is deep green: its label reads in sage */
 .lp .quote-bar .label { color: var(--color-text-muted-on-dark); }
+
+/* ==========================================================================
+   v86 BUTTONS + EYEBROWS v2 — one system for every page (ref johnbolster.design)
+   Tokens: tokens.css "Buttons v2" / "Eyebrow v2". Markup: buttons unchanged (.btn--primary /
+   --outline / --on-dark / --sm, .link); eyebrows get <span.eyebrow__pill> + <span.eyebrow__title>
+   from tools/eyebrow.py at build. Hierarchy: primary = filled pill, secondary = outlined pill,
+   text link = words + a short line. Every pill button ends in a line that grows on hover and
+   widens the button with it (fine pointers only); on touch the press shrinks it a touch.
+   Colours come from the ground the element sits on: light (deep green) / dark (yellow, cream).
+   ========================================================================== */
+:root body.lp {
+  --btnp-bg: var(--color-primary); --btnp-bg-h: var(--color-primary-hover); --btnp-bg-a: var(--color-primary-active); --btnp-fg: var(--color-on-primary);
+  --btns-fg: var(--color-primary); --btns-ring: var(--color-primary); --btns-bg-h: var(--color-primary); --btns-fg-h: var(--color-on-primary);
+  --eb-pill-bg: var(--color-primary); --eb-pill-fg: var(--color-on-primary); --eb-title: var(--color-text);
+}
+:root body.lp :is(.on-dark, .section--dark, .sf-hero__copy, .fe, .ft, .mb__card--featured, .po2__col--combined, .quote-bar, .cx__copy),
+:root body.lp .lp-header:not(.is-stuck), :root body.lp[data-tone="dark"] .lp-header {
+  --btnp-bg: var(--color-accent); --btnp-bg-h: var(--color-accent-hover); --btnp-bg-a: var(--color-accent-active); --btnp-fg: var(--color-on-accent);
+  --btns-fg: var(--color-text-on-dark); --btns-ring: var(--color-text-on-dark); --btns-bg-h: var(--color-text-on-dark); --btns-fg-h: var(--color-surface-dark);
+  --eb-pill-bg: var(--color-accent); --eb-pill-fg: var(--color-on-accent); --eb-title: var(--color-text-on-dark);
+}
+
+/* ---------- pill buttons: one shape, one type, one size system ---------- */
+:root body.lp .btn {
+  gap: var(--btn-gap);
+  padding-block: 0;
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px var(--btn-ring);
+  font-family: var(--font-label); font-size: var(--btn-fs); font-weight: var(--btn-weight);
+  letter-spacing: var(--btn-tracking); text-transform: uppercase; line-height: 1.1;
+  transform: none;
+  transition: background-color var(--btn-dur-color) var(--btn-ease), color var(--btn-dur-color) var(--btn-ease),
+              box-shadow var(--btn-dur-color) var(--btn-ease), transform 120ms var(--btn-ease);
+}
+:root:root:root body.lp .btn { min-height: var(--btn-h); }
+:root:root:root body.lp .btn.btn--sm { min-height: var(--btn-h-sm); }
+:root body.lp .btn { --btn-line-now: var(--btn-line); }
+:root body.lp .btn.btn--sm { padding-inline: var(--btn-px-sm); font-size: var(--btn-fs-sm); gap: 0.625rem; --btn-line: 1rem; --btn-line-hover: 1.75rem; }
+/* the line replaces the arrow icon; buttons with another icon (WhatsApp) keep their icon */
+:root body.lp :is(.btn, .link) .btn__icon--arrow { display: none; }
+:root body.lp .btn:not(:has(.btn__icon:not(.btn__icon--arrow)))::after {
+  content: ""; flex: none; width: var(--btn-line-now); height: var(--btn-line-weight); border-radius: 1px; background: currentColor;
+  transition: width var(--btn-dur) var(--btn-ease);
+}
+/* variants */
+:root body.lp :is(.btn--primary, .btn--secondary) { --btn-bg: var(--btnp-bg); --btn-fg: var(--btnp-fg); --btn-ring: transparent; }
+:root body.lp .btn--outline { --btn-bg: transparent; --btn-fg: var(--btns-fg); --btn-ring: var(--btns-ring); }
+:root body.lp .btn--on-dark { --btn-bg: transparent; --btn-fg: var(--color-text-on-dark); --btn-ring: var(--color-text-on-dark);
+  --btns-bg-h: var(--color-text-on-dark); --btns-fg-h: var(--color-surface-dark); }
+/* press (every pointer, touch included): a touch smaller, the line extends */
+:root body.lp .btn:active { transform: scale(0.98); }
+:root body.lp .btn:active { --btn-line-now: var(--btn-line-hover); }
+:root body.lp :is(.btn--primary, .btn--secondary):active { --btn-bg: var(--btnp-bg-a); }
+/* hover: fine pointers only — the line grows and the button widens with it; colours settle */
+@media (hover: hover) and (pointer: fine) {
+  :root body.lp .btn:is(:hover, :focus-visible) { --btn-line-now: var(--btn-line-hover); }
+  :root body.lp :is(.btn--primary, .btn--secondary):hover { --btn-bg: var(--btnp-bg-h); }
+  :root body.lp :is(.btn--outline, .btn--on-dark):hover { --btn-bg: var(--btns-bg-h); --btn-fg: var(--btns-fg-h); --btn-ring: var(--btns-bg-h); }
+}
+:root body.lp .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+:root body.lp :is(.on-dark, .sf-hero__copy, .fe, .ft, .mb__card--featured, .po2__col--combined, .quote-bar, .cx__copy) .btn:focus-visible,
+:root body.lp .lp-header:not(.is-stuck) .btn:focus-visible { outline-color: var(--color-focus-on-dark); }
+:root body.lp .btn:is([disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; transform: none; }
+:root body.lp .btn:is([disabled], [aria-disabled="true"]) { --btn-line-now: var(--btn-line); }
+
+/* ---------- text links: words + a short line (no pill) ---------- */
+:root body.lp .link { gap: 0.625rem; font-weight: 700; --link-line: 0.875rem; }
+:root body.lp .link:has(.btn__icon--arrow)::after {
+  content: ""; flex: none; width: var(--link-line); height: var(--btn-line-weight); border-radius: 1px; background: currentColor;
+  transition: width var(--btn-dur) var(--btn-ease);
+}
+:root body.lp .link:active { --link-line: 1.625rem; }
+@media (hover: hover) and (pointer: fine) { :root body.lp .link:is(:hover, :focus-visible) { --link-line: 1.625rem; } }
+
+/* ---------- eyebrows: a filled pill (the section's number) + the label as a title ---------- */
+:root body.lp .eyebrow {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.375rem var(--eyebrow-gap);
+  max-width: 100%; text-transform: none; letter-spacing: 0; opacity: 1;
+}
+:root body.lp .eyebrow__pill {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: calc(var(--eyebrow-pill-h) * 1.5); height: var(--eyebrow-pill-h); padding: 0 var(--eyebrow-pill-px);
+  border-radius: var(--btn-radius); background: var(--eb-pill-bg); color: var(--eb-pill-fg);
+  font: 500 var(--eyebrow-pill-fs)/1 var(--font-label); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+}
+:root body.lp .eyebrow__title {
+  font: 700 var(--eyebrow-title-fs)/1.3 var(--font-label); letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--eb-title);
+}
+@media (max-width: 599px) { :root body.lp .eyebrow__title { font-size: var(--eyebrow-pill-fs); } }
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp .btn, :root body.lp .btn::after, :root body.lp .link::after { transition-duration: 0ms; }
+}

@@ -15,7 +15,7 @@ Components read **roles** (`--color-*`) only; primitives (`--green-800`, `--sun-
 |---|---|---|
 | Deep green | 950 `#101D16` · 900 `#162A20` · **800 `#1E3A2C`** · 700 `#2A4D3B` · 600 `#3B6650` · 500 `#55876A` | primary: dark bands, featured cards, footer, labels, links, outline buttons |
 | Sage | **100 `#E7ECDF`** · 200 `#D5DECA` · 300 `#BCC9AE` · 400 `#9DAE8C` · 700 `#56664B` | community ground, muted text on green |
-| Warm yellow | 300 `#FCD877` · **500 `#F7B928`** · 600 `#E8A713` · 700 `#B9820A` | actions only (button fills), small accents on green |
+| Warm yellow | 300 `#FCD877` · **500 `#F7B928`** · 600 `#E8A713` · 700 `#B9820A` | primary buttons and eyebrow pills on dark grounds (photo, green), small accents |
 | Clay | 300 `#E4B399` · 400 `#D48E6C` · 500 `#C2714F` · **600 `#A9593A`** · 700 `#8A4630` | accent words in headings, link hover, one warm detail per block |
 | Cream | 50 `#FCFAF6` · **100 `#F7F2EA`** · 200 `#EFE6D7` · 300 `#E5D6BF` · 400 `#D6C2A3` | page and section grounds |
 | Neutrals | white `#FFFFFF` · ink `#151A16` · black `#0B0F0C` · grey 800 `#2E3830` · grey 600 `#4F5B52` | cards, text |
@@ -41,9 +41,10 @@ The dark theme follows the system setting; `<html data-theme="light">` or `"dark
 ## Where colours live
 - **Section grounds** come from each section's `data-tone` (`paper`, `linen`, `sage`, `dark`); `landing.js` blends
   them as you scroll. Home: paper → paper → linen → paper → sage (community) → linen → deep green (footer).
-- **Yellow**: primary buttons, the hero's highlighted word, the featured card's name and price, focus on dark.
+- **Yellow**: on dark grounds only — primary buttons and eyebrow pills over the photo / on green, the hero's highlighted word,
+  the featured card's name and price, focus on dark. On light grounds primary buttons are deep green (docs/BUTTONS_EYEBROWS.md).
 - **Clay**: highlighted words in headings, link hover, counters, the values quote rule.
-- **Deep green**: labels, outline buttons, links, featured cards, the pinned quote bar, footer.
+- **Deep green**: primary buttons and eyebrow pills on light grounds, outline buttons, links, featured cards, the pinned quote bar, footer.
 
 ## Contrast (WCAG 2.2, exact hex)
 ink on cream 15.8 · body text 10.9 · muted text 6.4 (5.8 on linen, 5.9 on sage) · clay 600 on cream 4.5 ·

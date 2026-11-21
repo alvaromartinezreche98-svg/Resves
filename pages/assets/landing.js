@@ -220,7 +220,7 @@
     if (v !== lastTone) { lastTone = v; document.body.style.setProperty('--tone', v); }
     /* the header takes the tone of the section actually under it (so its text flips exactly when the
        dark footer reaches it, never over a light section) */
-    const lineV = header.offsetHeight * 0.6;
+    const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
     for (const el of toned) { if (el.getBoundingClientRect().top <= lineV) tone = el.dataset.tone; }
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;

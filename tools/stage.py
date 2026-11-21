@@ -6,6 +6,8 @@ are replaced by two photos, so the hero keeps four slides.
 usage: python3 tools/make_pt.py && python3 tools/stage.py <out-dir>
 """
 import json, pathlib, re, shutil, sys, time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import eyebrow
 STAMP = time.strftime('%Y%m%d%H%M')
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -93,6 +95,7 @@ def main(out):
         html = absolutise(src.read_text(), depth)
         html = re.sub(r'\?v=\d+', '?v=' + STAMP, html)   # new stamp each stage: no stale CSS/JS
         html = perf_head(html, css_href)
+        html = eyebrow.apply(html)                       # eyebrow v2: pill (section number) + title
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
