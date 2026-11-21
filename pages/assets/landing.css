@@ -3596,3 +3596,16 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
   .nf__arch { width: min(100%, 24rem); justify-self: end; }
 }
 @media (max-width: 599px) { .nf__actions { display: grid; grid-template-columns: 1fr; width: 100%; } }
+
+/* ==========================================================================
+   v82 Match resvescowork.pt: buttons in Ubuntu 700 uppercase (as on the live site);
+   the featured card in the site's green with black text (white on it is 3.05:1)
+   ========================================================================== */
+:root body.lp .btn, :root body.lp .nf .btn { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: var(--fs-small); }
+.lp .po2 .po2__col--combined { background-color: var(--color-brand-green); color: var(--color-text); }
+.lp .po2__col--combined :is(.po2__name, .po2__fig, .po2__unit, .po2__desc, .po2__price b, .po2__price span, .po2__link) { color: var(--color-text); }
+.lp .po2__col--combined .dim::before { background: color-mix(in srgb, var(--color-text) 18%, transparent); }
+.lp .po2__col--combined .dim__span { background: var(--color-text); }
+.lp .po2__col--combined .po2__price, .lp .po2__col--combined .po2 .po2__link { border-top-color: color-mix(in srgb, var(--color-text) 20%, transparent); }
+.lp .po2__col--combined .po2__link svg { background: var(--color-text); color: var(--color-brand-green); box-shadow: none; }
+.lp .og__mk--park { color: var(--map-ink); }   /* map park label: resvescowork.pt body grey */

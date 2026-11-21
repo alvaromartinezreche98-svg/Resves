@@ -265,32 +265,35 @@
   --cream-100:  #F8F3EF;  /* page paper = resvescowork.pt cream (#F8F3EF)   */
   --cream-200:  #EAD8BC;  /* alternate sections = resvescowork.pt beige     */
   --cream-50:   #FFFFFF;  /* cards = white, as on resvescowork.pt            */
-  --map-ground: #EFE9DE;  /* the drawn map's ground                         */
+  --map-ground: #F8F3EF;  /* the drawn map's ground = page cream (resvescowork.pt) */
   --gold-700:   #8A5A0E;  /* former accent-word gold (unused) */
   --coral-500:  #DD7C59;  /* the client's coral (resvescowork.pt): accent words in headings on light — large text only */
   --white:      #FFFFFF;
   --amber-900:  #7A5200;  /* warm shadow tint under yellow buttons         */
-  --oak-900:    #3D3223;  /* warm photo scrim                              */
-  --oak-300:    #D0BA9A;  /* oak hairline                                  */
-  --map-ink:    #4A4237;  /* small text on the map: 8.18 on map ground     */
+  --oak-900:    #000000;  /* photo scrim = black, as on resvescowork.pt     */
+  --oak-300:    #EAD8BC;  /* hairline = resvescowork.pt beige               */
+  --map-ink:    #333333;  /* small text on the map = resvescowork.pt body grey */
   --whatsapp-700: #19673F; /* WhatsApp hover                               */
   --black:      #000000;
 
+  /* resvescowork.pt palette (measured on the live site, Nov 2026): #000000 text & dark grounds · #FFFFFF ·
+     #333333 / #3E3E3E text greys · #A7A7A7 lines · #F8F3EF cream · #EAD8BC beige · #F3F3F3 light grey ·
+     #F9BA24 yellow · #183C51 navy · #DD7C59 coral · #67A16B green. Fonts: PT Sans (text, headings), Ubuntu (buttons, labels). */
   /* ---------- Colour: roles ---------- */
   --color-bg:             var(--cream-100);
   --color-bg-alt:         var(--cream-200);
   --color-surface:        var(--cream-50);       /* cards, boxes, form card     */
-  --color-surface-dark:   var(--musgo-800);      /* moss band, pricing highlight */
-  --color-surface-darkest:var(--musgo-900);      /* footer                      */
+  --color-surface-dark:   var(--black);          /* resvescowork.pt dark ground: black (#000000) */
+  --color-surface-darkest:var(--black);          /* footer: black, as on resvescowork.pt */
   --color-brand-green:    #67A16B;               /* resvescowork.pt green as is: the featured pricing card (white text only, 3.05:1 — large/bold copy) */
   --color-text:           var(--ink);            /* black, as on resvescowork.pt: 19.06 on bg */
   --color-text-body:      #333333;               /* resvescowork.pt body grey: 11.47 on bg, 9.05 on bg-alt */
-  --color-text-muted:     var(--pedra-600);      /* 5.73 on bg, 4.53 on bg-alt  */
-  --color-text-on-dark:   #F6F2EA;               /* 7.55 on surface-dark        */
-  --color-text-muted-on-dark: var(--musgo-200);  /* 4.99 on surface-dark, 7.12 on darkest */
+  --color-text-muted:     #3E3E3E;               /* resvescowork.pt secondary text: 9.71 on bg, 7.66 on bg-alt */
+  --color-text-on-dark:   var(--white);          /* white on black, as on resvescowork.pt: 21 */
+  --color-text-muted-on-dark: #A7A7A7;           /* resvescowork.pt grey: 9.0 on black */
   --color-accent:         var(--sol-500);        /* the ONE yellow: button fills, accents on dark */
   --color-accent-hover:   var(--sol-600);
-  --color-on-accent:      var(--ink);            /* 9.71 on accent              */
+  --color-on-accent:      var(--ink);            /* black on the yellow (12.1:1); the live site uses white (1.74:1, fails WCAG) */
   --color-accent-text:    var(--coral-500);      /* the client's coral: accent words in headings on light (display sizes only) */
   --color-border:         color-mix(in srgb, var(--ink) 12%, transparent);
   --color-border-strong:  var(--ink);
@@ -303,8 +306,8 @@
   --color-success:        var(--ok-600);
   /* shadows: one warm-neutral base, one for gold buttons, one for moss */
   --color-shadow:         var(--ink);
-  --color-shadow-accent:  var(--amber-900);
-  --color-shadow-dark:    var(--musgo-900);
+  --color-shadow-accent:  var(--ink);
+  --color-shadow-dark:    var(--ink);
   /* legacy names, kept as aliases so older rules resolve to the same values */
   --color-card:           var(--color-surface);
   --color-line:           var(--color-border);
