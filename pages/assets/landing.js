@@ -477,7 +477,7 @@
     /* leaving: the light stage dissolves while the page turns blue (same window as the tone blend) */
     const exitT = smooth(clamp((innerHeight * 1.05 - wi.getBoundingClientRect().bottom) / (innerHeight * 0.5)));
     /* v67: no exit fade — the next section is light now, fading the stage only left a ghost of Location */
-    void exitT;
+    wiStage.style.setProperty('--wi-exit', exitT.toFixed(3));        /* v94: the scene's floating copy (Location cards) leaves with it */
     renderFly();
     if (!wi.classList.contains('is-pinned')) { renderCarry(0); return; }
     const p = clamp(-wi.getBoundingClientRect().top / (wi.offsetHeight - wiStage.offsetHeight));
@@ -907,7 +907,7 @@
     if (mark) mark.style.setProperty('--pl-space', `${Math.round(a.vh - a.h - RING)}px`);   /* the mark centres in the room above the frame */
   };
   const archRect = () => ({ left: `${a.l}px`, top: `${a.vh - a.h}px`, width: `${a.w}px`, height: `${a.h}px` });
-  const placeStill = () => { if (still) Object.assign(still.style, archRect()); };
+  const placeStill = () => {};                                        /* the still fills the screen; the arch's clip shows it (no layout animation) */
   placeRing(); placeStill();
   ring.style.transform = `translateY(${a.h + RING}px)`;                 /* starts below the edge with the arch */
   frame.style.clipPath = clip(a, 0);
@@ -1003,7 +1003,6 @@
         .to(ring, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0)
         .to(opened, { k: 1, onUpdate: () => { frame.style.clipPath = openClip(opened.k); } }, 0);
       if (still) {
-        out.fromTo(still, archRect(), { left: 0, top: 0, width: innerWidth, height: innerHeight }, 0);
         if (v) out.to(still, { opacity: 0, duration: 0.6, ease: 'none' }, 0);           /* the photo hands over to the clip */
       }
     }), 240));
@@ -1022,7 +1021,7 @@
       frame.getAnimations().forEach((x) => x.cancel());
       mark.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-28px)' }], { duration: 500, easing: EASE, fill: 'forwards' });
       ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
-      if (still) still.animate([{ ...archRect(), opacity: 1 }, { opacity: v ? 0 : 1, offset: 0.6 }, { left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, opacity: v ? 0 : 1 }], { duration: 1000, easing: EASE, fill: 'forwards' });
+      if (still && v) still.animate([{ opacity: 1 }, { opacity: 0, offset: 0.6 }, { opacity: 0 }], { duration: 1000, easing: EASE, fill: 'forwards' });
       frame.animate([{ clipPath: clip(a, a.h) }, { clipPath: FULL }], { duration: 1000, easing: EASE, fill: 'forwards' }).onfinish = finish;
     }), 1000);
   };

@@ -3860,3 +3860,7 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
   opacity: clamp(0, calc((var(--a, 0) - 0.55) * 4.2 - var(--k, 0) * 0.08), 1);
 }
 .wi.is-pinned .ox__intro { opacity: clamp(0, calc(var(--ia, 1) * 1.6 - 0.25), 1); }
+/* v94: the preloader still fills the screen behind the arch (the arch's clip-path reveals it) — no layout animation, no load CLS */
+.preloader__still { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* v94 clean exit: Location's card stack fades as the scene leaves (no card left at the top over Community) */
+.wi.is-pinned .og__list { filter: opacity(calc(1 - var(--wi-exit, 0))); }   /* multiplies with the stack's own opacity */

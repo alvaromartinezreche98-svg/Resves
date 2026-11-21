@@ -36,3 +36,19 @@ Marked at build by `tools/motion.py` (run by `tools/stage.py`); styles in `landi
 ## Adding a section
 Use the existing class patterns (`*__head` / `*__copy` blocks, `*__grid` / `*__list` collections, `<figure>`); the build marks
 them. To opt a block out, give it its own entrance class (`*__in`) or put it in a choreographed section.
+
+## Offices landing: one continuous scroll (audit + overhaul, 21 Nov 2026)
+The page is four scenes joined by hand-offs; each hand-off has one moving element so the eye always has a lead:
+1. **Intro → hero**: the preloader arch shows the hero's own first frame (full-screen still behind the arch's
+   clip-path, no layout animation) and opens into the hero.
+2. **Hero → 02**: the hero picture shrinks into the arch of section 02 (hero scene).
+3. **02 → What's included**: that arch picture flies into the slot left of "office." while the scene arrives on
+   cream; the stage photos fade in only once the scene pins (`--ox-in`). Stages change by a wipe from below
+   (clip-path), and the copy goes out before the next copy comes in (no overlap).
+4. **What's included → Offices → Location**: the lounge photo flies into the offices title frame, then into the
+   Location arch (pinned stage). Location's card stack fades as the scene leaves (`--wi-exit`).
+5. Community, FAQ, quote, footer: section entrances (`*__in`, `data-m`) and the page tone.
+
+Load CLS (first visit with the intro): 0.003; without the intro 0.003; phones 0. Scroll-driven scenes still move
+some boxes by layout (hero picture, Location arch): that is scroll-linked motion, not load shift.
+Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, always followed by the pixel diff.
