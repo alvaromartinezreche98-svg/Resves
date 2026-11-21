@@ -3830,17 +3830,14 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 :root body.lp .fq .lp-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(var(--space-7), 6vw, var(--space-9)); align-items: start; }
 @media (min-width: 900px) {
   :root body.lp .fq .lp-faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(var(--space-7), 6vw, 7rem); }
-  :root body.lp .fq .fq__head { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  /* the left column stays put until the last question has passed (no photo: it is short, so it has room to stick) */
+  :root body.lp .fq .fq__head { position: sticky; top: calc(var(--header-h) + var(--space-8)); align-self: start; }
 }
 /* left: label, oversized heading, intro, photo — left-aligned */
 :root body.lp .fq .fq__head { display: grid; gap: var(--space-5); justify-items: start; text-align: left; align-content: start; }
 :root body.lp .fq .fq__title { justify-items: start; font-size: min(clamp(2.75rem, 1.2rem + 4.6vw, 6.25rem), 13vh); line-height: 0.98; letter-spacing: -0.035em; }
 :root body.lp .fq .fq__title .sx__l2 { justify-self: start; }
 :root body.lp .fq .fq__intro { margin: 0; max-width: 34ch; font-size: var(--fs-lead); line-height: var(--lh-sub); color: var(--color-text-body); }
-:root body.lp .fq .fq__pic { margin: var(--space-3) 0 0; width: 100%; max-width: 30rem; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-bg-alt); }
-:root body.lp .fq .fq__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (min-width: 900px) and (max-height: 820px) { :root body.lp .fq .fq__pic { max-width: 22rem; } }
-@media (max-width: 899px) { :root body.lp .fq .fq__pic { aspect-ratio: 16 / 10; max-width: none; } }
 
 /* right: the questions as separate pills, no card, no hairlines */
 :root body.lp .fq .fq__box { display: grid; gap: var(--space-3); width: 100%; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
