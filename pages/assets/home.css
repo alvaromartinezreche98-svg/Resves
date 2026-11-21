@@ -147,3 +147,18 @@ body.lp .mb__card--featured :is(.mb__line, .mb__price b) { color: var(--color-te
   .uh__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); }
   .uh__facts li + li::before { content: none; }
 }
+
+/* ---------- legal pages (privacy policy): one readable column on the 404 shell */
+.lg { padding: var(--space-6) var(--page-gutter) var(--section-y); }
+.lg__doc { max-width: 44rem; margin-inline: auto; display: grid; gap: var(--space-4); }
+.lg__doc > * { margin: 0; }
+.lg__doc > .label { color: var(--color-text-muted); }
+.lg__title { font-size: var(--fs-h2); line-height: var(--lh-head); letter-spacing: var(--tr-display); margin-bottom: var(--space-4); }
+.lg__doc h2 { font-size: var(--fs-h3); line-height: var(--lh-head); margin-top: var(--space-6); }
+.lg__doc h3 { font-size: var(--fs-lead); line-height: var(--lh-sub); margin-top: var(--space-2); }
+.lg__doc :is(p, li, address) { color: var(--color-text-body); line-height: var(--lh-body); }
+.lg__doc ul { padding-left: 1.2em; display: grid; gap: var(--space-1); }
+.lg__doc a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.lg__addr { font-style: normal; }
+.lg__back { margin-top: var(--space-6); }
+.lg__back .link { text-decoration: none; }

@@ -16,7 +16,7 @@ ARROW = '<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#
 
 C = {
  'en': dict(
-  lang='en', up='', home='/', other='/pt/', offices='/private-offices/', contact='/contact/',
+  lang='en', up='', home='/', other='/pt/', offices='/private-offices/', contact='/#contact',
   title='Coworking Space in Lisbon, Campo de Ourique | Resvés Cowork',
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
@@ -76,7 +76,7 @@ C = {
   ft_b1='Book a visit', ft_b2='Private offices',
  ),
  'pt': dict(
-  lang='pt-PT', up='../', home='/pt/', other='/', offices='/pt/escritorios-privados/', contact='/pt/contacto/',
+  lang='pt-PT', up='../', home='/pt/', other='/', offices='/pt/escritorios-privados/', contact='/pt/#contact',
   title='Coworking em Lisboa, Campo de Ourique | Resvés Cowork',
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marca uma visita.',
   og_title='O teu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',

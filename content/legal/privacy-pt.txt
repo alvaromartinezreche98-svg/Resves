@@ -1,0 +1,48 @@
+h2	Política de Privacidade
+p	Na Resvés Cowork, acessível através de [https://resvescowork.pt], a sua privacidade é uma das nossas principais prioridades. Esta Política de Privacidade descreve como recolhemos, utilizamos e protegemos as suas informações quando visita o nosso site ou utiliza os nossos serviços.
+p	Ao utilizar o nosso site ou serviços, concorda com as práticas descritas nesta Política de Privacidade.
+h3	1. Informações que Recolhemos
+p	Recolhemos os seguintes tipos de informações:
+h4	a. Informações Pessoais
+p	Quando se regista, reserva um espaço ou entra em contacto connosco, podemos recolher:
+li	O seu nome
+li	Endereço de email
+li	Número de telefone
+li	Dados de pagamento
+li	Informações da empresa ou negócio (se aplicável)
+h4	b. Informações de Utilização
+p	Quando visita o nosso site, podemos recolher informações sobre:
+li	O seu endereço IP
+li	Tipo e versão do navegador
+li	Páginas visitadas e tempo gasto no site
+li	Informações sobre o dispositivo (por exemplo, sistema operativo)
+h4	c. Cookies
+p	Utilizamos cookies para melhorar a sua experiência no nosso site e fornecer serviços personalizados. Pode gerir as suas preferências de cookies através das definições do navegador.
+h3	2. Como Utilizamos as Suas Informações
+p	Utilizamos as suas informações para:
+li	Disponibilizar e gerir os nossos serviços de coworking
+li	Processar pagamentos e reservas
+li	Enviar atualizações, newsletters e ofertas promocionais
+li	Melhorar o nosso site e serviços
+li	Responder às suas perguntas e pedidos de suporte ao cliente
+li	Cumprir obrigações legais
+h3	3. Partilha das Suas Informações
+p	Respeitamos a sua privacidade e não vendemos, trocamos ou partilhamos as suas informações pessoais com terceiros, exceto nos seguintes casos:
+li	Prestadores de Serviços: Podemos partilhar informações com parceiros de confiança que nos ajudam a prestar serviços (ex.: processadores de pagamento, suporte informático).
+li	Cumprimento Legal: Podemos divulgar as suas informações se exigido por lei ou para proteger os nossos direitos e propriedade.
+h3	4. Segurança dos Dados
+p	Implementamos medidas de segurança padrão na indústria para proteger as suas informações contra acesso, alteração ou divulgação não autorizados. No entanto, nenhum método de transmissão ou armazenamento de dados é 100% seguro, pelo que não podemos garantir segurança absoluta.
+h3	5. Os Seus Direitos
+p	Tem os seguintes direitos em relação aos seus dados pessoais:
+li	Acesso: Solicitar uma cópia dos seus dados.
+li	Correção: Solicitar correções a informações incorretas ou incompletas.
+li	Eliminação: Solicitar a eliminação das suas informações pessoais (sujeito a requisitos legais).
+li	Desativação: Cancelar a subscrição de comunicações de marketing a qualquer momento.
+p	Para exercer estes direitos, entre em contacto connosco através do email hello@resvescowork.pt.
+h3	6. Links de Terceiros
+p	O nosso site pode conter links para sites de terceiros. Não somos responsáveis pelas práticas de privacidade ou pelo conteúdo de sites externos. Recomendamos que reveja as políticas de privacidade desses sites.
+h3	7. Atualizações a Esta Política de Privacidade
+p	Podemos atualizar esta Política de Privacidade periodicamente. Quaisquer alterações serão publicadas nesta página com a data atualizada. Por favor, reveja esta política periodicamente para se manter informado.
+h3	8. Contacte-nos
+p	Se tiver alguma dúvida sobre esta Política de Privacidade ou sobre como tratamos os seus dados, entre em contacto connosco:
+p	Resvés CoworkTelefone: +351 932 034 939Email: hello@resvescowork.ptLocalização:R. Saraiva de Carvalho 1CLisboa, 1250-240Portugal

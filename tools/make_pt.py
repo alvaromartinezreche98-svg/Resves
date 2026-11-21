@@ -289,7 +289,7 @@ T = [
   ('type="submit">Request visit<', 'type="submit">Pedir visita<'),
   ('data-close>Cancel<', 'data-close>Cancelar<'),
   ('hidden>Thank you. We will confirm your visit by email.<', 'hidden>Obrigado. Vamos confirmar a sua visita por email.<'),
-  ('href="/contact/"', 'href="/pt/contacto/"'),
+  ('href="/#contact"', 'href="/pt/#contact"'),
 
   # ---------- paths: the PT page lives one folder down
   ('"../design-system/', '"../../design-system/'),

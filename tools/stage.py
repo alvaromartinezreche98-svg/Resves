@@ -79,7 +79,11 @@ def main(out):
              'pt/index.html': (PAGES / 'pt' / 'home.html', 1),
              'private-offices/index.html': (PAGES / 'private-offices.html', 0),
              'pt/escritorios-privados/index.html': (PAGES / 'pt' / 'escritorios-privados.html', 1),
-             '404.html': (PAGES / '404.html', 0)}   # Vercel serves /404.html for every missing URL, with status 404
+             '404.html': (PAGES / '404.html', 0)}
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import make_pages
+    for dest, name in make_pages.ROUTES.items():
+        pages[dest] = (PAGES / name, 0)   # these already use absolute paths   # Vercel serves /404.html for every missing URL, with status 404
     used = set()
     css_href = build_css(out)
     for dest, (src, depth) in pages.items():
@@ -105,13 +109,13 @@ def main(out):
         'trailingSlash': True,
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(private-offices|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/(private-offices|privacy-policy|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
     }, indent=2) + '\n')
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
     def alt(en, pt):
         return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
-    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/')]
+    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/privacy-policy/', '/pt/politica-de-privacidade/')]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')
