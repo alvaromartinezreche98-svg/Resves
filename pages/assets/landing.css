@@ -4154,3 +4154,44 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
   :root:root body.lp.has-quote-bar .sf-hero .uh__price { margin: 0 var(--space-5) var(--space-4); padding-top: var(--space-3); }
 }
 @media (max-width: 380px) { :root:root body.lp.has-quote-bar .sf-hero .uh__actions { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   v103 INTRO (section 02), offices: asymmetric columns 1.05 : 1.4 : 1 — a wider arch in the middle.
+   One baseline: the arch, the photo card and the right column all end on --un-bot. Left: title at the
+   top; caption + photo as one group under a hairline at the foot. Right: label, paragraph, price,
+   actions, bottom-aligned. Phones/tablets: title → arch → copy, price, actions → photo + caption.
+   ========================================================================== */
+@media (min-width: 900px) {
+  body.has-quote-bar .sf-hero.is-pinned .sf-next.un {
+    --un-a: calc(100vw - var(--un-g) * 2 - var(--un-gap) * 2);           /* the three columns together */
+    --un-cl: calc(var(--un-a) * 1.05 / 3.45);
+    --un-cc: calc(var(--un-a) * 1.4 / 3.45);
+    --un-fw: min(var(--un-cc), 62svh);                                    /* the arch: the middle column (capped by height) */
+    --un-fx: calc(var(--un-g) + var(--un-cl) + var(--un-gap) + (var(--un-cc) - var(--un-fw)) / 2);
+    --un-tw: min(var(--un-cl), 22rem, 36svh);                             /* the photo card */
+  }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__frame { left: var(--un-fx); width: var(--un-fw); top: var(--un-top); bottom: var(--un-bot); }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__frame img { object-fit: cover; }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__title { left: var(--un-g); top: var(--un-top); width: var(--un-cl); }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__thumb { left: var(--un-g); bottom: var(--un-bot); top: auto; width: var(--un-tw); max-height: none; aspect-ratio: 16 / 10; }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .sf-next .un__caption {
+    left: var(--un-g); top: auto; bottom: calc(var(--un-bot) + var(--un-tw) * 0.625 + var(--space-4));
+    width: var(--un-tw); max-width: none; padding-top: var(--space-4); border-top: 1px solid var(--color-border);
+  }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__side {
+    left: calc(var(--un-g) + var(--un-cl) + var(--un-cc) + var(--un-gap) * 2); right: var(--un-g);
+    top: var(--un-top); bottom: var(--un-bot); justify-content: flex-end; gap: var(--space-5);
+  }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__text { max-width: 34ch; }
+  /* the two buttons: side by side while both labels fit, else one per row at the column's width */
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); width: 100%; }
+  :root:root body.lp.has-quote-bar .sf-hero.is-pinned .un .actions .btn { min-width: 0; justify-content: center; }
+}
+.un__eyebrow { margin: 0; }
+@media (max-width: 899px) {
+  .lp.has-quote-bar .sf-hero:not(.is-pinned) .un__title { order: 1; }
+  .lp.has-quote-bar .sf-hero:not(.is-pinned) .un__frame { order: 2; width: min(100%, 26rem); max-width: none; }
+  .lp.has-quote-bar .sf-hero:not(.is-pinned) .un__side { order: 3; }
+  .lp.has-quote-bar .sf-hero:not(.is-pinned) .un__caption { order: 4; margin-top: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-border); max-width: none; width: min(100%, 20rem); }
+  .lp.has-quote-bar .sf-hero:not(.is-pinned) .un__thumb { order: 5; }
+}

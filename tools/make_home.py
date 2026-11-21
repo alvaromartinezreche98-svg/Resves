@@ -388,6 +388,7 @@ def build(lang):
         f'<a href="/pt/" lang="pt-PT"{" aria-current=\"true\"" if not en_cur else " hreflang=\"pt-PT\""}>PT</a></nav>'), tail, flags=re.S)
     tail = tail.replace(f'<script src="{up}assets/landing.js', f'<script src="{up}assets/home.js?v=1"></script>\n<script src="{up}assets/landing.js', 1)
     html = head + main + tail
+    html = re.sub(r'\s*<p class="label un__eyebrow"[^>]*>[^<]*</p>', '', html, count=1)   # v103: the intro label is the offices page's own
     # the offices FAQ JSON-LD is gone; make sure nothing points at offices-only anchors
     for gone in ('href="#quote"', 'href="#offices"', 'href="#included"', 'href="#faq"'):
         html = html.replace(gone, 'href="#contact"' if gone == 'href="#quote"' else 'href="#memberships"')

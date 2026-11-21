@@ -65,6 +65,7 @@ T = [
 
   # ---------- 01 hero (client PT page 1)
   ('data-acf="hero_label">Private Offices · Lisbon<', 'data-acf="hero_label">Escritórios Privados · Lisboa<'),
+  ('data-acf="intro_label">Private Offices · Lisbon<', 'data-acf="intro_label">Escritórios Privados · Lisboa<'),
   ('<span>Your <small class="heading-aside">next</small> office</span>', '<span>O seu <small class="heading-aside">próximo</small> escritório</span>'),
   ('<em><small class="heading-aside">in</small> <span class="uh__hl">Lisbon</span></em>', '<em><small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span></em>'),
   ('data-acf="hero_cta">Book a visit<', 'data-acf="hero_cta">Marque uma visita<'),
