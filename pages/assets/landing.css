@@ -3624,25 +3624,4 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .lp .fe__desc { font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 44ch; }
 .lp .fe__actions { margin-top: var(--space-2); }
 
-.lp .fe__foot { padding: 0; background: var(--color-surface-darkest); }
-.lp .fe__wrap { max-width: var(--page-max); padding-inline: var(--page-gutter); box-sizing: content-box; }
-.lp .fe__word { display: none; }   /* the page's own wordmark sits in the panel; the giant italic word belonged to no other section */
-.lp .fe__panel {
-  padding: var(--section-y) 0 var(--space-8); border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-  box-shadow: none; border-top: 1px solid var(--color-border-on-dark); min-height: 0; color: var(--color-text-muted-on-dark);
-  font-size: var(--fs-body); line-height: var(--lh-body);
-}
-.lp .fe__h { margin: 0 0 var(--space-3); font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 500;
-  letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted-on-dark); }
-.lp .fe__col ul { gap: var(--space-2); }
-.lp .fe__panel a { color: var(--color-text-on-dark); }
-.lp .fe__sub { font-size: var(--fs-small); margin-top: var(--space-2); }
-.lp .fe__big { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: 0; }
-.lp .fe__logo svg { height: 3rem; }
-.lp .fe__legal { padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--color-border-on-dark); font-size: var(--fs-small); }
-@media (min-width: 900px) { .lp .fe__legal { padding-right: calc(64px + var(--space-3)); } }   /* clear of the WhatsApp button */
-.lp .fe__legal .lang { margin-left: 0; }
-/* entrance: the same gentle rise as the other sections */
-@media (prefers-reduced-motion: no-preference) {
-  .js .lp .fe__panel { transform: translate3d(0, var(--m-shift), 0); }
-}
+/* footer: kept as before (glass panel over the film) — v83 footer changes reverted on request */
