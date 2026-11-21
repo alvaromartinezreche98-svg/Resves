@@ -3955,8 +3955,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
    Below: the reviews as a row of cards (≈2.35 on desktop, the next one peeking at the edge; 1 on phones),
    the current one at full strength with a clay edge, the others at 55%. landing.js slides the row (--tm-shift).
    ========================================================================== */
-.lp .tm.tm--dark { color: var(--color-text-on-dark);   /* v101: no edge — the deep green fades in over the section's top padding and out over its bottom one */
-  background: linear-gradient(to bottom, transparent 0, var(--color-surface-darkest) var(--section-y), var(--color-surface-darkest) calc(100% - var(--section-y)), transparent 100%); }
+.lp .tm.tm--dark { color: var(--color-text-on-dark); background: transparent; }   /* v104: the page ground itself eases into the deep green as the section arrives (landing.js tone 'deep'), like FAQ → quote */
 .lp .tm--dark .label, .lp .tm--dark .tm__head .label { color: var(--color-text-muted-on-dark); }
 .lp .tm--dark .tm__title { color: var(--color-text-on-dark); }
 .lp .tm--dark .tw-hl { color: var(--color-accent-text-on-dark); }

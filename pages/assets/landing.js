@@ -185,11 +185,11 @@
   const tokenHex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   /* every top-level section names its ground in data-tone (paper · linen · sage · dark); the
      scroll tone walks those grounds in page order, on every page */
-  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim' };
+  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim', deep: '--color-surface-darkest' };   /* deep: the offices Community band (v104) */
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
     ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
-    ['#community', 'sage'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'dark'],
+    ['#community', 'deep'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'dark'],
   ];
   const TONES = wi
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
