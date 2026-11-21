@@ -4417,3 +4417,59 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 @media (min-width: 900px) and (max-height: 800px) {
   :root:root body.lp .po2 .po2__intro { display: flex; justify-content: center; align-items: center; column-gap: var(--space-4); }
 }
+
+/* ==========================================================================
+   v113 HEADER (all pages): segmented EN | PT pill · slimmer yellow call · dot for the current link ·
+   frosted bar with a hairline where the header needs a ground. Tokens only.
+   ========================================================================== */
+/* language: one pill (hairline, frosted ground), the current language a solid inner pill */
+:root:root body.lp .lp-header .lang {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; height: calc(var(--btn-h-sm) - var(--space-1));
+  border-radius: var(--radius-pill); box-sizing: border-box;
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+:root:root body.lp .lp-header .lang a {
+  height: 100%; padding: 0 var(--space-3); border-radius: var(--radius-pill); opacity: 1;
+  color: var(--color-text-muted); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow);
+  transition: background-color var(--m-ui) var(--m-ease-ui), color var(--m-ui) var(--m-ease-ui);
+}
+:root:root body.lp .lp-header .lang a::before, :root:root body.lp .lp-header .lang a::after { content: none; }
+:root:root body.lp .lp-header .lang a[aria-current="true"] { background: var(--color-text); color: var(--color-text-on-dark); }
+@media (hover: hover) and (pointer: fine) { :root:root body.lp .lp-header .lang a:not([aria-current="true"]):hover { color: var(--color-text); background: color-mix(in srgb, var(--color-text) 8%, transparent); } }
+/* over the hero, the stage photos and the dark bands: the same pill, inverted */
+:root:root body.lp :is(.lp-header:not(.is-stuck), [data-tone="dark"] .lp-header) .lang,
+:root:root body.lp[data-tone="dark"] .lp-header .lang {
+  background: color-mix(in srgb, var(--color-scrim) 35%, transparent); box-shadow: inset 0 0 0 1px var(--color-border-on-dark);
+}
+:root:root body.lp .lp-header:not(.is-stuck) .lang a, :root:root body.lp[data-tone="dark"] .lp-header .lang a { color: var(--color-text-muted-on-dark); }
+:root:root body.lp .lp-header:not(.is-stuck) .lang a[aria-current="true"], :root:root body.lp[data-tone="dark"] .lp-header .lang a[aria-current="true"] { background: var(--color-text-on-dark); color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .lp-header:not(.is-stuck) .lang a:not([aria-current="true"]):hover,
+  :root:root body.lp[data-tone="dark"] .lp-header .lang a:not([aria-current="true"]):hover { color: var(--color-text-on-dark); background: color-mix(in srgb, var(--color-text-on-dark) 12%, transparent); }
+}
+
+/* the call: same height as the pill, tighter sides; yellow always; hover = the deeper yellow + the line grows */
+:root:root:root body.lp .lp-header .lp-header__cta.btn { min-height: calc(var(--btn-h-sm) - var(--space-1)); padding-inline: var(--space-4); }
+:root:root body.lp .lp-header__end { align-items: center; gap: var(--space-3); }
+
+/* current link: a small centred dot under the label (hover shows it lighter) instead of an underline */
+:root:root body.lp .lp-nav a { position: relative; background: none; }
+:root:root body.lp .lp-nav a::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
+  background: currentColor; transform: scale(0); opacity: 0;
+  transition: transform var(--m-ui) var(--m-ease-ui), opacity var(--m-ui) var(--m-ease-ui);
+}
+:root:root body.lp .lp-nav a[aria-current="true"]::after { transform: scale(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { :root:root body.lp .lp-nav a:not([aria-current="true"]):hover::after { transform: scale(0.8); opacity: 0.45; } }
+
+/* sticky ground, where it is needed (landing.js .is-veiled): frosted page tone + a hairline under it */
+:root:root body.lp .lp-header.is-stuck.is-veiled::before {
+  background: color-mix(in srgb, var(--tone, var(--color-bg)) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+:root:root body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before {
+  background: color-mix(in srgb, var(--color-surface-darkest) 94%, transparent); box-shadow: inset 0 -1px 0 var(--color-border-on-dark);
+}
