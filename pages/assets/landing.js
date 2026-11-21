@@ -1280,3 +1280,33 @@
   } else loadGsap();
   render();
 })();
+
+
+/* ---------- v98 object system: entrance once, idle float while visible, a small scroll drift ----------
+   Objects come from tools/objects.py (stage). Hero objects wait for the intro to finish. */
+(() => {
+  const objs = [...document.querySelectorAll('[data-obj]')];
+  if (!objs.length) return;
+  const root = document.documentElement;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const enter = (o) => {
+    if (o.classList.contains('is-in')) return;
+    const go = () => { o.classList.add('is-in'); setTimeout(() => o.classList.add('is-idle'), 1300); };
+    if (root.classList.contains('is-preloading')) { const t = setInterval(() => { if (!root.classList.contains('is-preloading')) { clearInterval(t); setTimeout(go, 500); } }, 150); }
+    else go();
+  };
+  if (!('IntersectionObserver' in window) || rm.matches) { objs.forEach((o) => o.classList.add('is-in', 'is-vis')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    e.target.classList.toggle('is-vis', e.isIntersecting);
+    if (e.isIntersecting && e.intersectionRatio > 0.35) enter(e.target);
+  }), { threshold: [0, 0.35, 0.6] });
+  objs.forEach((o) => io.observe(o));
+  addEventListener('pageshow', (e) => { if (e.persisted) objs.forEach((o) => o.classList.add('is-in', 'is-idle')); });
+  /* drift: -1 (below the middle of the screen) … 1 (above), one rAF per scroll */
+  const drift = objs.filter((o) => o.hasAttribute('data-obj-drift'));
+  let raf = 0;
+  const run = () => { raf = 0; const h = innerHeight / 2;
+    drift.forEach((o) => { if (!o.classList.contains('is-vis')) return; const r = o.getBoundingClientRect();
+      o.style.setProperty('--obj-drift', Math.max(-1, Math.min(1, (h - (r.top + r.height / 2)) / h)).toFixed(3)); }); };
+  if (drift.length) { addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run(); }
+})();
