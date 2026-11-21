@@ -1,0 +1,345 @@
+"""Builds the homepage (pages/home.html EN, pages/pt/home.html PT) on the offices landing's system.
+
+Shell (head, preloader, icon sprite, header, hero film, footer, visit dialog) is taken from the
+offices page of the same language, so both languages share one chrome and one stylesheet.
+Copy: resvescowork.pt homepage, word for word (EN and PT, PT keeps the site's "tu"), with the facts
+the client corrected in the questionnaires (prices, team size, event capacity). Old member quotes
+are replaced by the three Google reviews (client answer Q29); client logos stay off (Q29).
+usage: python3 tools/make_pt.py && python3 tools/make_home.py
+"""
+import json, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGES = ROOT / 'pages'
+PORTAL = 'https://portal.resvescowork.pt/home?&amp;v=latest'
+ARROW = '<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>'
+
+C = {
+ 'en': dict(
+  lang='en', up='', home='/', other='/pt/', offices='/private-offices/', contact='/contact/',
+  title='Coworking Space in Lisbon, Campo de Ourique | Resvés Cowork',
+  desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
+  og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
+  nav=[('#about', 'About'), ('#memberships', 'Memberships &amp; Offices'), ('#features', 'Features'), ('#community', 'Community'), ('#contact', 'Contact Us')],
+  nav_label='On this page', cta='Book a visit',
+  kicker='Coworking · Campo de Ourique, Lisbon',
+  h1_a='Your <small class="heading-aside">best</small> coworking', h1_b='<small class="heading-aside">space in</small> <span class="uh__hl">Lisbon</span>',
+  sub='Work independently,<br>not alone.',
+  facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
+  hero_b2='Memberships &amp; Offices',
+  intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
+  intro_text='We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato, the beautiful Estrela Park and various great restaurants.',
+  intro_caption='About Resvés',
+  intro_b2='Private offices',
+  about_label='About', about_title='About',
+  about=[
+   'The space is designed with a simplistic design that celebrates the natural light and quirky artwork, where each corner is filled with small details to promote productivity and a sense of community.',
+   'The desks can be rented individually or as a group for companies, making it the ideal workspace for creative startups and professionals. Additionally, the four private offices are perfect for teams looking for privacy and a central location for their base in Lisbon.',
+   'Our members have access to phone booths, various lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea, and fresh fruits.'],
+  about_alts=['White wall with hanging plants and small framed prints above a desk', 'Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions', 'Kitchen corner with a coffee station, yellow chairs and a wall of postcards'],
+  about_link='See the features', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
+  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">is all about</small> <span class="tw-hl">flexibility.</span>',
+  mb_lead='Choose a membership that best fits your needs and if you don’t find what you’re looking for, contact us.',
+  vat='(Prices do not include taxes)',
+  plans=[
+   dict(name='Hot Desk', line='Ideal for individuals who need a flexible desk.', text='Access to the shared hot desks, lounge areas and phone booths.',
+        note='Monday – Friday 9h-18h<br>(Except on national holidays)', from_='Day Pass', price='25€', per='/ day',
+        rows=[('Day Pass', '25€'), ('4-Day Pass', '88€'), ('8-Day Pass', '150€'), ('Monthly Hot Desk', '205€')], cta=('Book Now', PORTAL, 'ext')),
+   dict(name='Dedicated Desk', line='Perfect for individuals ready for stability &amp; community.', text='A premium desk with an ergonomic chair to make it your own! Bring your monitor or rent one from us.',
+        note='24/7 access', from_='From', price='255€', per='/ month', rows=[('Cosy Dedicated Desk', '255€'), ('Sunny Dedicated Desk', '295€')], cta=('Book a visit', '#visit', 'visit')),
+   dict(name='Team Spaces', line='Ideal for a team collaborating on a project together.', text='Tailored solutions for remote or hybrid teams looking to spend a few days or weeks in sunny Lisbon.',
+        note='Your team will enjoy the comfort and amenities ideal for collaboration &amp; productivity.', from_='', price='Upon request', per='', rows=[], cta=('Contact Us', '#contact', 'anchor')),
+   dict(name='Private Offices', line='Fewer distractions, more collaboration.', text='Bring your team together in a private space where your ideas will become real and your business goals will be achieved. All private hubs are equipped with ergonomic chairs, premium worktables, access to a meeting room, phone booths, community events, coffee &amp; tea, and more.',
+        note='Up to 20 people.', from_='From', price='1,100€', per='/ month', rows=[], cta=('Request Proposal', '/private-offices/', 'page'), featured=True),
+  ],
+  other_label='Other Solutions', other_title='Elegant solutions to support your business and personal growth.',
+  others=[
+   dict(name='Virtual Office', text='Receive your mail &amp; packages, and have your company registered at our desirable address.', price='540€', per='/ year', note='One time payment (valid for 12 months)', cta=('Contact Us', '#contact')),
+   dict(name='Workshops &amp; Events', text='Host your workshop with Resvés. The space comes equipped with a whiteboard, coffee, water, wifi and a projector.', price='Upon request', per='', note='Up to 20 people.', cta=('Contact Us', '#contact')),
+  ],
+  ft_label='Features', ft_title='Everything <small class="heading-aside">you need,</small> <span class="tw-hl">features</span>',
+  features=[('location', 'Central Location'), ('hours', '24/7 Access'), ('meeting-room', 'Meeting Room &amp; Phone Booths'), ('community', 'Community'), ('pet', 'Pet-friendly'),
+            ('table-chair', 'Ergonomic Chair &amp; Premium table'), ('coffee', 'Coffee &amp; Tea'), ('lounge', 'Lounge Areas'), ('staff', 'Happy Staff'), ('print', 'Printer &amp; Mail Services'),
+            ('internet', 'High Speed Internet'), ('locker', 'Locker'), ('wellbeing', 'Wellbeing Program'), ('art-culture', 'Art &amp; Local Culture'), ('cleaning', 'Cleaning &amp; Disinfection')],
+  cm_label='Community', cm_title_a='Work', cm_title_b='independently,', cm_title_c='<small class="heading-aside">not</small> <span class="tw-hl">alone.</span>',
+  cm_quote='“It’s all about the people”',
+  values_label='Our Values',
+  values=['Our purpose is to create a space in which our people feel embraced and safe, giving them the foundation to produce, create, inspire and grow.',
+          'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
+          'If you value collaboration, respect, honesty, creativity, growth, and a good laugh — you will be welcomed here!'],
+  ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
+  ct_lead='Come and see the space. Visits Monday to Friday, 10:00–17:00.',
+  ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
+  ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
+  map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
+  ft_cta_title='Your <small class="heading-aside">next</small> <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.',
+  ft_b1='Book a visit', ft_b2='Private offices',
+ ),
+ 'pt': dict(
+  lang='pt-PT', up='../', home='/pt/', other='/', offices='/pt/escritorios-privados/', contact='/pt/contacto/',
+  title='Coworking em Lisboa, Campo de Ourique | Resvés Cowork',
+  desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marca uma visita.',
+  og_title='O teu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
+  nav=[('#about', 'Sobre nós'), ('#memberships', 'Memberships'), ('#features', 'Características'), ('#community', 'Comunidade'), ('#contact', 'Contacto')],
+  nav_label='Nesta página', cta='Marca uma visita',
+  kicker='Coworking · Campo de Ourique, Lisboa',
+  h1_a='O teu <small class="heading-aside">espaço de</small> coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',
+  sub='Trabalho independente,<br>não sozinho.',
+  facts=['<b>4,9</b> no Google', 'Desde <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
+  hero_b2='Memberships',
+  intro_words=['O Resvés', 'é', 'um', 'espaço de coworking', 'fundado e gerido localmente,', 'pensado para quem valoriza a colaboração, autenticidade', 'e criatividade.'],
+  intro_text='Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.',
+  intro_caption='Sobre o Resvés',
+  intro_b2='Escritórios privados',
+  about_label='Sobre nós', about_title='Sobre nós',
+  about=[
+   'Com um design simples que salienta a luz natural de Lisboa, com tons de amarelo e a presença de peças de arte originais, cada canto do espaço do nosso coworking está preenchido com pequenos detalhes que incentivam a produtividade e realçam o sentido de partilha e comunidade.',
+   'As nossas desks podem ser alugadas tanto de forma individual, como em grupo para empresas, proporcionando assim um espaço de trabalho ideal e flexível para profissionais e startups. Para além disso, os nossos quatro escritórios privados são perfeitos para equipas que procuram privacidade e uma base para desenvolverem o seu trabalho no centro de Lisboa.',
+   'Os nossos membros têm acesso a phone booths, zonas de lounge, uma zona exterior de esplanada e uma cozinha totalmente equipada com oferta de café, chá e fruta.'],
+  about_alts=['Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária', 'Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas', 'Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais'],
+  about_link='Ver características', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
+  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">é</small> <span class="tw-hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
+  mb_lead='Escolhe uma membership que se adequa a ti, e se não encontrares o que procuras, fala connosco.',
+  vat='(Os preços não incluem IVA)',
+  plans=[
+   dict(name='Hot Desk', line='Ideal para profissionais individuais que precisam de uma desk flexível.', text='Acesso a uma mesa partilhada, assim como às nossas zonas de lounge e phone booths.',
+        note='Segunda à Sexta das 9h às 18h<br>(exceto em feriados nacionais)', from_='Passe Diário', price='25€', per='/ dia',
+        rows=[('Passe Diário', '25€'), ('Passe 4 Dias', '88€'), ('Passe 8 Dias', '150€'), ('Hot Desk Mensal', '205€')], cta=('Reserva Aqui', PORTAL, 'ext')),
+   dict(name='Dedicated Desk', line='Perfeita para profissionais individuais que procuram ter estabilidade e comunidade.', text='Uma desk exclusiva, com cadeira ergonómica onde podes criar o teu setup pessoal! Traz o teu monitor ou aluga um connosco.',
+        note='Acesso 24/7', from_='Desde', price='255€', per='/ mês', rows=[('Secretária Dedicada Cosy', '255€'), ('Secretária Dedicada Sunny', '295€')], cta=('Marca uma visita', '#visit', 'visit')),
+   dict(name='Team Spaces', line='Ideal para equipas que estejam a trabalhar projectos em conjunto.', text='Soluções personalizadas para equipas a trabalhar remotamente ou em sistema híbrido. Ideal para quem procura passar alguns dias ou semanas em Lisboa.',
+        note='', from_='', price='Sob pedido', per='', rows=[], cta=('Contacta-nos', '#contact', 'anchor')),
+   dict(name='Escritórios Privados', line='Menos distrações, mais colaboração.', text='Junta a tua equipa num espaço privado, onde as tuas ideias se vão tornar realidade e os vossos objectivos serão alcançados. Todos os hubs privados estão equipados com cadeiras ergonómicas, mesas de trabalho premium e incluem acesso a sala de reuniões, phone booths, eventos da comunidade, café &amp; chá, e muito mais.',
+        note='Até 20 pessoas.', from_='A partir de', price='1.100€', per='/ mês', rows=[], cta=('Pedir Proposta', '/pt/escritorios-privados/', 'page'), featured=True),
+  ],
+  other_label='Outras Soluções', other_title='Soluções personalizadas para apoiar o teu crescimento e da tua equipa.',
+  others=[
+   dict(name='Escritório Virtual', text='Regista a tua empresa numa morada de prestígio no centro de Lisboa, recebe o teu correio e encomendas.', price='540€', per='/ ano', note='Pagamento único (válido por 12 meses)', cta=('Contacta-nos', '#contact')),
+   dict(name='Workshops &amp; Eventos', text='Se pretende organizar um workshop ou event, o nosso Hall pode ser adaptado para vos receber. Disponibilizamos tela branca, café, água, wifi e projector.', price='Sob Pedido', per='', note='Até 20 pessoas.', cta=('Contacta-nos', '#contact')),
+  ],
+  ft_label='Características', ft_title='Tudo <small class="heading-aside">o que precisas,</small> <span class="tw-hl">características</span>',
+  features=[('location', 'Localização Central'), ('hours', 'Acesso 24/7'), ('meeting-room', 'Sala de Reuniões e Phone Booths'), ('community', 'Comunidade'), ('pet', 'Pet-friendly'),
+            ('table-chair', 'Cadeiras Ergonómicas e Mesas Premium'), ('coffee', 'Café &amp; Chá'), ('lounge', 'Zonas Lounge'), ('staff', 'Staff Simpático'), ('print', 'Impressora e Serviços de Correio'),
+            ('internet', 'Internet Rápida'), ('locker', 'Cacifos'), ('wellbeing', 'Programa de Bem-Estar'), ('art-culture', 'Arte e Cultura Local'), ('cleaning', 'Limpeza e Desinfeção')],
+  cm_label='Comunidade', cm_title_a='Trabalho', cm_title_b='independente,', cm_title_c='<small class="heading-aside">não</small> <span class="tw-hl">sozinho.</span>',
+  cm_quote='“It’s all about the people”',
+  values_label='Os Nossos Valores',
+  values=['O nosso objectivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.',
+          'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
+          'Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!'],
+  ct_label='Contacto', ct_title='Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
+  ct_lead='Vem conhecer o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+  ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
+  ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
+  map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
+  ft_cta_title='O teu <small class="heading-aside">próximo</small> <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.',
+  ft_b1='Marca uma visita', ft_b2='Escritórios privados',
+ ),
+}
+
+def section_between(s, start, end):
+    i = s.index(start); j = s.index(end, i) + len(end); return i, j
+
+def build(lang):
+    c = C[lang]; up = c['up']
+    src = (PAGES / ('private-offices.html' if lang == 'en' else 'pt/escritorios-privados.html')).read_text()
+    head_end = src.index('<header class="lp-header"')
+    head = src[:head_end]
+    # ---------- head: title, description, canonical, hreflang, og, JSON-LD
+    head = re.sub(r'<title>.*?</title>', f'<title>{c["title"]}</title>', head)
+    head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + c['desc'], head)
+    url = 'https://resvescowork.pt' + c['home']
+    head = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{url}">', head)
+    head = re.sub(r'(<link rel="alternate" hreflang="en" href=")[^"]*', r'\g<1>https://resvescowork.pt/', head)
+    head = re.sub(r'(<link rel="alternate" hreflang="pt-PT" href=")[^"]*', r'\g<1>https://resvescowork.pt/pt/', head)
+    head = re.sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*', r'\g<1>https://resvescowork.pt/', head)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + c['og_title'], head)
+    head = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + c['desc'], head)
+    head = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url, head)
+    head = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', r'\g<1>' + c['og_alt'], head)
+    # keep the business JSON-LD (same business), drop the offices FAQ
+    blocks = re.findall(r'<script type="application/ld\+json">.*?</script>\n?', head, re.S)
+    for b in blocks:
+        if '"FAQPage"' in b: head = head.replace(b, '')
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Resvés Cowork", "url": "https://resvescowork.pt/", "inLanguage": "en-GB" if lang == 'en' else 'pt-PT'}
+    head = head.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(site, ensure_ascii=False) + '\n</script>\n</head>') if '</head>' in head else head
+    head = head.replace(f'href="{up}assets/landing.css', f'href="{up}assets/landing.css').replace(
+        f'<link rel="stylesheet" href="{up}assets/landing.css', f'<link rel="stylesheet" href="{up}assets/home.css?v=1">\n<link rel="stylesheet" href="{up}assets/landing.css', 1)
+    head = head.replace('<body class="lp has-quote-bar">', '<body class="lp hp">')
+    # ---------- header
+    hdr_i, hdr_j = section_between(src, '<header class="lp-header"', '</header>')
+    hdr = src[hdr_i:hdr_j]
+    nav = '\n'.join(f'        <li><a href="{h}">{t}</a></li>' for h, t in c['nav'])
+    hdr = re.sub(r'<ul>.*?</ul>', '<ul>\n' + nav + '\n      </ul>', hdr, count=1, flags=re.S)
+    hdr = re.sub(r'(<nav class="lp-nav" aria-label=")[^"]*', r'\g<1>' + c['nav_label'], hdr)
+    en_cur = lang == 'en'
+    hdr = re.sub(r'<nav class="lang"[^>]*>.*?</nav>', lambda m: (
+        f'<nav class="lang" aria-label="{"Language" if en_cur else "Idioma"}"><a href="/" lang="en"{" aria-current=\"true\"" if en_cur else " hreflang=\"en\""}>EN</a>'
+        f'<a href="/pt/" lang="pt-PT"{" aria-current=\"true\"" if not en_cur else " hreflang=\"pt-PT\""}>PT</a></nav>'), hdr, flags=re.S)
+    hdr = re.sub(r'<a class="btn btn--primary btn--sm lp-header__cta"[^>]*>.*?</a>',
+                 f'<a class="btn btn--primary btn--sm lp-header__cta" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}</a>', hdr, flags=re.S)
+    # ---------- hero (same film) with the homepage copy
+    hero_i, hero_j = section_between(src, '<section class="sf-hero"', '</section>')
+    hero = src[hero_i:hero_j]
+    hero = re.sub(r'(<p class="uh__kicker[^>]*>)[^<]*', r'\g<1>' + c['kicker'], hero)
+    hero = re.sub(r'<h1 id="hero-title".*?</h1>', (
+        f'<h1 id="hero-title" class="uh__title"><span class="uh__l1 sf-hero__half sf-hero__half--a"><span class="ln"><span>{c["h1_a"]}</span></span></span> '
+        f'<span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em>{c["h1_b"]}</em></span></span></h1>'), hero, flags=re.S)
+    hero = re.sub(r'<p class="uh__sub"[^>]*>.*?</p>', f'<p class="uh__sub">{c["sub"]}</p>', hero, flags=re.S)
+    facts = ''.join(f'<li>{f}</li>' for f in c['facts'])
+    hero = re.sub(r'<p class="uh__price".*?</p>', f'<ul class="uh__facts">{facts}</ul>', hero, flags=re.S)
+    hero = re.sub(r'<div class="uh__actions">.*?</div>', (
+        f'<div class="uh__actions">\n                <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
+        f'                <a class="btn btn--on-dark" href="#memberships">{c["hero_b2"]}{ARROW}</a>\n              </div>'), hero, count=1, flags=re.S)
+    # intro (02): the About statement in the staggered title, the location sentence lights up
+    words = ''.join([])
+    w = c['intro_words']
+    t1 = ' '.join(f'<span class="w" style="--w:{k}">{x}</span>' for k, x in enumerate(w[:4]))
+    t2 = f'<span class="tw-hl"><span class="w" style="--w:4">{w[4]}</span></span>'
+    t3 = f'<small class="heading-aside w" style="--w:5">{w[5]}</small> <span class="w" style="--w:6">{w[6]}</span>'
+    hero = re.sub(r'<h2 id="intro-title".*?</h2>', f'<h2 id="intro-title" class="un__title"><span class="un__t1">{t1}</span> <span class="un__t2">{t2}</span> <em class="un__t3">{t3}</em></h2>', hero, flags=re.S)
+    hero = re.sub(r'<a class="un__caption"[^>]*>[^<]*</a>', f'<a class="un__caption" href="#about">{c["intro_caption"]}</a>', hero)
+    hero = re.sub(r'(<p class="un__text"[^>]*>)[^<]*', r'\g<1>' + c['intro_text'], hero)
+    hero = re.sub(r'\s*<p class="lp-price">.*?</p>', '', hero, flags=re.S)
+    hero = re.sub(r'<div class="actions" data-page-cta>.*?</div>', (
+        f'<div class="actions" data-page-cta>\n            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
+        f'            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>\n          </div>'), hero, count=1, flags=re.S)
+    hero = hero.replace(' data-carry-src', '')
+    # ---------- about: the saved "stair" (three photos step through the frame, one paragraph each)
+    pics = [('plant-wall-art', 0), ('lounge-window-plants', 1), ('kitchen-coffee-corner', 2)]
+    fig = ''.join(f'\n        <figure class="st__pic" data-st-pic><img src="{up}img/{n}-1600.webp" srcset="{up}img/{n}-800.webp 800w, {up}img/{n}-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" width="1600" height="1067" alt="{c["about_alts"][k]}" loading="lazy" decoding="async"></figure>' for n, k in pics)
+    ab = c['about']
+    third = ab[2]
+    fruit = 'fresh fruits' if lang == 'en' else 'e fruta'
+    third = third.replace(fruit, f'<span class="tbc" title="{c["fruit_tbc"]}">{fruit}</span>')
+    panels = [
+        f'<p class="label">{c["about_label"]} · 01</p><h2 id="about-title" class="st__h">{c["about_title"]}</h2><p class="st__big">{ab[0]}</p>',
+        f'<p class="label">{c["about_label"]} · 02</p><p class="st__big">{ab[1]}</p>',
+        f'<p class="label">{c["about_label"]} · 03</p><p class="st__big">{third}</p><a class="link" href="#features">{c["about_link"]}{ARROW}</a>',
+    ]
+    pan = ''.join(f'\n        <div class="st__panel" data-st-panel>{p}</div>' for p in panels)
+    about = f'''
+  <!-- ============================================ 03 · About — the saved Location "stair" (docs/design-ideas/location-stair-v1),
+       now standalone: the section pins; three photos step through the centre frame
+       (next below-right → frame → previous above-left), one paragraph each. Phones / reduced motion: stacked. -->
+  <section class="st" id="about" data-st data-tone="paper" aria-labelledby="about-title">
+    <div class="st__stage">
+      <div class="st__pics">{fig}
+      </div>
+      <div class="st__panels">{pan}
+      </div>
+      <p class="st__count" aria-hidden="true"><b data-st-count>01</b> / 03</p>
+    </div>
+  </section>'''
+    # ---------- memberships
+    def plan(p):
+        rows = ''.join(f'<li><span>{a}</span><b>{b}</b></li>' for a, b in p['rows'])
+        rows = f'<ul class="mb__rows">{rows}</ul>' if rows else ''
+        name, href, kind = p['cta']
+        attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
+                 'anchor': f'href="{href}"', 'page': f'href="{href}"'}[kind]
+        cls = 'btn btn--primary' if p.get('featured') else 'btn btn--outline'
+        price = f'<p class="mb__price">{"<span>" + p["from_"] + "</span> " if p["from_"] else ""}<b>{p["price"]}</b>{" <span>" + p["per"] + "</span>" if p["per"] else ""}</p>'
+        return (f'\n        <article class="mb__card{" mb__card--featured" if p.get("featured") else ""}">'
+                f'<h3 class="mb__name">{p["name"]}</h3><p class="mb__line">{p["line"]}</p><p class="mb__text">{p["text"]}</p>'
+                f'{"<p class=\"mb__note\">" + p["note"] + "</p>" if p["note"] else ""}{rows}{price}'
+                f'<a class="{cls}" {attrs}>{name}{ARROW}</a></article>')
+    cards = ''.join(plan(p) for p in c['plans'])
+    others = ''.join(f'\n        <article class="mb__other"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'
+                     f'<p class="mb__note">{o["note"]}</p><p class="mb__price"><b>{o["price"]}</b>{" <span>" + o["per"] + "</span>" if o["per"] else ""}</p>'
+                     f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
+    memberships = f'''
+  <!-- ============================================ 04 · Memberships & Offices (homepage copy; prices as corrected by the client) -->
+  <section class="section mb" id="memberships" data-tone="linen" aria-labelledby="mb-title">
+    <div class="container">
+      <header class="mb__head">
+        <p class="label">{c["mb_label"]}</p>
+        <h2 id="mb-title" class="mb__title">{c["mb_title"]}</h2>
+        <p class="mb__lead">{c["mb_lead"]}</p>
+        <p class="mb__vat">{c["vat"]}</p>
+      </header>
+      <div class="mb__grid">{cards}
+      </div>
+      <div class="mb__more">
+        <h3 class="label">{c["other_label"]}</h3>
+        <p class="mb__more-title">{c["other_title"]}</p>{others}
+      </div>
+    </div>
+  </section>'''
+    # ---------- features
+    def ficon(k):
+        if k.startswith('#'): return f'<svg class="ft-ic" aria-hidden="true"><use href="{k}"/></svg>'
+        return f'<img class="ft-ic" src="{up}img/icons/{k}.webp" width="64" height="64" alt="" loading="lazy" decoding="async">'
+    feats = ''.join(f'\n        <li>{ficon(k)}<span>{t}</span></li>' for k, t in c['features'])
+    features = f'''
+  <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
+  <section class="section ftr" id="features" data-tone="paper" aria-labelledby="ftr-title">
+    <div class="container">
+      <header class="ftr__head"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></header>
+      <ul class="ftr__grid">{feats}
+      </ul>
+    </div>
+  </section>'''
+    # ---------- community (reuse the offices section: reviews carousel), with the homepage copy
+    cm_i, cm_j = section_between(src, '<section class="section tm"', '</section>')
+    cm = src[cm_i:cm_j]
+    cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
+    cm = re.sub(r'<h2 id="community-title".*?</h2>', (
+        f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_a"]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
+        f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_b"]}</span></span> '
+        f'<span class="sx__l2"><span>{c["cm_title_c"]}</span></span></h2>'), cm, flags=re.S)
+    vals = ''.join(f'<p>{v}</p>' for v in c['values'])
+    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p><p class="label">{c["values_label"]}</p>{vals}' + r'\g<2>', cm, count=1, flags=re.S)
+    # ---------- contact: visit block + the drawn map
+    map_i, map_j = section_between(src, '<a class="og__map"', '</a>')
+    mp = src[map_i:map_j]
+    mp = mp.replace(' data-og-map', '')
+    contact = f'''
+  <!-- ============================================ 07 · Contact: visit block + the drawn map of Campo de Ourique -->
+  <section class="section ct" id="contact" data-tone="linen" aria-labelledby="ct-title">
+    <span id="location" aria-hidden="true"></span>
+    <div class="container ct__grid">
+      <div class="ct__copy">
+        <p class="label">{c["ct_label"]}</p>
+        <h2 id="ct-title" class="ct__title">{c["ct_title"]}</h2>
+        <p class="ct__lead">{c["ct_lead"]}</p>
+        <address class="ct__addr"><span class="label">{c["ct_find"]}</span>{c["ct_addr"]}</address>
+        <p class="ct__hours">{c["ct_hours"]}</p>
+        <ul class="qm__alt">
+          <li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>
+          <li><a href="tel:+351932034939"><svg aria-hidden="true"><use href="#wi-phone"/></svg><span>+351 932 034 939</span></a></li>
+          <li><a href="mailto:hello@resvescowork.pt"><svg aria-hidden="true"><use href="#wi-mail"/></svg><span>hello@resvescowork.pt</span></a></li>
+        </ul>
+        <div class="ct__actions"><a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a></div>
+      </div>
+      <div class="ct__map">
+        {mp}
+      </div>
+    </div>
+  </section>'''
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + memberships + '\n' + features + '\n  ' + cm + '\n' + contact + '\n</main>\n')
+    # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
+    tail = src[src.index('</main>') + len('</main>\n'):]
+    tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)
+    tail = re.sub(r'(<p class="fe__desc">)[^<]*', r'\g<1>' + c['intro_text'], tail)
+    tail = tail.replace('name="service" value="private-office"', 'name="service" value="coworking"')
+    tail = re.sub(r'(<h2 class="fe__title" id="ft-title">).*?(</h2>)', r'\g<1>' + c['ft_cta_title'] + r'\g<2>', tail, flags=re.S)
+    tail = re.sub(r'<div class="fe__actions">.*?</div>', (
+        f'<div class="fe__actions">\n        <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b1"]}{ARROW}</a>\n'
+        f'        <a class="btn btn--on-dark" href="{c["offices"]}">{c["ft_b2"]}{ARROW}</a>\n      </div>'), tail, count=1, flags=re.S)
+    nav_ft = ''.join(f'\n            <li><a href="{h}">{t}</a></li>' for h, t in c['nav'])
+    tail = re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', r'\g<1>' + nav_ft + r'\g<2>', tail, count=1, flags=re.S)
+    tail = re.sub(r'<nav class="lang" aria-label="([^"]*)">.*?</nav>', lambda m: (
+        f'<nav class="lang" aria-label="{m.group(1)}"><a href="/" lang="en"{" aria-current=\"true\"" if en_cur else " hreflang=\"en\""}>EN</a>'
+        f'<a href="/pt/" lang="pt-PT"{" aria-current=\"true\"" if not en_cur else " hreflang=\"pt-PT\""}>PT</a></nav>'), tail, flags=re.S)
+    tail = tail.replace(f'<script src="{up}assets/landing.js', f'<script src="{up}assets/home.js?v=1"></script>\n<script src="{up}assets/landing.js', 1)
+    html = head + main + tail
+    # the offices FAQ JSON-LD is gone; make sure nothing points at offices-only anchors
+    for gone in ('href="#quote"', 'href="#offices"', 'href="#included"', 'href="#faq"'):
+        html = html.replace(gone, 'href="#contact"' if gone == 'href="#quote"' else 'href="#memberships"')
+    out = PAGES / ('home.html' if lang == 'en' else 'pt/home.html')
+    out.write_text(html)
+    print('wrote', out.relative_to(ROOT))
+
+if __name__ == '__main__':
+    for l in ('en', 'pt'): build(l)

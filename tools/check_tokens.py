@@ -10,7 +10,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ['design-system/base.css', 'design-system/components.css', 'pages/assets/site.css',
-         'pages/assets/landing.css', 'pages/assets/landing.js']
+         'pages/assets/landing.css', 'pages/assets/landing.js', 'pages/assets/home.css', 'pages/assets/home.js']
 COLOR = re.compile(r'(?<![\w&])#[0-9A-Fa-f]{3,8}\b|\brgba?\(|\bhsla?\(')
 PX_FONT = re.compile(r'font-size\s*:\s*[^;{}]*\b\d+(\.\d+)?px')
 

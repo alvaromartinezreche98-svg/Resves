@@ -1,5 +1,5 @@
 """Stages the offices landing for hosting with its real addresses:
-  /private-offices/            (EN)   /pt/escritorios-privados/   (PT)   /  → /private-offices/
+  /  /pt/  (homepage)   /private-offices/ (EN)   /pt/escritorios-privados/ (PT)
 Only the files the two pages use are copied. The two hero video slides (preview cut of the old site video, people on screen: consent Q27 pending)
 are replaced by two photos, so the hero keeps four slides.
 
@@ -42,7 +42,7 @@ def minify_css(css):
     css = re.sub(r'\s*([{};,>])\s*', r'\1', css)   # not ':' (descendant ' :is' must keep its space)
     return css.replace(';}', '}').strip()
 
-CSS_ORDER = ['design-system/tokens.css', 'design-system/base.css', 'design-system/components.css', 'pages/assets/site.css', 'pages/assets/landing.css']
+CSS_ORDER = ['design-system/tokens.css', 'design-system/base.css', 'design-system/components.css', 'pages/assets/site.css', 'pages/assets/home.css', 'pages/assets/landing.css']
 
 def build_css(out):
     """one minified stylesheet (5 render-blocking requests → 1)"""
@@ -75,7 +75,9 @@ def main(out):
             if p.name not in ('.git', 'vercel.json'):
                 shutil.rmtree(p) if p.is_dir() else p.unlink()
     out.mkdir(parents=True, exist_ok=True)
-    pages = {'private-offices/index.html': (PAGES / 'private-offices.html', 0),
+    pages = {'index.html': (PAGES / 'home.html', 0),
+             'pt/index.html': (PAGES / 'pt' / 'home.html', 1),
+             'private-offices/index.html': (PAGES / 'private-offices.html', 0),
              'pt/escritorios-privados/index.html': (PAGES / 'pt' / 'escritorios-privados.html', 1),
              '404.html': (PAGES / '404.html', 0)}   # Vercel serves /404.html for every missing URL, with status 404
     used = set()
@@ -101,18 +103,17 @@ def main(out):
         shutil.copy2(src, out / rel)
     (out / 'vercel.json').write_text(json.dumps({
         'trailingSlash': True,
-        'redirects': [{'source': '/', 'destination': '/private-offices/', 'permanent': False},
-                      {'source': '/pt', 'destination': '/pt/escritorios-privados/', 'permanent': False}],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
+                    {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(private-offices|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
     }, indent=2) + '\n')
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
-    alt = ('<xhtml:link rel="alternate" hreflang="en" href="https://resvescowork.pt/private-offices/"/>'
-           '<xhtml:link rel="alternate" hreflang="pt-PT" href="https://resvescowork.pt/pt/escritorios-privados/"/>'
-           '<xhtml:link rel="alternate" hreflang="x-default" href="https://resvescowork.pt/private-offices/"/>')
+    def alt(en, pt):
+        return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
+    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/')]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt}</url>\n' for u in ('/private-offices/', '/pt/escritorios-privados/'))
+        + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')
     print(f'staged {len(pages)} pages + {len(used)} assets in {out}')
 
