@@ -256,6 +256,7 @@ T = [
    '<p class="fe__desc">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.</p>'),
   ('data-open-dialog="visit" data-plan="private-office">Book a visit<svg', 'data-open-dialog="visit" data-plan="private-office">Marque uma visita<svg'),
   ('aria-label="Footer"', 'aria-label="Rodapé"'),
+  ('alt="A team at work in one of the glass-walled private offices at Resvés"', 'alt="Uma equipa a trabalhar num dos escritórios privados com paredes de vidro do Resvés"'),
   ('<h2 class="fe__h">Explore</h2>', '<h2 class="fe__h">Explorar</h2>'),
   ('<li><a href="/">Home</a></li>', '<li><a href="/pt/">Início</a></li>'),
   ('<li><a href="/private-offices/" aria-current="page">Private offices</a></li>', '<li><a href="/pt/escritorios-privados/" aria-current="page">Escritórios privados</a></li>'),
