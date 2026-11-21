@@ -4473,3 +4473,12 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 :root:root body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before {
   background: color-mix(in srgb, var(--color-surface-darkest) 94%, transparent); box-shadow: inset 0 -1px 0 var(--color-border-on-dark);
 }
+
+/* v114 fixes: the language pill's inner pills stay inside it (an older 44px min-height pushed them out) ·
+   What's included: the arch panel's left edge on the content edge, like the logo */
+:root:root:root body.lp .lp-header .lang a { min-height: 0; height: 100%; align-self: stretch; box-sizing: border-box; }
+@media (min-width: 900px) {
+  :root:root body.lp .wi.is-pinned .ox { --ox-edge: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2)); }
+  :root:root body.lp .wi.is-pinned .ox__shade { left: var(--ox-edge); }
+  :root:root body.lp .wi.is-pinned .ox__stage { left: calc(var(--ox-edge) + var(--ox-pad)); }
+}
