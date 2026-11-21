@@ -480,6 +480,7 @@
     const n = wiSlides.length - 1;                                      /* 4 */
     const pos = steps((p - SEG.s0) / (SEG.s1 - SEG.s0), n);
     st.setProperty('--pos', pos.toFixed(4));
+    if (window.resvesOx) window.resvesOx(pos);                         /* the floating objects follow the same steps (v91) */
     st.setProperty('--ia', (1 - clamp(pos * 2.4)).toFixed(3));
     wi.classList.toggle('is-intro-gone', pos * 2.4 >= 1);
     /* --a: the group's text (in the right box); --w: its photo wiping up over the previous one */
@@ -811,34 +812,6 @@
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { qm.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
   io.observe(qm);
 })();
-
-/* ---------- What's included: the desk lamp. Once the intro has played (.is-settled) it switches on;
-   the beam is aimed from the bulb at the title's centre (angle + length), re-aimed on resize ---------- */
-(() => {
-  const wi = document.querySelector('[data-wi]'), lamp = wi && wi.querySelector('[data-lamp]');
-  if (!lamp) return;
-  const beam = lamp.querySelector('[data-lamp-beam]'), bulb = lamp.querySelector('[data-lamp-bulb]');
-  const title = wi.querySelector('#included-title');
-  const head = lamp.querySelector('[data-lamp-head]'), svg = lamp.querySelector('svg');
-  const aim = () => {
-    const S = svg.getBoundingClientRect(), T = title.getBoundingClientRect();
-    if (!S.width || !T.width) return;
-    /* turn the shade on its joint towards the title (kept within a lamp's believable range) */
-    const k = S.width / 240, jx = S.left + 184 * k, jy = S.top + 80 * k;
-    const tilt = Math.max(-75, Math.min(-8, Math.atan2(T.top + T.height / 2 - jy, T.left + T.width / 2 - jx) * 180 / Math.PI));
-    head.setAttribute('transform', `translate(184 80) rotate(${tilt.toFixed(1)})`);
-    const L = lamp.getBoundingClientRect(), B = bulb.getBoundingClientRect();
-    const bx = B.left + B.width / 2, by = B.top + B.height / 2, tx = T.left + T.width / 2, ty = T.top + T.height / 2;
-    const ang = Math.atan2(ty - by, tx - bx) * 180 / Math.PI, len = Math.hypot(tx - bx, ty - by);
-    Object.assign(beam.style, { left: `${bx - L.left}px`, top: `${by - L.top}px`, width: `${Math.round(len * 1.35)}px`, height: `${Math.round(len * 0.95)}px` });
-    beam.style.setProperty('--ang', `${ang.toFixed(1)}deg`);
-  };
-  const on = () => { aim(); lamp.classList.add('is-on'); };
-  if (wi.classList.contains('is-settled')) on();
-  else new MutationObserver((_, mo) => { if (wi.classList.contains('is-settled')) { mo.disconnect(); on(); } }).observe(wi, { attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', () => requestAnimationFrame(aim));
-})();
-
 /* ---------- WhatsApp button: not over the hero; it arrives once the visitor is past the hero's first screen
    (section two on) and leaves again when they scroll back to the top ---------- */
 (() => {
@@ -1139,4 +1112,98 @@
   els.forEach((el) => io.observe(el));
   /* back/forward cache: the page comes back as it was left, already revealed — nothing to redo */
   addEventListener('pageshow', (e) => { if (e.persisted) els.forEach(show); });
+})();
+
+
+/* ---------- What's included: floating objects (v91, ref casamomo.at) ----------
+   Each object carries its place per stage (data-ox-o="k:x,y,wVW,rot,depth;…", x/y = % of the stage).
+   A paused GSAP timeline holds the whole choreography over 0 → 3 (one unit per step): objects that stay
+   glide to their next place, objects that leave rise and fade, new ones rise in from below with a turn.
+   The pinned stage calls window.resvesOx(pos) with its eased, resting position; we set progress = pos/3,
+   plus a small depth drift (CSS `translate`, separate from GSAP's transform). GSAP is fetched only when
+   the section comes near; without it (or with reduced motion) each stage simply shows its own objects.
+   Not pinned: each stage gets a row of its own objects (clones). */
+(() => {
+  const ox = document.querySelector('[data-ox]');
+  if (!ox) return;
+  const wi = ox.closest('[data-wi]'), stage = wi.querySelector('.wi__stage');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const items = [...ox.querySelectorAll('[data-ox-o]')].map((el) => ({
+    el,
+    at: Object.fromEntries(el.dataset.oxO.split(';').map((s) => { const [k, v] = s.split(':'); return [+k, v.split(',').map(Number)]; })),
+  }));
+  const N = 3;
+  /* not pinned: a row of each stage's objects under its copy */
+  ox.querySelectorAll('[data-ox-stage]').forEach((st) => {
+    const k = +st.dataset.oxStage;
+    const own = items.filter((it) => it.at[k] && it.el.tagName === 'IMG');
+    if (!own.length) return;
+    const row = document.createElement('div'); row.className = 'ox__row'; row.setAttribute('aria-hidden', 'true');
+    own.forEach((it) => { const c = it.el.cloneNode(); c.removeAttribute('data-ox-o'); c.removeAttribute('style'); row.append(c); });
+    st.append(row);
+  });
+
+  let g = null, tl = null, pos = 0, built = '';
+  const base = (it) => it.at[Math.min(...Object.keys(it.at).map(Number))];
+  const place = (it) => { const b = base(it); Object.assign(it.el.style, { left: `${b[0]}%`, top: `${b[1]}%`, width: `${b[2]}vw` }); };
+  const build = () => {
+    const W = stage.clientWidth, H = stage.clientHeight, key = `${W}x${H}`;
+    if (!g || key === built) return;
+    built = key;
+    if (tl) tl.kill();
+    tl = g.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+    items.forEach((it) => {
+      place(it);
+      const b = base(it);
+      const st = (k) => { const a = it.at[k]; return { x: (a[0] - b[0]) / 100 * W, y: (a[1] - b[1]) / 100 * H, scale: a[2] / b[2], rotation: a[3] }; };
+      const first = Math.min(...Object.keys(it.at).map(Number));
+      if (first === 0) g.set(it.el, { xPercent: -50, yPercent: -50, ...st(0), opacity: 1 });
+      else g.set(it.el, { xPercent: -50, yPercent: -50, ...st(first), y: st(first).y + H * 0.24, rotation: it.at[first][3] + 10, scale: st(first).scale * 0.86, opacity: 0 });
+      for (let k = 0; k < N; k++) {
+        const now = it.at[k], next = it.at[k + 1];
+        if (now && next) tl.to(it.el, { ...st(k + 1), duration: 1 }, k);
+        else if (now && !next) tl.to(it.el, { y: st(k).y - H * 0.2, rotation: now[3] - 8, scale: st(k).scale * 1.05, opacity: 0, duration: 0.55, ease: 'power2.in' }, k);
+        else if (!now && next) tl.fromTo(it.el,
+          { ...st(k + 1), y: st(k + 1).y + H * 0.24, rotation: next[3] + 10, scale: st(k + 1).scale * 0.86, opacity: 0 },
+          { ...st(k + 1), opacity: 1, duration: 0.6, ease: 'power3.out', immediateRender: false }, k + 0.4);
+      }
+    });
+    tl.progress(Math.min(1, Math.max(0, pos / N)));
+  };
+  /* without GSAP / reduced motion: each stage shows its own objects in place */
+  const plain = () => {
+    const k = Math.round(pos);
+    items.forEach((it) => {
+      const a = it.at[k];
+      if (!a) { it.el.style.opacity = '0'; return; }
+      Object.assign(it.el.style, { left: `${a[0]}%`, top: `${a[1]}%`, width: `${a[2]}vw`, transform: `translate(-50%, -50%) rotate(${a[3]}deg)`, opacity: '1' });
+    });
+  };
+  const render = () => {
+    if (!wi.classList.contains('is-pinned')) return;
+    if (g && !rm.matches) {
+      build();
+      tl.progress(Math.min(1, Math.max(0, pos / N)));
+      const d = pos - Math.round(pos);                                   /* a little float while moving between rests */
+      items.forEach((it) => { const a = it.at[Math.round(pos)] || base(it); it.el.style.translate = `0 ${(-d * a[4] * 46).toFixed(1)}px`; });
+    } else plain();
+  };
+  window.resvesOx = (p) => { pos = p; render(); };
+  addEventListener('resize', () => { built = ''; requestAnimationFrame(render); });
+  rm.addEventListener('change', () => { items.forEach((it) => it.el.removeAttribute('style')); built = ''; render(); });
+  /* GSAP: fetched once the section is within a screen (self-hosted next to the stylesheet; already there after the intro) */
+  const loadGsap = () => {
+    if (window.gsap) { g = window.gsap; render(); return; }
+    const css = document.querySelector('link[rel="stylesheet"][href*="assets/"]');
+    const sc = document.createElement('script');
+    sc.src = (css ? css.href.replace(/[^/]*$/, '') : '/assets/') + 'vendor/gsap.min.js';
+    sc.onload = () => { g = window.gsap || null; render(); };
+    document.head.append(sc);
+  };
+  if (rm.matches) { render(); return; }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); loadGsap(); } }, { rootMargin: '100% 0px 100% 0px' });
+    io.observe(wi);
+  } else loadGsap();
+  render();
 })();

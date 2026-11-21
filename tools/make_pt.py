@@ -59,9 +59,7 @@ T = [
    '<nav class="lang" aria-label="Idioma (rodapé)"><a href="/private-offices/" lang="en" hreflang="en">EN</a><a href="/pt/escritorios-privados/" lang="pt-PT" aria-current="true">PT</a></nav>'),
 
   # ---------- alt text (not client copy)
-  ('alt="Private office with a wooden door, a shared worktable and black task chairs"', 'alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas"'),
   ('alt="Kitchen corner with a coffee station, yellow chairs and a wall of postcards"', 'alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais"'),
-  ('alt="Meeting room with a long table and chairs, where workshops and gatherings take place"', 'alt="Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros"'),
   ('alt="Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions"', 'alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas"'),
   ('alt="White wall with hanging plants and small framed prints above a desk"', 'alt="Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária"'),
 
@@ -88,8 +86,6 @@ T = [
 
   # ---------- 03 what's included (client PT page 2)
   ('All-inclusive · Ready from day one · No hidden hassles', 'Tudo incluído · Pronto a utilizar · Sem complicações'),
-  ('<small class="heading-aside">Your</small> <span class="tw-hl">office.</span> <em>Ready <small class="heading-aside">when you are.</small></em>',
-   '<small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span> <em>Pronto <small class="heading-aside">a recebê-lo.</small></em>'),
   ('<span><small class="heading-aside">Your</small> <span class="tw-hl">office.</span></span>', '<span><small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span></span>'),
   ('<em>Ready <small class="heading-aside">when you are.</small></em>', '<em>Pronto <small class="heading-aside">a recebê-lo.</small></em>'),
   ('Everything you need to work, grow and feel at home.', 'Tudo o que precisa para trabalhar, crescer e sentir-se em casa.'),

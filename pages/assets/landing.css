@@ -3908,3 +3908,73 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 @keyframes m-image  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes m-settle { from { transform: scale(var(--m-zoom)); } }
 @media (max-width: 599px) { :root { --m-shift: 18px; } }
+
+/* ==========================================================================
+   v91 WHAT'S INCLUDED — floating objects (ref casamomo.at; tools/make_objects.py, landing.js "ox")
+   Pinned: stage 0 = the statement in oversized type, stages 1–3 = the features (oversized group title +
+   the list), each with its own real objects (cut-outs) floating on the right. The text of each stage
+   arrives by the stage's own --a (set by the pinned stage, unchanged), here rising instead of sliding.
+   Objects: GSAP timeline scrubbed by the stage position; drift by `translate` (depth). Exit: the whole
+   track fades as the lounge photo (data-wi-last) flies into the offices frame (existing).
+   Not pinned (phones, short screens): stages stack; each shows its own objects in a row.
+   ========================================================================== */
+.ox { position: relative; }
+.ox__o, .ox__photo { display: block; }
+.ox__photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; background: var(--color-bg-alt); }
+.ox__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ox__o { height: auto; filter: drop-shadow(0 34px 28px color-mix(in srgb, var(--color-shadow) 20%, transparent)) drop-shadow(0 6px 8px color-mix(in srgb, var(--color-shadow) 10%, transparent)); }
+.ox__num { margin: 0; font-family: var(--font-label); font-size: var(--t-meta); letter-spacing: var(--tr-meta); font-weight: 700; color: var(--color-text-muted); }
+.ox__num span { color: var(--color-accent-text); }
+.ox .wi__list { border-top: 0; display: grid; gap: var(--space-3) var(--space-6); }
+.ox .wi__list li { position: relative; border: 0; padding: 0.15rem 0 0.15rem calc(32px + var(--space-3)); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-body); }
+.ox .wi__list li::before { content: none; display: none; }
+.ox__h2 { margin: var(--space-5) 0 0; }
+
+/* ---- pinned: the composition ---- */
+.wi.is-pinned .ox { position: absolute; inset: 0; }
+.wi.is-pinned .ox__objs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.wi.is-pinned :is(.ox__o, .ox__photo) { position: absolute; will-change: transform, opacity; opacity: 0; }
+.wi.is-pinned .ox__row { display: none; }
+.wi.is-pinned.is-zooming .ox__photo { visibility: hidden; }          /* the flying copy (wi__zoom) takes over */
+.wi.is-pinned .ox__stage {
+  position: absolute; z-index: 2; top: calc(var(--header-h) + var(--space-6)); bottom: var(--space-8);
+  left: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2)); width: min(52vw, 48rem);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-4);
+  padding: 0; margin: 0; max-width: none;
+}
+.wi.is-pinned .ox__stage:not(.is-current):not(.ox__intro) { pointer-events: none; }
+.wi.is-pinned.is-intro-gone .ox__intro { pointer-events: none; }
+.wi.is-pinned .ox__intro { opacity: var(--ia, 1); width: min(64vw, 60rem); }
+.wi.is-pinned .ox__intro .wi__title { font-size: min(clamp(3.5rem, 1rem + 6.6vw, 9.5rem), 17vh); line-height: 0.92; text-align: left; margin: 0; }
+.wi.is-pinned .ox__intro .wi__title .ln { margin-inline: 0; }
+.wi.is-pinned .ox__intro :is(.wi__lead, .wi__text) { margin: 0; max-width: 34rem; }
+.wi.is-pinned .ox__intro .wi__lead { font-size: var(--fs-lead); }
+/* oversized group titles; the list in two columns under them */
+.lp .wi.is-pinned .ox .ox__h { margin: 0; font-size: min(clamp(2.6rem, 0.9rem + 4.4vw, 6.25rem), 11.5vh); line-height: 0.94; letter-spacing: -0.035em; max-width: 12ch; }
+.lp .wi.is-pinned .ox .ox__h2 { font-size: min(var(--fs-h3), 4.2vh); }
+.wi.is-pinned .ox .wi__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem; }
+.wi.is-pinned .ox .wi__list li { font-size: min(var(--text-sm), 2.1vh); }
+/* text arrives by --a, rising (the stage sets --a per stage) */
+.wi.is-pinned .ox :is(.ox__num, .wi__h, .wi__list li, .wi__next) {
+  opacity: clamp(0, calc(var(--a, 0) * 2.2 - 1.1 - var(--k, 0) * 0.1), 1);
+  transform: translate3d(0, calc((1 - var(--a, 0)) * 44px + var(--k, 0) * (1 - var(--a, 0)) * 6px), 0);
+}
+.wi.is-pinned .ox .ox__num { --k: -2; }
+.wi.is-pinned .ox .wi__h { --k: -1; }
+@media (min-width: 900px) and (max-height: 760px) { .wi.is-pinned .ox .wi__list { gap: var(--space-2) var(--space-5); } .wi.is-pinned .ox__stage { gap: var(--space-3); } }
+
+/* ---- not pinned: stacked stages, each with its own objects in a row ---- */
+.wi:not(.is-pinned) .ox__objs { display: none; }
+.wi:not(.is-pinned) .ox__stage { display: grid; gap: var(--space-4); padding: var(--section-y) var(--page-gutter) 0; max-width: var(--page-max); margin-inline: auto; }
+.wi:not(.is-pinned) .ox__intro .wi__title { text-align: left; }
+.wi:not(.is-pinned) .ox__intro .wi__title .ln { margin-inline: 0; }
+.lp .wi:not(.is-pinned) .ox .ox__h { font-size: clamp(2.25rem, 1.2rem + 4vw, 3.5rem); line-height: 0.96; margin: 0; }
+.ox__row { display: flex; align-items: flex-end; justify-content: center; gap: var(--space-5); margin-top: var(--space-4); }
+.ox__row .ox__o { width: auto; height: clamp(7rem, 30vw, 12rem); max-width: 40%; object-fit: contain; }
+@media (min-width: 600px) { .wi:not(.is-pinned) .ox .wi__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* v91: the oversized type wins over the generic H2/H3 sizes (those carry IDs inside :is()) */
+:root:root body.lp .wi.is-pinned .ox__intro #included-title { font-size: min(clamp(3.5rem, 1rem + 6.6vw, 9.5rem), 17vh); line-height: 0.92; }
+:root:root body.lp .wi.is-pinned .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: min(clamp(2.6rem, 0.9rem + 4.4vw, 6.25rem), 11.5vh); line-height: 0.94; text-transform: uppercase; letter-spacing: -0.035em; }
+:root:root body.lp .wi.is-pinned .ox #wi-g04 { font-size: min(var(--fs-h3), 4.2vh); text-transform: uppercase; }
+:root:root body.lp .wi:not(.is-pinned) .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: clamp(2.25rem, 1.2rem + 4vw, 3.5rem); line-height: 0.96; text-transform: uppercase; }
+.ox .wi__list li { padding-left: calc(32px + var(--space-4)); }

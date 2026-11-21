@@ -250,71 +250,46 @@
     <span class="wi__anchor" id="location" data-anchor="location" aria-hidden="true"></span>
     <div class="wi__stage">
       <div class="wi__track" data-acf="included_groups">
-        <!-- Pinned scene (ref: sereinwealth.com): the statement settles in a box on the left,
-             the group photos fill the centre, the group text sits in a box on the right. -->
-        <div class="wi__lbox" aria-hidden="true">
-          <p class="label">Tudo incluído · Pronto a utilizar · Sem complicações</p>
-          <p class="wi__lbox-title"><small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span> <em>Pronto <small class="heading-aside">a recebê-lo.</small></em></p>
-          <p class="wi__lbox-lead">Tudo o que precisa para trabalhar, crescer e sentir-se em casa.</p>
-        </div>
-        <div class="wi__rbox" aria-hidden="true"></div>
-        <div class="wi__intro" data-wi-slide>
-          <!-- a desk lamp like the ones on the office desks (drawn); once the intro has played it switches on
-               and its light falls on the title (JS aims the beam: --ang, width) -->
-          <div class="wi__lamp" aria-hidden="true" data-lamp>
-            <div class="wi__beam" data-lamp-beam><i></i></div>
-            <svg class="wi__lamp-svg" viewBox="0 0 240 300" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect class="wi__lamp-base" x="18" y="276" width="96" height="14" rx="7"/>
-              <path d="M66 276v-8"/>
-              <path d="M66 268 98 140"/><path d="M77 262 106 146" stroke-width="1.6"/>
-              <circle class="wi__lamp-joint" cx="100" cy="136" r="7"/>
-              <path d="M104 132 176 86"/><path d="M102 142 174 96" stroke-width="1.6"/>
-              <circle class="wi__lamp-joint" cx="180" cy="84" r="6.5"/>
-              <g transform="translate(184 80) rotate(-28)" data-lamp-head>
-                <path class="wi__lamp-shade" d="M0 -9 L58 -30 Q62 0 58 30 L0 9 Q-6 0 0 -9Z"/>
-                <path d="M58 -30 Q50 0 58 30" stroke-width="1.6"/>
-                <circle class="wi__lamp-bulb" data-lamp-bulb cx="52" cy="0" r="9"/>
-              </g>
-            </svg>
+        <!-- What's included as a floating-objects scene (ref: casamomo.at; tools/make_objects.py):
+             stage 0 = the statement, stages 1–3 = the features, each with its own real objects (cut-outs
+             from the client's 2025 photos) floating around oversized type. Steps: the pinned stage's own
+             (data-wi-slide); objects: landing.js "ox" (GSAP). The lounge photo (data-wi-last) flies into the offices frame. -->
+        <div class="ox" data-ox>
+          <div class="ox__objs" aria-hidden="true">
+          <img class="ox__o" data-ox-o="0:79,66,21,-3,0.6;1:72,60,27,0,0.5" src="../img/objects/workstation-900.webp" srcset="../img/objects/workstation-480.webp 480w, ../img/objects/workstation-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="526" height="750" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="0:60,19,7,6,1.0;1:92,66,9,-4,0.9" src="../img/objects/plant-900.webp" srcset="../img/objects/plant-480.webp 480w, ../img/objects/plant-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="453" height="900" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="0:88,24,9,-8,1.2;1:55,24,9,6,1.1" src="../img/objects/desk-lamp-900.webp" srcset="../img/objects/desk-lamp-480.webp 480w, ../img/objects/desk-lamp-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="476" height="613" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="2:74,62,16,-2,0.6" src="../img/objects/eames-chairs-900.webp" srcset="../img/objects/eames-chairs-480.webp 480w, ../img/objects/eames-chairs-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="528" height="900" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="2:91,50,8,4,1.0" src="../img/objects/coffee-900.webp" srcset="../img/objects/coffee-480.webp 480w, ../img/objects/coffee-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="397" height="520" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="2:57,26,6.5,-10,1.3" src="../img/objects/brass-lamp-900.webp" srcset="../img/objects/brass-lamp-480.webp 480w, ../img/objects/brass-lamp-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="272" height="400" alt="" loading="lazy" decoding="async">
+          <img class="ox__o" data-ox-o="3:70,64,25,2,0.6" src="../img/objects/lounge-chair-900.webp" srcset="../img/objects/lounge-chair-480.webp 480w, ../img/objects/lounge-chair-900.webp 900w" sizes="(min-width: 900px) 24vw, 40vw" width="900" height="845" alt="" loading="lazy" decoding="async">
+          <figure class="ox__photo" data-wi-last data-ox-o="3:88,26,13,3,0.8"><img src="../img/lounge-window-plants-1600.webp" srcset="../img/lounge-window-plants-800.webp 800w, ../img/lounge-window-plants-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="1067" alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas" loading="lazy" decoding="async"></figure>
           </div>
+        <div class="ox__stage ox__intro" data-wi-slide data-ox-stage="0">
           <p class="label wi__in" style="--k:0" data-acf="included_label">Tudo incluído · Pronto a utilizar · Sem complicações</p>
           <h2 id="included-title" class="wi__title" data-acf="included_title"><span class="ln wi__half wi__half--a"><span><small class="heading-aside">O seu</small> <span class="tw-hl">escritório.</span></span></span> <span class="ln wi__half wi__half--b"><em>Pronto <small class="heading-aside">a recebê-lo.</small></em></span></h2>
           <p class="wi__lead wi__in" style="--k:3" data-acf="included_subtitle">Tudo o que precisa para trabalhar, crescer e sentir-se em casa.</p>
           <p class="wi__text wi__in" style="--k:4" data-acf="included_text">Esqueça as preocupações com a instalação e gestão de um escritório. Os nossos espaços privados estão equipados com tudo o que precisa para começar a trabalhar desde o primeiro dia. Concentre-se no seu negócio — nós tratamos do espaço.</p>
         </div>
-        <article class="wi__slide" data-wi-slide aria-labelledby="wi-g01">
-          <div class="wi__copy">
-            <p class="wi__num"><span>01</span> / 04</p>
-            <h3 id="wi-g01" class="wi__h">O seu escritório, totalmente equipado</h3>
-            <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-desk"/></svg><span class="wi__t">Escritório mobilado e pronto a utilizar.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-layout"/></svg><span class="wi__t">Layout personalizável — adapte a organização do espaço às necessidades da sua equipa.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-wifi"/></svg><span class="wi__t">Internet de alta velocidade.</span></li><li style="--k:3"><svg class="wi__ic" aria-hidden="true"><use href="#wi-bolt"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answers say electricity only">Água e eletricidade incluídas.</span></span></li><li style="--k:4"><svg class="wi__ic" aria-hidden="true"><use href="#wi-clean"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answers say cleaning, not daily">Limpeza diária.</span></span></li><li style="--k:5"><svg class="wi__ic" aria-hidden="true"><use href="#wi-clock"/></svg><span class="wi__t">Acesso ao edifício 24 horas por dia, 7 dias por semana.</span></li></ul>
-          </div>
-          <figure class="wi__img"><img src="../img/private-office-wood-door-1600.webp" srcset="../img/private-office-wood-door-800.webp 800w, ../img/private-office-wood-door-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="1067" alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas" loading="lazy" decoding="async"></figure>
+        <article class="ox__stage" data-wi-slide data-ox-stage="1" aria-labelledby="wi-g01">
+          <p class="ox__num"><span>01</span> / 03</p>
+          <h3 id="wi-g01" class="wi__h ox__h">O seu escritório, totalmente equipado</h3>
+          <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-desk"/></svg><span class="wi__t">Escritório mobilado e pronto a utilizar.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-layout"/></svg><span class="wi__t">Layout personalizável — adapte a organização do espaço às necessidades da sua equipa.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-wifi"/></svg><span class="wi__t">Internet de alta velocidade.</span></li><li style="--k:3"><svg class="wi__ic" aria-hidden="true"><use href="#wi-bolt"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answers say electricity only">Água e eletricidade incluídas.</span></span></li><li style="--k:4"><svg class="wi__ic" aria-hidden="true"><use href="#wi-clean"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answers say cleaning, not daily">Limpeza diária.</span></span></li><li style="--k:5"><svg class="wi__ic" aria-hidden="true"><use href="#wi-clock"/></svg><span class="wi__t">Acesso ao edifício 24 horas por dia, 7 dias por semana.</span></li></ul>
         </article>
-        <article class="wi__slide" data-wi-slide aria-labelledby="wi-g02">
-          <div class="wi__copy">
-            <p class="wi__num"><span>02</span> / 04</p>
-            <h3 id="wi-g02" class="wi__h">Mais do que um escritório</h3>
-            <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-coffee"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answer B says coffee and tea only">Cozinha partilhada totalmente equipada, com café, chá, fruta e outros produtos de cortesia.</span></span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-users"/></svg><span class="wi__t">Acesso às áreas comuns de coworking.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-phone"/></svg><span class="wi__t">Utilização de salas de reunião e cabines telefónicas.</span></li><li style="--k:3"><svg class="wi__ic" aria-hidden="true"><use href="#wi-print"/></svg><span class="wi__t">Créditos para utilização da impressora e do scanner.</span></li><li style="--k:4"><svg class="wi__ic" aria-hidden="true"><use href="#wi-support"/></svg><span class="wi__t">Apoio da nossa equipa no dia a dia.</span></li><li style="--k:5"><svg class="wi__ic" aria-hidden="true"><use href="#wi-mail"/></svg><span class="wi__t">Serviços de escritório virtual, incluindo morada profissional para sede e gestão de correspondência.</span></li></ul>
-          </div>
-          <figure class="wi__img"><img src="../img/kitchen-coffee-corner-1600.webp" srcset="../img/kitchen-coffee-corner-800.webp 800w, ../img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="1067" alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais" loading="lazy" decoding="async"></figure>
+        <article class="ox__stage" data-wi-slide data-ox-stage="2" aria-labelledby="wi-g02">
+          <p class="ox__num"><span>02</span> / 03</p>
+          <h3 id="wi-g02" class="wi__h ox__h">Mais do que um escritório</h3>
+          <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-coffee"/></svg><span class="wi__t"><span class="tbc" title="To confirm with the client: answer B says coffee and tea only">Cozinha partilhada totalmente equipada, com café, chá, fruta e outros produtos de cortesia.</span></span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-users"/></svg><span class="wi__t">Acesso às áreas comuns de coworking.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-phone"/></svg><span class="wi__t">Utilização de salas de reunião e cabines telefónicas.</span></li><li style="--k:3"><svg class="wi__ic" aria-hidden="true"><use href="#wi-print"/></svg><span class="wi__t">Créditos para utilização da impressora e do scanner.</span></li><li style="--k:4"><svg class="wi__ic" aria-hidden="true"><use href="#wi-support"/></svg><span class="wi__t">Apoio da nossa equipa no dia a dia.</span></li><li style="--k:5"><svg class="wi__ic" aria-hidden="true"><use href="#wi-mail"/></svg><span class="wi__t">Serviços de escritório virtual, incluindo morada profissional para sede e gestão de correspondência.</span></li></ul>
         </article>
-        <article class="wi__slide" data-wi-slide aria-labelledby="wi-g03">
-          <div class="wi__copy">
-            <p class="wi__num"><span>03</span> / 04</p>
-            <h3 id="wi-g03" class="wi__h">Faça parte de uma comunidade</h3>
-            <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-calendar"/></svg><span class="wi__t">Convites para workshops, eventos e encontros da comunidade.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-globe"/></svg><span class="wi__t">Oportunidade de criar ligações com uma rede internacional de empreendedores, profissionais de tecnologia, artistas e criativos.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-tag"/></svg><span class="wi__t">Vantagens e descontos exclusivos junto dos nossos parceiros locais, incluindo restaurantes.</span></li></ul>
-          </div>
-          <figure class="wi__img"><img src="../img/meeting-room-1600.webp" srcset="../img/meeting-room-800.webp 800w, ../img/meeting-room-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="1067" alt="Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros" loading="lazy" decoding="async"></figure>
+        <article class="ox__stage" data-wi-slide data-ox-stage="3" aria-labelledby="wi-g03">
+          <p class="ox__num"><span>03</span> / 03</p>
+          <h3 id="wi-g03" class="wi__h ox__h">Faça parte de uma comunidade</h3>
+          <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-calendar"/></svg><span class="wi__t">Convites para workshops, eventos e encontros da comunidade.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-globe"/></svg><span class="wi__t">Oportunidade de criar ligações com uma rede internacional de empreendedores, profissionais de tecnologia, artistas e criativos.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-tag"/></svg><span class="wi__t">Vantagens e descontos exclusivos junto dos nossos parceiros locais, incluindo restaurantes.</span></li></ul>
+          <h3 id="wi-g04" class="wi__h ox__h2">Uma localização que facilita o dia a dia</h3>
+          <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-metro"/></svg><span class="wi__t">Localização central em Lisboa, a apenas 5 minutos a pé da estação de metro do Rato.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-pin"/></svg><span class="wi__t">Próximo de cafés, restaurantes, do Mercado de Campo de Ourique e do Jardim da Estrela.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-parking"/></svg><span class="wi__t">Várias opções de estacionamento nas imediações.</span></li></ul>
+          <a class="link wi__next" href="#offices" data-acf="included_cta">Encontre o seu escritório<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="wi__slide" data-wi-slide aria-labelledby="wi-g04">
-          <div class="wi__copy">
-            <p class="wi__num"><span>04</span> / 04</p>
-            <h3 id="wi-g04" class="wi__h">Uma localização que facilita o dia a dia</h3>
-            <ul class="wi__list"><li style="--k:0"><svg class="wi__ic" aria-hidden="true"><use href="#wi-metro"/></svg><span class="wi__t">Localização central em Lisboa, a apenas 5 minutos a pé da estação de metro do Rato.</span></li><li style="--k:1"><svg class="wi__ic" aria-hidden="true"><use href="#wi-pin"/></svg><span class="wi__t">Próximo de cafés, restaurantes, do Mercado de Campo de Ourique e do Jardim da Estrela.</span></li><li style="--k:2"><svg class="wi__ic" aria-hidden="true"><use href="#wi-parking"/></svg><span class="wi__t">Várias opções de estacionamento nas imediações.</span></li></ul>
-            <a class="link wi__next" href="#offices" data-acf="included_cta">Encontre o seu escritório<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <figure class="wi__img" data-wi-last><img src="../img/lounge-window-plants-1600.webp" srcset="../img/lounge-window-plants-800.webp 800w, ../img/lounge-window-plants-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="1067" alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas" loading="lazy" decoding="async"></figure>
-        </article>
+        </div>
       </div>
       <!-- ============ The offices (pricing), one screen. Pinned: the last What's included photo
            shrinks into the frame before the title; later it grows into the Location frame.
