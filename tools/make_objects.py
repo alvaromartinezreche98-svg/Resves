@@ -1,4 +1,7 @@
-"""What's included (offices landing) → the floating-objects scene (ref casamomo.at), inside the pinned stage.
+"""(One-off, already applied. Since 21 Nov 2026 the scene uses the site's photos with soft edges instead of the
+cut-outs: see the data-ox-o images in pages/private-offices.html and landing.css v91 refinements.)
+
+What's included (offices landing) → the floating-objects scene (ref casamomo.at), inside the pinned stage.
 
 Replaces the lamp statement + the four group slides with: the statement (stage 0) and three feature stages
 (1 · Your office, fully equipped · 2 · Everything beyond your office · 3 · A community to be part of +

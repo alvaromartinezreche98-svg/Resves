@@ -3997,3 +3997,19 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
                 color 200ms linear calc(var(--mk-d, 420ms) + var(--m-swap) * 0.8);   /* the words turn ink only once the yellow is under them (dark theme too) */
   }
 }
+/* v91 refinements (on request): smaller headings, one-column feature list, photos with soft edges
+   (the same radial fade as the Location map) instead of cut-outs */
+:root:root body.lp .wi.is-pinned .ox__intro #included-title { font-size: min(clamp(2.75rem, 1rem + 4.2vw, 6.25rem), 12.5vh); }
+:root:root body.lp .wi.is-pinned .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: min(clamp(2rem, 0.8rem + 2.4vw, 3.5rem), 7vh); max-width: 16ch; }
+:root:root body.lp .wi.is-pinned .ox #wi-g04 { font-size: min(clamp(1.25rem, 0.9rem + 0.8vw, 1.75rem), 3.6vh); }
+:root:root body.lp .wi:not(.is-pinned) .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.75rem); }
+.wi.is-pinned .ox .wi__list, .wi:not(.is-pinned) .ox .wi__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); max-width: 34rem; }
+.wi.is-pinned .ox .wi__list li { font-size: min(var(--text-sm), 2vh); padding-block: 0.1rem; }
+.wi.is-pinned .ox__stage { width: min(46vw, 40rem); }
+.ox__pic {
+  filter: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 50% 50%, var(--color-text) 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 50% at 50% 50%, var(--color-text) 55%, transparent 100%);
+}
+.wi.is-pinned.is-zooming .ox [data-wi-last] { visibility: hidden; }
+.ox__row .ox__pic { height: auto; width: 48%; max-width: none; }
