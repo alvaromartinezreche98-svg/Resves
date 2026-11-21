@@ -223,6 +223,7 @@
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
     for (const el of toned) { if (el.getBoundingClientRect().top <= lineV) tone = el.dataset.tone; }
+    if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
 
@@ -575,7 +576,7 @@
   };
 
   let ticking = false;
-  const render = () => { ticking = false; renderHero(); renderTone(); renderWi(); };
+  const render = () => { ticking = false; renderHero(); renderWi(); renderTone(); };   /* v107: the tone reads the stage's classes of this frame */
   const onScrollAll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
   const setModes = () => {
     const pin = !reduce && tall.matches;
@@ -1231,7 +1232,7 @@
     if (!wi.classList.contains('is-pinned')) return;
     /* clean entry (v97): nothing of the scene shows under section 02; the growing photo lands as stage 0 */
     const into = -wi.getBoundingClientRect().top;
-    ox.style.setProperty('--ox-in', into >= 0 ? '1' : '0');               /* v97: the photo is there the moment the flyer lands */
+    ox.style.setProperty('--ox-in', into >= 0 ? '1' : '0');   /* v97: the photo is there the moment the flyer lands */
     ox.style.setProperty('--ox-txt', Math.min(1, Math.max(0, into / (innerHeight * 0.5))).toFixed(3));   /* then the wash + copy */
     if (g && !rm.matches) {
       build();
