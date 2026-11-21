@@ -668,7 +668,8 @@
   });
   const loadOne = (s) => {
     const v = vidOf(s); if (!v || v.src) return;
-    v.src = v.dataset.srcMp4 || v.dataset.tempSrc;
+    /* phones get the 640-wide cut (≈ a third of the bytes); larger screens the 1280 one */
+    v.src = (innerWidth < 760 && v.dataset.srcSm) || v.dataset.srcMp4 || v.dataset.tempSrc;
     v.preload = 'auto';
     const rate = parseFloat(v.dataset.rate || '1');
     v.defaultPlaybackRate = rate; v.playbackRate = rate;
@@ -676,7 +677,8 @@
     v.addEventListener('error', () => { s.dataset.broken = '1'; }, { once: true });
     keepInCut(v);
   };
-  const loadClips = () => slides.forEach(loadOne);
+  /* clips load one ahead of the one playing (all four at once cost ~4 MB before anyone scrolled) */
+  const loadClips = () => { const n = slides[1]; if (n) loadOne(n); };
   /* the opening slide is a clip: it loads first, straight away (the preloader waits for it) */
   const first = slides[0], fv = vidOf(first);
   if (fv) loadOne(first);
@@ -714,6 +716,7 @@
     if (v) v.style.animation = v.style.transform = '';
     if (v && v.src) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
     cur.classList.add('is-on');
+    loadOne(slides[nextIndex(idx + 1)]);                     /* fetch the next clip now… */
     cue(slides[nextIndex(idx + 1)]);                         /* get the one after ready now */
     t0 = performance.now(); done = 0;
   };
@@ -847,7 +850,7 @@
   v.muted = true; v.defaultPlaybackRate = v.playbackRate = 0.85;
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting) {
-      if (!v.getAttribute('src')) { v.src = v.dataset.src; v.playbackRate = 0.85; }
+      if (!v.getAttribute('src')) { v.src = (innerWidth < 760 && v.dataset.srcSm) || v.dataset.src; v.playbackRate = 0.85; }
       v.play().catch(() => {});
     } else if (!v.paused) v.pause();
   }, { rootMargin: '200px 0px' }).observe(v.closest('.fe') || v);

@@ -17,9 +17,14 @@ OUT = ROOT / 'pages' / 'pt' / 'escritorios-privados.html'
 # (english, portuguese) — exact substrings, applied in order; every one must occur at least once
 T = [
   # ---------- head
+  ('<meta property="og:url" content="https://resvescowork.pt/private-offices/">', '<meta property="og:url" content="https://resvescowork.pt/pt/escritorios-privados/">'),
+  ('content="Private office at Resvés Cowork, Campo de Ourique, Lisbon"', 'content="Escritório privado no Resvés Cowork, Campo de Ourique, Lisboa"'),
+  ('"name": "Office 1"', '"name": "Escritório 1"'), ('"name": "Office 3"', '"name": "Escritório 3"'), ('"name": "Office 4"', '"name": "Escritório 4"'),
+  ('"name": "Offices 3 + 4"', '"name": "Escritórios 3 + 4"'), ('"description": "Private office, ', '"description": "Escritório privado, '),
+  ('"priceRange": "€1,100–€3,100 / month + VAT"', '"priceRange": "1.100 €–3.100 € / mês + IVA"'),
   ('<html lang="en">', '<html lang="pt-PT">'),
   ('<title>Private Offices in Lisbon, Campo de Ourique | Resvés Cowork</title>',
-   '<title>Escritórios Privados em Lisboa, Campo de Ourique | Resvés Cowork</title>'),
+   '<title>Escritórios Privados em Campo de Ourique, Lisboa | Resvés</title>'),
   ('content="Fully equipped private offices in the heart of Lisbon, 5 minutes from Rato metro. From €1,100 / office / month + VAT. Get your quote."',
    'content="Escritórios privados totalmente equipados no coração de Lisboa, a 5 minutos a pé do metro do Rato. Desde 1.100 € / escritório / mês + IVA. Peça a sua proposta."'),
   ('<link rel="canonical" href="https://resvescowork.pt/private-offices/">', '<link rel="canonical" href="https://resvescowork.pt/pt/escritorios-privados/">'),

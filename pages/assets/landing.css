@@ -3560,3 +3560,8 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .lp .sf-hero .uh__foot > *, .lp .sf-hero .uh__offer > * { align-self: auto; justify-self: auto; grid-row: auto; grid-column: auto; }   /* the old band placements no longer apply */
 .lp .sf-hero .uh__offer, .lp .sf-hero-copy .uh__offer, .lp .sf-hero .sf-hero__copy .uh__offer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin: 0; padding: 0; border: 0; }   /* no divider lines in the hero */
 @media (max-width: 599px) { .lp .sf-hero .uh__offer { align-items: stretch; } }
+/* small phones (≤ 420px): the two hero buttons stack when their labels can't share a row */
+@media (max-width: 420px) {
+  .lp .sf-hero .uh__actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+  .lp .sf-hero .uh__actions .btn { min-width: 0; white-space: nowrap; }
+}

@@ -35,6 +35,36 @@ def drop_videos(html):
         html = html[:m.start()] + slide + html[m.end():]
     return html
 
+
+def minify_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css)   # not ':' (descendant ' :is' must keep its space)
+    return css.replace(';}', '}').strip()
+
+CSS_ORDER = ['design-system/tokens.css', 'design-system/base.css', 'design-system/components.css', 'pages/assets/site.css', 'pages/assets/landing.css']
+
+def build_css(out):
+    """one minified stylesheet (5 render-blocking requests → 1)"""
+    css = '\n'.join(minify_css((ROOT / f).read_text()) for f in CSS_ORDER)
+    (out / 'assets').mkdir(parents=True, exist_ok=True)
+    (out / 'assets' / f'app.{STAMP}.css').write_text(css)
+    return f'/assets/app.{STAMP}.css'
+
+def perf_head(html, css_href):
+    """self-hosted fonts (no Google request, no third-party IP transfer), one stylesheet, deferred scripts"""
+    html = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', html)
+    fonts = (ROOT / 'pages' / 'fonts' / 'fonts.css').read_text()
+    pre = ''.join(f'<link rel="preload" as="font" type="font/woff2" href="/fonts/{n}" crossorigin>\n'
+                  for n in ('ptsans-400-latin.woff2', 'ptsans-700-latin.woff2'))
+    html = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\n?', pre + '<style>' + minify_css(fonts) + '</style>\n', html)
+    links = re.findall(r'<link rel="stylesheet" href="/(?:design-system|assets)/[^"]+">\n?', html)
+    if links:
+        html = html.replace(links[0], f'<link rel="stylesheet" href="{css_href}">\n', 1)
+        for l in links[1:]: html = html.replace(l, '', 1)
+    html = re.sub(r'<script src="(/[^"]+)"></script>', r'<script src="\1" defer></script>', html)
+    return html
+
 def main(out):
     import subprocess
     if subprocess.run([sys.executable, str(ROOT / 'tools' / 'check_tokens.py')]).returncode:
@@ -48,17 +78,22 @@ def main(out):
     pages = {'private-offices/index.html': (PAGES / 'private-offices.html', 0),
              'pt/escritorios-privados/index.html': (PAGES / 'pt' / 'escritorios-privados.html', 1)}
     used = set()
+    css_href = build_css(out)
     for dest, (src, depth) in pages.items():
         html = absolutise(src.read_text(), depth)
         html = re.sub(r'\?v=\d+', '?v=' + STAMP, html)   # new stamp each stage: no stale CSS/JS
+        html = perf_head(html, css_href)
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
-        used |= set(re.findall(r'"/((?:img|assets|design-system)/[^"?\s]+)', html))
+        used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
+        used |= set(re.findall(r'/(fonts/[\w.-]+\.woff2)', (ROOT / 'pages' / 'fonts' / 'fonts.css').read_text()))
         used |= set(re.findall(r'/(img/[\w./-]+\.(?:webp|png|svg|jpg|mp4))', html))
         (out / dest).parent.mkdir(parents=True, exist_ok=True)
         (out / dest).write_text(html)
     for rel in sorted(used):
         src = (PAGES / rel) if not rel.startswith('design-system/') else (ROOT / rel)
+        if rel == css_href.lstrip('/'):
+            continue
         if not src.exists():
             sys.exit(f'missing asset {rel}')
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -69,9 +104,15 @@ def main(out):
                       {'source': '/pt', 'destination': '/pt/escritorios-privados/', 'permanent': False}],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/(private-offices|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(assets|design-system)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
+                    {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
     }, indent=2) + '\n')
-    (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+    (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
+    alt = ('<xhtml:link rel="alternate" hreflang="en" href="https://resvescowork.pt/private-offices/"/>'
+           '<xhtml:link rel="alternate" hreflang="pt-PT" href="https://resvescowork.pt/pt/escritorios-privados/"/>'
+           '<xhtml:link rel="alternate" hreflang="x-default" href="https://resvescowork.pt/private-offices/"/>')
+    (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt}</url>\n' for u in ('/private-offices/', '/pt/escritorios-privados/'))
+        + '</urlset>\n')
     print(f'staged {len(pages)} pages + {len(used)} assets in {out}')
 
 if __name__ == '__main__':
