@@ -1116,3 +1116,27 @@
     setTimeout(() => el.focus && el.focus({ preventScroll: true }), 900);
   });
 })();
+
+/* ---------- Motion system (v90): one observer for every data-m entrance ----------
+   Marks come from the build (tools/motion.py); start states are CSS under html.m-js (set in <head>).
+   Each element is revealed once (unobserved after), so no replays on scroll back; anything already on
+   screen at load — or skipped over by an anchor jump / back-forward restore — reveals as it shows.
+   Stagger children get eased, capped indices (0, .8, 1.5, 2.1 … max 8 steps). Reduced motion: nothing runs. */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('m-js') || matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('m-js'); return; }
+  root.classList.add('m-live');
+  const els = [...document.querySelectorAll('[data-m]')];
+  if (!els.length) return;
+  els.filter((el) => el.dataset.m === 'stagger').forEach((el) => {
+    [...el.children].forEach((c, i) => c.style.setProperty('--m-i', Math.pow(Math.min(i, 8), 0.85).toFixed(2)));
+  });
+  const show = (el) => el.classList.add('m-in');
+  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  els.forEach((el) => io.observe(el));
+  /* back/forward cache: the page comes back as it was left, already revealed — nothing to redo */
+  addEventListener('pageshow', (e) => { if (e.persisted) els.forEach(show); });
+})();

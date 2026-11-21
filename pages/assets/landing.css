@@ -3880,3 +3880,34 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
    the icon's plus/minus follow the icon's colour (cream on the green of the open question) */
 :root:root:root body.lp .fq .fq__title { font-size: min(clamp(2.75rem, 1.2rem + 4.6vw, 6.25rem), 13vh); }
 :root body.lp .fq .faq__icon::before, :root body.lp .fq .faq__icon::after { background: currentColor; }
+
+/* ==========================================================================
+   v90 MOTION SYSTEM — section entrances (tools/motion.py marks data-m at build; landing.js reveals once)
+   label: subtle fade-up · heading: clip reveal rising out of its box · text: fade-up after its heading
+   image: clip-path reveal from below + the picture settles from --m-zoom · stagger: children one after another
+   Tokens: --m-reveal / --m-heading / --m-label / --m-image / --m-settle / --m-seq / --m-stagger / --m-shift, --m-ease.
+   Only `from` states + fill backwards: the end state is the element's own style (hover, featured lifts untouched).
+   Start states exist only with html.m-js (set in <head> unless reduced motion) → no flash, no layout shift.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js [data-m]:is([data-m="label"], [data-m="text"]):not(.m-in) { opacity: 0; }
+  html.m-js [data-m="heading"]:not(.m-in) { clip-path: inset(100% -0.25em -0.3em -0.25em); }
+  html.m-js [data-m="image"]:not(.m-in) { clip-path: inset(100% 0 0 0); }
+  html.m-js [data-m="stagger"]:not(.m-in) > * { opacity: 0; }
+
+  [data-m].m-in { animation-fill-mode: backwards; animation-timing-function: var(--m-ease); animation-delay: calc(var(--m-k, 0) * var(--m-seq)); }
+  [data-m="label"].m-in   { --m-up: var(--m-label-shift); animation-name: m-up; animation-duration: var(--m-label); }
+  [data-m="text"].m-in    { --m-up: var(--m-shift);       animation-name: m-up; animation-duration: var(--m-reveal); }
+  [data-m="heading"].m-in { animation-name: m-clip; animation-duration: var(--m-heading); }
+  [data-m="image"].m-in   { animation-name: m-image; animation-duration: var(--m-image); }
+  [data-m="image"].m-in img { animation: m-settle var(--m-settle) var(--m-ease) backwards; animation-delay: inherit; }
+  [data-m="stagger"].m-in > * { --m-up: var(--m-shift); animation: m-up var(--m-reveal) var(--m-ease) backwards; animation-delay: calc(var(--m-i, 0) * var(--m-stagger)); }
+}
+[data-m-k="1"] { --m-k: 1; } [data-m-k="2"] { --m-k: 2; } [data-m-k="3"] { --m-k: 3; } [data-m-k="4"] { --m-k: 4; }
+[data-m-k="5"] { --m-k: 5; } [data-m-k="6"] { --m-k: 6; } [data-m-k="7"] { --m-k: 7; }
+@keyframes m-up     { from { opacity: 0; transform: translate3d(0, var(--m-up, 24px), 0); } }
+@keyframes m-clip   { from { clip-path: inset(100% -0.25em -0.3em -0.25em); transform: translate3d(0, var(--m-heading-shift), 0); }
+                      to   { clip-path: inset(-0.45em -0.25em -0.3em -0.25em); transform: none; } }
+@keyframes m-image  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes m-settle { from { transform: scale(var(--m-zoom)); } }
+@media (max-width: 599px) { :root { --m-shift: 18px; } }

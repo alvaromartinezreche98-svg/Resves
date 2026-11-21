@@ -230,6 +230,13 @@
   --m-stagger:  90ms;     /* between siblings */
   --m-shift:    24px;     /* travel of a rising block */
   --m-zoom:     1.12;     /* start scale of a revealed image */
+  /* Motion system (data-m, landing.css v90): one timing set for every section entrance */
+  --m-reveal:   950ms;    /* descriptions, cards, list items: fade-up */
+  --m-heading:  1100ms;   /* section headings: clip reveal rising out of their box */
+  --m-label:    700ms;    /* small labels: subtle fade-up */
+  --m-seq:      110ms;    /* label → heading → text inside one block */
+  --m-label-shift:   10px;
+  --m-heading-shift: 0.32em;
 
   /* Type: fluid scale, 360 → 1440 px */
   --t-display:  clamp(2.75rem, 0.6rem + 6.2vw, 8.5rem);   /* hero, the one big statement per section */
@@ -506,6 +513,6 @@
     --dur-card: 0ms; --card-lift: 0px; --card-scale: 1; --press-scale: 1; --press-scale-btn: 1;
     --dur-media: 0ms;
     --dur-accordion: 0ms; --dur-reveal: 0ms; --reveal-shift: 0px; --stagger: 0ms;
-    --m-swap: 0ms; --m-text: 0ms; --m-image: 0ms; --m-settle: 0ms; --m-stagger: 0ms; --m-shift: 0px; --m-zoom: 1;
+    --m-swap: 0ms; --m-text: 0ms; --m-image: 0ms; --m-settle: 0ms; --m-stagger: 0ms; --m-shift: 0px; --m-zoom: 1; --m-reveal: 0ms; --m-heading: 0ms; --m-label: 0ms; --m-seq: 0ms;
   }
 }

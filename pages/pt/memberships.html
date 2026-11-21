@@ -47,6 +47,11 @@
       var force = /[?&]intro=1/.test(location.search);
       var seen = sessionStorage.getItem('resves-intro');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* motion system: hidden start states apply from the first paint; if landing.js never starts, show everything */
+      if (!reduce) {
+        document.documentElement.classList.add('m-js');
+        setTimeout(function () { if (!document.documentElement.classList.contains('m-live')) document.documentElement.classList.remove('m-js'); }, 3500);
+      }
       if (!reduce && (force || !seen)) {
         document.documentElement.classList.add('is-preloading');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
