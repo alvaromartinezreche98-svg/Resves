@@ -3947,3 +3947,88 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
 }
 @keyframes obj-float { from { translate: 0 0; rotate: -1.5deg; } to { translate: 0 -5%; rotate: 1.5deg; } }
 @keyframes obj-shadow { from { scale: 1; opacity: 1; } to { scale: 0.84; opacity: 0.7; } }
+
+/* ==========================================================================
+   v99 COMMUNITY, offices page (.tm--dark): dark band, horizontal header + floating carousel
+   Tokens only: ground --color-surface-darkest, cards --color-surface-dark, hairlines --color-border-on-dark,
+   text --color-text-on-dark / --color-text-muted-on-dark, accent --color-accent-text-on-dark (clay on dark).
+   Header: label, title, intro on the left; rating + arrows/counter on the right, on the title block's baseline.
+   Below: the reviews as a row of cards (≈2.35 on desktop, the next one peeking at the edge; 1 on phones),
+   the current one at full strength with a clay edge, the others at 55%. landing.js slides the row (--tm-shift).
+   ========================================================================== */
+.lp .tm.tm--dark { background: var(--color-surface-darkest); color: var(--color-text-on-dark); }
+.lp .tm--dark .label, .lp .tm--dark .tm__head .label { color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tm__title { color: var(--color-text-on-dark); }
+.lp .tm--dark .tw-hl { color: var(--color-accent-text-on-dark); }
+.lp .tm--dark .tm__slot { box-shadow: 0 0 0 1px var(--color-border-on-dark); }
+.lp .tm--dark .tm__intro { color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tm__intro p:first-child { color: var(--color-text-on-dark); }
+.lp .tm--dark .tm__rating { color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tm__rating b { color: var(--color-text-on-dark); }
+.lp .tm--dark :is(.tm__rating, .tc) .tc__stars { color: var(--color-accent-text-on-dark); }
+
+/* the structure: the card box and the head wrappers dissolve into one grid */
+.lp .tm--dark :is(.tm__head, .tm__aside, .tm__stage, .tm__card) { display: contents; }
+.lp .tm--dark .tm__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "main" "intro" "rate" "lbl" "track" "nav";
+  gap: var(--space-5) var(--grid-gap); align-items: end;
+}
+.lp .tm--dark .tm__main { grid-area: main; display: grid; gap: var(--space-4); }
+.lp .tm--dark .tm__intro { grid-area: intro; }
+.lp .tm--dark .tm__rating { grid-area: rate; justify-content: flex-start; margin: 0; }
+.lp .tm--dark .tm__cardhead { grid-area: lbl; margin-top: var(--space-5); }
+.lp .tm--dark .tm__q { display: none; }
+.lp .tm--dark .tm__card .tm__label { text-align: left; color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tm__nav { grid-area: nav; justify-content: flex-start; gap: var(--space-4); margin: 0; }
+.lp .tm--dark .tm__btn { color: var(--color-text-on-dark); box-shadow: inset 0 0 0 1.5px var(--color-border-on-dark); }
+.lp .tm--dark .tm__btn:hover { background: var(--color-text-on-dark); color: var(--color-surface-darkest); }
+.lp .tm--dark .tm__count { color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tm__count b { color: var(--color-text-on-dark); }
+@media (min-width: 900px) {
+  .lp .tm--dark .tm__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "main ." "intro rate" "intro nav" "lbl lbl" "track track";
+    row-gap: var(--space-4);
+  }
+  .lp .tm--dark .tm__intro { align-self: start; }
+  .lp .tm--dark :is(.tm__rating, .tm__nav) { justify-self: end; }
+  .lp .tm--dark .tm__nav { align-self: end; }
+  .lp .tm--dark .tm__rating { align-self: end; }
+}
+
+/* the row of cards */
+.lp .tm--dark .tm__track {
+  --tc-w: 100%;
+  grid-area: track; display: flex; gap: var(--grid-gap); height: auto; touch-action: pan-y;
+  translate: calc(var(--tm-shift, 0) * -1 * (var(--tc-w) + var(--grid-gap))) 0;
+  transition: translate var(--m-image) var(--m-ease);
+}
+@media (min-width: 900px) { .lp .tm--dark .tm__track { --tc-w: calc((100% - var(--grid-gap) * 1.35) / 2.35); } }
+.lp .tm.tm--dark .tc {
+  grid-area: auto; flex: 0 0 var(--tc-w); position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-5);
+  padding: clamp(var(--space-5), 2.4vw, var(--space-7)); margin: 0;
+  background: var(--color-surface-dark); color: var(--color-text-on-dark);
+  border: 1px solid var(--color-border-on-dark); border-radius: var(--radius-lg); box-shadow: none;
+  -webkit-mask-image: none; mask-image: none; visibility: visible; transform: none; cursor: pointer;
+  opacity: 0.55;
+  transition: opacity var(--m-ui) var(--m-ease-ui), border-color var(--m-ui) var(--m-ease-ui), box-shadow var(--m-ui) var(--m-ease-ui);
+}
+.lp .tm.tm--dark .tc[data-pos="0"] {
+  opacity: 1; cursor: auto; border-color: var(--color-accent-text-on-dark);
+  box-shadow: 0 40px 80px -48px var(--color-surface-darkest), 0 0 0 1px var(--color-accent-text-on-dark);
+  transition: opacity var(--m-ui) var(--m-ease-ui), border-color var(--m-ui) var(--m-ease-ui), box-shadow var(--m-ui) var(--m-ease-ui);
+}
+.lp .tm--dark .tc .tc__q { display: block; width: 40px; height: 30px; color: var(--color-accent-text-on-dark); }
+.lp .tm--dark .tc blockquote { color: var(--color-text-on-dark); font-size: clamp(1rem, 0.9rem + 0.3vw, 1.2rem); }
+.lp .tm--dark .tc__avatar { background: var(--color-surface-darkest); color: var(--color-text-on-dark); box-shadow: inset 0 0 0 1px var(--color-border-on-dark); }
+.lp .tm--dark .tc__who b { color: var(--color-text-on-dark); }
+.lp .tm--dark .tc__who span { color: var(--color-text-muted-on-dark); }
+.lp .tm--dark .tc__bar { background: var(--color-border-on-dark); }
+.lp .tm--dark .tc__bar i { background: var(--color-accent-text-on-dark); }
+@media (prefers-reduced-motion: reduce) { .lp .tm--dark .tm__track { transition: none; } }
+/* v99: the light-ground text rules above carry more weight (ids/:root chains) — the dark band wins here */
+:root:root body.lp .tm--dark :is(.label, .eyebrow, .eyebrow__title, .tm__label) { color: var(--color-text-muted-on-dark); }
+:root:root body.lp .tm--dark .tm__intro p + p { color: var(--color-text-muted-on-dark); }
+:root:root body.lp .tm--dark .tc blockquote p { color: var(--color-text-on-dark); }
+:root:root body.lp .tm--dark .tc__who span { color: var(--color-text-muted-on-dark); }

@@ -297,6 +297,7 @@ def about(lang, c, community):
   </section>'''
     # community: the reviews carousel, with its own title here (the hero already says "not alone")
     cm = community
+    cm = cm.replace(' tm--dark', '')   # the dark header + floating carousel is the offices page's own (v99)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
@@ -364,7 +365,7 @@ def build(key, lang):
     # body: page sections, then the shared visit block (contact + map)
     after = rest[hero_j:]
     ct_i = after.index('<!-- ============================================ 07 · Contact')
-    cm_i = after.index('<section class="section tm"'); cm_j = after.index('</section>', cm_i) + len('</section>')
+    cm_i = after.index('<section class="section tm'); cm_j = after.index('</section>', cm_i) + len('</section>')
     community = after[cm_i:cm_j]
     body = {'memberships': lambda: memberships(lang, c), 'features': lambda: features(lang, c), 'about': lambda: about(lang, c, community)}[key]()
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]

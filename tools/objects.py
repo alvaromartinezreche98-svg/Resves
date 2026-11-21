@@ -129,7 +129,7 @@ def apply(html, dest):
         sub(r'(<div class="uh__foot sf-in"[^>]*>)', r'\1' + tag(HERO[dest], 'hero', True))
     sub(r'(<header class="ftr__head">)', r'\1' + tag('laptop', 'head'))           # features: work-ready
     sub(r'(<header class="fg__head">)', r'\1' + tag('laptop', 'head'))
-    sub(r'(<section class="section tm")', tag('plant', 'seam', True).replace('<span class="obj', '<div class="obj-seam"><span class="obj', 1) + '</div>\n  ' + r'\1')
+    sub(r'(<section class="section tm[" ])', tag('plant', 'seam', True).replace('<span class="obj', '<div class="obj-seam"><span class="obj', 1) + '</div>\n  ' + r'\1')
     sub(r'(<div class="ct__copy">)', r'\1' + tag('cup', 'cta'))                    # final call: come by for a coffee
     sub(r'(<div class="qm__copy">)', r'\1' + tag('books', 'cta'))                  # "your next chapter starts here"
     if used:

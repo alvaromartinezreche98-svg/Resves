@@ -623,7 +623,15 @@
       c.dataset.pos = String(d);
       c.setAttribute('aria-hidden', String(d !== 0));
       c.style.setProperty('--tp', '0');
-    });
+    }) || shift();
+    /* v99 floating carousel (offices): the track slides so the current card leads, without running past the last one */
+    const track = tm.querySelector('.tm__track');
+    const floating = !!tm.closest('.tm--dark');
+    const shift = () => {
+      if (!floating) return;
+      const per = matchMedia('(min-width: 900px)').matches ? 2.35 : 1;
+      track.style.setProperty('--tm-shift', String(Math.max(0, Math.min(cur, n - per))));
+    };
     const go = (k) => { cur = (k + n) % n; place(); count.textContent = String(cur + 1).padStart(2, '0'); t0 = performance.now(); held = 0; };
     place();
     tm.querySelector('[data-tm-prev]').addEventListener('click', () => go(cur - 1));
@@ -645,7 +653,15 @@
       raf = requestAnimationFrame(loop);
     };
     const run = () => { if (!reduce && !raf && seen && !document.hidden) raf = requestAnimationFrame(loop); };
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { t0 = performance.now() - held; run(); } }, { threshold: 0.3 }).observe(tm);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { t0 = performance.now() - held; run(); } }, { threshold: 0.3 }).observe(floating ? track : tm);
+    if (floating) {
+      cards.forEach((c, k) => c.addEventListener('click', () => { if (k !== cur) go(k); }));      /* a peeking card comes forward */
+      let x0 = null;                                                                               /* swipe */
+      track.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+      track.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+      track.addEventListener('pointercancel', () => { x0 = null; });
+      addEventListener('resize', shift);
+    }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { t0 = performance.now() - held; run(); } });
   }
   /* Back to top */
