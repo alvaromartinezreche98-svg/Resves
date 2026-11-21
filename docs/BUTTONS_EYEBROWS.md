@@ -20,10 +20,9 @@ Tokens: `design-system/tokens.css` ("Buttons v2", "Eyebrow v2"). Styles: `pages/
 - Reduced motion: no transitions.
 
 ## Eyebrows (section top titles)
-`<p class="label eyebrow"><span class="eyebrow__pill" aria-hidden="true">03</span> <span class="eyebrow__title">Memberships</span></p>`
-- **Pill**: the section's number in page order (01, 02 …), filled — deep green on light, yellow on dark. Decorative.
-- **Title**: the label's text, unchanged, Ubuntu 700 13px uppercase, 0.12em.
-- The markup is produced from the plain label at build (`tools/eyebrow.py`, run by `tools/stage.py`), so content keeps
-  one field. In WordPress: one ACF text field for the label; the template prints the section number in the pill.
+`<p class="label eyebrow"><span class="eyebrow__title">Memberships</span></p>`
+- The label's text, unchanged, Ubuntu 700 13px uppercase, 0.12em; deep green-black on light, cream on dark.
+- **No number and no filled pill** (removed on request, 21 Nov 2026).
+- Produced from the plain label at build (`tools/eyebrow.py`, run by `tools/stage.py`); one ACF text field.
 - Not converted: small utility labels inside components (address "Find us here", dialog caption, testimonial caption,
   quote bar).

@@ -3792,17 +3792,12 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 :root body.lp .link:active { --link-line: 1.625rem; }
 @media (hover: hover) and (pointer: fine) { :root body.lp .link:is(:hover, :focus-visible) { --link-line: 1.625rem; } }
 
-/* ---------- eyebrows: a filled pill (the section's number) + the label as a title ---------- */
+/* ---------- eyebrows: the label as a title (the number pill was removed on request) ---------- */
 :root body.lp .eyebrow {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.375rem var(--eyebrow-gap);
   max-width: 100%; text-transform: none; letter-spacing: 0; opacity: 1;
 }
-:root body.lp .eyebrow__pill {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  min-width: calc(var(--eyebrow-pill-h) * 1.5); height: var(--eyebrow-pill-h); padding: 0 var(--eyebrow-pill-px);
-  border-radius: var(--btn-radius); background: var(--eb-pill-bg); color: var(--eb-pill-fg);
-  font: 500 var(--eyebrow-pill-fs)/1 var(--font-label); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
-}
+/* (eyebrow pill removed on request: no number, no background) */
 :root body.lp .eyebrow__title {
   font: 700 var(--eyebrow-title-fs)/1.3 var(--font-label); letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
   color: var(--eb-title);

@@ -1,7 +1,7 @@
 """Eyebrow v2 (two parts): turns each section eyebrow `<p class="label …">TEXT</p>` into
   <p class="label eyebrow …"><span class="eyebrow__pill">PART 1</span> <span class="eyebrow__title">PART 2</span></p>
 without changing the text:
-  pill  = the section's number, 01, 02 … in page order (decorative: aria-hidden), as in the reference ("01 HOME")
+  (the section-number pill was removed on request: no number, no filled background)
   title = the label's own text, unchanged ("All-inclusive · Ready from day one · No hidden hassles", "About · 01", "Memberships")
 Utility labels are left alone (spans; labels inside dialogs, cards' small captions: muted, tm__label, og__find, quote-bar).
 The hero kicker (.uh__kicker) is an eyebrow too. Applied to every page by tools/stage.py.
@@ -34,10 +34,9 @@ def apply(page):
         n = len(before) if before else 1
         if m.start() > main_j:
             n = len([s for s in sections if body_i <= s < main_j]) + 1
-        pill, title, decorative = split(html.unescape(text), n)
-        pill_attr = ' aria-hidden="true"' if decorative else ''
-        new = (f'<{tag} class="{cls} eyebrow"{attrs}><span class="eyebrow__pill"{pill_attr}>{html.escape(pill, quote=False)}</span>'
-               f' <span class="eyebrow__title">{html.escape(title, quote=False)}</span></{tag}>')
+        _, title, _ = split(html.unescape(text), n)
+        # no number pill (removed on request, 21 Nov 2026): the label text only, in the eyebrow title style
+        new = f'<{tag} class="{cls} eyebrow"{attrs}><span class="eyebrow__title">{html.escape(title, quote=False)}</span></{tag}>'
         out.append(page[last:m.start()]); out.append(new); last = m.end()
     out.append(page[last:])
     return ''.join(out)
