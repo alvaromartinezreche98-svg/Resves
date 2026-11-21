@@ -336,7 +336,7 @@ def build(key, lang):
     # header: this page is the current one
     rest = rest.replace(f'<li><a href="{url}">', f'<li><a href="{url}" aria-current="page">', 1)
     # preloader arch: this page's first slide (the intro opens straight into it, no swap)
-    head = re.sub(r'<img class="preloader__still" src="[^"]*" width="\d+" height="\d+"',
+    head = re.sub(r'<img class="preloader__still[^"]*" src="[^"]*"(?: srcset="[^"]*" sizes="[^"]*")? width="\d+" height="\d+"',
                   f'<img class="preloader__still" src="/img/{p["photos"][0]}-1600.webp" width="1600" height="1067"', head, count=1)
     # hero: photo slides, the page's title, facts and actions
     hero_i = rest.index('<section class="sf-hero"'); hero_j = rest.index('</section>', hero_i) + len('</section>')

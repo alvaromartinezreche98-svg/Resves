@@ -4313,3 +4313,12 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 }
 @media (min-width: 900px) { :root:root body.lp .wi.is-pinned .ox .wi__list li .wi__t { font-size: inherit; line-height: inherit; } }
 @media (min-width: 900px) and (min-height: 761px) { :root:root body.lp .wi.is-pinned .ox .wi__list li { font-size: min(var(--text-base), 2.1vh); } }
+
+/* v108 preloader (offices + home): the arch holds a photo of the lounge, sized to the arch itself (no layout
+   animation, so no load shift), instead of the clip's paused first frame (the back of a head); it fades into
+   the playing clip as the arch opens (landing.js). Same arch maths as landing.js arch(). */
+:root:root body.lp .preloader__still--arch {
+  inset: auto; left: 50%; bottom: 0; top: auto; transform: translateX(-50%);
+  width: min(30vw, 400px); height: min(min(30vw, 400px) * 1.25, 52vh); object-fit: cover; object-position: 50% 60%;
+}
+@media (max-width: 599px) { :root:root body.lp .preloader__still--arch { width: min(62vw, 400px); height: min(min(62vw, 400px) * 1.25, 52vh); } }
