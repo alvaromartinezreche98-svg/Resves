@@ -3649,3 +3649,80 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .pl-obj svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pl-obj path { fill: var(--pl-fill, currentColor); }
 .preloader__mark { contain: layout; }
+
+/* ==========================================================================
+   v85 COLOUR SYSTEM v2 — where each colour lives (tokens.css "COLOUR SYSTEM v2")
+   Deep green: structure (labels, outline buttons, links, featured card, footer, dark bands).
+   Sage: the community ground and quiet fills. Yellow: actions only (+ small accents on green).
+   Clay: accent words in headings, link hover, one warm detail per section at most.
+   Cream: every light ground; white: cards. Dark contexts keep their on-dark rules.
+   ========================================================================== */
+/* eyebrows: the green thread through the page */
+.lp :is(main, .modal) .label,
+.lp :is(main, .modal) :is(.un__label, .po2__name, .tm__label, .og__label) { color: var(--color-label); }
+.lp :is(.on-dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft) .label { color: var(--color-text-muted-on-dark); }
+.lp .mb__card--featured .label, .lp .po2__col--combined .po2__name { color: var(--color-accent); }
+
+/* outline (secondary) buttons on light grounds: deep green ring and text, fill green on hover */
+.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *) {
+  --btn-ring: var(--color-primary); --btn-fg: var(--color-primary);
+}
+.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *):is(:hover, .is-hover) {
+  --btn-bg: var(--color-primary); --btn-fg: var(--color-on-primary); --btn-ring: var(--color-primary);
+}
+.lp .btn--outline:not(:is(.on-dark, .section--dark, .sf-hero__copy, .mb__card--featured, .po2__col--combined, .fe, .ft, .lp-header) *):is(:active, .is-active) {
+  --btn-bg: var(--color-primary-active); --btn-fg: var(--color-on-primary);
+}
+/* the yellow action: pressed state one step deeper */
+.lp .btn--primary:is(:active, .is-active) { --btn-bg: var(--color-accent-active); }
+
+/* text links on light grounds: green, clay on hover */
+.lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *) { color: var(--color-link); }
+.lp main .link:not(:is(.on-dark, .mb__card--featured, .po2__col--combined) *):is(:hover, :focus-visible) { color: var(--color-link-hover); }
+.lp :is(.lg__doc, .faq__a-inner, .mb__text, .fl__copy) a:not(.btn):not(.link) { color: var(--color-link); }
+
+/* accent words in headings: clay on light, yellow on green/photo (unchanged rule, new values) */
+.lp .tw-hl { color: var(--color-accent-text); }
+
+/* cards: white on cream, a green-tinted hairline; featured = deep green with a yellow hairline */
+.lp :is(.mb__card, .mb__other, .fl__card, .ftr__grid li, .fg__list li, .cmp__wrap, .po2__col:not(.po2__col--combined), .tm .tc, .fq .fq__box) {
+  box-shadow: inset 0 0 0 1px var(--color-border), 0 24px 48px -40px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+}
+.lp .mb__card--featured {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent), 0 40px 70px -40px color-mix(in srgb, var(--color-shadow) 70%, transparent);
+}
+
+/* sage community: the testimonial card stays white, its avatar and bar in deep green */
+.lp .tm .tc__avatar, .lp .tm .tc__bar i { background: var(--color-primary); color: var(--color-on-primary); }
+.lp .tm .tm__btn:hover { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* one warm detail per block: clay */
+.lp .vl__close { border-left-color: var(--color-clay); }
+.lp .st__count b, .lp .og__count b, .lp .tm__count b { color: var(--color-accent-text); }
+.lp .cmp__table td:last-child { color: var(--color-primary); }
+.lp .mb__rows b { color: var(--color-primary); }
+
+/* focus: green on light, yellow on green/photo */
+.lp :is(main, .modal, .lp-header) :focus-visible { outline-color: var(--color-focus); }
+.lp :is(.on-dark, .sf-hero__copy, .fe, .mb__card--featured) :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+/* the client's icons are dark line art: in the dark theme they sit on a small cream chip */
+.lp :is(.ft-ic, .wi__ic) { background: var(--color-icon-chip); border-radius: var(--radius-md); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lp :is(.ft-ic, .wi__ic) { padding: 0.35rem; } }
+:root[data-theme="dark"] .lp :is(.ft-ic, .wi__ic) { padding: 0.35rem; }
+/* footer language switch: the inactive language reads on the green (it took the light-ground grey) */
+.lp .fe .lang a:not([aria-current]) { color: var(--color-text-muted-on-dark); }
+.lp .fe .lang a[aria-current] { color: var(--color-text-on-dark); }
+/* offices "3 + 4" card: v82 set black text for the old light green; on the deep green it is cream, the price in yellow */
+.lp .po2 .po2__col--combined { background-color: var(--color-surface-dark); color: var(--color-text-on-dark); }
+.lp .po2 .po2__col--combined :is(.po2__fig, .po2__link, .po2__price b, .po2__price span) { color: var(--color-text-on-dark); }
+.lp .po2 .po2__col--combined :is(.po2__unit, .po2__price span) { color: var(--color-text-muted-on-dark); }
+.lp .po2 .po2__col--combined .po2__desc { color: color-mix(in srgb, var(--color-text-on-dark) 84%, transparent); }
+.lp .po2 .po2__col--combined .po2__name, .lp .po2 .po2__col--combined .po2__price b { color: var(--color-accent); }
+.lp .po2 .po2__col--combined .label { color: var(--color-text-muted-on-dark); }
+.lp .po2 .po2__col--combined .dim::before { background: color-mix(in srgb, var(--color-text-on-dark) 16%, transparent); }
+.lp .po2 .po2__col--combined .dim__span { background: var(--color-accent); }
+.lp .po2 .po2__col--combined .po2__price, .lp .po2 .po2__col--combined .po2 .po2__link { border-top-color: var(--color-border-on-dark); }
+.lp .po2 .po2__col--combined .po2__link svg { background: var(--color-accent); color: var(--color-on-accent); }
+/* the pinned quote bar (phones) is deep green: its label reads in sage */
+.lp .quote-bar .label { color: var(--color-text-muted-on-dark); }

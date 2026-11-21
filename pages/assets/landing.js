@@ -183,10 +183,20 @@
   const wi = document.querySelector('[data-wi]');
   /* tones come from the design tokens (tokens.css): page, the deeper step, footer navy */
   const tokenHex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const TONES = [
-    ['.sf-hero', '--color-bg'], ['#included', '--color-bg'], ['#offices', '--color-bg-alt'], ['#location', '--color-bg'],
-    ['#community', '--color-bg-alt'], ['#faq', '--color-bg'], ['#quote', '--color-bg-alt'], ['.fe', '--color-scrim'],
-  ].map(([q, tok]) => { const hex = tokenHex(tok); return [document.querySelector(q), [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]; }).filter(([el]) => el);
+  /* every top-level section names its ground in data-tone (paper · linen · sage · dark); the
+     scroll tone walks those grounds in page order, on every page */
+  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim' };
+  const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
+  const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
+    ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
+    ['#community', 'sage'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'dark'],
+  ];
+  const TONES = wi
+    ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
+    : [...document.querySelectorAll('main > [data-tone], main > section > [data-tone].wi, footer[data-tone]')]
+      .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
+      .map((el) => [el, rgbOf(TONE_TOKEN[el.dataset.tone] || '--color-bg')]);
+  if (!TONES.length) TONES.push([document.body, rgbOf('--color-bg')]);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';
   const renderTone = () => {
@@ -196,7 +206,7 @@
       const next = TONES[i + 1];
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
-      const isFoot = next[0].classList.contains('fe');
+      const isFoot = next[0].matches('footer, .fe');
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
       const at = isFoot ? scrollY + header.offsetHeight : line;
       if (at < nTop) {

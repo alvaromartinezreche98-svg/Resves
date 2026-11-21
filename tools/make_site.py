@@ -265,7 +265,7 @@ def features(lang, c):
   </section>
 
   <!-- ============================================ The client's features, grouped (work · rest · access & care) -->
-  <section class="section fg" id="all-features" data-tone="paper" aria-labelledby="fg-title">
+  <section class="section fg" id="all-features" data-tone="sage" aria-labelledby="fg-title">
     <div class="container">
       <header class="fg__head"><p class="label">{"Features" if en else "Características"}</p><h2 id="fg-title" class="fg__title">{t_fg}</h2></header>
       <div class="fg__groups">{groups}

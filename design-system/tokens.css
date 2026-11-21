@@ -1,15 +1,10 @@
 /* ==========================================================================
-   Resvés Cowork — design tokens (Phase 03, v3)
-   Warm neutrals from v2 (paper, linen, oak, concrete) + the brand's own
-   ink, deep blue and sun yellow. Palette is final only once the brand
-   guide arrives (PHASE_02_DECISIONS.md § 6).
-
-   Rules this file enforces (see design-system.html § Colour):
-   - Sun yellow is the ONE action colour: a button FILL with ink text,
-     the pinned mobile quote bar, small accents inside deep-blue bands.
-   - Yellow is NEVER text, an icon or a thin line on paper/linen (1.47:1).
-   - Clay from v2 is retired. No second action colour.
-   Ratios are WCAG 2.2 contrast, computed from these exact hex values.
+   Resvés Cowork — design tokens
+   COLOUR: the live values are the "COLOUR SYSTEM v2" block further down
+   (deep green · sage · warm yellow · clay · cream · white / deep black, light
+   and dark themes). The brand/neutral primitives in this first block are the
+   older v2/v3 set: kept only because a few legacy roles still point at them;
+   the later block overrides every role components read. See docs/COLOR_SYSTEM.md.
    ========================================================================== */
 
 :root {
@@ -261,53 +256,123 @@
    Contrast ratios: WCAG 2.2, see docs/design-system-audit.md.
    ========================================================================== */
 :root {
-  /* ---------- Colour: primitives added for the landing ---------- */
-  --cream-100:  #F8F3EF;  /* page paper = resvescowork.pt cream (#F8F3EF)   */
-  --cream-200:  #EAD8BC;  /* alternate sections = resvescowork.pt beige     */
-  --cream-50:   #FFFFFF;  /* cards = white, as on resvescowork.pt            */
-  --map-ground: #F8F3EF;  /* the drawn map's ground = page cream (resvescowork.pt) */
-  --gold-700:   #8A5A0E;  /* former accent-word gold (unused) */
-  --coral-500:  #DD7C59;  /* the client's coral (resvescowork.pt): accent words in headings on light — large text only */
-  --white:      #FFFFFF;
-  --amber-900:  #7A5200;  /* warm shadow tint under yellow buttons         */
-  --oak-900:    #000000;  /* photo scrim = black, as on resvescowork.pt     */
-  --oak-300:    #EAD8BC;  /* hairline = resvescowork.pt beige               */
-  --map-ink:    #333333;  /* small text on the map = resvescowork.pt body grey */
-  --whatsapp-700: #19673F; /* WhatsApp hover                               */
-  --black:      #000000;
+  /* ==========================================================================
+     COLOUR SYSTEM v2 (Nov 2026) — warm, green-led, two accents used sparingly
+     References (measured in their CSS / on screen, 21 Nov 2026):
+       resvescowork.pt  green #67A16B · coral #DD7C59 · yellow #F9BA24 · cream #F8F3EF · beige #EAD8BC
+       segmentsix.de    forest #213C2C · sage #9DAE8C / #C7D1BF · clay #B57553 / #D7A184 · paper #F6F5EF
+       (Segment Six has no brand yellow: the only yellow on its page is an awards badge. The yellow
+        here is Resvés' own #F9BA24, refined.)
+     Refined, not copied: one hue family per role, stepped scales, every text pair WCAG-checked.
+     Ratios are WCAG 2.2 for the exact hex values (docs/design-system-audit.md).
+     ========================================================================== */
+  /* ---------- Primitives (components never read these directly) ---------- */
+  /* Deep green — the primary: structure, dark bands, links, labels */
+  --green-950:  #101D16;
+  --green-900:  #162A20;  /* footer, deepest bands                                  */
+  --green-800:  #1E3A2C;  /* primary: dark bands, featured card. cream on it 11.87  */
+  --green-700:  #2A4D3B;  /* hover / links. 8.48 on cream                           */
+  --green-600:  #3B6650;  /* labels, icons. 5.88 on cream                           */
+  --green-500:  #55876A;  /* the client's green, deepened: decoration only          */
+  /* Sage — soft secondary grounds */
+  --sage-100:   #E7ECDF;  /* section ground. muted text 5.92                        */
+  --sage-200:   #D5DECA;
+  --sage-300:   #BCC9AE;  /* muted text on green: 7.13 on 800, 8.73 on 900          */
+  --sage-400:   #9DAE8C;  /* decoration (map park, hairlines on green)              */
+  --sage-700:   #56664B;  /* sage text: 5.55 on cream                               */
+  /* Warm yellow — the action colour (Resvés' own yellow, a touch deeper) */
+  --sun-300:    #FCD877;
+  --sun-500:    #F7B928;  /* button fill; ink on it 10.01; on green-800 7.03        */
+  --sun-600:    #E8A713;  /* hover / pressed. ink 8.37                              */
+  --sun-700:    #B9820A;  /* shadow tint under yellow buttons only                  */
+  /* Terracotta / clay — the second accent: words in headings, small warm details */
+  --clay-300:   #E4B399;  /* accent on dark: 6.6 on green-800                       */
+  --clay-400:   #D48E6C;  /* accent words in the dark theme: 6.52 on green-950      */
+  --clay-500:   #C2714F;  /* decoration fills only (3.27 on cream)                  */
+  --clay-600:   #A9593A;  /* accent text on cream 4.51 (passes at any size)         */
+  --clay-700:   #8A4630;  /* pressed / small accent text                            */
+  /* Warm cream — grounds and surfaces */
+  --cream-50:   #FCFAF6;  /* raised surfaces, text on dark                          */
+  --cream-100:  #F7F2EA;  /* page                                                   */
+  --cream-200:  #EFE6D7;  /* linen: alternate sections                              */
+  --cream-300:  #E5D6BF;  /* beige (resvescowork.pt #EAD8BC, warmed): quiet fills    */
+  --cream-400:  #D6C2A3;  /* warm hairlines, decoration                             */
+  /* Neutral foundations */
+  --white:      #FFFFFF;  /* cards                                                  */
+  --ink:        #151A16;  /* deep black, a breath of green: 15.82 on cream          */
+  --black:      #0B0F0C;
+  --grey-800:   #2E3830;  /* body text 10.93 on cream                               */
+  --grey-600:   #4F5B52;  /* secondary text 6.39 on cream, 5.75 on linen            */
+  /* Map + third-party */
+  --map-ground: #F7F2EA;
+  --map-ink:    #2E3830;
+  --whatsapp:   #1F7A4D;
+  --whatsapp-700: #19673F;
+  /* legacy primitive names still read by older rules → the new values */
+  --sol-500: var(--sun-500); --sol-600: var(--sun-600); --coral-500: var(--clay-600);
+  --oak-300: var(--cream-300); --oak-900: var(--green-950); --amber-900: var(--sun-700); --gold-700: var(--clay-700);
+  --linho-warm: var(--cream-300); --salvia-300: var(--sage-300); --salvia-700: var(--sage-700); --ok-600: var(--green-600);
 
-  /* resvescowork.pt palette (measured on the live site, Nov 2026): #000000 text & dark grounds · #FFFFFF ·
-     #333333 / #3E3E3E text greys · #A7A7A7 lines · #F8F3EF cream · #EAD8BC beige · #F3F3F3 light grey ·
-     #F9BA24 yellow · #183C51 navy · #DD7C59 coral · #67A16B green. Fonts: PT Sans (text, headings), Ubuntu (buttons, labels). */
-  /* ---------- Colour: roles ---------- */
-  --color-bg:             var(--cream-100);
-  --color-bg-alt:         var(--cream-200);
-  --color-surface:        var(--cream-50);       /* cards, boxes, form card     */
-  --color-surface-dark:   var(--black);          /* resvescowork.pt dark ground: black (#000000) */
-  --color-surface-darkest:var(--black);          /* footer: black, as on resvescowork.pt */
-  --color-brand-green:    #67A16B;               /* resvescowork.pt green as is: the featured pricing card (white text only, 3.05:1 — large/bold copy) */
-  --color-text:           var(--ink);            /* black, as on resvescowork.pt: 19.06 on bg */
-  --color-text-body:      #333333;               /* resvescowork.pt body grey: 11.47 on bg, 9.05 on bg-alt */
-  --color-text-muted:     #3E3E3E;               /* resvescowork.pt secondary text: 9.71 on bg, 7.66 on bg-alt */
-  --color-text-on-dark:   var(--white);          /* white on black, as on resvescowork.pt: 21 */
-  --color-text-muted-on-dark: #A7A7A7;           /* resvescowork.pt grey: 9.0 on black */
-  --color-accent:         var(--sol-500);        /* the ONE yellow: button fills, accents on dark */
-  --color-accent-hover:   var(--sol-600);
-  --color-on-accent:      var(--ink);            /* black on the yellow (12.1:1); the live site uses white (1.74:1, fails WCAG) */
-  --color-accent-text:    var(--coral-500);      /* the client's coral: accent words in headings on light (display sizes only) */
-  --color-border:         color-mix(in srgb, var(--ink) 12%, transparent);
-  --color-border-strong:  var(--ink);
-  --color-border-on-dark: color-mix(in srgb, var(--color-text-on-dark) 16%, transparent);
-  --color-scrim:          var(--ink);            /* photo overlays: black, as on resvescowork.pt (alpha applied where used) */
-  --color-focus:          var(--ink);
-  --color-focus-on-dark:  var(--sol-500);
+  /* ---------- Roles: light theme (default) ---------- */
+  /* grounds (section tones: paper · linen · sage · dark) */
+  --color-bg:             #F7F2EA;            /* paper (hex: landing.js reads it for the scroll tone) */
+  --color-bg-alt:         #EFE6D7;            /* linen */
+  --color-bg-sage:        #E7ECDF;            /* sage */
+  --color-bg-deep:        #1E3A2C;            /* dark band */
+  /* surfaces */
+  --color-surface:        var(--white);       /* cards, boxes, form card */
+  --color-surface-raised: var(--cream-50);
+  --color-surface-hover:  var(--cream-50);
+  --color-surface-dark:   var(--green-800);   /* featured card, dark bands */
+  --color-surface-darkest:var(--green-900);   /* footer */
+  --color-brand-green:    var(--green-800);
+  /* text */
+  --color-text:           var(--ink);
+  --color-text-body:      var(--grey-800);
+  --color-text-muted:     var(--grey-600);
+  --color-text-on-dark:   var(--cream-50);    /* 11.87 on green-800 */
+  --color-text-muted-on-dark: var(--sage-300);
+  --color-label:          var(--green-600);   /* eyebrows: the green thread through every section */
+  /* primary = deep green */
+  --color-primary:        var(--green-800);
+  --color-primary-hover:  var(--green-700);
+  --color-primary-active: var(--green-900);
+  --color-on-primary:     var(--cream-50);
+  /* secondary = sage */
+  --color-secondary:      var(--green-800);   /* filled secondary button (kept: deep green) */
+  --color-secondary-hover:var(--green-700);
+  --color-on-secondary:   var(--cream-50);
+  --color-secondary-soft: var(--sage-200);
+  /* accent = yellow (actions) */
+  --color-accent:         var(--sun-500);
+  --color-accent-hover:   var(--sun-600);
+  --color-accent-active:  var(--sun-600);
+  --color-on-accent:      var(--ink);
+  /* accent 2 = clay (words, small warm details) */
+  --color-accent-text:    var(--clay-600);
+  --color-accent-text-on-dark: var(--clay-300);
+  --color-clay:           var(--clay-500);
+  /* links */
+  --color-link:           var(--green-700);
+  --color-link-hover:     var(--clay-600);
+  /* borders */
+  --color-border:         color-mix(in srgb, var(--green-900) 13%, transparent);
+  --color-border-strong:  var(--green-800);
+  --color-border-on-dark: color-mix(in srgb, var(--cream-50) 16%, transparent);
+  /* overlays, focus, feedback */
+  --color-scrim:          #101D16;            /* photo overlays + the footer tone (hex: read by landing.js) */
+  --color-focus:          var(--green-700);
+  --color-focus-on-dark:  var(--sun-500);
   --color-whatsapp:       var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-700);
-  --color-success:        var(--ok-600);
-  /* shadows: one warm-neutral base, one for gold buttons, one for moss */
-  --color-shadow:         var(--ink);
-  --color-shadow-accent:  var(--ink);
-  --color-shadow-dark:    var(--ink);
+  --color-success:        var(--green-600);
+  --color-error:          #A3322A;            /* 5.7 on cream */
+  /* shadows: green-black, never grey */
+  --color-shadow:         var(--green-950);
+  --color-shadow-accent:  var(--sun-700);
+  --color-shadow-dark:    var(--black);
+  /* icon chips (client icons are dark line art: they always sit on a light chip) */
+  --color-icon-chip:      transparent;
   /* legacy names, kept as aliases so older rules resolve to the same values */
   --color-card:           var(--color-surface);
   --color-line:           var(--color-border);
@@ -318,6 +383,7 @@
   --color-action:         var(--color-accent);
   --color-action-hover:   var(--color-accent-hover);
   --color-on-action:      var(--color-on-accent);
+  color-scheme: light;
 
   /* ---------- Type: roles (fluid, min 12px) ---------- */
   /* Families: --font-display / --font-text (PT Sans), --font-label (Ubuntu); Google Fonts load with display=swap. */
@@ -372,6 +438,47 @@
 }
 
 /* short landscape screens (laptops ≤ 780px tall): buttons one step down, still ≥ 44px */
+/* ==========================================================================
+   DARK THEME — same roles, night values. Follows the system setting;
+   <html data-theme="light|dark"> forces either. Photos, the yellow action
+   and the drawn map stay as they are; grounds go to deep green, text to cream.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-deep: #0B140F;
+    --color-surface: #1B3126; --color-surface-raised: #213A2D; --color-surface-hover: #213A2D;
+    --color-surface-dark: #0B140F; --color-surface-darkest: #070D0A; --color-brand-green: #0B140F;
+    --color-text: var(--cream-100); --color-text-body: #DCD8CE; --color-text-muted: var(--sage-300);
+    --color-text-on-dark: var(--cream-50); --color-text-muted-on-dark: var(--sage-300);
+    --color-label: var(--sage-400);
+    --color-primary: var(--sage-200); --color-primary-hover: var(--cream-50); --color-primary-active: var(--sage-300); --color-on-primary: var(--green-900);
+    --color-secondary: var(--sage-200); --color-secondary-hover: var(--cream-50); --color-on-secondary: var(--green-900); --color-secondary-soft: #24402F;
+    --color-accent-text: var(--clay-400); --color-accent-text-on-dark: var(--clay-300);
+    --color-link: var(--sage-200); --color-link-hover: var(--clay-300);
+    --color-border: color-mix(in srgb, var(--cream-50) 14%, transparent); --color-border-strong: var(--sage-200);
+    --color-scrim: #070D0A; --color-focus: var(--sun-500);
+    --color-shadow: #000000; --color-icon-chip: var(--cream-100);
+    --map-ground: #F7F2EA;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-deep: #0B140F;
+  --color-surface: #1B3126; --color-surface-raised: #213A2D; --color-surface-hover: #213A2D;
+  --color-surface-dark: #0B140F; --color-surface-darkest: #070D0A; --color-brand-green: #0B140F;
+  --color-text: var(--cream-100); --color-text-body: #DCD8CE; --color-text-muted: var(--sage-300);
+  --color-text-on-dark: var(--cream-50); --color-text-muted-on-dark: var(--sage-300);
+  --color-label: var(--sage-400);
+  --color-primary: var(--sage-200); --color-primary-hover: var(--cream-50); --color-primary-active: var(--sage-300); --color-on-primary: var(--green-900);
+  --color-secondary: var(--sage-200); --color-secondary-hover: var(--cream-50); --color-on-secondary: var(--green-900); --color-secondary-soft: #24402F;
+  --color-accent-text: var(--clay-400); --color-accent-text-on-dark: var(--clay-300);
+  --color-link: var(--sage-200); --color-link-hover: var(--clay-300);
+  --color-border: color-mix(in srgb, var(--cream-50) 14%, transparent); --color-border-strong: var(--sage-200);
+  --color-scrim: #070D0A; --color-focus: var(--sun-500);
+  --color-shadow: #000000; --color-icon-chip: var(--cream-100);
+  color-scheme: dark;
+}
+
 @media (min-width: 900px) and (max-height: 780px) { :root { --btn-h: 46px; --btn-h-sm: 44px; } }
 
 @media (prefers-reduced-motion: reduce) {
