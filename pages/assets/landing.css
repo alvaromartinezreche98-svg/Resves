@@ -4231,3 +4231,38 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 }
 /* the phone and mail icons are the two-tone feature icons (dark lines): on the green panel they sit in a cream disc, like WhatsApp in its green one */
 :root:root body.lp .qm .qm__alt li:not(:first-child) svg { padding: 5px; box-sizing: border-box; border-radius: 50%; background: var(--color-text-on-dark); color: var(--color-text); }
+
+/* ==========================================================================
+   v106 FINAL CTA + FOOTER polish (offices, .fe--clean)
+   CTA card: tighter inset; label + title on the left, the two buttons on the right, centred on the title.
+   Footer: four columns — brand (logo, social, legal name) · Explore · Visit · Contact — then the legal bar.
+   A watermark of the wordmark at 4% sits behind the footer (no effect on legibility).
+   ========================================================================== */
+.fe--clean .fe__invite-inner { padding: clamp(var(--space-6), 3.5vw, var(--space-8)); gap: var(--space-4); }
+@media (min-width: 1100px) {
+  .fe--clean .fe__invite-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label actions" "title actions"; align-items: center; column-gap: var(--space-8); row-gap: var(--space-3); }
+  .fe--clean .fe__label { grid-area: label; align-self: end; }
+  .fe--clean .fe__title { grid-area: title; align-self: start; }
+  .fe--clean .fe__actions { grid-area: actions; align-self: center; flex-wrap: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .fe--clean .fe__invite-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .fe--clean :is(.fe__label, .fe__title, .fe__actions) { grid-area: auto; }
+}
+@media (min-width: 900px) {
+  .fe--clean .fe__wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 2.5fr) minmax(0, 3fr) minmax(0, 3fr);
+    grid-template-areas: "brand explore visit contact" "copy explore visit contact" "links links bar bar";
+    column-gap: clamp(var(--space-6), 4vw, var(--space-9));
+  }
+  .fe--clean .fe__brand { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+}
+.fe--clean .fe__wrap { position: relative; }
+.fe--clean .fe__wrap > :not(.fe__word) { position: relative; z-index: 1; }
+.fe--clean .fe__wrap > .fe__panel, .fe--clean .fe__wrap > .fe__legal { position: static; }
+.fe--clean .fe__word {
+  display: block; position: absolute; z-index: 0; left: 50%; top: auto; bottom: var(--space-8); transform: translateX(-50%);
+  font-size: clamp(6rem, 19vw, 19rem); color: color-mix(in srgb, var(--color-text-on-dark) 4%, transparent);
+}
+.lp .fe--clean { overflow: clip; }
+:root:root body.lp .fe--clean .fe__word { color: color-mix(in srgb, var(--color-text-on-dark) 4%, transparent); -webkit-text-stroke: 0; opacity: 1; text-shadow: none; }
