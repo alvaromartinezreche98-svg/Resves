@@ -878,25 +878,28 @@
   marks.forEach((m) => io.observe(m));
 })();
 
-/* ---------- Preloader → hero reveal ----------
-   Paper ground; "Resvés" rises letter by letter while an arch, pinned to the
-   bottom edge, grows up out of it. The arch holds the hero's opening clip: the
-   same <video>, lent for the intro (one download, no jump), showing its poster
-   until the clip can play. Once it can, the clip starts and the arch opens to
-   the full screen; the video goes back to its slide and the hero copy rises. */
+/* ---------- Preloader → hero reveal (v84) ----------
+   Paper ground. A coffee cup and an office chair rise, each making one slow 3D turn,
+   and morph into the two E's of the logo (RES / VÉS); R, S, V, S rise from under
+   their row and the accent drops in. Under the finished mark the arch, holding the
+   hero's own first frame, grows from the bottom edge; once the clip can play, the
+   mark lifts away and the arch opens to the full screen: the hero itself (same
+   <video>, lent for the intro: one download, no jump). GSAP + MorphSVG are loaded
+   by the <head> script only when the intro plays (once per session, never with
+   reduced motion); if they do not arrive in time, the logo simply shows and the
+   arch opens as before. */
 (() => {
   const root = document.documentElement;
   const pre = document.querySelector('.preloader');
   if (!pre || !root.classList.contains('is-preloading')) return;
   const frame = pre.querySelector('.preloader__frame');
   const ring = pre.querySelector('.preloader__ring');
+  const mark = pre.querySelector('.preloader__mark');
   const slide = document.querySelector('[data-sf-hero] [data-hs].is-on');
   const v = slide && slide.querySelector('video');
   const img = slide && !v && slide.querySelector('img');
   const media = v || (img && img.cloneNode());
   const still = frame.querySelector('.preloader__still');   /* a whole office in the arch until the clip takes over */
-  const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
-  const RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
   scrollTo(0, 0);
 
   /* The arch: centred, standing on the bottom edge */
@@ -907,8 +910,9 @@
     const l = (vw - w) / 2;
     return { vh, l, r: vw - l - w, w, h, R: w / 2 };
   };
-  const clip = (a, hh) => `inset(${(a.vh - hh).toFixed(1)}px ${a.r.toFixed(1)}px 0px ${a.l.toFixed(1)}px round ${a.R}px ${a.R}px 0px 0px)`;
-  let a = arch(), opening = false;
+  const clip = (a, hh) => `inset(${(a.vh - hh).toFixed(1)}px ${a.r.toFixed(1)}px 0px ${a.l.toFixed(1)}px round ${a.R.toFixed(1)}px ${a.R.toFixed(1)}px 0px 0px)`;
+  const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
+  let a = arch(), opening = false, risen = false;
   const placeRing = () => Object.assign(ring.style, { left: `${a.l - 7}px`, top: `${a.vh - a.h - 7}px`, width: `${a.w + 14}px`, height: `${a.h + 14}px` });
   const archRect = () => ({ left: `${a.l}px`, top: `${a.vh - a.h}px`, width: `${a.w}px`, height: `${a.h}px` });
   const placeStill = () => { if (still) Object.assign(still.style, archRect()); };
@@ -916,55 +920,127 @@
   ring.style.transform = `translateY(${a.h + 14}px)`;                 /* starts below the edge with the arch */
   frame.style.clipPath = clip(a, 0);
   if (media) { media.classList.add('preloader__media'); frame.prepend(media); }
-  addEventListener('resize', () => { if (opening) return; a = arch(); placeRing(); placeStill(); frame.getAnimations().forEach((x) => x.cancel()); frame.style.clipPath = clip(a, a.h); });
+  addEventListener('resize', () => {
+    if (opening) return;
+    a = arch(); placeRing(); placeStill();
+    if (risen) { frame.style.clipPath = clip(a, a.h); ring.style.transform = 'none'; }
+  });
 
   const startOf = () => parseFloat((v && v.dataset.start) || '0');
   const ready = () => !v || (slide && slide.dataset.broken) || (v.readyState >= 3 && Math.abs(v.currentTime - startOf()) < 0.35);
-
-  const open = () => {
-    opening = true;
-    a = arch();
-    pre.classList.add('is-leaving');                                  /* word + ring out */
-    if (v && !slide.dataset.broken) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
-    dispatchEvent(new Event('preloader:play'));                       /* the slideshow's clock starts with the clip */
-    frame.getAnimations().forEach((x) => x.cancel());
-    if (still) still.animate(                                         /* the photo opens with the arch and hands over to the clip */
-      [{ ...archRect(), opacity: 1, offset: 0 }, { opacity: v ? 0 : 1, offset: 0.6 }, { left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, opacity: v ? 0 : 1, offset: 1 }],
-      { duration: 1000, easing: EASE, fill: 'forwards' }
-    );
-    const anim = frame.animate(
-      [{ clipPath: clip(a, a.h) }, { clipPath: `inset(0px 0px 0px 0px round 0px 0px 0px 0px)` }],
-      { duration: 1000, easing: EASE, fill: 'forwards' }
-    );
-    anim.onfinish = () => {
-      if (v) {                                                        /* back to its slide in the same task: it keeps playing */
-        v.classList.remove('preloader__media');
-        v.style.animation = 'none'; v.style.transform = 'none';       /* no settle-zoom jump on hand-over */
-        slide.prepend(v);
-      }
-      pre.classList.add('is-open');
-      root.classList.remove('is-preloading');                         /* scroll unlocked now */
-      try { sessionStorage.setItem('resves-intro', '1'); } catch (e) {}
-      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-      dispatchEvent(new Event('preloader:done'));                     /* hero copy rises */
-      const shade = document.querySelector('.sf-hero__shade');
-      if (shade) shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
-      pre.remove();
-    };
-  };
-
-  const go = () => {
-    pre.classList.add('is-in');                                       /* letters: ~0–880ms */
-    frame.animate([{ clipPath: clip(a, 0) }, { clipPath: clip(a, a.h) }], { duration: 1100, easing: RISE, fill: 'forwards' });
-    ring.animate([{ transform: `translateY(${a.h + 14}px)` }, { transform: 'none' }], { duration: 1100, easing: RISE, fill: 'forwards' });
+  const whenReady = (fn) => {                                         /* the clip must be able to play (cap 5 s) */
     const t0 = performance.now();
-    const wait = (now) => {                                           /* at least the rise; the clip must be able to play (cap 7 s) */
-      const el = now - t0;
-      if ((el >= 1700 && ready()) || el >= 7000) open(); else requestAnimationFrame(wait);
-    };
+    const wait = (now) => { if (ready() || now - t0 >= 5000) fn(); else requestAnimationFrame(wait); };
     requestAnimationFrame(wait);
   };
-  requestAnimationFrame(() => requestAnimationFrame(go));
+
+  /* hand-over: identical end state whichever engine ran the intro */
+  const finish = () => {
+    if (v) {                                                          /* back to its slide in the same task: it keeps playing */
+      v.classList.remove('preloader__media');
+      v.style.animation = 'none'; v.style.transform = 'none';         /* no settle-zoom jump on hand-over */
+      slide.prepend(v);
+    }
+    pre.classList.add('is-open');
+    root.classList.remove('is-preloading');                           /* scroll unlocked now */
+    try { sessionStorage.setItem('resves-intro', '1'); } catch (e) {}
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    dispatchEvent(new Event('preloader:done'));                       /* hero copy rises */
+    const shade = document.querySelector('.sf-hero__shade');
+    if (shade) shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+    pre.remove();
+  };
+  const play = () => {
+    if (v && !slide.dataset.broken) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+    dispatchEvent(new Event('preloader:play'));                       /* the slideshow's clock starts with the clip */
+  };
+
+  /* ---- GSAP: the full intro ---- */
+  const runGsap = (g) => {
+    g.registerPlugin(window.MorphSVGPlugin);
+    const objs = [...mark.querySelectorAll('.pl-obj')];
+    const shapes = objs.map((o) => o.querySelector('[data-pl-obj]'));
+    const letters = [...mark.querySelectorAll('.pl-l')];
+    const accent = mark.querySelector('.pl-accent');
+    const tok = getComputedStyle(root);
+    const ink = tok.getPropertyValue('--color-text').trim() || 'currentColor';
+    const sun = tok.getPropertyValue('--color-accent').trim() || ink;
+    const lift = () => innerHeight * 0.62;
+
+    g.set(letters, { y: 190 });                                       /* below each row's line (SVG units) */
+    g.set(accent, { opacity: 0, y: -16 });
+    g.set(shapes, { fill: sun });
+    const spread = () => Math.min(mark.offsetWidth * 0.62, innerWidth * 0.26);       /* side by side in flight, never on top of each other */
+    objs.forEach((o, i) => g.set(o, { x: i ? spread() : -spread(), y: lift(), scale: 1.6, rotationY: i ? 320 : -320, rotationX: 28, transformPerspective: 760, transformOrigin: '50% 62%' }));
+    mark.classList.add('is-set');
+
+    const tl = g.timeline({ defaults: { ease: 'expo.out' } });
+    /* lead: the two objects rise and turn once, the chair a beat behind the cup */
+    objs.forEach((o, i) => tl.to(o, { y: 0, rotationY: 0, rotationX: 0, duration: 1.15 }, i * 0.14)
+      .to(o, { x: 0, duration: 0.95, ease: 'power3.inOut' }, 0.3 + i * 0.14)          /* they meet at their letters as they land */
+      .to(o, { scale: 1, duration: 0.75, ease: 'power3.inOut' }, 0.5 + i * 0.14));   /* objects arrive large and settle to letter size as they morph */
+    /* … and become their letters as the turn settles (ink replaces sun on the way) */
+    const realE = [...mark.querySelectorAll('.pl-e')];
+    shapes.forEach((s, i) => {
+      const t = 0.65 + i * 0.14;
+      tl.to(s, { morphSVG: { shape: s.dataset.to, map: 'complexity' }, fill: ink, duration: 0.6, ease: 'power2.inOut' }, t)
+        .to(realE[i], { opacity: 1, duration: 0.28, ease: 'power1.out' }, t + 0.3)       /* the logo's own letter resolves the morph … */
+        .to(objs[i], { opacity: 0, duration: 0.22, ease: 'power1.in' }, t + 0.38);       /* … exactly where the object lands */
+    });
+    /* support: R, S, V, S from under their row; gaps shrink (a wave, not a metronome) */
+    [1.0, 1.06, 1.14, 1.18].forEach((t, i) => tl.to(letters[i], { y: 0, duration: 0.7 }, t));
+    /* decoration: the accent settles with the last letter */
+    tl.to(accent, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.42);
+    /* the arch, holding the hero's first frame, grows under the finished mark */
+    /* clip-path is written by hand from a 0→1 progress (the browser shortens equal insets, which GSAP cannot tween) */
+    const grow = { k: 0 };
+    tl.to(grow, { k: 1, duration: 1.0, ease: 'power3.out', onUpdate: () => { frame.style.clipPath = clip(a, a.h * grow.k); } }, 1.35);
+    tl.fromTo(ring, { y: a.h + 14 }, { y: 0, duration: 1.0, ease: 'power3.out', onComplete: () => { risen = true; } }, 1.35);
+
+    tl.eventCallback('onComplete', () => whenReady(() => {
+      opening = true;
+      a = arch();
+      play();
+      const opened = { k: 0 };
+      const openClip = (k) => { const q = 1 - k, R = (a.R * q).toFixed(1);
+        return `inset(${((a.vh - a.h) * q).toFixed(1)}px ${(a.r * q).toFixed(1)}px 0px ${(a.l * q).toFixed(1)}px round ${R}px ${R}px 0px 0px)`; };
+      const out = g.timeline({ defaults: { ease: 'power4.inOut', duration: 1.0 }, onComplete: finish });
+      out.to(mark, { y: -28, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)      /* the mark lifts away as the arch opens: one move */
+        .to(ring, { opacity: 0, duration: 0.25, ease: 'none' }, 0)
+        .to(opened, { k: 1, onUpdate: () => { frame.style.clipPath = openClip(opened.k); } }, 0);
+      if (still) {
+        out.fromTo(still, archRect(), { left: 0, top: 0, width: innerWidth, height: innerHeight }, 0);
+        if (v) out.to(still, { opacity: 0, duration: 0.6, ease: 'none' }, 0);           /* the photo hands over to the clip */
+      }
+    }));
+  };
+
+  /* ---- without GSAP (blocked or slow): the logo shows whole, the arch rises and opens (CSS-free WAAPI) ---- */
+  const runPlain = () => {
+    mark.querySelectorAll('.pl-obj').forEach((o) => { o.style.display = 'none'; });
+    mark.querySelectorAll('.pl-e').forEach((e) => { e.style.opacity = '1'; });
+    mark.classList.add('is-set');
+    const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    frame.animate([{ clipPath: clip(a, 0) }, { clipPath: clip(a, a.h) }], { duration: 900, easing: RISE, fill: 'forwards' });
+    ring.animate([{ transform: `translateY(${a.h + 14}px)` }, { transform: 'none' }], { duration: 900, easing: RISE, fill: 'forwards' });
+    setTimeout(() => whenReady(() => {
+      opening = true; a = arch(); play(); risen = true;
+      frame.getAnimations().forEach((x) => x.cancel());
+      mark.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-28px)' }], { duration: 500, easing: EASE, fill: 'forwards' });
+      ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+      if (still) still.animate([{ ...archRect(), opacity: 1 }, { opacity: v ? 0 : 1, offset: 0.6 }, { left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, opacity: v ? 0 : 1 }], { duration: 1000, easing: EASE, fill: 'forwards' });
+      frame.animate([{ clipPath: clip(a, a.h) }, { clipPath: FULL }], { duration: 1000, easing: EASE, fill: 'forwards' }).onfinish = finish;
+    }), 1000);
+  };
+
+  /* GSAP arrives from the <head> loader; wait for it a little (cap 1.6 s), never longer */
+  const t0 = performance.now();
+  const start = () => {
+    if (window.gsap && window.MorphSVGPlugin) runGsap(window.gsap);
+    else if (performance.now() - t0 > 1600) runPlain();
+    else setTimeout(start, 40);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(start));
 })();
 
 /* ---------- Smooth scroll (ref: stillform.homes) ----------

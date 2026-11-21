@@ -3625,3 +3625,27 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 .lp .fe__actions { margin-top: var(--space-2); }
 
 /* footer: kept as before (glass panel over the film) — v83 footer changes reverted on request */
+
+/* ==========================================================================
+   v84 PRELOADER — the wordmark builds itself (tools/make_preloader.py, landing.js)
+   A coffee cup and an office chair rise turning in 3D, become the two E's of
+   RES / VÉS, the other letters rise from under their row, the accent drops in;
+   then the arch (the hero's own first frame) grows and opens to the full screen.
+   Stays hidden until GSAP has set every start state: no flash of the finished logo.
+   ========================================================================== */
+.preloader__word { display: none; }
+.preloader__mark {
+  --mh: min(26vh, 52vw * 0.8364, 17rem);
+  position: absolute; left: 50%; top: calc(33vh - var(--mh) / 2); z-index: 2;
+  width: calc(var(--mh) * 1.1956); height: var(--mh);
+  translate: -50% 0;
+  color: var(--color-text);
+  visibility: hidden;
+}
+.preloader__mark.is-set { visibility: visible; }
+.pl-word { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.pl-e { opacity: 0; }                       /* the objects become these two letters */
+.pl-obj { position: absolute; will-change: transform; backface-visibility: visible; }
+.pl-obj svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pl-obj path { fill: var(--pl-fill, currentColor); }
+.preloader__mark { contain: layout; }

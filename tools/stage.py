@@ -100,6 +100,7 @@ def main(out):
         used |= set(re.findall(r'/(img/[\w./-]+\.(?:webp|png|svg|jpg|mp4))', html))
         (out / dest).parent.mkdir(parents=True, exist_ok=True)
         (out / dest).write_text(html)
+    used |= {'assets/vendor/gsap.min.js', 'assets/vendor/MorphSVGPlugin.min.js'}   # loaded by the <head> intro script
     for rel in sorted(used):
         src = (PAGES / rel) if not rel.startswith('design-system/') else (ROOT / rel)
         if rel == css_href.lstrip('/'):
