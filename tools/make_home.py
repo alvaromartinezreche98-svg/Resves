@@ -16,12 +16,14 @@ ARROW = '<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#
 
 C = {
  'en': dict(
-  lang='en', up='', home='/', other='/pt/', offices='/private-offices/', contact='/#contact',
+  lang='en', up='', home='/', other='/pt/', plans_page='/memberships/', features_page='/features/', about_page='/about/', offices='/private-offices/', contact='/#contact',
   title='Coworking Space in Lisbon, Campo de Ourique | Resvés Cowork',
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
-  nav=[('#about', 'About'), ('#memberships', 'Memberships &amp; Offices'), ('#features', 'Features'), ('#community', 'Community'), ('#contact', 'Contact Us')],
-  nav_label='On this page', cta='Book a visit',
+  nav=[('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community')],
+  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community'), ('/#contact', 'Contact')],
+  more_about='More about us', all_plans='Compare all plans', all_features='All features',
+  nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
   h1_a='Your <small class="heading-aside">best</small> coworking', h1_b='<small class="heading-aside">space in</small> <span class="uh__hl">Lisbon</span>',
   sub='Work independently,<br>not alone.',
@@ -68,7 +70,7 @@ C = {
           'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
           'If you value collaboration, respect, honesty, creativity, growth, and a good laugh — you will be welcomed here!'],
   ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
-  ct_lead='Come and see the space. Visits Monday to Friday, 10:00–17:00.',
+  ct_lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
   ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
   map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
@@ -76,12 +78,14 @@ C = {
   ft_b1='Book a visit', ft_b2='Private offices',
  ),
  'pt': dict(
-  lang='pt-PT', up='../', home='/pt/', other='/', offices='/pt/escritorios-privados/', contact='/pt/#contact',
+  lang='pt-PT', up='../', home='/pt/', other='/', plans_page='/pt/planos/', features_page='/pt/o-espaco/', about_page='/pt/sobre-nos/', offices='/pt/escritorios-privados/', contact='/pt/#contact',
   title='Coworking em Lisboa, Campo de Ourique | Resvés Cowork',
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marca uma visita.',
   og_title='O teu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
-  nav=[('#about', 'Sobre nós'), ('#memberships', 'Memberships'), ('#features', 'Características'), ('#community', 'Comunidade'), ('#contact', 'Contacto')],
-  nav_label='Nesta página', cta='Marca uma visita',
+  nav=[('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós')],
+  foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/#contact', 'Contacto')],
+  more_about='Mais sobre nós', all_plans='Comparar todos os planos', all_features='Todas as características',
+  nav_label='Principal', cta='Marca uma visita',
   kicker='Coworking · Campo de Ourique, Lisboa',
   h1_a='O teu <small class="heading-aside">espaço de</small> coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',
   sub='Trabalho independente,<br>não sozinho.',
@@ -128,7 +132,7 @@ C = {
           'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
           'Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!'],
   ct_label='Contacto', ct_title='Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
-  ct_lead='Vem conhecer o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+  ct_lead='Passa por cá para um café e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
   ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
   map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
@@ -213,9 +217,9 @@ def build(lang):
     fruit = 'fresh fruits' if lang == 'en' else 'e fruta'
     third = third.replace(fruit, f'<span class="tbc" title="{c["fruit_tbc"]}">{fruit}</span>')
     panels = [
-        f'<p class="label">{c["about_label"]} · 01</p><h2 id="about-title" class="st__h">{c["about_title"]}</h2><p class="st__big">{ab[0]}</p>',
+        f'<p class="label">{c["about_label"]} · 01</p><h2 id="about-title" class="st__h">{c["about_title"]}</h2><p class="st__big">{ab[0]}</p><a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>',
         f'<p class="label">{c["about_label"]} · 02</p><p class="st__big">{ab[1]}</p>',
-        f'<p class="label">{c["about_label"]} · 03</p><p class="st__big">{third}</p><a class="link" href="#features">{c["about_link"]}{ARROW}</a>',
+        f'<p class="label">{c["about_label"]} · 03</p><p class="st__big">{third}</p><a class="link" href="{c["features_page"]}">{c["about_link"]}{ARROW}</a>',
     ]
     pan = ''.join(f'\n        <div class="st__panel" data-st-panel>{p}</div>' for p in panels)
     about = f'''
@@ -257,6 +261,7 @@ def build(lang):
         <h2 id="mb-title" class="mb__title">{c["mb_title"]}</h2>
         <p class="mb__lead">{c["mb_lead"]}</p>
         <p class="mb__vat">{c["vat"]}</p>
+        <a class="link" href="{c["plans_page"]}">{c["all_plans"]}{ARROW}</a>
       </header>
       <div class="mb__grid">{cards}
       </div>
@@ -270,14 +275,16 @@ def build(lang):
     def ficon(k):
         if k.startswith('#'): return f'<svg class="ft-ic" aria-hidden="true"><use href="{k}"/></svg>'
         return f'<img class="ft-ic" src="{up}img/icons/{k}.webp" width="64" height="64" alt="" loading="lazy" decoding="async">'
-    feats = ''.join(f'\n        <li>{ficon(k)}<span>{t}</span></li>' for k, t in c['features'])
+    HOME_FEATS = ('location', 'hours', 'meeting-room', 'pet', 'coffee', 'lounge', 'art-culture')
+    feats = ''.join(f'\n        <li>{ficon(k)}<span>{t}</span></li>' for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
   <section class="section ftr" id="features" data-tone="paper" aria-labelledby="ftr-title">
     <div class="container">
       <header class="ftr__head"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></header>
-      <ul class="ftr__grid">{feats}
+      <ul class="ftr__grid ftr__grid--short">{feats}
       </ul>
+      <p class="ftr__more"><a class="btn btn--outline" href="{c["features_page"]}">{c["all_features"]}{ARROW}</a></p>
     </div>
   </section>'''
     # ---------- community (reuse the offices section: reviews carousel), with the homepage copy
@@ -289,7 +296,7 @@ def build(lang):
         f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_b"]}</span></span> '
         f'<span class="sx__l2"><span>{c["cm_title_c"]}</span></span></h2>'), cm, flags=re.S)
     vals = ''.join(f'<p>{v}</p>' for v in c['values'])
-    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p><p class="label">{c["values_label"]}</p>{vals}' + r'\g<2>', cm, count=1, flags=re.S)
+    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p><p class="label">{c["values_label"]}</p>{vals}<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>' + r'\g<2>', cm, count=1, flags=re.S)
     # ---------- contact: visit block + the drawn map
     map_i, map_j = section_between(src, '<a class="og__map"', '</a>')
     mp = src[map_i:map_j]
@@ -327,7 +334,7 @@ def build(lang):
     tail = re.sub(r'<div class="fe__actions">.*?</div>', (
         f'<div class="fe__actions">\n        <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b1"]}{ARROW}</a>\n'
         f'        <a class="btn btn--on-dark" href="{c["offices"]}">{c["ft_b2"]}{ARROW}</a>\n      </div>'), tail, count=1, flags=re.S)
-    nav_ft = ''.join(f'\n            <li><a href="{h}">{t}</a></li>' for h, t in c['nav'])
+    nav_ft = ''.join(f'\n            <li><a href="{h}">{t}</a></li>' for h, t in c['foot_nav'])
     tail = re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', r'\g<1>' + nav_ft + r'\g<2>', tail, count=1, flags=re.S)
     tail = re.sub(r'<nav class="lang" aria-label="([^"]*)">.*?</nav>', lambda m: (
         f'<nav class="lang" aria-label="{m.group(1)}"><a href="/" lang="en"{" aria-current=\"true\"" if en_cur else " hreflang=\"en\""}>EN</a>'

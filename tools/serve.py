@@ -40,6 +40,10 @@ class H(BaseHTTPRequestHandler):
     def handle_any(self, head_only):
         path = unquote(urlsplit(self.path).path)
         q = urlsplit(self.path).query
+        for r in CONF.get('redirects', []):
+            src = r['source'].rstrip('/') or '/'
+            if (path.rstrip('/') or '/') == src:
+                self.send_response(308 if r.get('permanent') else 307); self.send_header('Location', r['destination']); self.send_header('Content-Length', '0'); self.end_headers(); return
         f = self.resolve(path)
         last = path.rsplit('/', 1)[-1]
         if CONF.get('trailingSlash') and not path.endswith('/') and '.' not in last and (ROOT / path.lstrip('/')).is_dir():

@@ -82,6 +82,9 @@ def main(out):
              '404.html': (PAGES / '404.html', 0)}
     sys.path.insert(0, str(ROOT / 'tools'))
     import make_pages
+    import make_site
+    for dest, name in make_site.ROUTES.items():
+        pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
         pages[dest] = (PAGES / name, 0)   # these already use absolute paths   # Vercel serves /404.html for every missing URL, with status 404
     used = set()
@@ -107,15 +110,22 @@ def main(out):
         shutil.copy2(src, out / rel)
     (out / 'vercel.json').write_text(json.dumps({
         'trailingSlash': True,
+        # old addresses → new pages (content map "نقشه‌ی ریدایرکت"; 301 = permanent)
+        'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in (
+            ('/homepage-pt/', '/pt/'), ('/membership/', '/memberships/'), ('/membership-google/', '/memberships/'),
+            ('/promo-google-direct-discount/', '/memberships/'), ('/promo-google-3-for-2-test/', '/memberships/'),
+            ('/promo-meta-direct-discount/', '/memberships/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
+            ('/you-are-scheduled/', '/thank-you/visit/'), ('/wordpress-resources-at-siteground/', '/'), ('/category/uncategorized/', '/'),
+            ('/pt/politica-de-privacidade/', '/politica-de-privacidade/'), ('/pt/contacto/', '/pt/#contact'), ('/contact/', '/#contact'))],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(private-offices|privacy-policy|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/(private-offices|memberships|features|about|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
     }, indent=2) + '\n')
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
     def alt(en, pt):
         return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
-    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/privacy-policy/', '/pt/politica-de-privacidade/')]
+    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/memberships/', '/pt/planos/'), ('/features/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/privacy-policy/', '/politica-de-privacidade/')]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')
