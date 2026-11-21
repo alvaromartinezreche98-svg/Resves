@@ -15,12 +15,19 @@
     const veil = () => {
       raf = 0;
       if (!header.classList.contains('is-stuck')) { header.classList.remove('is-veiled'); return; }
-      const h = header.offsetHeight, w = innerWidth, ys = [h * 0.35, h - 3];
+      const h = header.offsetHeight, w = innerWidth, ys = [h * 0.5, h - 3];
       let hit = false;
-      for (const y of ys) { for (let i = 1; i < 12 && !hit; i++) { hit = document.elementsFromPoint(w * i / 12, y).some(under); } if (hit) break; }
+      for (const y of ys) { for (let i = 1; i < 6 && !hit; i++) { hit = document.elementsFromPoint(w * i / 6, y).some(under); } if (hit) break; }
       header.classList.toggle('is-veiled', hit);
     };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(veil); };
+    /* v115: hit-testing is costly — at most every 120 ms while scrolling (and once when it stops), not every frame */
+    let last = 0, tail = 0;
+    const queue = () => {
+      const now = performance.now();
+      clearTimeout(tail); tail = setTimeout(() => requestAnimationFrame(veil), 140);
+      if (now - last < 120 || raf) return;
+      last = now; raf = requestAnimationFrame(veil);
+    };
     addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
     new MutationObserver(queue).observe(header, { attributes: true, attributeFilter: ['class'] });
   }
@@ -139,10 +146,13 @@
     hAnchor.style.top = hero.classList.contains('is-pinned') ? `${hero.offsetHeight - innerHeight}px` : `${next.offsetTop}px`;
   };
   const clearMedia = () => { hMedia.style.left = hMedia.style.top = hMedia.style.width = hMedia.style.height = ''; };
+  let heroDoneAt = -1;
   const renderHero = () => {
     if (!hero.classList.contains('is-pinned')) return;
     if (!hTarget) measureHero();
     const p = clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - hStage.offsetHeight));
+    if (p >= 1 && heroDoneAt === 1) return;                              /* v115: far past the hero, its scene is settled — no writes, no restyles */
+    heroDoneAt = p;
     const st = hStage.style;
     const past = p > 0.3;
     if (past !== hero.classList.contains('is-past')) { hero.classList.toggle('is-past', past); dispatchEvent(new Event('ctas:update')); }
@@ -217,12 +227,12 @@
       }
     }
     const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
-    if (v !== lastTone) { lastTone = v; document.body.style.setProperty('--tone', v); }
+    if (v !== lastTone) { lastTone = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); }   /* v115: never an inherited custom property on <body> (it made every element restyle on every scroll frame) */
     /* the header takes the tone of the section actually under it (so its text flips exactly when the
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= (el.matches('.fe--clean') ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* v111: the clean footer counts once its ground has turned (the tone line) */
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
@@ -1069,14 +1079,17 @@
   let target = scrollY, current = scrollY, running = false, ours = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   const clamp = (v) => Math.max(0, Math.min(max(), v));
-  const step = () => {
+  let lastT = 0;
+  const step = (now) => {
     target = clamp(target);                                                /* the page may have changed height */
-    current += (target - current) * LERP;
+    /* v115: time-based easing — the glide keeps its pace when a frame is slow (frame-based easing crawled, it felt stuck) */
+    const dt = lastT ? Math.min(64, now - lastT) : 16.7; lastT = now;
+    current += (target - current) * (1 - Math.pow(1 - LERP, dt / 16.7));
     if (Math.abs(target - current) < 0.4) current = target;
     ours = true; scrollTo(0, current);
-    if (current !== target) requestAnimationFrame(step); else running = false;
+    if (current !== target) requestAnimationFrame(step); else { running = false; lastT = 0; }
   };
-  const run = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+  const run = () => { if (!running) { running = true; lastT = 0; requestAnimationFrame(step); } };
   window.resvesScrollTo = (y) => { if (!running) current = scrollY; target = clamp(y); run(); };
   const ownScroll = (el) => {
     for (let n = el; n && n !== document.body; n = n.parentElement) {

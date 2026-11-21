@@ -4482,3 +4482,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
   :root:root body.lp .wi.is-pinned .ox__shade { left: var(--ox-edge); }
   :root:root body.lp .wi.is-pinned .ox__stage { left: calc(var(--ox-edge) + var(--ox-pad)); }
 }
+
+/* v115 scroll performance: the paper grain is a plain, composited layer — a full-screen multiply blend over the
+   page had to be recomposited on every scroll frame (and with the films and blurs under it) */
+body.lp::after { mix-blend-mode: normal; transform: translateZ(0); }
