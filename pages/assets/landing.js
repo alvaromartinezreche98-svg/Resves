@@ -1110,3 +1110,43 @@
     setTimeout(() => el.focus && el.focus({ preventScroll: true }), 900);
   });
 })();
+
+/* ---------- Hero word-image (offices landing): the picture set into the headline turns every 2s ----------
+   Next picture rises in + fades, the current one rises out (CSS, v87). Pictures 2–4 load only once the
+   page has painted (and after the intro); each is decoded before it shows, so no flash. Pauses when the
+   hero is off screen or the tab is hidden; never runs with reduced motion. */
+(() => {
+  const slot = document.querySelector('[data-uh-slot]');
+  if (!slot) return;
+  const imgs = [...slot.querySelectorAll('img')];
+  if (imgs.length < 2) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let i = 0, timer = 0, visible = true, ready = false, loaded = false, busy = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    imgs.forEach((im) => { if (im.dataset.src) { im.srcset = im.dataset.srcset || ''; im.src = im.dataset.src; } });
+  };
+  const step = async () => {
+    if (busy) return; busy = true;
+    const cur = imgs[i], n = (i + 1) % imgs.length, nx = imgs[n];
+    try { await nx.decode(); } catch (e) { busy = false; return; }          /* not there yet: try on the next tick */
+    nx.classList.add('no-t'); nx.classList.remove('is-out'); void nx.offsetWidth; nx.classList.remove('no-t');   /* start just below */
+    cur.classList.replace('is-on', 'is-out');
+    nx.classList.add('is-on');
+    i = n;
+    setTimeout(() => { cur.classList.add('no-t'); cur.classList.remove('is-out'); void cur.offsetWidth; cur.classList.remove('no-t'); busy = false; }, 850);
+  };
+  const run = () => {
+    clearInterval(timer); timer = 0;
+    if (!ready || rm.matches || !visible || document.hidden) return;
+    load();
+    timer = setInterval(step, 2000);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(slot);
+  document.addEventListener('visibilitychange', run);
+  rm.addEventListener('change', run);
+  const begin = () => { ready = true; run(); };
+  if (document.documentElement.classList.contains('is-preloading')) addEventListener('preloader:done', begin, { once: true });
+  else if (document.readyState === 'complete') setTimeout(begin, 400);
+  else addEventListener('load', () => setTimeout(begin, 400), { once: true });
+})();
