@@ -1138,6 +1138,8 @@
     at: Object.fromEntries(el.dataset.oxO.split(';').map((s) => { const [k, v] = s.split(':'); return [+k, v.split(',').map(Number)]; })),
   }));
   const N = 3;
+  /* full-bleed mode (v91 on request): one photo per stage fills the stage, crossfading with a slow settle */
+  const fulls = [...ox.querySelectorAll('[data-ox-full]')].sort((a, b) => a.dataset.oxFull - b.dataset.oxFull);
   /* not pinned: a row of each stage's objects under its copy */
   ox.querySelectorAll('[data-ox-stage]').forEach((st) => {
     const k = +st.dataset.oxStage;
@@ -1147,11 +1149,30 @@
     own.forEach((it) => { const c = it.el.cloneNode(); c.removeAttribute('data-ox-o'); c.removeAttribute('style'); row.append(c); });
     st.append(row);
   });
+  if (fulls.length) ox.querySelectorAll('[data-ox-stage]').forEach((st) => {
+    const f = fulls[+st.dataset.oxStage]; if (!f) return;
+    const row = document.createElement('div'); row.className = 'ox__row'; row.setAttribute('aria-hidden', 'true');
+    const c = f.cloneNode(); ['data-ox-full', 'data-wi-last', 'style'].forEach((a) => c.removeAttribute(a)); row.append(c); st.append(row);
+  });
 
   let g = null, tl = null, pos = 0, built = '';
   const base = (it) => it.at[Math.min(...Object.keys(it.at).map(Number))];
   const place = (it) => { const b = base(it); Object.assign(it.el.style, { left: `${b[0]}%`, top: `${b[1]}%`, width: `${b[2]}vw` }); };
+  const buildFull = () => {
+    if (!g || built === 'full') return;
+    built = 'full';
+    if (tl) tl.kill();
+    tl = g.timeline({ paused: true });
+    fulls.forEach((el, k) => g.set(el, { opacity: k ? 0 : 1, scale: k ? 1.08 : 1, transformOrigin: '60% 50%' }));
+    for (let k = 0; k < Math.min(N, fulls.length - 1); k++) {
+      tl.to(fulls[k + 1], { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, k + 0.15)     /* the next photo fades in, settling */
+        .to(fulls[k], { scale: 1.04, duration: 0.85, ease: 'none' }, k + 0.15)                       /* the current one drifts on under it */
+        .set(fulls[k], { opacity: 0 }, k + 0.9);
+    }
+    tl.progress(Math.min(1, Math.max(0, pos / N)));
+  };
   const build = () => {
+    if (fulls.length) { buildFull(); return; }
     const W = stage.clientWidth, H = stage.clientHeight, key = `${W}x${H}`;
     if (!g || key === built) return;
     built = key;
@@ -1178,6 +1199,7 @@
   /* without GSAP / reduced motion: each stage shows its own objects in place */
   const plain = () => {
     const k = Math.round(pos);
+    fulls.forEach((el, i) => { el.style.opacity = i === k ? '1' : '0'; el.style.transform = 'none'; });
     items.forEach((it) => {
       const a = it.at[k];
       if (!a) { it.el.style.opacity = '0'; return; }

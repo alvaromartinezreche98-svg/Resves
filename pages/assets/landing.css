@@ -4013,3 +4013,15 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 }
 .wi.is-pinned.is-zooming .ox [data-wi-last] { visibility: hidden; }
 .ox__row .ox__pic { height: auto; width: 48%; max-width: none; }
+/* v91 full-bleed (on request): one photo per stage fills the stage; a cream wash from the left carries the text */
+.wi.is-pinned .ox__full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; opacity: 0; will-change: opacity, transform; }
+.wi.is-pinned .ox__shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-bg) 96%, transparent) 38%,
+    color-mix(in srgb, var(--color-bg) 62%, transparent) 54%,
+    color-mix(in srgb, var(--color-bg) 0%, transparent) 74%);
+}
+.wi:not(.is-pinned) .ox__shade { display: none; }
+.ox__row .ox__full { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); }
