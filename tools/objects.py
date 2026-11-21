@@ -119,7 +119,10 @@ HERO = {
     'about/index.html': 'books', 'pt/sobre-nos/index.html': 'books',
 }
 
+PLACE = False   # 21 Nov 2026, on request: no objects on the pages for now; the client will say where (set True / add placements)
+
 def apply(html, dest):
+    if not PLACE: return html
     used = False
     def sub(pat, repl):
         nonlocal html, used

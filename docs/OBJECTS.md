@@ -1,5 +1,8 @@
 # RESVÉS object system (v98)
 
+> **Parked (21 Nov 2026, on request):** no object is placed on any page (`PLACE = False` in `tools/objects.py`).
+> The library, styles and motion stay ready; objects go back only where the client asks.
+
 The workspace objects of the preloader (the yellow cup, the green chair) grown into one family of six
 reusable assets. Source: `tools/objects.py` (SVG symbols + placements, applied at build by `tools/stage.py`);
 styles `landing.css` v98; motion `landing.js` "object system".
