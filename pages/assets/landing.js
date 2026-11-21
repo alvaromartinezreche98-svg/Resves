@@ -698,6 +698,8 @@
   const keepInCut = (v) => v.addEventListener('timeupdate', () => {
     const len = parseFloat(v.dataset.len || '0');
     if (len && v.currentTime > startOf(v) + len) v.currentTime = startOf(v);
+  }) || v.addEventListener('ended', () => {                /* v112: a file that ends before its cut loops too, so the clip that */
+    v.currentTime = startOf(v); v.play().catch(() => {});   /* travelled into the intro arch keeps playing (it never froze) */
   });
   const loadOne = (s) => {
     const v = vidOf(s); if (!v || v.src) return;
