@@ -222,7 +222,7 @@
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= lineV) tone = el.dataset.tone; }
+    for (const el of toned) { if (el.getBoundingClientRect().top <= lineV + (el.matches('.fe--clean') ? innerHeight * 0.2 : 0)) tone = el.dataset.tone; }   /* v110: the clean footer's ground darkens above its edge */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
