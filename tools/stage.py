@@ -76,7 +76,8 @@ def main(out):
                 shutil.rmtree(p) if p.is_dir() else p.unlink()
     out.mkdir(parents=True, exist_ok=True)
     pages = {'private-offices/index.html': (PAGES / 'private-offices.html', 0),
-             'pt/escritorios-privados/index.html': (PAGES / 'pt' / 'escritorios-privados.html', 1)}
+             'pt/escritorios-privados/index.html': (PAGES / 'pt' / 'escritorios-privados.html', 1),
+             '404.html': (PAGES / '404.html', 0)}   # Vercel serves /404.html for every missing URL, with status 404
     used = set()
     css_href = build_css(out)
     for dest, (src, depth) in pages.items():
