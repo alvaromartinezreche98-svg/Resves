@@ -3881,15 +3881,14 @@ html.is-preloading .lp .preloader, html.is-preloading body.lp .preloader { backg
 /* the scene's last action is a real button of the system, sitting under its list (not a full-width underline) */
 .wi.is-pinned .ox .wi__next, .ox .wi__next { align-self: flex-start; justify-self: start; width: auto; margin-top: var(--space-4); background-image: none; }
 
-/* sticky header: a solid cream bar, the same ground the page starts on (no frosted see-through) */
-.lp-header.is-stuck::before, .lp-header.is-stuck.is-veiled::before,
-body.lp[data-tone="dark"] .lp-header.is-stuck::before, body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before {
-  opacity: 1; background: var(--color-bg); -webkit-backdrop-filter: none; backdrop-filter: none;
+/* sticky header (v101): a solid bar in the page's own ground, shown only where something would sit under the
+   header and hurt the menu's legibility (landing.js .is-veiled); over plain ground and over the full-bleed
+   photos of What's included it stays clear, like over the hero */
+.lp-header.is-stuck::before, body.lp[data-tone="dark"] .lp-header.is-stuck::before {
+  opacity: 0; background: var(--tone, var(--color-bg)); -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-body.lp[data-tone="dark"] .lp-header.is-stuck { color: var(--color-text); }
-body.lp[data-tone="dark"] .lp-header.is-stuck .lang a { color: var(--color-text-muted); }
-body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"] { color: var(--color-text); }
-body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --btn-ring: var(--color-text); --btn-fg: var(--color-text); }
+body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-surface-darkest); }   /* over the dark bands: their own green, light menu */
+.lp-header.is-stuck.is-veiled::before, body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before { opacity: 1; }
 
 /* ==========================================================================
    v98 OBJECT SYSTEM — the preloader's workspace objects as one family (tools/objects.py, docs/OBJECTS.md)
@@ -3956,7 +3955,8 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
    Below: the reviews as a row of cards (≈2.35 on desktop, the next one peeking at the edge; 1 on phones),
    the current one at full strength with a clay edge, the others at 55%. landing.js slides the row (--tm-shift).
    ========================================================================== */
-.lp .tm.tm--dark { background: var(--color-surface-darkest); color: var(--color-text-on-dark); }
+.lp .tm.tm--dark { color: var(--color-text-on-dark);   /* v101: no edge — the deep green fades in over the section's top padding and out over its bottom one */
+  background: linear-gradient(to bottom, transparent 0, var(--color-surface-darkest) var(--section-y), var(--color-surface-darkest) calc(100% - var(--section-y)), transparent 100%); }
 .lp .tm--dark .label, .lp .tm--dark .tm__head .label { color: var(--color-text-muted-on-dark); }
 .lp .tm--dark .tm__title { color: var(--color-text-on-dark); }
 .lp .tm--dark .tw-hl { color: var(--color-accent-text-on-dark); }
@@ -4040,7 +4040,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
    Footer in three columns — brand (logo, social, the legal name) · Explore · Visit & contact — and one bar:
    legal links left, EN|PT and Back to top right. The big "Resvés" word and the film are not used here.
    ========================================================================== */
-.lp .fe.fe--clean { background: var(--color-surface-darkest); }
+.lp .fe.fe--clean { background: linear-gradient(to bottom, transparent 0, var(--color-surface-darkest) var(--section-y)); }   /* v101: fades in from the quote's ground, no edge */
 .fe--clean .fe__invite { min-height: 0; display: block; padding: var(--section-y) var(--page-gutter) 0; }
 .fe--clean .fe__invite-inner {
   width: 100%; max-width: var(--page-max); margin-inline: auto; box-sizing: border-box; padding: clamp(var(--space-6), 4.5vw, var(--space-9));
@@ -4096,3 +4096,18 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
   .fe--clean :is(.fe__links, .fe__legal .lang, .fe__back) { margin-top: var(--space-5); }
 }
 @media (prefers-reduced-motion: no-preference) { .js .fe--clean .fe__panel { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   v101 (on request): no hard edges between grounds; Reviews without their small title; the wash behind the
+   stage copy of What's included becomes an arch (the site's round-top frame) instead of a gradient
+   ========================================================================== */
+.lp .tm--dark .tm__cardhead { display: none; }
+@media (min-width: 900px) { .lp .tm--dark .tm__grid { grid-template-areas: "main ." "intro rate" "intro nav" "track track"; } .lp .tm--dark .tm__track { margin-top: var(--space-4); } }
+.wi.is-pinned .ox__shade {
+  inset: auto; z-index: 1;
+  left: calc(max(var(--page-gutter), (100vw - var(--page-max)) / 2) - var(--space-7));
+  width: calc(min(46vw, 40rem) + var(--space-7) * 2);
+  top: calc(var(--header-h) + var(--space-3)); bottom: 0;
+  background: var(--color-bg); border-radius: 50% 50% 0 0 / 10rem 10rem 0 0;   /* a round top, low enough that the copy never meets the curve */
+  outline: var(--arch-surround); outline-offset: var(--arch-surround-gap);
+}

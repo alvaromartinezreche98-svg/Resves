@@ -297,7 +297,7 @@ def about(lang, c, community):
   </section>'''
     # community: the reviews carousel, with its own title here (the hero already says "not alone")
     cm = community
-    cm = cm.replace(' tm--dark', '')   # the dark header + floating carousel is the offices page's own (v99)
+    cm = cm.replace(' tm--dark', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +

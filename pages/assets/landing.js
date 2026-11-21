@@ -10,7 +10,7 @@
     const CONTENT = /^(IMG|VIDEO|PICTURE|SVG|CANVAS|IFRAME|BUTTON|A|P|H[1-6]|LI|SPAN|B|EM|STRONG|SMALL|LABEL|INPUT|TEXTAREA|SELECT|FIGURE|BLOCKQUOTE|ADDRESS|MARK|USE|PATH|RECT|CIRCLE|G|I)$/i;
     const filled = (el) => { const c = getComputedStyle(el).backgroundColor; return c && !/rgba?\([^)]*,\s*0\)$|transparent/.test(c); };
     const under = (el) => !header.contains(el) && el !== document.documentElement && el !== document.body &&
-      (CONTENT.test(el.tagName) || (el.tagName === 'DIV' || el.tagName === 'ARTICLE' || el.tagName === 'FORM') && filled(el) && !el.matches('section, main, footer, [data-wi], .wi__stage, .wi__track'));
+      (CONTENT.test(el.tagName) || (el.tagName === 'DIV' || el.tagName === 'ARTICLE' || el.tagName === 'FORM') && filled(el) && !el.matches('section, main, footer, [data-wi], .wi__stage, .wi__track')) && !el.closest('.ox__objs');   /* v101: the stage photos read like the hero: no bar */
     let raf = 0;
     const veil = () => {
       raf = 0;
