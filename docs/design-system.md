@@ -11,22 +11,22 @@ is generated from the EN page by `tools/make_pt.py`; never edit `pages/pt/` by h
 ## Usage rules
 
 **Colour**
-- Surfaces: `--color-bg` (page), `--color-bg-alt` (alternate sections), `--color-surface` (cards, form),
+- Surfaces (resvescowork.pt neutrals): `--color-bg` (page, #F8F3EF), `--color-bg-alt` (alternate sections, #EAD8BC), `--color-surface` (cards, form, white),
   `--color-surface-dark` (navy band, pricing highlight), `--color-surface-darkest` (footer).
 - Text: `--color-text` (headings, key copy), `--color-text-body` (paragraphs), `--color-text-muted`
   (labels, meta; ≥ 4.95:1 on both light grounds). On navy: `--color-text-on-dark`, `--color-text-muted-on-dark`.
 - **One yellow** `--color-accent`: button fills, the yellow accent word on navy or over photos. Never text on light.
-- **One gold** `--color-accent-text`: the accent word in headings on light grounds (5.08:1 / 4.64:1).
+- **One coral** `--color-accent-text` (#DD7C59, the client's coral): the accent word in headings on light grounds — display sizes only (2.7:1, below 3:1; chosen by the client team).
 - Borders: `--color-border` (light), `--color-border-on-dark`. Focus: `--color-focus` / `--color-focus-on-dark`.
 - Translucent variants are written `color-mix(in srgb, var(--token) N%, transparent)` — never a new raw value.
 - Never fade text with `opacity` to make it "secondary"; use the muted token.
 - Page and component CSS reference **role** tokens only (`--color-*`), never palette primitives (`--ink`, `--papel-*`, `--azul-*`, `--sol-*`…); `tools/semantic_colors.py` maps any that slip in, by property.
-- Navy: `--color-surface-dark` for every navy surface (featured card, avatars, map pins, quote bar), `--color-surface-darkest` for the footer only. Flat — no gradients on surfaces (gradients are reserved for photo scrims and masks).
+- Green (the client's #67A16B, darkened for text): `--color-surface-dark` (#2E5631) for every dark surface (featured card, avatars, map pins, quote bar), `--color-surface-darkest` (#1F3D21) for the footer only. Photo overlays use `--color-scrim` (black, as on the client's site). Flat — no gradients on surfaces (gradients are reserved for photo scrims and masks).
 - Gold (`--color-accent`): primary buttons, the accent word on dark, the featured price, focus on dark. On light grounds the accent word is `--color-accent-text`.
 - Shadows: `--color-shadow` (warm neutral), `--color-shadow-accent` (under gold buttons), `--color-shadow-dark` (navy).
 
-**Typography** — two families: `--font-display` (Plus Jakarta Sans, headings, figures) and
-`--font-text` (Inter, body, UI); Google Fonts load with `display=swap`.
+**Typography** — the client's own type (resvescowork.pt): `--font-display` / `--font-text` = PT Sans (headings bold, text regular),
+`--font-label` = Ubuntu (eyebrows, buttons bold, the menu regular); Google Fonts load with `display=swap`.
 
 | Role | Token | Used by |
 |---|---|---|

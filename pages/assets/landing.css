@@ -116,8 +116,8 @@
 .sf-hero__shade {
   position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: var(--shade-o, 1);   /* above the slides */
   background:
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-surface-darkest) 55%, transparent) 0, color-mix(in srgb, var(--color-surface-darkest) 20%, transparent) 30%, color-mix(in srgb, var(--color-surface-darkest) 20%, transparent) 60%, color-mix(in srgb, var(--color-surface-darkest) 60%, transparent) 100%),
-    radial-gradient(60% 40% at 50% 50%, color-mix(in srgb, var(--color-surface-darkest) 32%, transparent), transparent 75%);
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0, color-mix(in srgb, var(--color-scrim) 20%, transparent) 30%, color-mix(in srgb, var(--color-scrim) 20%, transparent) 60%, color-mix(in srgb, var(--color-scrim) 60%, transparent) 100%),
+    radial-gradient(60% 40% at 50% 50%, color-mix(in srgb, var(--color-scrim) 32%, transparent), transparent 75%);
 }
 .sf-hero__copy { position: absolute; inset: 0; z-index: 2; opacity: var(--copy-o, 1); display: grid; grid-template-rows: 1fr auto; align-items: center; padding-bottom: clamp(var(--space-5), 5vh, var(--space-8)); }
 
@@ -849,10 +849,10 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
    behind the supporting copy. Bright slides stay bright elsewhere. */
 .sf-hero__shade {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-darkest) 50%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 24%),
-    radial-gradient(75% 42% at 40% 50%, color-mix(in srgb, var(--color-surface-darkest) 42%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 72%),
-    radial-gradient(55% 48% at 0% 100%, color-mix(in srgb, var(--color-surface-darkest) 62%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 72%),
-    linear-gradient(color-mix(in srgb, var(--color-surface-darkest) 14%, transparent), color-mix(in srgb, var(--color-surface-darkest) 14%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 50%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 24%),
+    radial-gradient(75% 42% at 40% 50%, color-mix(in srgb, var(--color-scrim) 42%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 72%),
+    radial-gradient(55% 48% at 0% 100%, color-mix(in srgb, var(--color-scrim) 62%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 72%),
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 14%, transparent), color-mix(in srgb, var(--color-scrim) 14%, transparent));
 }
 
 /* --- Composition --- */
@@ -904,7 +904,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
   .hs-bars i { width: 24px; }
   .sf-hero__shade {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-surface-darkest) 55%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 10%, transparent) 30%, color-mix(in srgb, var(--color-surface-darkest) 25%, transparent) 55%, color-mix(in srgb, var(--color-surface-darkest) 70%, transparent) 100%);
+      linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 10%, transparent) 30%, color-mix(in srgb, var(--color-scrim) 25%, transparent) 55%, color-mix(in srgb, var(--color-scrim) 70%, transparent) 100%);
   }
 }
 @media (min-width: 600px) and (max-width: 899px) { .uh__l2 { justify-self: end; } .uh__btn { align-self: flex-end; } }
@@ -2095,11 +2095,11 @@ html .lp :is(.wi__text, .po2__text, .og__text, .tm__intro p, .qm__text, .fq__int
 .og__mk--place i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--color-text); box-shadow: 0 0 0 3px var(--color-surface); }
 .og__mk--place b { white-space: normal; max-width: 9.5em; }
 .og__mk--park { color: var(--salvia-700, var(--salvia-700)); font-style: italic; }
-.og__mk--metro i { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--azul-900, var(--color-surface-dark)); color: var(--color-text-on-dark); font-style: normal; font-size: var(--fs-eyebrow); font-weight: 700; box-shadow: 0 0 0 3px var(--color-surface); }
+.og__mk--metro i { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--color-surface-dark); color: var(--color-text-on-dark); font-style: normal; font-size: var(--fs-eyebrow); font-weight: 700; box-shadow: 0 0 0 3px var(--color-surface); }
 .og__mk--home { flex-direction: column; gap: 6px; transform: translate(-50%, -9px); }   /* pin on the point, its name below */
-.og__mk--home b { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--azul-900, var(--color-surface-dark)); color: var(--color-text-on-dark); font-size: var(--fs-small); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-surface-darkest) 60%, transparent); }
-.og__mk--home i { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--sol-500, var(--color-accent)); box-shadow: 0 0 0 4px var(--azul-900, var(--color-surface-dark)), 0 0 0 7px var(--color-surface); }
-.og__mk--home i::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--azul-900, var(--color-surface-dark)); opacity: 0; animation: og-ping 2.8s var(--m-ease-ui, ease-out) infinite; }
+.og__mk--home b { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--color-surface-dark); color: var(--color-text-on-dark); font-size: var(--fs-small); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-surface-darkest) 60%, transparent); }
+.og__mk--home i { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--sol-500, var(--color-accent)); box-shadow: 0 0 0 4px var(--color-surface-dark), 0 0 0 7px var(--color-surface); }
+.og__mk--home i::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--color-surface-dark); opacity: 0; animation: og-ping 2.8s var(--m-ease-ui, ease-out) infinite; }
 @keyframes og-ping { 0% { transform: scale(0.4); opacity: 0.5; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .og__mk--home i::after { animation: none; } }
 .og__osm { position: absolute; right: 10px; bottom: 8px; font-size: var(--fs-eyebrow); color: var(--map-ink); background: color-mix(in srgb, var(--color-surface) 85%, transparent); padding: 2px 6px; border-radius: var(--radius-xs); }
@@ -2340,10 +2340,10 @@ html .lp :is(.wi__text, .po2__text, .og__text, .tm__intro p, .qm__text, .fq__int
 @media (prefers-reduced-motion: reduce) { .hs img, .hs video, .hs.is-on :is(img, video), .hs.is-prev :is(img, video) { animation: none; transform: none; } }
 .sf-hero__shade {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-darkest) 60%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 26%),
-    radial-gradient(75% 46% at 40% 52%, color-mix(in srgb, var(--color-surface-darkest) 50%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 74%),
-    radial-gradient(60% 52% at 0% 100%, color-mix(in srgb, var(--color-surface-darkest) 70%, transparent) 0%, color-mix(in srgb, var(--color-surface-darkest) 0%, transparent) 74%),
-    linear-gradient(color-mix(in srgb, var(--color-surface-darkest) 30%, transparent), color-mix(in srgb, var(--color-surface-darkest) 30%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 60%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 26%),
+    radial-gradient(75% 46% at 40% 52%, color-mix(in srgb, var(--color-scrim) 50%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 74%),
+    radial-gradient(60% 52% at 0% 100%, color-mix(in srgb, var(--color-scrim) 70%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 74%),
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 30%, transparent), color-mix(in srgb, var(--color-scrim) 30%, transparent));
 }
 
 /* ==========================================================================
@@ -2627,8 +2627,9 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .lp .og__mk { color: var(--color-text); }
 .lp .og__mk small, .lp .og__osm { color: var(--map-ink); opacity: 1; }
 .lp .og__mk--park { color: var(--salvia-700); }
-/* the quote section keeps its own ground, so the page tone turning navy for the footer never sits behind its text */
-.lp .qm { background-color: var(--color-bg-alt); }
+/* the quote section has no ground of its own: the page tone fades into it like every other section
+   (the footer's dark tone only starts once the footer reaches the header, so it never sits behind the form) */
+.lp .qm { background-color: transparent; }
 
 /* ==========================================================================
    v72 SPACING, SHAPE, BUTTONS — tokens only
@@ -2802,7 +2803,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
   .lp-header .lp-header__end { justify-self: end; }
 }
 /* the card opens to the LEFT of the pin (the Rato metro marker stays visible to its right; phones keep it on screen) */
-.og__card { transform: translate(calc(-100% + 36px), calc(-100% - 22px)); }
+.og__card { transform: translate(calc(-100% + 36px), calc(-100% - 26px)); }   /* pointer tip clears the pin's ring */
 .og__card::after { left: calc(100% - 36px); }
 .og__mk--metro.og__mk--right { transform: translate(-11px, -50%); }
 /* Rato: label under its dot (left of it the card, right of it the photo) */
@@ -2815,7 +2816,6 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .og__card > :not(.og__card-go) { grid-column: 1 / -1; }
 .og__card .og__card-brand { grid-column: 1; grid-row: 1; }
 .og__card-go { grid-column: 2; grid-row: 1; width: 32px; height: 32px; }
-.lp .og__card .og__addr { white-space: nowrap; }
 .og__card-brand small { display: none; }
 
 /* ==========================================================================
@@ -2910,7 +2910,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .lp .po2__col .dim { height: 4px; margin-block: var(--space-1) 0; }
 .lp .po2__col .dim::before { background: color-mix(in srgb, var(--color-text) 9%, transparent); }
 /* price block: amount, then the billing line under it — read as one unit */
-.lp .po2__price { display: grid; grid-template-columns: auto; row-gap: 2px; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.lp .po2__price { display: grid; grid-template-columns: auto; row-gap: 2px; padding-top: var(--space-2); border-top: 0; }   /* no rule above the price: the scale bar already separates it */
 .lp .po2__price b { line-height: 1; }
 .lp .po2__price span { font-size: var(--fs-small); color: var(--color-text-muted); letter-spacing: 0; }
 .lp .po2__desc { color: var(--color-text-body); max-width: 28ch; }
@@ -2925,7 +2925,6 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .lp .po2__col--combined .po2__name { color: var(--color-accent); }
 .lp .po2__col--combined .po2__unit, .lp .po2__col--combined .po2__price span { color: var(--color-text-muted-on-dark); }
 .lp .po2__col--combined .po2__desc { color: color-mix(in srgb, var(--color-text-on-dark) 82%, transparent); }
-.lp .po2__col--combined .po2__price { border-top-color: var(--color-border-on-dark); }
 .lp .po2__col--combined .dim::before { background: color-mix(in srgb, var(--color-text-on-dark) 14%, transparent); }
 /* foot row: the line and the actions on one axis, aligned to the grid edges */
 .lp .po2__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); flex-wrap: wrap; }
@@ -2948,7 +2947,7 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 /* ==========================================================================
    v79 COLOUR ROLES — one value per role across the page (tokens.css)
    ========================================================================== */
-/* navy: every navy surface is the same navy; the footer the one deeper step */
+/* moss: every dark surface is the same moss green (as on /site/); the footer the one deeper step */
 .lp :is(.po2__col--combined, .tc__avatar, .og__mk--home b, .og__mk--metro i, .quote-bar) { background-color: var(--color-surface-dark); }
 .lp :is(.ft, .uf) { background-color: var(--color-surface-darkest); }
 /* gold is for actions and the one accent word: primary buttons, the accent word, the featured price, focus on dark */
@@ -2963,10 +2962,601 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lang a[aria-current="true"], .lp 
 .lp .field__input { background: color-mix(in srgb, var(--color-text) 4%, transparent); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text); }
 .lp .field__input:focus { background: var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-border-strong), 0 0 0 4px color-mix(in srgb, var(--color-accent) 35%, transparent); }
 /* dividers on light grounds share one border role */
-.lp :is(.wi__list li, .faq__item, .fq .fq__box, .po2__price, .og__card .og__find, .uh__offer) { border-color: var(--color-border); }
+.lp :is(.wi__list li, .faq__item, .fq .fq__box, .og__card .og__find, .uh__offer) { border-color: var(--color-border); }
 .lp .uh__offer { border-color: color-mix(in srgb, var(--color-text-on-dark) 30%, transparent); }
 /* v80 the carried photo: the same space above (to the label) as below (to the title's cap line) */
 .wi.is-pinned .wi__slot { height: calc(var(--slot-h) * var(--wg, 0)); margin-top: calc((var(--space-7) - var(--space-5)) * var(--wg, 0));
   margin-bottom: calc((var(--space-7) - 0.16em) * var(--wg, 0)); }
 .wi.is-pinned .wi__slot i { top: 0; transform: none; }
 .wi.is-pinned .wi__slot { margin-top: calc(var(--space-3) * var(--wg, 0)); margin-bottom: calc((var(--space-7) + 2px - 0.16em) * var(--wg, 0)); }
+
+/* ==========================================================================
+   v81 LOCATION refinement — same three columns (copy · map · arch), same content.
+   Pinned: heading and details as two groups centred on the arch's height; JS keeps
+   the copy column ≥ 38% of the page and shrinks/centres the map instead. Copy: lead > paragraph > body.
+   Map: clearer drawing, larger labels with a paper halo, a firmer pin and card.
+   Stacked (tablet/phone): heading, arched photo, details, map — on one grid.
+   ========================================================================== */
+/* --- copy hierarchy (all layouts) --- */
+:root:root body.lp .og p.og__big {
+  max-width: 34ch; font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.5; letter-spacing: -0.005em; color: var(--color-text);
+}
+:root:root body.lp .og p.og__text { max-width: 42ch; color: var(--color-text-body); }
+.lp .og .og__lead { max-width: 26ch; text-wrap: balance; }
+.lp .og .og__left .og__label { margin-bottom: calc(var(--space-2) * -1); }   /* label sits with its heading */
+.lp .og .og__right > .og__label + .og__big { margin-top: calc(var(--space-2) * -1); }
+
+/* --- the arched photo: the warm sofa + yellow cushions side of the lounge, the same crop as the zoom it lands from --- */
+.og__pic[data-og-first] img, .wi__zoom img { object-position: 70% 50%; }
+
+/* --- map: clearer drawing, larger solid centre before the fade --- */
+.og__map > img {
+  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 54% 50%, var(--color-text) 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 50% at 54% 50%, var(--color-text) 55%, transparent 100%);
+}
+.lp .og__mk { font-size: var(--fs-small); font-weight: 500; line-height: 1.2;
+  text-shadow: 0 0 2px var(--color-bg), 0 0 4px var(--color-bg), 0 0 10px var(--color-bg); }
+.lp .og__mk--place i { width: 10px; height: 10px; }
+.lp .og__mk--place b { max-width: 8.5em; }
+.lp .og__mk--park { font-weight: 500; }
+.lp .og__mk--metro b { display: grid; justify-items: center; gap: 1px; font-weight: 600; }
+.lp .og__mk--metro i { width: 26px; height: 26px; font-size: var(--fs-small); }
+.lp .og__mk--metro small { font-size: 0.6875rem; letter-spacing: 0.06em; }
+.lp .og__mk--home i { width: 22px; height: 22px; box-shadow: 0 0 0 4px var(--color-surface-dark), 0 0 0 8px var(--color-card), 0 8px 18px -6px color-mix(in srgb, var(--ink) 55%, transparent); }
+.lp .og__osm { right: 14%; bottom: 5%; text-shadow: 0 0 4px var(--color-bg); }
+
+/* --- the address card on the map: one inset, name + action on one axis, the address in full ink --- */
+.lp .og__card { width: min(15.5rem, calc(56% + 30px)); padding: var(--space-4); row-gap: 0; border-radius: var(--radius-md); }
+/* the card ends where the copy column ends (12% into the map): pin at 68% + 36px − 12% → ≤ 56% + 30px; on a small map the address wraps */
+.lp .og__mk--metro { z-index: 1; }   /* its walk time reads over the Resvés pin's ring */
+.lp .og__card-brand { font-size: 1.25rem; line-height: 1.15; }
+.lp .og__card .og__find { margin-top: var(--space-3); padding-top: var(--space-3); }
+.lp .og__card .og__addr { margin-top: var(--space-1); color: var(--color-text); white-space: normal; text-wrap: balance; }
+.lp .og__card-go { width: 34px; height: 34px; }
+
+/* --- pinned (desktop): two groups (heading · details) centred on the arch's height, a wider gap between than within --- */
+@media (min-width: 900px) {
+  .wi.is-pinned .og__panel.og__one { justify-content: center; gap: clamp(var(--space-6), 7vh, var(--space-8)); padding-bottom: 48px; }
+  .wi.is-pinned .og__one .og__left { gap: var(--space-4); }
+  .wi.is-pinned .og__one .og__right { row-gap: var(--space-4); }
+  .wi.is-pinned .og__one .og__right .og__list { margin-top: var(--space-2); }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .wi.is-pinned .og__panel.og__one { gap: var(--space-4); }
+  .wi.is-pinned .og__one .og__left, .wi.is-pinned .og__one .og__right { row-gap: var(--space-3); }
+  .wi.is-pinned .og__one .og__right .og__list { padding-top: 28px; margin-top: 0; }
+  :root:root body.lp .og p.og__big { font-size: var(--fs-body); }
+  .lp .wi.is-pinned .og__one .og__right .og__list { padding-top: 22px; }
+  .lp .wi.is-pinned .og__one .og__right .og__list li { padding-block: var(--space-4); min-height: 0; }
+}
+/* PT runs longer (the heading takes three lines): up to 920px tall it takes the compact sizes too,
+   so the copy stays between the header and the arch's foot */
+@media (min-width: 900px) and (max-height: 920px) {
+  :root:root body.lp:lang(pt) .wi.is-pinned #location-title { font-size: min(var(--fs-h2), 6.2vh); }
+  :root:root body.lp:lang(pt) .og p.og__big { font-size: var(--fs-body); }
+  .lp:lang(pt) .wi.is-pinned .og__panel.og__one { gap: var(--space-5); }
+  .lp:lang(pt) .wi.is-pinned .og__one .og__left, .lp:lang(pt) .wi.is-pinned .og__one .og__right { row-gap: var(--space-3); }
+  .lp:lang(pt) .wi.is-pinned .og__one .og__right .og__list { padding-top: 22px; margin-top: 0; }
+  .lp:lang(pt) .wi.is-pinned .og__one .og__right .og__list li { padding-block: var(--space-4); min-height: 0; }
+}
+
+/* --- stacked layouts (no pin: phones, tablets, short or reduced-motion screens) --- */
+.wi:not(.is-pinned) .og {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "pics" "copy" "map";
+  row-gap: var(--space-7); padding: var(--section-y) max(var(--page-gutter), (100% - var(--page-max)) / 2);
+}
+.wi:not(.is-pinned) .og__panel { display: contents; }
+.wi:not(.is-pinned) .og__left { grid-area: head; gap: var(--space-4); }
+.wi:not(.is-pinned) .og__right { grid-area: copy; gap: var(--space-4); }
+.wi:not(.is-pinned) .og__pics { grid-area: pics; display: block; padding: 0; max-width: none; margin: 0; }
+.wi:not(.is-pinned) .og__pic:not(:first-child) { display: none; }
+.wi:not(.is-pinned) .og__pic[data-og-first] { aspect-ratio: 4 / 5; border-radius: var(--radius-arch); }
+.wi:not(.is-pinned) .og__pic[data-og-first] img { object-position: 82% 50%; }   /* narrow arch: sofa and plants, not the window lettering */
+.wi:not(.is-pinned) .og__map { grid-area: map; order: 0; justify-self: center; width: min(100%, 26rem); margin: 0; }
+.wi:not(.is-pinned) .og__right .og__list { width: 100%; max-width: 34rem; margin-top: var(--space-2); }
+@media (min-width: 600px) {
+  /* heading beside the arch (sitting on its foot line), details beside the map */
+  .wi:not(.is-pinned) .og {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head pics" "copy map";
+    column-gap: clamp(var(--space-6), 5vw, var(--space-9)); row-gap: var(--space-8);
+  }
+  .wi:not(.is-pinned) .og__left { align-self: end; }
+  .wi:not(.is-pinned) .og__pics { width: 100%; max-width: 24rem; justify-self: end; }
+  .wi:not(.is-pinned) .og__map { justify-self: end; align-self: start; width: 100%; max-width: 24rem; }
+}
+@media (max-width: 599px) {
+  .wi:not(.is-pinned) .og { row-gap: var(--space-6); }
+  .wi:not(.is-pinned) .og__pics { width: 100%; max-width: 22rem; justify-self: center; }
+}
+
+/* ==========================================================================
+   v82 The client's type and colours (resvescowork.pt): PT Sans for headings
+   and text, Ubuntu for eyebrows and micro labels; the coral #DD7C59 for the
+   accent words in headings on light grounds (on dark they stay yellow).
+   PT Sans has 400 + 700 only: headings and figures 700, leads and UI 400,
+   buttons 700. Its narrower letters want less negative tracking.
+   ========================================================================== */
+.lp :is(.uh__title, .un__title, #included-title, .wi__lbox-title, .po2 #offices-title, #location-title,
+        #community-title, #faq-title, #quote-title, .ft__title, .wi__h) { font-weight: 700; letter-spacing: -0.015em; }
+.lp .ft h2.ft__title, .lp .wi.is-pinned .wi__copy .wi__h, .lp .po2 #offices-title, .lp .qm .qm__title,
+.lp :is(.tm, .fq) :is(.tm__title, .fq__title), .lp :is(#included-title, .wi__lbox-title) { letter-spacing: -0.015em; }
+.lp :is(.uh__title, .un__title) em, .lp :is(#included-title, .wi__lbox-title, #location-title) em { font-weight: 700; }
+.lp :is(.uh__sub, .un__text, .wi__lead, .wi__lbox-lead, .po2__lead, .og__lead, .qm__lead, .og__big, .ft__cta-note) { font-weight: 400; letter-spacing: 0; }
+.lp :is(.po2__fig, .po2__price b, .uh__price b, .lp-price b, .wi__num span, .tm__rating b) { font-weight: 700; letter-spacing: -0.01em; }
+.lp .btn { font-weight: 700; }
+.lp .faq__q { font-weight: 700; letter-spacing: 0; }
+.lp :is(.og__t, .og__card-brand, .po2__link, .og__mk) { font-weight: 700; }
+/* eyebrows and micro labels: Ubuntu, as on the client's site */
+.lp :is(.label, .uh__kicker, .un__label, .og__label, .po2__name, .tm__label, .ft__h, .wi__num, .og__tags, .uf__h, .og__n, .tm__count, .og__mk small, .og__osm) {
+  font-family: var(--font-label); font-weight: 500;
+}
+:root:root body.lp .heading-aside { font-family: var(--font-label); font-weight: 400; }
+
+/* v83 What's included: no carried photo above the title (slot + carry removed from the markup, so the
+   JS carry no longer runs; the left box keeps its own card ground) */
+
+/* ==========================================================================
+   v84 FOOTER in the style of /site/ (pattern from deltacafes.com).
+   A clip of the offices plays pinned behind the whole footer (sticky, a black
+   veil over it, as on the hero; no logo behind the copy); the invitation sits over it, centred; then a frosted panel rises
+   over the photo — brand + social · explore · visit · contact (large) — with a
+   huge italic "Resvés" behind it, and the legal line underneath.
+   ========================================================================== */
+.fe {
+  position: relative; isolation: isolate; overflow-x: clip;
+  background: var(--color-scrim); color: var(--color-text-on-dark);
+}
+.fe__bg { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
+.fe__bg video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fe__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-scrim) 25%, transparent) 35%,
+    color-mix(in srgb, var(--color-scrim) 45%, transparent) 65%,
+    color-mix(in srgb, var(--color-scrim) 70%, transparent) 100%);
+}
+/* the invitation */
+.fe__invite { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + var(--space-7)) var(--space-9); }
+.fe__invite-inner { display: grid; justify-items: center; text-align: center; gap: var(--space-5); }
+.fe__invite-inner > * { margin: 0; }
+.lp .fe .fe__label { color: color-mix(in srgb, var(--color-text-on-dark) 85%, transparent); }
+:root:root body.lp .fe__title { max-width: 18ch; text-wrap: balance; font-size: clamp(2.75rem, 1.2rem + 5.6vw, 7rem); line-height: 0.98; letter-spacing: -0.02em; color: var(--color-text-on-dark); text-transform: none; }
+.lp .fe .tw-hl { color: var(--color-accent); }
+.lp .fe__desc { max-width: 46ch; color: color-mix(in srgb, var(--color-text-on-dark) 88%, transparent); font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.fe__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-3); }
+.lp .fe .btn--primary { box-shadow: none; }
+.lp .fe__ghost {
+  --btn-bg: color-mix(in srgb, var(--color-text-on-dark) 14%, transparent); --btn-fg: var(--color-text-on-dark); --btn-ring: transparent;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.lp .fe__ghost:hover { --btn-bg: color-mix(in srgb, var(--color-text-on-dark) 26%, transparent); --btn-fg: var(--color-text-on-dark); }
+
+/* the footer panel */
+.fe__foot { position: relative; z-index: 1; padding: 12vh clamp(0.5rem, 2vw, 1.5rem) var(--space-4); }
+.fe__wrap { position: relative; max-width: 1560px; margin-inline: auto; }
+.fe__word {
+  position: absolute; left: 50%; top: 14%; z-index: 0; margin: 0; transform: translateX(-50%);
+  font-family: var(--font-display); font-style: italic; font-weight: 700;
+  font-size: clamp(6rem, 22vw, 22rem); line-height: 0.8; letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--color-text-on-dark) 55%, transparent);
+  white-space: nowrap; pointer-events: none; user-select: none;
+}
+.fe__panel {
+  position: relative; z-index: 1; display: grid; gap: var(--space-7);
+  padding: clamp(var(--space-6), 5vw, var(--space-9));
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-scrim) 52%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15); backdrop-filter: blur(28px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
+  color: var(--color-text-muted-on-dark); font-size: var(--fs-small); line-height: var(--lh-small);
+}
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .fe__panel { background: color-mix(in srgb, var(--color-scrim) 92%, transparent); }
+}
+.fe__panel a { color: var(--color-text-on-dark); text-decoration: none; }
+.fe__panel a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.fe :focus-visible { outline: 2px solid var(--color-focus-on-dark); outline-offset: 3px; border-radius: var(--radius-xs); }
+.fe__brand { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-7); }
+.fe__logo { display: inline-flex; width: max-content; color: var(--color-text-on-dark); }
+.fe__logo svg { height: 3.5rem; width: auto; aspect-ratio: 490.9 / 410.6; }
+.fe__social { list-style: none; padding: 0; margin: 0; display: flex; gap: var(--space-2); }
+.fe__social a {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
+  transition: background-color var(--m-ui) var(--m-ease-ui), transform var(--m-ui) var(--m-ease-ui);
+}
+.fe__social a:hover { background: var(--color-text-on-dark); transform: translateY(-2px); text-decoration: none; }
+.fe__social svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--color-text-on-dark); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--m-ui) var(--m-ease-ui); }
+.fe__social svg.fe__wa { fill: var(--color-text-on-dark); stroke: none; transition: fill var(--m-ui) var(--m-ease-ui); }
+.fe__social a:hover svg { stroke: var(--color-text); }
+.fe__social a:hover svg circle[fill] { fill: var(--color-text); }
+.fe__social a:hover svg.fe__wa { fill: var(--color-text); }
+.fe__col, .fe__contact { display: grid; align-content: start; gap: var(--space-2); }
+.fe__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.fe__col address { font-style: normal; }
+.fe__col p, .fe__contact p { margin: 0; }
+.lp .fe__h { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-lead); font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--color-text-on-dark); }
+.fe__sub { color: var(--color-text-muted-on-dark); }
+.lp .fe__big { margin-bottom: var(--space-4); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .fe__panel { grid-template-columns: 2.2fr 1.3fr 1.6fr 3fr; column-gap: var(--space-7); min-height: 24rem; }
+}
+/* legal line */
+.fe__legal {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6);
+  padding: var(--space-5) calc(var(--space-3) + 64px) var(--space-2) var(--space-3); font-size: var(--fs-small); color: var(--color-text-muted-on-dark);
+}   /* right: clear of the floating WhatsApp button */
+.fe__legal > p { margin: 0; }
+.fe__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+.fe__legal a { color: var(--color-text-on-dark); text-decoration: none; }
+.fe__legal a:hover { text-decoration: underline; }
+.fe__back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--color-text-on-dark); font: inherit; font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
+.fe__back svg { width: 14px; height: 14px; rotate: 180deg; transition: translate var(--m-ui) var(--m-ease-ui); }
+.fe__back:hover svg { translate: 0 -3px; }
+.lp .fe__legal .lang a { color: var(--color-text-on-dark); }
+
+/* entrance: the panel rises and the big word fades in once the footer is seen (JS: .is-in on .fe) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .fe__panel { opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity var(--m-image, 1200ms) var(--m-ease, ease), transform var(--m-image, 1200ms) var(--m-ease, ease); }
+  .js .fe__word { opacity: 0.15; transition: opacity 1600ms var(--m-ease, ease); }
+  .js .fe.is-in .fe__panel { opacity: 1; transform: none; }
+  .js .fe.is-in .fe__word { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .fe__social a, .fe__back svg { transition: none; } .fe__social a:hover { transform: none; } }
+@media (max-width: 899px) {
+  .fe__invite { min-height: 88svh; padding-block: calc(var(--header-h) + var(--space-6)) var(--space-8); }
+  .fe__actions { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+  .fe__foot { padding-top: var(--space-8); }
+  .fe__panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); border-radius: var(--radius-card); }
+  .fe__brand, .fe__contact { grid-column: 1 / -1; }
+  .fe__brand { flex-direction: row; align-items: center; }
+  .fe__back { margin-left: 0; }
+}
+@media (max-width: 599px) {
+  .fe__panel { grid-template-columns: minmax(0, 1fr); }
+  .fe__col, .fe__contact, .fe__brand { grid-column: 1; }
+  .fe__word { top: 4%; }
+}
+
+/* v85 Location: the heading always on two lines ("Work in the" / "heart of Lisbon"); the copy under it
+   uses the column's width (the old caps left it at ~360px). Reviews: the title's second line starts on
+   the left edge like the first. */
+.lp .og__h .og__ln { display: block; white-space: nowrap; }
+:root:root body.lp .og p.og__big { max-width: 58ch; }
+:root:root body.lp .og p.og__text { max-width: 64ch; }
+.lp .og .og__lead { max-width: 34ch; }
+.lp .tm .tm__title .sx__l2 { justify-self: start; }
+.js .lp .tm .sx__l2 > span { transform: translateX(-110%); }
+.lp .tm.is-in .sx__l2 > span { transform: none; }
+/* v86 Reviews: the two columns share the width equally (heading block | reviews card) */
+@media (min-width: 900px) { .lp .tm .tm__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* v87 Hero: the title block centred on the page again (as before the 20 Nov hero refinement): kicker on
+   the block's left edge, line 1 left, the hairline across the block, line 2 on its right edge. The slide
+   progress bars fill in white (and their track a white tint), not the cream surface. */
+@media (min-width: 600px) {
+  .lp .uh__block { width: max-content; max-width: 100%; align-self: center; justify-self: center; }
+  .lp .uh__title { width: auto; }
+}
+.lp .hs-bars i { background: color-mix(in srgb, var(--white) 30%, transparent); }
+.lp .hs-bars b { background: var(--white); }
+
+/* ==========================================================================
+   v88 REVIEWS CARD — calmer, clearer card (same markup, same carousel JS)
+   card: solid surface, the brand's asymmetric corner, more air, soft shadow;
+   head: a small sun quote mark beside the label (one group, left);
+   review: larger, full ink; reviewer row under a hairline, stars on its axis;
+   progress: a thin sun line; controls: counter left, the two arrows right.
+   ========================================================================== */
+.lp .tm .tm__card {
+  gap: var(--space-5); padding: clamp(var(--space-6), 3vw, var(--space-8));
+  background: var(--color-card); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 0 0 1px var(--color-border), 0 40px 80px -48px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.lp .tm .tm__cardhead { justify-content: flex-start; gap: var(--space-3); }
+.lp .tm .tm__q { width: 28px; height: 21px; color: var(--color-accent); }
+.lp .tm .tm__card .tm__label { text-align: left; color: var(--color-text-muted); }
+.lp .tm .tc { gap: var(--space-5); }
+:root:root body.lp .tm .tc blockquote p { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-body); line-height: 1.6; letter-spacing: 0; color: var(--color-text); }
+.lp .tm .tc blockquote { margin: 0; }
+.lp .tm .tc figcaption {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4);
+  padding-top: var(--space-5); border-top: 1px solid var(--color-border);
+}
+.lp .tm .tc__avatar { width: 44px; height: 44px; font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: 0.06em; }
+.lp .tm .tc__who { display: grid; gap: 2px; }
+.lp .tm .tc__who b { font-weight: 700; font-size: var(--fs-body); color: var(--color-text); }
+.lp .tm .tc__who span { font-size: var(--fs-small); color: var(--color-text-muted); }
+.lp .tm .tc .tc__stars { display: inline-flex; gap: 2px; color: var(--color-accent); }
+.lp .tm .tc .tc__stars svg { width: 15px; height: 15px; }
+/* progress: a thin sun line under the reviewer */
+.lp .tm .tc__bar { height: 2px; border-radius: var(--radius-pill); background: var(--color-border); }
+.lp .tm .tc__bar i { background: var(--color-accent); border-radius: inherit; }
+/* controls: counter on the left, the arrows together on the right */
+.lp .tm .tm__nav { display: flex; align-items: center; gap: var(--space-3); }
+.lp .tm .tm__count { order: -1; margin-right: auto; font-family: var(--font-label); color: var(--color-text-muted); }
+.lp .tm .tm__count b { color: var(--color-text); font-weight: 500; }
+.lp .tm .tm__btn { width: 44px; height: 44px; border-radius: 50%; color: var(--color-text); background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong); transition: background-color var(--m-ui) var(--m-ease-ui), color var(--m-ui) var(--m-ease-ui); }
+.lp .tm .tm__btn:hover { background: var(--color-text); color: var(--color-text-on-dark); }
+.lp .tm .tm__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .lp .tm .tm__card { border-radius: var(--radius-card); }
+  .lp .tm .tc figcaption { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--space-2); }
+  .lp .tm .tc .tc__stars { grid-column: 2; justify-self: start; margin: 0; }
+}
+/* v89 Hero title as a stair: line 2 ("in Lisbon") starts on the next line exactly where line 1 ("Your next
+   office") ends — two columns, the hairline across both (tablet and up; phones keep the stacked lines) */
+@media (min-width: 900px) {   /* the stair needs both lines' width: tablets and phones keep the stacked lines (PT is longer) */
+  .lp .uh__title { grid-template-columns: max-content max-content; column-gap: 0.18em; }
+  .lp .uh__title .uh__l1 { grid-column: 1; grid-row: 1; justify-self: start; }
+  .lp .uh__title .uh__rule { grid-column: 1 / -1; grid-row: 2; }
+  .lp .uh__title .uh__l2 { grid-column: 2; grid-row: 3; justify-self: start; }
+}
+/* v90 Pricing cards: no hairline above "Request a quote" (the card's foot reads as one block with the copy) */
+.lp .po2 .po2__link, .lp .po2__col--combined .po2__link { border-top: 0; padding-top: var(--space-2); }
+
+/* ==========================================================================
+   v91 One system with resvescowork.pt: tokens carry the client's cream page
+   (#F8F3EF), beige alternate sections (#EAD8BC), white cards, black text and
+   #333 body grey; type as on their site — PT Sans for headings and text,
+   Ubuntu for eyebrows, buttons (bold) and the menu (regular, normal case).
+   ========================================================================== */
+.lp .btn, .lp .quote-bar .btn { font-family: var(--font-label); font-weight: 700; letter-spacing: 0; }
+.lp .lp-nav a { font-family: var(--font-label); font-weight: 400; font-size: 1rem; letter-spacing: 0; text-transform: none; }
+@media (max-width: 899px) { .lp .lp-header:not(.is-stuck) .lp-nav a, .lp .lp-nav a { font-size: var(--fs-small); } }
+/* v92 Footer in the hero's neutral tone, not green: the veil, the glass panel, the footer ground and the
+   header bar over it all use the photo scrim (black), as the hero does */
+body.lp[data-tone="dark"] { --tone: var(--color-scrim); }
+body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
+/* v93 Hero: the rule between the two title lines is a solid bar like the one under the logo on the office
+   glass — the weight of a letter stroke (scales with the title), full white, square ends */
+.lp .uh__title .uh__rule { height: 0.07em; min-height: 3px; background: var(--color-text-on-dark); border-radius: 1px; }
+
+/* ==========================================================================
+   v94 What's included — photo change: an editorial mask with depth (replaces the
+   centre-line opening). Scroll-scrubbed, so the pacing is the visitor's scroll
+   (steps() in JS already eases each step and rests between them).
+   · the new photo: a mask rises from the bottom edge; the image inside rises a
+     touch slower than the mask (parallax) and settles from a slight zoom
+   · the previous photo: drifts up a little and steps back under a black veil
+   transform / opacity / clip-path only; the pinned scene never runs with reduced motion.
+   ========================================================================== */
+.wi.is-pinned .wi__slide .wi__img { clip-path: inset(calc((1 - var(--w, 0)) * 100%) 0 0 0 round 22px); }
+.wi.is-pinned .wi__slide .wi__img img {
+  transform-origin: 50% 100%;
+  transform: translate3d(0, calc((1 - var(--w, 0)) * 22% - var(--o, 0) * 8%), 0) scale(calc(1.1 - var(--w, 0) * 0.1 + var(--o, 0) * 0.05));
+}
+.wi.is-pinned .wi__slide .wi__img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--color-scrim); opacity: calc(var(--o, 0) * 0.5);
+}
+/* the group's copy hands over in the same rhythm: the leaving lines rise out and are gone by the midpoint,
+   the arriving lines rise in after it with a short stagger — the two groups never read on top of each other */
+.wi.is-pinned .wi__num, .wi.is-pinned .wi__h, .wi.is-pinned .wi__list li, .wi.is-pinned .wi__next {
+  opacity: clamp(0, calc((var(--a, 0) - 0.55) * 3.2 - var(--k, 0) * 0.08 * (1 - var(--a, 0))), 1);
+  transform: translate3d(0, calc((1 - var(--a, 0)) * 28px + var(--k, 0) * (1 - var(--a, 0)) * 6px - var(--o, 0) * 56px), 0);
+}
+
+/* v95 Pricing: the featured 3 + 4 card in the client's own green (#67A16B, exactly as on resvescowork.pt).
+   On it every word is full white (the sun yellow and the muted greys did not read); the sun stays on the
+   size bar and the round action only. */
+.lp .po2 .po2__col--combined { background-color: var(--color-brand-green);
+  box-shadow: 0 40px 70px -40px color-mix(in srgb, var(--color-brand-green) 70%, var(--ink)); }
+.lp .po2__col--combined :is(.po2__name, .po2__fig, .po2__unit, .po2__price b, .po2__price span, .po2__desc, .po2__link) { color: var(--white); }
+.lp .po2__col--combined .dim::before { background: color-mix(in srgb, var(--white) 30%, transparent); }
+
+/* Sticky header: a frosted bar, not a solid one — the page tone at 60% with whatever scrolls under it
+   blurred, so copy passing beneath never fights the menu; no grain layer */
+.lp-header.is-stuck::before, body.lp[data-tone="dark"] .lp-header.is-stuck::before {
+  opacity: 0; background: color-mix(in srgb, var(--tone, var(--color-bg)) 60%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
+}
+.lp-header.is-stuck::after { opacity: 0; }
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .lp-header.is-stuck::before { background: color-mix(in srgb, var(--tone, var(--color-bg)) 94%, transparent); }
+}
+/* …shown only while content actually passes under the header (JS .is-veiled); plain page ground stays clear */
+.lp-header.is-stuck.is-veiled::before, body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before { opacity: 1; }
+.lp-header.is-stuck::before { transition: opacity 240ms var(--m-ease-ui), background-color var(--m-tone) var(--m-ease); }
+
+/* v96 Hero: the line under the description is full white */
+.lp .sf-hero__copy .uh__offer { border-top-color: var(--color-text-on-dark); }   /* beats the shared light-ground divider rule */
+
+/* ==========================================================================
+   v97 What's included: a desk lamp (drawn after the lamps on the office desks)
+   bottom-left of the intro; when the intro has played it switches on — two
+   quick flickers, then a steady bulb — and a warm cone of light falls on the
+   title (JS aims it). Reduced motion: it simply fades on. Pinned: it leaves
+   with the intro as the statement settles into the left box.
+   ========================================================================== */
+.wi__lamp { position: absolute; left: max(var(--page-gutter), calc((100% - var(--page-max)) / 2)); bottom: var(--space-6);
+  width: clamp(120px, 13vw, 200px); color: var(--color-text); pointer-events: none; z-index: 0; }
+.wi__lamp-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.wi__lamp-base, .wi__lamp-joint { fill: var(--color-surface); }
+.wi__lamp-shade { fill: var(--color-surface); }   /* a light shade with a line edge, like the client's line icons */
+.wi__lamp-bulb { fill: var(--color-surface); stroke: none; transition: fill 160ms var(--m-ease-ui); }
+.wi__lamp.is-on .wi__lamp-bulb { fill: var(--color-accent); filter: drop-shadow(0 0 6px var(--color-accent)) drop-shadow(0 0 14px var(--color-accent)); }
+/* the beam: a cone from the bulb, blurred at its edges (blur on the wrapper, cone clip on the child) */
+.wi__beam { position: absolute; z-index: 0; transform-origin: 0 50%; transform: translateY(-50%) rotate(var(--ang, -30deg));
+  filter: blur(14px); opacity: 0; transition: opacity 900ms var(--m-ease); mix-blend-mode: multiply; }
+.wi__beam i { position: absolute; inset: 0; clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  background: radial-gradient(ellipse 100% 60% at 0% 50%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 22%, transparent) 45%,
+    transparent 85%); }
+.wi__lamp.is-on .wi__beam { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .wi__lamp.is-on .wi__lamp-bulb, .wi__lamp.is-on .wi__beam { animation: lamp-on 900ms steps(1, end) both; }
+}
+@keyframes lamp-on { 0% { opacity: 0.25; } 12% { opacity: 1; } 22% { opacity: 0.2; } 34% { opacity: 1; } 42% { opacity: 0.45; } 56%, 100% { opacity: 1; } }
+/* pinned: it sits on the intro's floor and leaves with the intro */
+.wi.is-pinned .wi__intro > .wi__lamp { opacity: calc(1 - var(--lbc, 0)); }
+/* stacked layouts: room for the lamp under the copy */
+.wi:not(.is-pinned) .wi__intro { padding-bottom: calc(clamp(120px, 13vw, 200px) * 1.25 + var(--space-7)); }
+@media (max-width: 599px) { .wi__lamp { width: 112px; bottom: var(--space-5); } }
+.wi__intro { position: relative; }
+.wi__intro > :not(.wi__lamp) { position: relative; z-index: 1; }   /* the copy over the light */
+
+/* ==========================================================================
+   v98 HERO — one grid, art-directed
+   · the page container is the frame: header above, a bottom band below, the
+     headline block (kicker + stair title) in the optical centre between them
+   · bottom band: a white rule across the container, then one row on a shared
+     bottom line — description (takes the rest) · price · actions · slide controls,
+     each sized by its content (PT runs longer); 900–1439: description · price /
+     actions · controls on the 12-column grid; below 900: description / price + controls / actions
+   · overlay: deeper under the header and the band, a soft vignette behind the
+     title, a light veil over all — the type always reads on any slide
+   ========================================================================== */
+.lp .sf-hero .sf-hero__shade {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 24%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 80%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 46%),
+    radial-gradient(58% 42% at 50% 46%, color-mix(in srgb, var(--color-scrim) 38%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 80%),
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 18%, transparent), color-mix(in srgb, var(--color-scrim) 18%, transparent));
+}
+.lp .sf-hero .uh__inner {
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0; box-sizing: border-box;
+  min-height: 100svh; padding-top: calc(var(--header-h) + var(--space-6)); padding-bottom: clamp(var(--space-5), 4.5vh, var(--space-7));
+}
+/* the headline block: centred in the space left between header and band */
+.lp .sf-hero .uh__block { margin-block: auto; align-self: center; justify-self: center; }
+.lp .sf-hero .uh__kicker { margin-bottom: clamp(var(--space-4), 2.6vh, var(--space-5)); }
+/* the band */
+.lp .sf-hero .uh__foot {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; column-gap: clamp(var(--space-6), 3.4vw, var(--space-9)); row-gap: var(--space-5);
+  align-items: end; width: 100%; margin: 0; padding-top: clamp(var(--space-5), 3vh, var(--space-6));
+  border-top: 1px solid color-mix(in srgb, var(--color-text-on-dark) 55%, transparent);
+}
+.lp .sf-hero .uh__offer { display: contents; }
+.lp .sf-hero .uh__foot > * , .lp .sf-hero .uh__offer > * { margin: 0; }
+.lp .sf-hero .uh__sub { grid-column: 1; max-width: 30ch; }
+.lp .sf-hero .uh__price { grid-column: 2; }
+.lp .sf-hero .uh__actions { grid-column: 3; display: flex; flex-wrap: nowrap; gap: var(--space-3); justify-content: flex-start; width: auto; }
+.lp .sf-hero .uh__actions .btn { white-space: nowrap; }
+.lp .sf-hero .hs-ctrl {
+  grid-column: 4; justify-self: end; align-self: end;
+  position: static; inset: auto; transform: none; display: flex; align-items: center; gap: var(--space-4);
+  height: var(--btn-h, 52px);
+}
+.lp .sf-hero .hs-ctrl .sf-hero__toggle { position: static; }
+/* the old free-floating offsets for the controls and the copy's reserved space no longer apply */
+.lp .sf-hero:not(.is-pinned) .uh__inner { padding-bottom: clamp(var(--space-5), 4.5vh, var(--space-7)); }
+
+/* tablet: description across; price + controls; actions */
+@media (max-width: 1439px) {
+  .lp .sf-hero .uh__foot { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap, var(--space-5)); }
+  /* row 1: description · price; row 2: actions · controls */
+  .lp .sf-hero .uh__sub { grid-column: 1 / span 7; grid-row: 1; }
+  .lp .sf-hero .uh__price { grid-column: 8 / span 5; grid-row: 1; justify-self: end; text-align: right; }
+  .lp .sf-hero .uh__actions { grid-column: 1 / span 8; grid-row: 2; }
+  .lp .sf-hero .hs-ctrl { grid-column: 9 / span 4; grid-row: 2; }
+}
+/* the floating WhatsApp button lives in the bottom-right corner: the band's last element stops short of it */
+@media (min-width: 600px) { .lp .sf-hero .hs-ctrl { margin-right: calc(48px + var(--space-4)); } }
+@media (max-width: 899px) {
+  .lp .sf-hero .uh__foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-4); }
+  .lp .sf-hero .uh__sub { grid-column: 1 / -1; grid-row: 1; }
+  .lp .sf-hero .uh__price { grid-column: 1; grid-row: 2; }
+  .lp .sf-hero .hs-ctrl { grid-column: 2; grid-row: 2; height: auto; }
+  .lp .sf-hero .uh__actions { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; }
+  .lp .sf-hero .uh__actions .btn { padding-inline: var(--space-3); }
+  .lp .sf-hero .uh__block { align-self: stretch; }
+  .lp .sf-hero .uh__price { justify-self: start; text-align: left; }
+  .lp .sf-hero .hs-ctrl { margin-right: 0; }
+}
+/* PT stair ("O seu próximo escritório" + "em Lisboa") is ~12% wider than EN: a notch smaller so it fits from 900 up */
+@media (min-width: 900px) { :root:root body.lp:lang(pt) #hero-title { font-size: min(var(--fs-display), 11.5vh, 6.2vw); } }
+@media (min-width: 600px) and (max-width: 899px) { .lp .sf-hero .uh__block { align-self: center; } }   /* tablets: the headline block centred too */
+
+/* v99 Hero: the title rule back to a 1px line (white). The hero is no longer a slideshow: the four clips
+   play back to back as one continuous film — each cuts straight into the next (no cross-fade, no zoom,
+   no progress bars); only the pause / play control stays (WCAG 2.2.2). */
+.lp .uh__title .uh__rule { height: 1px; min-height: 1px; border-radius: 0; background: var(--color-text-on-dark); }
+.lp .sf-hero .hs, .lp .sf-hero .hs.is-on, .lp .sf-hero .hs.is-prev { transition: none; clip-path: none; }
+.lp .sf-hero .hs.is-on, .lp .sf-hero .hs.is-prev { opacity: 1; }
+.lp .sf-hero .hs :is(img, video), .lp .sf-hero .hs.is-on :is(img, video), .lp .sf-hero .hs.is-prev :is(img, video) { animation: none; transform: none; }
+.lp .sf-hero .hs-bars { display: none; }
+
+/* v100 Hero: no pause control (the film runs on its own — client's call); the WhatsApp button is not shown
+   over the hero: from section two on it rises in (translate + scale + fade, strong ease-out) and leaves the
+   same way when the visitor scrolls back up. Its own transform (the lift above the quote bar) is untouched:
+   the motion uses the independent translate / scale properties. */
+.lp .sf-hero .hs-ctrl { display: none; }
+.lp .fab-wa {
+  opacity: 0; visibility: hidden; pointer-events: none; translate: 0 28px; scale: 0.85;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    opacity 320ms cubic-bezier(0.23, 1, 0.32, 1), translate 420ms cubic-bezier(0.23, 1, 0.32, 1), scale 420ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 420ms;
+}
+.lp .fab-wa.is-shown {
+  opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; scale: 1;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    opacity 320ms cubic-bezier(0.23, 1, 0.32, 1), translate 420ms cubic-bezier(0.23, 1, 0.32, 1), scale 420ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) { .lp .fab-wa, .lp .fab-wa.is-shown { translate: none; scale: none; } }
+@media (min-width: 1440px) { .lp .sf-hero .uh__foot { grid-template-columns: minmax(0, 1fr) auto auto; } }   /* no controls column: the actions end on the rule's right edge */
+@media (min-width: 900px) and (max-width: 1439px) {   /* description left; price and the actions stacked on the right */
+  .lp .sf-hero .uh__sub { grid-row: 1 / span 2; align-self: end; }
+  .lp .sf-hero .uh__actions { grid-column: 6 / span 7; grid-row: 2; justify-self: end; }
+}
+
+/* ==========================================================================
+   v101 HERO — editorial, asymmetric (replaces the ruled band and the stair):
+   · no divider lines; spacing, scale and alignment carry the order
+   · the headline is the dominant element: "Your next office / in Lisbon" as one
+     oversized statement, two tight left-aligned lines, bottom-left, Lisbon in gold;
+     its size is worked out from the room it has (PT runs ~60% longer)
+   · a compact block bottom-right on the headline's baseline: a short secondary
+     line, the price, the two actions
+   · below 1200: the headline across the full width, the block under it
+   ========================================================================== */
+.lp .uh__title .uh__rule { display: none; }
+
+.lp .sf-hero .uh__title { display: grid; grid-template-columns: max-content; row-gap: 0; line-height: 0.9; width: auto; }
+.lp .sf-hero .uh__title .uh__l1, .lp .sf-hero .uh__title .uh__l2 { grid-column: 1; grid-row: auto; justify-self: start; }
+.lp .sf-hero .uh__title .uh__l2 { margin-top: 0.02em; }
+.lp .sf-hero .uh__kicker { margin: 0 0 clamp(var(--space-4), 2.4vh, var(--space-5)); }
+
+.lp .sf-hero .uh__inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; align-content: end;
+  column-gap: clamp(var(--space-7), 5vw, var(--space-9)); row-gap: clamp(var(--space-6), 4vh, var(--space-8));
+}
+.lp .sf-hero .uh__block { grid-column: 1; margin: 0; align-self: end; justify-self: start; }
+.lp .sf-hero .uh__foot {
+  grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4);
+  width: auto; max-width: 30rem; margin: 0; padding: 0; border: 0;
+}
+.lp .sf-hero .uh__sub { max-width: 28ch; font-size: var(--fs-body); line-height: 1.5; color: color-mix(in srgb, var(--color-text-on-dark) 86%, transparent); }
+.lp .sf-hero .uh__price { margin-top: var(--space-2); text-align: left; justify-self: auto; }
+.lp .sf-hero .uh__actions { display: flex; flex-wrap: nowrap; gap: var(--space-3); width: auto; }
+
+/* headline size from the room it has: two-column (≥1200) — container minus the block (~30rem) and the gap */
+@media (min-width: 1200px) {
+  :root:root body.lp #hero-title { font-size: min(calc((min(100vw, var(--page-max)) - 2 * var(--page-gutter) - 31rem - 5vw) / 6.9), 17vh); }
+  :root:root body.lp:lang(pt) #hero-title { font-size: min(calc((min(100vw, var(--page-max)) - 2 * var(--page-gutter) - 33rem - 5vw) / 10.4), 13vh); }
+}
+@media (max-width: 1199px) {
+  .lp .sf-hero .uh__inner { grid-template-columns: minmax(0, 1fr); }
+  .lp .sf-hero .uh__foot { grid-column: 1; max-width: none; }
+  :root:root body.lp #hero-title { font-size: min(calc((100vw - 2 * var(--page-gutter)) / 7), 15vh); }
+  :root:root body.lp:lang(pt) #hero-title { font-size: min(calc((100vw - 2 * var(--page-gutter)) / 10.6), 12vh); }
+}
+@media (max-width: 599px) {
+  .lp .sf-hero .uh__actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .lp .sf-hero .uh__foot { align-items: stretch; }
+}
+/* overlay: deeper behind the headline (bottom-left) and the block (bottom-right) */
+.lp .sf-hero .sf-hero__shade {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 50%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 78%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 58%),
+    radial-gradient(70% 60% at 22% 82%, color-mix(in srgb, var(--color-scrim) 45%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 75%),
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 16%, transparent), color-mix(in srgb, var(--color-scrim) 16%, transparent));
+}
+.lp .sf-hero .uh__foot > *, .lp .sf-hero .uh__offer > * { align-self: auto; justify-self: auto; grid-row: auto; grid-column: auto; }   /* the old band placements no longer apply */
+.lp .sf-hero .uh__offer, .lp .sf-hero-copy .uh__offer, .lp .sf-hero .sf-hero__copy .uh__offer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin: 0; padding: 0; border: 0; }   /* no divider lines in the hero */
+@media (max-width: 599px) { .lp .sf-hero .uh__offer { align-items: stretch; } }

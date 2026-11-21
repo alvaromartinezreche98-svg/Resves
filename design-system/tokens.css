@@ -14,11 +14,15 @@
 
 :root {
   /* ---------- Brand ---------- */
-  --ink:        #1D1D1B;  /* text, dark UI. 14.25 on papel-50              */
+  --ink:        #000000;  /* text, dark UI: black as on resvescowork.pt   */
   --azul-950:   #10293A;  /* footer base. papel 12.66                       */
   --azul-900:   #183C51;  /* brand deep blue: dark bands. papel 9.83        */
   --azul-800:   #235069;  /* hover on blue fill. papel 7.32                 */
   --azul-200:   #C3D0D8;  /* muted text on blue. 7.39 on azul-900           */
+  --musgo-900:  #1F3D21;  /* the client's green (resvescowork.pt #67A16B), deepest step: footer. papel 10.76 */
+  --musgo-800:  #2E5631;  /* the client's green, dark step: bands, featured card. papel 7.55, sun 4.85 */
+  --musgo-700:  #366339;  /* hover on the green fill. papel 6.27 */
+  --musgo-200:  #B7CDB8;  /* muted text on the green. 4.99 on musgo-800, 7.12 on 900 */
   --sol-500:    #F9BA24;  /* brand sun yellow. ink on it 9.71               */
   --sol-600:    #F0AA12;  /* pressed / hover yellow. ink on it 8.41         */
 
@@ -52,7 +56,7 @@
   --color-text-muted:     var(--pedra-600);   /* #655F56: 5.1 on #EDE6D8, 4.6 on #E4DBCA */
   --color-text-body:      #4A4742;            /* body copy on light: 7.45 / 6.73 */
   --color-card:           #FAF8F4;            /* card surface (not pure white) */
-  --color-accent-text:    #9C6611;            /* accent words in headings on light: 3.9 / 3.5 (large text) */
+  --color-accent-text:    var(--coral-500);   /* accent words in headings on light (large text only) */
   --color-line:           #D8CFC0;            /* borders on light */
   --color-line-strong:    var(--ink);
   --color-field-line:     var(--pedra-500);
@@ -61,15 +65,15 @@
   --color-action:         var(--sol-500);
   --color-action-hover:   var(--sol-600);
   --color-on-action:      var(--ink);
-  --color-secondary:      var(--azul-900);
-  --color-secondary-hover:var(--azul-800);
+  --color-secondary:      var(--musgo-800);
+  --color-secondary-hover:var(--musgo-700);
   --color-on-secondary:   var(--papel-0);
 
-  --color-dark:           var(--azul-900);
-  --color-dark-deep:      var(--azul-950);
-  --color-text-on-dark:   #F6F2EA;            /* 10.4 on #183C51 */
-  --color-muted-on-dark:  #9AA8B4;            /* 4.8 on #183C51, 6.2 on #10293A */
-  --color-accent-on-dark: var(--sol-500);        /* allowed only on blue      */
+  --color-dark:           var(--musgo-800);
+  --color-dark-deep:      var(--musgo-900);
+  --color-text-on-dark:   #F6F2EA;            /* 7.55 on #2E5631 */
+  --color-muted-on-dark:  var(--musgo-200);   /* 4.99 on #2E5631, 7.12 on #1F3D21 */
+  --color-accent-on-dark: var(--sol-500);        /* allowed only on moss      */
   --color-line-on-dark:   rgb(246 242 234 / 0.14);
 
   --color-focus:          var(--ink);
@@ -82,17 +86,18 @@
   --grain-opacity: 0.28;
 
   /* ---------- Type ---------- */
-  /* Display: Plus Jakarta Sans — headings, display titles and key numbers
-     (600 for titles and figures, 500 for H3–H4; connector words drop to 400).
-     Text + UI: Inter 400/500/600 — body, navigation, buttons, forms, labels.
+  /* The client's own type (resvescowork.pt): PT Sans for headings (700) and
+     text (400), Ubuntu for small labels / eyebrows. PT Sans ships 400 + 700
+     only, so every heavier weight resolves to 700 and lighter ones to 400.
      Both cover Latin Extended-A (ã õ ç á é í ó ú â ê ô). The preview loads
-     Google Fonts (display=swap); production self-hosts both, latin + latin-ext. */
-  --font-display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;   /* headings, display titles, key numbers */
-  --font-text:    "Inter", "Helvetica Neue", Arial, sans-serif;               /* body, UI, navigation, forms */
+     Google Fonts (display=swap); production self-hosts, latin + latin-ext. */
+  --font-display: "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* headings, display titles, key numbers */
+  --font-text:    "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* body, UI, navigation, forms */
+  --font-label:   "Ubuntu", "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* eyebrows, micro labels */
   --font-body:    var(--font-text);
 
-  --weight-display: 600;          /* H1, H2, figures             */
-  --weight-heading: 500;          /* H3, H4, card titles         */
+  --weight-display: 700;          /* H1, H2, figures             */
+  --weight-heading: 700;          /* H3, H4, card titles         */
   --weight-mark:    700;          /* the typed wordmark (preloader) */
   --weight-accent:  400;          /* the accent phrase: same size, same colour, lighter weight */
   --weight-light: 300;
@@ -177,14 +182,14 @@
   --shadow-lift:  0 2px 4px rgb(29 29 27 / 0.05), 0 24px 48px -24px rgb(29 29 27 / 0.32);
   --shadow-btn:        0 1px 2px rgb(29 29 27 / 0.12);
   --shadow-btn-hover:  0 2px 4px rgb(29 29 27 / 0.08), 0 12px 24px -10px rgb(122 82 0 / 0.45);
-  --shadow-btn-blue:   0 2px 4px rgb(16 41 58 / 0.10), 0 12px 24px -10px rgb(16 41 58 / 0.50);
+  --shadow-btn-blue:   0 2px 4px rgb(31 61 33 / 0.10), 0 12px 24px -10px rgb(31 61 33 / 0.50);
   /* Card hover: warm oak-tinted lift + a hairline of oak warmth on the edge. */
   --shadow-card-hover: 0 2px 4px rgb(110 82 48 / 0.06), 0 24px 44px -26px rgb(110 82 48 / 0.42);
   /* Cards: no borders at all. Depth from a warm, low shadow that grows. */
   --card-shadow-rest:  0 1px 1px rgb(110 82 48 / 0.04), 0 10px 26px -22px rgb(110 82 48 / 0.30);
   --card-shadow-hover: 0 4px 10px -2px rgb(110 82 48 / 0.08), 0 36px 64px -32px rgb(110 82 48 / 0.50);
   --shadow-float: 0 2px 6px rgb(29 29 27 / 0.12), 0 14px 32px -8px rgb(29 29 27 / 0.22);
-  --shadow-bar:   0 -1px 0 rgb(242 235 223 / 0.08), 0 -12px 32px -12px rgb(16 41 58 / 0.45);
+  --shadow-bar:   0 -1px 0 rgb(242 235 223 / 0.08), 0 -12px 32px -12px rgb(31 61 33 / 0.45);
 
   /* ---------- Motion: fast in, soft settle, no bounce ---------- */
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
@@ -243,7 +248,7 @@
   --t-meta:     0.75rem;                                  /* eyebrows, labels, counters */
   --t-figure:   clamp(3.25rem, 1.5rem + 4vw, 6rem);       /* m², prices as figures */
   /* Type: weights, leading, tracking */
-  --w-display:  600;  --w-head: 500;  --w-accent: 400;  --w-ui: 500;
+  --w-display:  700;  --w-head: 700;  --w-accent: 400;  --w-ui: 400;
   --lh-display: 1.05; --lh-head: 1.08; --lh-sub: 1.25; --lh-body: 1.6;
   --tr-display: -0.03em; --tr-head: -0.025em; --tr-sub: -0.01em; --tr-meta: 0.1em;
   --measure-copy: 52ch;   --measure-tight: 34ch;
@@ -257,11 +262,12 @@
    ========================================================================== */
 :root {
   /* ---------- Colour: primitives added for the landing ---------- */
-  --cream-100:  #F3EDE2;  /* page paper                                     */
-  --cream-200:  #EBE3D4;  /* the deeper step (alternate sections)           */
-  --cream-50:   #FBF8F2;  /* card / raised surface                          */
+  --cream-100:  #F8F3EF;  /* page paper = resvescowork.pt cream (#F8F3EF)   */
+  --cream-200:  #EAD8BC;  /* alternate sections = resvescowork.pt beige     */
+  --cream-50:   #FFFFFF;  /* cards = white, as on resvescowork.pt            */
   --map-ground: #EFE9DE;  /* the drawn map's ground                         */
-  --gold-700:   #8A5A0E;  /* accent words on light: 5.08 on cream-100, 4.64 on cream-200 */
+  --gold-700:   #8A5A0E;  /* former accent-word gold (unused) */
+  --coral-500:  #DD7C59;  /* the client's coral (resvescowork.pt): accent words in headings on light — large text only */
   --white:      #FFFFFF;
   --amber-900:  #7A5200;  /* warm shadow tint under yellow buttons         */
   --oak-900:    #3D3223;  /* warm photo scrim                              */
@@ -274,30 +280,31 @@
   --color-bg:             var(--cream-100);
   --color-bg-alt:         var(--cream-200);
   --color-surface:        var(--cream-50);       /* cards, boxes, form card     */
-  --color-surface-dark:   var(--azul-900);       /* navy band, pricing highlight */
-  --color-surface-darkest:var(--azul-950);       /* footer                      */
-  --color-text:           var(--ink);            /* 14.49 on bg                 */
-  --color-text-body:      #4A4742;               /* 8.12 on bg                  */
-  --color-text-muted:     var(--pedra-600);      /* 5.42 on bg, 4.95 on bg-alt  */
-  --color-text-on-dark:   #F6F2EA;               /* 10.4 on surface-dark        */
-  --color-text-muted-on-dark: #9AA8B4;           /* 4.79 on surface-dark, 6.17 on darkest */
+  --color-surface-dark:   var(--musgo-800);      /* moss band, pricing highlight */
+  --color-surface-darkest:var(--musgo-900);      /* footer                      */
+  --color-brand-green:    #67A16B;               /* resvescowork.pt green as is: the featured pricing card (white text only, 3.05:1 — large/bold copy) */
+  --color-text:           var(--ink);            /* black, as on resvescowork.pt: 19.06 on bg */
+  --color-text-body:      #333333;               /* resvescowork.pt body grey: 11.47 on bg, 9.05 on bg-alt */
+  --color-text-muted:     var(--pedra-600);      /* 5.73 on bg, 4.53 on bg-alt  */
+  --color-text-on-dark:   #F6F2EA;               /* 7.55 on surface-dark        */
+  --color-text-muted-on-dark: var(--musgo-200);  /* 4.99 on surface-dark, 7.12 on darkest */
   --color-accent:         var(--sol-500);        /* the ONE yellow: button fills, accents on dark */
   --color-accent-hover:   var(--sol-600);
   --color-on-accent:      var(--ink);            /* 9.71 on accent              */
-  --color-accent-text:    var(--gold-700);       /* the ONE gold: accent words on light */
+  --color-accent-text:    var(--coral-500);      /* the client's coral: accent words in headings on light (display sizes only) */
   --color-border:         color-mix(in srgb, var(--ink) 12%, transparent);
   --color-border-strong:  var(--ink);
   --color-border-on-dark: color-mix(in srgb, var(--color-text-on-dark) 16%, transparent);
-  --color-scrim:          var(--azul-950);       /* photo overlays (alpha applied where used) */
+  --color-scrim:          var(--ink);            /* photo overlays: black, as on resvescowork.pt (alpha applied where used) */
   --color-focus:          var(--ink);
   --color-focus-on-dark:  var(--sol-500);
   --color-whatsapp:       var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-700);
   --color-success:        var(--ok-600);
-  /* shadows: one warm-neutral base, one for gold buttons, one for navy */
+  /* shadows: one warm-neutral base, one for gold buttons, one for moss */
   --color-shadow:         var(--ink);
   --color-shadow-accent:  var(--amber-900);
-  --color-shadow-dark:    var(--azul-950);
+  --color-shadow-dark:    var(--musgo-900);
   /* legacy names, kept as aliases so older rules resolve to the same values */
   --color-card:           var(--color-surface);
   --color-line:           var(--color-border);
@@ -310,7 +317,7 @@
   --color-on-action:      var(--color-on-accent);
 
   /* ---------- Type: roles (fluid, min 12px) ---------- */
-  /* Families: --font-display (Plus Jakarta Sans) headings, --font-text (Inter) body; Google Fonts load with display=swap. */
+  /* Families: --font-display / --font-text (PT Sans), --font-label (Ubuntu); Google Fonts load with display=swap. */
   --fs-display: clamp(2.5rem, 1rem + 5vw, 6rem);                       /* hero H1: 40 → 88 at 1440 → 96 */
   --fs-h2:      min(clamp(2rem, 1.05rem + 3.4vw, 4.25rem), 7.4vh);     /* every section H2: 32 → 66; capped so pinned one-screen scenes fit */
   --fs-h3:      clamp(1.5rem, 0.95rem + 1.1vw, 2rem);                  /* card titles: 24 → 31 → 32 */
@@ -324,7 +331,7 @@
 
   --lh-display: 1.0;   --lh-h2: 1.05;  --lh-h3: 1.1;  --lh-lead: 1.35;  --lh-body: 1.6;  --lh-small: 1.5;  --lh-eyebrow: 1.3;
   --ls-display: -0.03em; --ls-h2: -0.03em; --ls-h3: -0.02em; --ls-lead: -0.01em; --ls-body: 0; --ls-eyebrow: 0.1em;
-  --fw-display: 600; --fw-h3: 600; --fw-lead: 500; --fw-body: 400; --fw-ui: 500; --fw-aside: 400;
+  --fw-display: 700; --fw-h3: 700; --fw-lead: 400; --fw-body: 400; --fw-ui: 400; --fw-aside: 400;
 
   /* ---------- Layout ---------- */
   --container-max: var(--page-max);
@@ -349,7 +356,7 @@
   --btn-px:     var(--space-6);
   --btn-px-sm:  var(--space-5);
   --btn-radius: var(--radius-pill);
-  --btn-font:   500 var(--fs-body)/1 var(--font-text);
+  --btn-font:   700 var(--fs-body)/1 var(--font-label);   /* buttons in Ubuntu bold, as on resvescowork.pt */
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);   /* 2px ring, 2px offset */
 
   /* ---------- Icons ---------- */
@@ -357,8 +364,8 @@
   --icon-feature: clamp(42px, 5.8vh, 54px);   /* illustrated feature icons (What's included, Location) */
   --icon-stroke:  1.75;    /* one stroke for every icon, kept constant at any size (non-scaling-stroke) */
   --icon-tint-sun:   var(--sol-500);
-  --icon-tint-sage:  var(--salvia-300);
-  --icon-tint-sand:  #DFC59A;
+  --icon-tint-sage:  #6DC684;   /* the client's icon green (resvescowork.pt icons) */
+  --icon-tint-sand:  #EED9B9;   /* the client's icon beige */
 }
 
 /* short landscape screens (laptops ≤ 780px tall): buttons one step down, still ≥ 44px */

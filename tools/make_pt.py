@@ -55,7 +55,6 @@ T = [
 
   # ---------- alt text (not client copy)
   ('alt="Private office with a wooden door, a shared worktable and black task chairs"', 'alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas"'),
-  ('alt="Private office with desks along the wall and a whiteboard"', 'alt="Escritório privado com secretárias ao longo da parede e um quadro branco"'),
   ('alt="Kitchen corner with a coffee station, yellow chairs and a wall of postcards"', 'alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais"'),
   ('alt="Meeting room with a long table and chairs, where workshops and gatherings take place"', 'alt="Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros"'),
   ('alt="Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions"', 'alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas"'),
@@ -69,11 +68,12 @@ T = [
   ('A <mark class="uh__mark">private</mark> space for your team.<br>Everything else, taken care of.',
    'Um espaço <mark class="uh__mark">privado</mark> para a sua equipa.<br>Tratamos de todo o resto.'),
   ('data-acf="hero_price"><span class="uh__from">From</span> <b>€1,100</b> <span class="uh__per">/ office / month + VAT</span>', 'data-acf="hero_price"><span class="uh__from">Desde</span> <b>1.100 €</b> <span class="uh__per">/ escritório / mês + IVA</span>'),
-  ('<span class="visually-hidden">Pause the slideshow</span>', '<span class="visually-hidden">Pausar a apresentação</span>'),
+  ('<span class="visually-hidden">Pause the video</span>', '<span class="visually-hidden">Pausar o vídeo</span>'),
 
   # ---------- 02 intro (client PT page 1, same sentence split as EN)
   ('<span class="un__t1"><span class="w" style="--w:0">Discover</span> <span class="w" style="--w:1">fully</span> <span class="w" style="--w:2">equipped</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">private</span> <span class="w" style="--w:4">offices</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">in the heart of</small> <span class="w" style="--w:6">Lisbon.</span></em>',
    '<span class="un__t1"><span class="w" style="--w:0">Descubra</span> <span class="w" style="--w:1">os</span> <span class="w" style="--w:2">nossos</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">escritórios</span> <span class="w" style="--w:4">privados,</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">totalmente equipados e no coração de</small> <span class="w" style="--w:6">Lisboa.</span></em>'),
+  ('alt="Private office with desks along the wall and a whiteboard"', 'alt="Escritório privado com secretárias junto à parede e um quadro branco"'),
   ('data-acf="hero_note">Explore our office options and find the right fit for your team.<', 'data-acf="hero_note">Explore os nossos espaços e encontre a solução ideal para a sua equipa.<'),
   ('data-acf="intro_text">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.<',
    'data-acf="intro_text">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.<'),
@@ -154,8 +154,8 @@ T = [
 
   # ---------- location (client PT page 4)
   ('data-acf="location_label">Central Lisbon · Easy access · Local lifestyle<', 'data-acf="location_label">Lisboa central · Fácil acesso · Vida de bairro<'),
-  ('data-acf="location_title">Work <small class="heading-aside">in the</small> heart <em><small class="heading-aside">of</small> <span class="tw-hl">Lisbon</span></em>',
-   'data-acf="location_title">Trabalhe <small class="heading-aside">no</small> coração <em><small class="heading-aside">de</small> <span class="tw-hl">Lisboa</span></em>'),
+  ('data-acf="location_title"><span class="og__ln">Work <small class="heading-aside">in the</small></span> <span class="og__ln">heart <em><small class="heading-aside">of</small> <span class="tw-hl">Lisbon</span></em></span>',
+   'data-acf="location_title"><span class="og__ln">Trabalhe <small class="heading-aside">no</small></span> <span class="og__ln">coração <em><small class="heading-aside">de</small> <span class="tw-hl">Lisboa</span></em></span>'),
   ('data-acf="location_subtitle">A great location makes all the difference.<', 'data-acf="location_subtitle">Uma boa localização faz toda a diferença.<'),
   ('data-acf="location_text">Set in one of Lisbon\'s most welcoming neighbourhoods, Resvés gives your team the convenience of a central location with the charm of a local community.<',
    'data-acf="location_text">Situado num dos bairros mais acolhedores de Lisboa, o Resvés oferece à sua equipa a conveniência de uma localização central, sem perder o charme e a tranquilidade de um verdadeiro bairro lisboeta.<'),
@@ -245,22 +245,23 @@ T = [
 
   # ---------- footer (ours; built from the client lines)
   ('>Resvés Cowork · Campo de Ourique, Lisbon<', '>Resvés Cowork · Campo de Ourique, Lisboa<'),
-  ('<span class="ft__l1"><span>Your next <span class="tw-hl">chapter</span></span></span> <span class="ft__l2"><span><small class="heading-aside">starts</small> here.</span></span>',
-   '<span class="ft__l1"><span>O seu próximo <span class="tw-hl">capítulo</span></span></span> <span class="ft__l2"><span><small class="heading-aside">começa</small> aqui.</span></span>'),
-  ('<p class="ft__desc">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.</p>',
-   '<p class="ft__desc">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.</p>'),
+  ('id="ft-title">Your next <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.<',
+   'id="ft-title">O seu próximo <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.<'),
+  ('<p class="fe__desc">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.</p>',
+   '<p class="fe__desc">Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.</p>'),
   ('data-open-dialog="visit" data-plan="private-office">Book a visit<svg', 'data-open-dialog="visit" data-plan="private-office">Marque uma visita<svg'),
   ('aria-label="Footer"', 'aria-label="Rodapé"'),
-  ('<h2 class="ft__h">Explore</h2>', '<h2 class="ft__h">Explorar</h2>'),
+  ('<h2 class="fe__h">Explore</h2>', '<h2 class="fe__h">Explorar</h2>'),
   ('<li><a href="#offices">Private offices</a></li>', '<li><a href="#offices">Escritórios privados</a></li>'),
   ('<li><a href="#included">What\'s included</a></li>', '<li><a href="#included">Serviços incluídos</a></li>'),
   ('<li><a href="#location">Location</a></li>', '<li><a href="#location">Localização</a></li>'),
   ('<li><a href="#community">Community</a></li>', '<li><a href="#community">Comunidade</a></li>'),
   ('<li><a href="#faq">Questions</a></li>', '<li><a href="#faq">Perguntas</a></li>'),
-  ('<h2 class="ft__h">Contact</h2>', '<h2 class="ft__h">Contacto</h2>'),
-  ('<h2 class="ft__h">Visit</h2>', '<h2 class="ft__h">Visite-nos</h2>'),
+  ('<h2 class="fe__h">Visit</h2>', '<h2 class="fe__h">Visite-nos</h2>'),
   ('data-acf="hours">Team on site Monday to Friday, 9:00–18:00<', 'data-acf="hours">Equipa no local de segunda a sexta, das 9h00 às 18h00<'),
-  ('<h2 class="ft__h">Follow</h2>', '<h2 class="ft__h">Siga-nos</h2>'),
+  ('rel="noopener">Directions</a>', 'rel="noopener">Como chegar</a>'),
+  ('<h2 class="fe__h">Contact</h2>', '<h2 class="fe__h">Contacto</h2>'),
+  ('<p class="fe__sub">Phone and WhatsApp</p>', '<p class="fe__sub">Telefone e WhatsApp</p>'),
   ('data-to-top>Back to top<', 'data-to-top>Voltar ao topo<'),
   ('<li><a href="/privacy-policy/">Privacy policy</a></li>', '<li><a href="/pt/politica-de-privacidade/">Política de privacidade</a></li>'),
 

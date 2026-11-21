@@ -55,12 +55,12 @@ def main(src, out):
             d = path(g)
             if d: lines[CLASS[t['highway']]].append(d)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
-           f'<rect width="{W}" height="{H}" fill="#EFE9DE"/>',
-           f'<path fill="#DEE4D2" d="{" ".join(green)}"/>']
+           f'<rect width="{W}" height="{H}" fill="#ECE5D8"/>',
+           f'<path fill="#D2DDC2" d="{" ".join(green)}"/>']
     for cls in ('ped', 'minor', 'tertiary', 'major'):
         w, c = STYLE[cls]
         if cls == 'major':
-            svg.append(f'<path fill="none" stroke="#E2D6C2" stroke-width="{w + 2.4}" stroke-linecap="round" stroke-linejoin="round" d="{" ".join(lines[cls])}"/>')
+            svg.append(f'<path fill="none" stroke="#D6C6AC" stroke-width="{w + 2.4}" stroke-linecap="round" stroke-linejoin="round" d="{" ".join(lines[cls])}"/>')
         svg.append(f'<path fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" d="{" ".join(lines[cls])}"/>')
     svg.append('</svg>')
     open(out, 'w').write('\n'.join(svg))

@@ -3,6 +3,27 @@
   const root = document.documentElement;
   const header = document.querySelector('[data-lp-header]');
   const cta = header.querySelector('.lp-header__cta');
+  /* Frosted header only where it is needed: once a frame (on scroll) sample a row of points under the
+     stuck header; if real content sits there (text, controls, media, a filled card), .is-veiled fades the
+     frost in; over plain page ground it stays fully transparent. */
+  {
+    const CONTENT = /^(IMG|VIDEO|PICTURE|SVG|CANVAS|IFRAME|BUTTON|A|P|H[1-6]|LI|SPAN|B|EM|STRONG|SMALL|LABEL|INPUT|TEXTAREA|SELECT|FIGURE|BLOCKQUOTE|ADDRESS|MARK|USE|PATH|RECT|CIRCLE|G|I)$/i;
+    const filled = (el) => { const c = getComputedStyle(el).backgroundColor; return c && !/rgba?\([^)]*,\s*0\)$|transparent/.test(c); };
+    const under = (el) => !header.contains(el) && el !== document.documentElement && el !== document.body &&
+      (CONTENT.test(el.tagName) || (el.tagName === 'DIV' || el.tagName === 'ARTICLE' || el.tagName === 'FORM') && filled(el) && !el.matches('section, main, footer, [data-wi], .wi__stage, .wi__track'));
+    let raf = 0;
+    const veil = () => {
+      raf = 0;
+      if (!header.classList.contains('is-stuck')) { header.classList.remove('is-veiled'); return; }
+      const h = header.offsetHeight, w = innerWidth, ys = [h * 0.35, h - 3];
+      let hit = false;
+      for (const y of ys) { for (let i = 1; i < 12 && !hit; i++) { hit = document.elementsFromPoint(w * i / 12, y).some(under); } if (hit) break; }
+      header.classList.toggle('is-veiled', hit);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(veil); };
+    addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+    new MutationObserver(queue).observe(header, { attributes: true, attributeFilter: ['class'] });
+  }
   /* ?motion=1 forces the motion on for testing on machines with OS animations off */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=1/.test(location.search);
 
@@ -164,7 +185,7 @@
   const tokenHex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const TONES = [
     ['.sf-hero', '--color-bg'], ['#included', '--color-bg'], ['#offices', '--color-bg-alt'], ['#location', '--color-bg'],
-    ['#community', '--color-bg-alt'], ['#faq', '--color-bg'], ['#quote', '--color-bg-alt'], ['.uf', '--color-surface-darkest'],
+    ['#community', '--color-bg-alt'], ['#faq', '--color-bg'], ['#quote', '--color-bg-alt'], ['.fe', '--color-scrim'],
   ].map(([q, tok]) => { const hex = tokenHex(tok); return [document.querySelector(q), [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]; }).filter(([el]) => el);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';
@@ -175,7 +196,7 @@
       const next = TONES[i + 1];
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
-      const isFoot = next[0].classList.contains('uf');
+      const isFoot = next[0].classList.contains('fe');
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
       const at = isFoot ? scrollY + header.offsetHeight : line;
       if (at < nTop) {
@@ -296,13 +317,16 @@
     const top = head + 24, bottom = 48;
     /* the arched photo on the right edge of the page column, the map card beside it (bottom-aligned),
        the copy column ends a gutter before the map */
-    const fw = Math.min(W * 0.25, 440), colH = H - top - bottom;
+    /* arch: a quarter of the width on wide screens, a little narrower on small laptops */
+    const fw = Math.min(440, W * lerp(0.22, 0.25, clamp((W - 1024) / 416))), colH = H - top - bottom;
     const frame = { x: W - gut - fw, y: top, w: fw, h: colH, r: fw / 2, o: 1 };
-    /* the map has no frame: full column height, its edges fade into the page, so the copy may
-       run a little into its faded left side */
+    /* the map has no frame: a 2:3 drawing (markers are placed in % of it), as tall as the column
+       unless the copy column would fall under its minimum width (38%); then it shrinks and is centred
+       on the column's height. Its faded left 12% may sit under the copy. */
     const whereH = ogWhere ? ogWhere.offsetHeight : 0;
-    const mh = colH - whereH - 16, mw = Math.max(mh * 2 / 3, Math.min(400, frame.x - gut - 480));
-    ogMapRect = { x: frame.x - 24 - mw, y: top, w: mw, h: mh };
+    const mapR = frame.x - 32, copyMin = Math.max(400, (W - gut * 2) * 0.38);
+    const mw = Math.max(160, Math.min((colH - whereH - 16) * 2 / 3, (mapR - gut - copyMin) / 0.88)), mh = mw * 1.5;
+    ogMapRect = { x: mapR - mw, y: top + Math.max(0, (colH - whereH - 16 - mh) / 2), w: mw, h: mh };
     wiStage.style.setProperty('--og-list-max', `${Math.round(ogMapRect.x + mw * 0.06 - gut - 28)}px`);   /* cards end before the address card */
     if (ogWhere) Object.assign(ogWhere.style, { left: `${ogMapRect.x + mw * 0.06}px`, width: `${mw * 0.94}px`, top: `${H - bottom - whereH}px` });
     wiStage.style.setProperty('--og-tr', `${Math.round(ogMapRect.x + mw * 0.12)}px`);
@@ -453,6 +477,7 @@
       if (!k) return;
       el.style.setProperty('--a', clamp(1 - Math.abs(pos - k)).toFixed(3));
       el.style.setProperty('--w', clamp(pos - (k - 1)).toFixed(3));
+      el.style.setProperty('--o', clamp(pos - k).toFixed(3));                 /* --o: how far the next photo has come in over this one */
       el.classList.toggle('is-current', Math.round(pos) === k);
     });
     st.setProperty('--bx', ease(clamp((pos - 0.35) / 0.55)).toFixed(3));        /* the two boxes arrive with group 1 */
@@ -547,7 +572,7 @@
       ogPics.forEach((el) => el.removeAttribute('style'));
       wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
       if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
-      wiSlides.forEach((el) => { ['--a', '--w'].forEach((v) => el.style.removeProperty(v)); el.classList.remove('is-current'); });
+      wiSlides.forEach((el) => { ['--a', '--w', '--o'].forEach((v) => el.style.removeProperty(v)); el.classList.remove('is-current'); });
       if (wiStage) wiStage.removeAttribute('style');
       if (wi) { wi.style.removeProperty('--wg'); wi.classList.remove('is-carrying', 'is-po', 'is-po-on', 'is-og', 'is-landed', 'is-zooming', 'is-intro-gone'); }
       [wiFlyer, flyer].forEach((el) => el && (el.style.display = 'none'));
@@ -750,7 +775,7 @@
     paused = !paused; hold(paused);
     toggle.setAttribute('aria-pressed', String(paused));
     const pt = document.documentElement.lang.startsWith('pt');
-    label.textContent = paused ? (pt ? 'Retomar a apresentação' : 'Play the slideshow') : (pt ? 'Pausar a apresentação' : 'Pause the slideshow');
+    label.textContent = paused ? (pt ? 'Retomar o vídeo' : 'Play the video') : (pt ? 'Pausar o vídeo' : 'Pause the video');
   });
   new IntersectionObserver(([e]) => {
     const was = visible; visible = e.isIntersecting;
@@ -774,9 +799,63 @@
   io.observe(qm);
 })();
 
+/* ---------- What's included: the desk lamp. Once the intro has played (.is-settled) it switches on;
+   the beam is aimed from the bulb at the title's centre (angle + length), re-aimed on resize ---------- */
+(() => {
+  const wi = document.querySelector('[data-wi]'), lamp = wi && wi.querySelector('[data-lamp]');
+  if (!lamp) return;
+  const beam = lamp.querySelector('[data-lamp-beam]'), bulb = lamp.querySelector('[data-lamp-bulb]');
+  const title = wi.querySelector('#included-title');
+  const head = lamp.querySelector('[data-lamp-head]'), svg = lamp.querySelector('svg');
+  const aim = () => {
+    const S = svg.getBoundingClientRect(), T = title.getBoundingClientRect();
+    if (!S.width || !T.width) return;
+    /* turn the shade on its joint towards the title (kept within a lamp's believable range) */
+    const k = S.width / 240, jx = S.left + 184 * k, jy = S.top + 80 * k;
+    const tilt = Math.max(-75, Math.min(-8, Math.atan2(T.top + T.height / 2 - jy, T.left + T.width / 2 - jx) * 180 / Math.PI));
+    head.setAttribute('transform', `translate(184 80) rotate(${tilt.toFixed(1)})`);
+    const L = lamp.getBoundingClientRect(), B = bulb.getBoundingClientRect();
+    const bx = B.left + B.width / 2, by = B.top + B.height / 2, tx = T.left + T.width / 2, ty = T.top + T.height / 2;
+    const ang = Math.atan2(ty - by, tx - bx) * 180 / Math.PI, len = Math.hypot(tx - bx, ty - by);
+    Object.assign(beam.style, { left: `${bx - L.left}px`, top: `${by - L.top}px`, width: `${Math.round(len * 1.35)}px`, height: `${Math.round(len * 0.95)}px` });
+    beam.style.setProperty('--ang', `${ang.toFixed(1)}deg`);
+  };
+  const on = () => { aim(); lamp.classList.add('is-on'); };
+  if (wi.classList.contains('is-settled')) on();
+  else new MutationObserver((_, mo) => { if (wi.classList.contains('is-settled')) { mo.disconnect(); on(); } }).observe(wi, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => requestAnimationFrame(aim));
+})();
+
+/* ---------- WhatsApp button: not over the hero; it arrives once the visitor is past the hero's first screen
+   (section two on) and leaves again when they scroll back to the top ---------- */
+(() => {
+  const fab = document.querySelector('.fab-wa');
+  if (!fab) return;
+  let raf = 0;
+  const check = () => { raf = 0; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', check); check();
+})();
+
+/* ---------- Footer film: loads when the footer comes near, plays only while it is on screen;
+   reduced motion or Data Saver keep its first frame (the poster) ---------- */
+(() => {
+  const v = document.querySelector('[data-fe-video]');
+  if (!v || !('IntersectionObserver' in window)) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=1/.test(location.search);
+  if (still || (navigator.connection && navigator.connection.saveData)) return;
+  v.muted = true; v.defaultPlaybackRate = v.playbackRate = 0.85;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!v.getAttribute('src')) { v.src = v.dataset.src; v.playbackRate = 0.85; }
+      v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  }, { rootMargin: '200px 0px' }).observe(v.closest('.fe') || v);
+})();
+
 /* ---------- Footer: plays its entrance once it is on screen ---------- */
 (() => {
-  const ft = document.querySelector('.ft');
+  const ft = document.querySelector('.fe');
   if (!ft || !('IntersectionObserver' in window)) { if (ft) ft.classList.add('is-in'); return; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ft.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.25 });
   io.observe(ft);

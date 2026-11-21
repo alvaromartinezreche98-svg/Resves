@@ -73,7 +73,7 @@
 .demo--raised { padding: clamp(var(--space-5), 3.4vw, var(--space-8)); border-radius: var(--radius-panel); background: var(--papel-0); }
 .demo--paper { background: transparent; }
 .demo--linen { background: var(--linho-100); }
-.demo--dark { padding: clamp(var(--space-6), 5vw, var(--space-9)); border-radius: var(--radius-panel); background: var(--azul-900); color: var(--papel-50); }
+.demo--dark { padding: clamp(var(--space-6), 5vw, var(--space-9)); border-radius: var(--radius-panel); background: var(--color-surface-dark); color: var(--papel-50); }
 .demo + .demo { margin-top: clamp(var(--space-7), 6vw, var(--space-9)); }
 .demo__tag { display: block; margin-bottom: var(--space-5); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
 .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
@@ -115,7 +115,7 @@ code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
 
 /* Token samples */
 .space-row { display: grid; grid-template-columns: 6.5rem 3.5rem 1fr; gap: var(--space-4); align-items: center; font-size: var(--text-caption); padding: 6px 0; }
-.space-row i { display: block; height: 10px; background: var(--azul-900); border-radius: 2px; }
+.space-row i { display: block; height: 10px; background: var(--color-surface-dark); border-radius: 2px; }
 .shape-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
 .shape { height: 7rem; background: var(--linho-100); display: flex; align-items: flex-end; padding: var(--space-3); font-size: var(--text-caption); }
 .ease-demo { display: grid; gap: var(--space-3); }
@@ -165,7 +165,7 @@ code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
 .rule--no h3::before { content: "✕"; color: var(--erro-600); }
 .rule--yes h3::before { content: "✓"; color: var(--ok-600); }
 
-.note { padding: var(--space-4) var(--space-5); border-left: 2px solid var(--azul-900); background: var(--papel-0); font-size: var(--text-sm); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; max-width: 72ch; }
+.note { padding: var(--space-4) var(--space-5); border-left: 2px solid var(--color-surface-dark); background: var(--papel-0); font-size: var(--text-sm); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; max-width: 72ch; }
 .note + .note { margin-top: var(--space-3); }
 .files { display: grid; gap: 0; font-size: var(--text-sm); }
 .files div { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--color-line); }
@@ -184,7 +184,7 @@ code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
 .card-states .office-card__figure { font-size: 4.5rem; }
 
 /* dark demo tags sit inside the band */
-.demo--dark .demo__tag { color: var(--azul-200); }
+.demo--dark .demo__tag { color: var(--color-text-muted-on-dark); }
 
 /* PT/EN pairs and narrow-label stress test */
 .lang-tag { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-5); font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }

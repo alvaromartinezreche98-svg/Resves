@@ -118,6 +118,113 @@
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   document.querySelectorAll('input[type="date"][data-min-today]').forEach((i) => { i.min = today; });
 
+  /* ---------- Date picker: replaces the native calendar (unstyleable) on input[type=date].
+     The visible field becomes a text box (typing blocked) showing the date in words; a hidden input carries the
+     ISO value under the original name; the visible box keeps "required", so the form's check works as before.
+     Calendar: month header + prev/next, weekday row (Monday first), day buttons; past days disabled;
+     keyboard: arrows (day/week), PageUp/PageDown (month), Home/End (week), Enter, Esc. Without JS the
+     native date field stays. ---------- */
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  document.querySelectorAll('input[type="date"]').forEach((input) => {
+    const lang = /^en(-|$)/i.test(document.documentElement.lang || 'en') ? 'en-GB' : document.documentElement.lang;   /* British English on the EN page */
+    const pt = lang.startsWith('pt');
+    const fmtLong = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+    const fmtMonth = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' });
+    const fmtDay = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const wd = [...Array(7)].map((_, i) => new Intl.DateTimeFormat(lang, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i)));   /* 1 Jan 2024 = Monday */
+    const min = input.dataset.minToday !== undefined ? parse(today) : null;
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = input.name; input.removeAttribute('name');
+    input.type = 'text'; input.inputMode = 'none'; input.autocomplete = 'off'; input.classList.add('dp__field');   /* not readOnly: read-only fields skip the required check */
+    input.placeholder = pt ? 'Escolha uma data' : 'Choose a date';
+    input.setAttribute('aria-haspopup', 'dialog'); input.setAttribute('aria-expanded', 'false');
+    input.after(hidden);
+    const wrap = input.closest('.field'); wrap.classList.add('dp');
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'dp__icon'); icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="14.5" r="1.4" fill="currentColor" stroke="none"/>';
+    const box = document.createElement('span'); box.className = 'dp__box'; input.before(box); box.append(input, icon);   /* icon centred on the input, whatever follows it */
+    const pop = document.createElement('div');
+    pop.className = 'dp__pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'false');
+    pop.setAttribute('aria-label', pt ? 'Escolher data' : 'Choose a date');
+    pop.innerHTML = `<div class="dp__head"><button type="button" class="dp__nav" data-dp="-1" aria-label="${pt ? 'Mês anterior' : 'Previous month'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="dp__month" aria-live="polite"></p>
+      <button type="button" class="dp__nav" data-dp="1" aria-label="${pt ? 'Mês seguinte' : 'Next month'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="dp__week" aria-hidden="true">${wd.map((d) => `<span>${d}</span>`).join('')}</div><div class="dp__grid"></div>`;
+    wrap.append(pop);
+    const grid = pop.querySelector('.dp__grid'), monthEl = pop.querySelector('.dp__month');
+    let view = new Date(), focusD = null;
+    const set = (d) => {
+      hidden.value = iso(d); input.value = fmtLong.format(d);
+      input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const render = () => {
+      const y = view.getFullYear(), m = view.getMonth();
+      const mt = fmtMonth.format(view); monthEl.textContent = mt.charAt(0).toUpperCase() + mt.slice(1);   /* "Dezembro de 2026", not "De" */
+      const first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      const sel = parse(hidden.value), tdy = parse(today);
+      let html = '';
+      for (let i = 0; i < lead; i++) html += '<span class="dp__pad"></span>';
+      for (let d = 1; d <= days; d++) {
+        const date = new Date(y, m, d), k = iso(date), off = min && date < min;
+        const cls = ['dp__day', sel && k === iso(sel) ? 'is-sel' : '', tdy && k === iso(tdy) ? 'is-today' : ''].join(' ').trim();
+        html += `<button type="button" class="${cls}" data-d="${k}" tabindex="-1" aria-label="${fmtDay.format(date)}"${sel && k === iso(sel) ? ' aria-pressed="true"' : ''}${off ? ' disabled' : ''}>${d}</button>`;
+      }
+      grid.innerHTML = html;
+      const prev = pop.querySelector('[data-dp="-1"]');
+      prev.disabled = !!(min && (y < min.getFullYear() || (y === min.getFullYear() && m <= min.getMonth())));
+    };
+    const focusDay = (d) => {
+      if (min && d < min) d = new Date(min);
+      if (d.getMonth() !== view.getMonth() || d.getFullYear() !== view.getFullYear()) { view = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
+      focusD = d;
+      grid.querySelectorAll('.dp__day').forEach((b) => { b.tabIndex = b.dataset.d === iso(d) ? 0 : -1; });
+      grid.querySelector(`[data-d="${iso(d)}"]`)?.focus();
+    };
+    const open = () => {
+      if (!pop.hidden) return;
+      const sel = parse(hidden.value) || (min ? new Date(min) : new Date());
+      view = new Date(sel.getFullYear(), sel.getMonth(), 1); render();
+      pop.hidden = false; input.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => { pop.classList.add('is-open'); focusDay(sel); });
+      document.addEventListener('pointerdown', outside, true);
+    };
+    const close = (back = true) => {
+      if (pop.hidden) return;
+      pop.classList.remove('is-open'); pop.hidden = true; input.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside, true);
+      if (back) input.focus();
+    };
+    const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+    input.addEventListener('click', open);
+    input.addEventListener('keydown', (e) => {
+      if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); open(); }
+      else if (e.key !== 'Tab' && !e.metaKey && !e.ctrlKey) e.preventDefault();   /* the calendar is the only way in */
+    });
+    input.addEventListener('paste', (e) => e.preventDefault());
+    pop.addEventListener('click', (e) => {
+      const nav = e.target.closest('[data-dp]');
+      if (nav && !nav.disabled) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.dp, 1); render(); return; }
+      const day = e.target.closest('.dp__day');
+      if (day && !day.disabled) { set(parse(day.dataset.d)); close(); }
+    });
+    pop.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (!e.target.classList.contains('dp__day') || !focusD) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      const d = new Date(focusD);
+      if (step) d.setDate(d.getDate() + step);
+      else if (e.key === 'PageUp') d.setMonth(d.getMonth() - 1);
+      else if (e.key === 'PageDown') d.setMonth(d.getMonth() + 1);
+      else if (e.key === 'Home') d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+      else if (e.key === 'End') d.setDate(d.getDate() + (6 - (d.getDay() + 6) % 7));
+      else return;
+      e.preventDefault(); focusDay(d);
+    });
+  });
+
   document.querySelectorAll('form[data-validate]').forEach((form) => {
     const fieldOf = (input) => input.closest('.field, .check');
     const check = (input) => {

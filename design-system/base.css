@@ -1,7 +1,7 @@
 /* ==========================================================================
    Resvés Cowork — base (v3). Loads after tokens.css.
    Fonts: the preview loads Google Fonts; production self-hosts
-   /fonts/PlusJakartaSans-*.woff2 and /fonts/Inter-*.woff2.
+   /fonts/PTSans-*.woff2 and /fonts/Ubuntu-*.woff2.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }

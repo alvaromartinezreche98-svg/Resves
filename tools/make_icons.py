@@ -1,5 +1,6 @@
-"""Resvés feature icons (What's included box): line drawing over a slanted colour block,
-the client's own icon language (resvescowork.pt "Features"), redrawn on a 48 grid.
+"""Resvés feature icons (What's included box, Location cards): the client's own icons from
+resvescowork.pt where they have one (CLIENT), otherwise a line drawing over a slanted colour block
+in the same language, on a 48 grid.
 
 Writes <symbol id="wi-*"> into pages/private-offices.html between the markers
 <!-- wi-icons:start --> / <!-- wi-icons:end --> (inserted once after #b-parking).
@@ -33,10 +34,23 @@ ICONS = {
   'parking': blk(24, 24, 15, 15, 4, G) + '<rect x="8" y="8" width="32" height="32" rx="7"/><path d="M19 33V15h7a5.5 5.5 0 0 1 0 11h-7"/>',
 }
 
-def build():
+# The client's own icons (resvescowork.pt, wp-content/uploads/2022/02/resves_icons_*.png; originals in
+# media-from-site/icons, exported to pages/img/icons/*.webp at 192 px). Where the client has an icon for
+# the same thing it is used as is; the drawings above stay only for what their set does not cover
+# (layout, water + electricity, virtual office, perks, metro, parking), drawn in the same language.
+CLIENT = {
+  'desk': 'table-chair', 'wifi': 'internet', 'clean': 'cleaning', 'clock': 'hours', 'coffee': 'coffee',
+  'pin': 'location', 'print': 'print', 'phone': 'meeting-room', 'users': 'lounge', 'globe': 'community',
+  'support': 'staff', 'calendar': 'art-culture',
+}
+
+def build():   # after a rebuild run tools/icons_normalize.py (it adds vector-effect + the shared stroke style)
     out = ['<!-- wi-icons:start -->']
     for k, body in ICONS.items():
-        out.append(f'  <symbol id="wi-{k}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
+        if k in CLIENT:
+            out.append(f'  <symbol id="wi-{k}" viewBox="0 0 192 192"><image href="img/icons/{CLIENT[k]}.webp" width="192" height="192"/></symbol>')
+            continue
+        out.append(f'  <symbol style="stroke-width:var(--icon-stroke)" id="wi-{k}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
     out.append('  <!-- wi-icons:end -->')
     return '\n'.join(out)
 
