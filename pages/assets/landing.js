@@ -189,7 +189,7 @@
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
     ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
-    ['#community', 'deep'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'dark'],
+    ['#community', 'deep'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'deep'],
   ];
   const TONES = wi
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
@@ -206,7 +206,7 @@
       const next = TONES[i + 1];
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
-      const isFoot = next[0].matches('footer, .fe');
+      const isFoot = next[0].matches('footer, .fe') && !next[0].matches('.fe--clean');   /* v111: the clean footer's ground fades in like Community's */
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
       const at = isFoot ? scrollY + header.offsetHeight : line;
       if (at < nTop) {
@@ -222,7 +222,7 @@
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= lineV + (el.matches('.fe--clean') ? innerHeight * 0.2 : 0)) tone = el.dataset.tone; }   /* v110: the clean footer's ground darkens above its edge */
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (el.matches('.fe--clean') ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* v111: the clean footer counts once its ground has turned (the tone line) */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
@@ -1326,4 +1326,16 @@
     drift.forEach((o) => { if (!o.classList.contains('is-vis')) return; const r = o.getBoundingClientRect();
       o.style.setProperty('--obj-drift', Math.max(-1, Math.min(1, (h - (r.top + r.height / 2)) / h)).toFixed(3)); }); };
   if (drift.length) { addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run(); }
+})();
+
+/* ---------- v111 footer watermark (offices): its letters come in one by one from the right when it is seen ---------- */
+(() => {
+  const w = document.querySelector('.fe--clean .fe__word');
+  if (!w) return;
+  const chars = [...w.textContent.trim()];
+  w.textContent = '';
+  chars.forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.setProperty('--r', String(chars.length - 1 - i)); w.append(s); });
+  if (!('IntersectionObserver' in window)) { w.classList.add('is-on'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { w.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(w);
 })();

@@ -4390,3 +4390,30 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 @media (min-width: 900px) {
   :root:root body.lp .fe--clean :is(.fe__brand, nav.fe__col, div.fe__col, .fe__contact) { padding-top: var(--space-5); border-top: 1px solid var(--color-border-on-dark); }
 }
+
+/* ==========================================================================
+   v111 (on request): pricing intro in two columns · footer ground fades in (no band, no shadow) · watermark right
+   ========================================================================== */
+@media (min-width: 900px) {
+  :root:root body.lp .po2 .po2__intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto;
+    column-gap: var(--grid-gap); row-gap: var(--space-2); align-items: end; justify-items: start; text-align: left;
+  }
+  :root:root body.lp .po2__intro .po2__badge { grid-column: 1; grid-row: 1; order: 0; }
+  :root:root body.lp .po2__intro .po2__lead { grid-column: 1; grid-row: 2; order: 0; }
+  :root:root body.lp .po2__intro .po2__text { grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: stretch; max-width: none; margin: 0; text-align: left; }
+}
+/* footer: the page ground itself eases into the deep green (landing.js tone 'deep'); the quote panel drops its shadow */
+:root:root body.lp .fe.fe--clean { background: transparent; }
+:root:root body.lp .qm .qm__grid { box-shadow: none; }
+/* watermark on the right; letters enter one by one from the right */
+:root:root body.lp .fe--clean .fe__word { left: auto; right: 0; transform: none; }
+.fe--clean .fe__word span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .fe--clean .fe__word:not(.is-on) span { opacity: 0; translate: 0.6em 0; }
+  .fe--clean .fe__word.is-on span { transition: opacity 700ms var(--m-ease) calc(var(--r) * 90ms), translate 1100ms var(--m-ease) calc(var(--r) * 90ms); }
+}
+/* short screens (the paragraph is hidden there): lead and badge share one centred line again */
+@media (min-width: 900px) and (max-height: 800px) {
+  :root:root body.lp .po2 .po2__intro { display: flex; justify-content: center; align-items: center; column-gap: var(--space-4); }
+}
