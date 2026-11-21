@@ -372,6 +372,9 @@ def build(lang):
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)
+    # v100: the offices footer is the compact solid one (.fe--clean, no film); the homepage keeps the film footer
+    tail = tail.replace(' fe--clean', '', 1)
+    tail = re.sub(r'(<footer class="fe on-dark"[^>]*>\n)', lambda m: m.group(1) + f'  <div class="fe__bg" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="{up}img/hero/hero-office-desks.webp" data-src="{up}img/hero/hero-office-desks.mp4" data-src-sm="{up}img/hero/hero-office-desks-640.mp4" data-fe-video></video></div>\n', tail, count=1)
     tail = re.sub(r'(<p class="fe__desc">)[^<]*', r'\g<1>' + c['intro_text'], tail)
     tail = tail.replace('name="service" value="private-office"', 'name="service" value="coworking"')
     tail = re.sub(r'(<h2 class="fe__title" id="ft-title">).*?(</h2>)', r'\g<1>' + c['ft_cta_title'] + r'\g<2>', tail, flags=re.S)

@@ -4032,3 +4032,67 @@ body.lp[data-tone="dark"] .lp-header.is-stuck .lp-header__cta.btn--outline { --b
 :root:root body.lp .tm--dark .tm__intro p + p { color: var(--color-text-muted-on-dark); }
 :root:root body.lp .tm--dark .tc blockquote p { color: var(--color-text-on-dark); }
 :root:root body.lp .tm--dark .tc__who span { color: var(--color-text-muted-on-dark); }
+
+/* ==========================================================================
+   v100 FINAL CTA + FOOTER, offices page (.fe--clean): solid, compact, no film
+   Ground --color-surface-darkest; the call in one contained card (--color-surface-dark, hairline
+   --color-border-on-dark, --radius-panel): label + two-line title on the left, the two buttons on the right.
+   Footer in three columns — brand (logo, social, the legal name) · Explore · Visit & contact — and one bar:
+   legal links left, EN|PT and Back to top right. The big "Resvés" word and the film are not used here.
+   ========================================================================== */
+.lp .fe.fe--clean { background: var(--color-surface-darkest); }
+.fe--clean .fe__invite { min-height: 0; display: block; padding: var(--section-y) var(--page-gutter) 0; }
+.fe--clean .fe__invite-inner {
+  width: 100%; max-width: var(--page-max); margin-inline: auto; box-sizing: border-box; padding: clamp(var(--space-6), 4.5vw, var(--space-9));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); justify-items: start; text-align: left;
+  background: var(--color-surface-dark); border: 1px solid var(--color-border-on-dark); border-radius: var(--radius-panel);
+}
+.fe--clean .fe__desc { display: none; }           /* compact: the paragraph is section 02's own, said once on the page */
+:root:root body.lp .fe--clean .fe__title { max-width: 16ch; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem); line-height: 1; text-align: left; }
+.lp .fe--clean .fe__label { color: var(--color-text-muted-on-dark); }
+.fe--clean .fe__actions { justify-content: flex-start; margin: 0; }
+@media (min-width: 1200px) {
+  .fe--clean .fe__invite-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label ." "title actions"; align-items: end; column-gap: var(--space-8); }
+  .fe--clean .fe__label { grid-area: label; }
+  .fe--clean .fe__title { grid-area: title; }
+  .fe--clean .fe__actions { grid-area: actions; flex-wrap: nowrap; }
+}
+
+/* the footer: one grid, the panel and the legal line dissolve into it */
+.fe--clean .fe__foot { padding: clamp(var(--space-8), 7vw, var(--space-10)) var(--page-gutter) var(--space-5); }
+.fe--clean .fe__wrap {
+  max-width: var(--page-max); display: grid; column-gap: var(--grid-gap); row-gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "brand" "explore" "visit" "contact" "copy" "links" "bar";
+  color: var(--color-text-muted-on-dark); font-size: var(--fs-small); line-height: var(--lh-small);
+}
+.fe--clean :is(.fe__panel, .fe__legal) { display: contents; }
+.fe--clean .fe__word { display: none; }
+.fe--clean .fe__brand { grid-area: brand; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-6); }
+.fe--clean nav.fe__col { grid-area: explore; }
+.fe--clean div.fe__col { grid-area: visit; }
+.fe--clean .fe__contact { grid-area: contact; }
+.fe--clean .fe__legal > p { grid-area: copy; margin: 0; align-self: end; }
+.fe--clean .fe__links { grid-area: links; }
+.fe--clean .fe__legal .lang { grid-area: bar; justify-self: start; align-self: center; }
+.fe--clean .fe__back { grid-area: bar; justify-self: end; margin: 0 calc(var(--space-3) + 48px) 0 0; }   /* clear of the floating WhatsApp button */
+.fe--clean .fe__wrap::before { content: ""; grid-area: links; align-self: start; margin-top: calc(var(--space-6) * -0.5); border-top: 1px solid var(--color-border-on-dark); }
+.fe--clean .fe__col a, .fe--clean .fe__contact a { color: var(--color-text-on-dark); text-decoration: none; }
+.fe--clean .fe__col ul { gap: var(--space-2); }
+.lp .fe--clean .fe__h { font-size: var(--fs-eyebrow); font-family: var(--font-label); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted-on-dark); margin-bottom: var(--space-2); }
+.fe--clean .fe__contact .fe__sub { display: none; }
+.lp .fe--clean .fe__big { margin: 0; font-family: var(--font-text); font-weight: 400; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0; }
+.fe--clean .fe__contact { gap: var(--space-1); }
+.fe--clean div.fe__col { gap: var(--space-1); }
+.fe--clean div.fe__col address { color: var(--color-text-on-dark); }
+@media (min-width: 600px) {
+  .fe--clean .fe__wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "brand brand" "explore visit" "explore contact" "copy copy" "links links" "bar bar"; }
+}
+@media (min-width: 900px) {
+  .fe--clean .fe__wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); row-gap: var(--space-5);
+    grid-template-areas: "brand explore visit" "copy explore contact" "links links bar"; }
+  .fe--clean .fe__brand { align-self: start; }
+  .fe--clean .fe__wrap::before { grid-area: auto; grid-row: 3; grid-column: 1 / -1; margin-top: 0; }
+  .fe--clean :is(.fe__links, .fe__legal .lang, .fe__back) { margin-top: var(--space-5); }
+}
+@media (prefers-reduced-motion: no-preference) { .js .fe--clean .fe__panel { opacity: 1; transform: none; } }
