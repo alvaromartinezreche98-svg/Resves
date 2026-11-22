@@ -455,7 +455,7 @@ def build(lang):
       </ul>
     </div>
   </section>'''
-    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + memberships + '\n' + features + '\n' + connection + '\n' + partners + '\n  ' + cm + '\n' + contact + '\n</main>\n')
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n' + partners + '\n  ' + cm + '\n' + contact + '\n</main>\n')
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)
