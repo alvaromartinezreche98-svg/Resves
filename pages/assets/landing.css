@@ -6372,3 +6372,4 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root body.lp .po2 .po2__col { padding: var(--space-5); }
 :root:root:root:root:root body.lp .po2 .po2__desc { font-size: var(--fs-small); line-height: var(--lh-small); }
 :root:root:root:root body.lp .lp-nav a::after { content: none; display: none; }   /* v187: no dot under the header links */
+:root:root:root:root:root:root body.lp .po2 .po2__col { padding: var(--space-4); }   /* v188: 16px inside the office cards */
