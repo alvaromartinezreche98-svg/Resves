@@ -147,6 +147,7 @@
   };
   const clearMedia = () => { hMedia.style.left = hMedia.style.top = hMedia.style.width = hMedia.style.height = ''; };
   let heroDoneAt = -1;
+  const hdDome = hero && hero.hasAttribute('data-hero-static') ? hero.querySelector('[data-hd]') : null;
   const renderHero = () => {
     if (!hero.classList.contains('is-pinned')) return;
     if (!hTarget) measureHero();
@@ -233,6 +234,7 @@
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
     for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
+    if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
@@ -589,7 +591,7 @@
   const render = () => { ticking = false; renderHero(); renderWi(); renderTone(); };   /* v107: the tone reads the stage's classes of this frame */
   const onScrollAll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
   const setModes = () => {
-    const pin = !reduce && tall.matches;
+    const pin = !reduce && tall.matches && !hero.hasAttribute('data-hero-static');   /* v116: the homepage's film stays put under the dome */
     hero.classList.toggle('is-pinned', pin);
     if (!pin) {
       clearMedia();
@@ -1353,4 +1355,30 @@
   if (!('IntersectionObserver' in window)) { w.classList.add('is-on'); return; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { w.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.35 });
   io.observe(w);
+})();
+
+
+/* ---------- v116 Homepage dome (ref era-residence.com) ----------
+   The cream dome (the brand's round-top arch) rises over the still film: as it travels from the bottom of the
+   screen to the header it widens a little and its crest text settles; the copy inside enters once.
+   --hd-p 0 → 1 on the dome only (transform/opacity; one rAF per scroll). Reduced motion: shown settled. */
+(() => {
+  const hd = document.querySelector('[data-hd]');
+  if (!hd) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = '';
+  const run = () => {
+    raf = 0;
+    const r = hd.getBoundingClientRect(), vh = innerHeight;
+    if (r.top > vh * 1.2 || r.bottom < 0) return;
+    const p = rm.matches ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
+    const v = p.toFixed(3);
+    if (v !== last) { last = v; hd.style.setProperty('--hd-p', v); }
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); run();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hd.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+    io.observe(hd.querySelector('.hd__body'));
+  } else hd.classList.add('is-in');
 })();

@@ -32,6 +32,7 @@ C = {
   intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
   intro_text='We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato, the beautiful Estrela Park and various great restaurants.',
   intro_caption='About Resvés',
+  hd_alts={'meeting-room': 'Meeting room with a long table and chairs, where workshops and gatherings take place', 'private-office-wood-door': 'Private office with a wooden door, a shared worktable and black task chairs'},
   intro_b2='Private offices',
   about_label='About', about_title='About',
   about=[
@@ -98,6 +99,7 @@ C = {
   intro_words=['O Resvés', 'é', 'um', 'espaço de coworking', 'fundado e gerido localmente,', 'pensado para quem valoriza a colaboração, autenticidade', 'e criatividade.'],
   intro_text='Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.',
   intro_caption='Sobre o Resvés',
+  hd_alts={'meeting-room': 'Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros', 'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas'},
   intro_b2='Escritórios privados',
   about_label='Sobre nós', about_title='Sobre nós',
   about=[
@@ -217,6 +219,40 @@ def build(lang):
         f'<div class="actions" data-page-cta>\n            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
         f'            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>\n          </div>'), hero, count=1, flags=re.S)
     hero = hero.replace(' data-carry-src', '')
+    # v116 (ref era-residence.com): the homepage keeps its film still (no flight into the arch — that is the
+    # offices page's move); a cream dome — the brand's round-top arch — rises over it as the page scrolls.
+    # The statement's first half runs along the dome's crest; the Resvés mark sits between "Campo de Ourique"
+    # and "Lisbon"; a thin line leads down to the rest of the statement, the paragraph, the calls and two arched photos.
+    w = c['intro_words']
+    arc = ' '.join(w[:5])
+    rest = f'{w[5]} <span class="tw-hl">{w[6]}</span>'
+    place, city = [x.strip() for x in c['kicker'].split('·', 1)[1].split(',')]
+    def pic(name, side):
+        return (f'<figure class="hd__pic hd__pic--{side}"><img src="{up}img/{name}-1600.webp" srcset="{up}img/{name}-800.webp 800w, {up}img/{name}-1600.webp 1600w" '
+                f'sizes="(min-width: 900px) 22vw, 70vw" width="1600" height="1067" alt="{c["hd_alts"][name]}" loading="lazy" decoding="async"></figure>')
+    dome = f"""
+      <!-- 02 · The dome (v116, ref era-residence.com) -->
+      <div class="sf-next hd" data-hd aria-labelledby="intro-title">
+        <div class="hd__dome" aria-hidden="true"></div>
+        <svg class="hd__arc" viewBox="0 0 1250 520" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 75 440 A 550 372 0 0 1 1175 440" fill="none"/><text font-size="{min(40, round(40 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="50%" text-anchor="middle">{arc}</textPath></text></svg>
+        <p class="hd__mark" aria-hidden="true"><span>{place}</span><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg><span>{city}</span></p>
+        <span class="hd__line" aria-hidden="true"></span>
+        <div class="hd__body">
+          <h2 id="intro-title" class="hd__title"><span class="visually-hidden">{arc} </span>{rest}</h2>
+          <p class="hd__text">{c['intro_text']}</p>
+          <div class="actions" data-page-cta>
+            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>
+            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>
+          </div>
+        </div>
+        {pic('meeting-room', 'l')}
+        {pic('private-office-wood-door', 'r')}
+      </div>
+"""
+    hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
+    # the dome goes after the stage (the film stays put behind it); the hero no longer pins
+    hero = re.sub(r'(\n    </div>\n  </section>)', lambda m: '\n    </div>' + dome + '  </section>', hero, count=1)
+    hero = hero.replace('<section class="sf-hero" data-tone="paper" data-sf-hero', '<section class="sf-hero sf-hero--dome" data-tone="paper" data-sf-hero data-hero-static', 1)
     # ---------- about: the saved "stair" (three photos step through the frame, one paragraph each)
     pics = [('plant-wall-art', 0), ('lounge-window-plants', 1), ('kitchen-coffee-corner', 2)]
     fig = ''.join(f'\n        <figure class="st__pic" data-st-pic><img src="{up}img/{n}-1600.webp" srcset="{up}img/{n}-800.webp 800w, {up}img/{n}-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" width="1600" height="1067" alt="{c["about_alts"][k]}" loading="lazy" decoding="async"></figure>' for n, k in pics)

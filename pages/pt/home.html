@@ -155,7 +155,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="sf-hero" data-tone="paper" data-sf-hero aria-labelledby="hero-title" data-bar-start>
+  <section class="sf-hero sf-hero--dome" data-tone="paper" data-sf-hero data-hero-static aria-labelledby="hero-title" data-bar-start>
     <span class="sf-hero__anchor" id="intro" aria-hidden="true"></span>
     <div class="sf-hero__stage">
       <div class="sf-hero__top">
@@ -204,24 +204,24 @@
 
       </div>
 
-      <!-- 02 · Introduction (ref: uptown.ae "About"): staggered title on the left, the hero
-           picture lands in the tall frame in the centre, a small photo with a caption
-           bottom-left, the paragraph on the right lights up word by word. -->
-      <div class="oc__next sf-next un" aria-labelledby="intro-title">
-        <h2 id="intro-title" class="un__title"><span class="un__t1"><span class="w" style="--w:0">O Resvés</span> <span class="w" style="--w:1">é</span> <span class="w" style="--w:2">um</span> <span class="w" style="--w:3">espaço de coworking</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:4">fundado e gerido localmente,</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">pensado para quem valoriza a colaboração, autenticidade</small> <span class="w" style="--w:6">e criatividade.</span></em></h2>
-        <figure class="un__frame" data-oc-slot aria-hidden="true"><img src="../img/hero/hero-office-door.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></figure>
-        <figure class="un__thumb"><img src="../img/private-office-whiteboard-1600.webp" srcset="../img/private-office-whiteboard-800.webp 800w, ../img/private-office-whiteboard-1600.webp 1600w" sizes="(min-width: 900px) 20vw, 60vw" width="1600" height="1067" alt="Escritório privado com secretárias junto à parede e um quadro branco" loading="lazy" decoding="async"></figure>
-        <a class="un__caption" href="#about">Sobre o Resvés</a>
-        <div class="un__side sf-reveal">
-          <p class="un__text" data-words data-acf="intro_text">Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.</p>
+    </div>
+      <!-- 02 · The dome (v116, ref era-residence.com) -->
+      <div class="sf-next hd" data-hd aria-labelledby="intro-title">
+        <div class="hd__dome" aria-hidden="true"></div>
+        <svg class="hd__arc" viewBox="0 0 1250 520" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 75 440 A 550 372 0 0 1 1175 440" fill="none"/><text font-size="27"><textPath href="#hd-arc" startOffset="50%" text-anchor="middle">O Resvés é um espaço de coworking fundado e gerido localmente,</textPath></text></svg>
+        <p class="hd__mark" aria-hidden="true"><span>Campo de Ourique</span><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg><span>Lisboa</span></p>
+        <span class="hd__line" aria-hidden="true"></span>
+        <div class="hd__body">
+          <h2 id="intro-title" class="hd__title"><span class="visually-hidden">O Resvés é um espaço de coworking fundado e gerido localmente, </span>pensado para quem valoriza a colaboração, autenticidade <span class="tw-hl">e criatividade.</span></h2>
+          <p class="hd__text">Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.</p>
           <div class="actions" data-page-cta>
             <a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--outline" href="/pt/escritorios-privados/">Escritórios privados<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
+        <figure class="hd__pic hd__pic--l"><img src="../img/meeting-room-1600.webp" srcset="../img/meeting-room-800.webp 800w, ../img/meeting-room-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 70vw" width="1600" height="1067" alt="Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros" loading="lazy" decoding="async"></figure>
+        <figure class="hd__pic hd__pic--r"><img src="../img/private-office-wood-door-1600.webp" srcset="../img/private-office-wood-door-800.webp 800w, ../img/private-office-wood-door-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 70vw" width="1600" height="1067" alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas" loading="lazy" decoding="async"></figure>
       </div>
-
-    </div>
   </section>
 
   <!-- ============================================ 03 · About — the saved Location "stair" (docs/design-ideas/location-stair-v1),

@@ -4486,3 +4486,67 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 /* v115 scroll performance: the paper grain is a plain, composited layer — a full-screen multiply blend over the
    page had to be recomposited on every scroll frame (and with the films and blurs under it) */
 body.lp::after { mix-blend-mode: normal; transform: translateZ(0); }
+
+/* ==========================================================================
+   v116 HOMEPAGE DOME (ref era-residence.com) — sections 01 + 02 of the homepage only (.sf-hero--dome)
+   The film stays still (sticky) and a cream dome — the brand's round-top arch, very wide — rises over it.
+   Its crest carries the statement's first half on a curve; the Resvés mark between Campo de Ourique and
+   Lisbon; a thin line down to the rest of the statement, the paragraph, the calls; two arched photos at
+   the sides. Tokens only. --hd-p (landing.js) drives the rise: 0 = crest at the bottom edge, 1 = at the header.
+   ========================================================================== */
+.sf-hero--dome { position: relative; }
+@media (min-width: 900px) { .sf-hero--dome .sf-hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; } }
+.hd {
+  --hd-p: 0;
+  position: relative; z-index: 6; margin-top: -7vh;
+  display: grid; justify-items: center; text-align: center;
+  padding: clamp(var(--space-8), 9vw, 10rem) var(--page-gutter) var(--section-y);
+  color: var(--color-text);
+}
+/* the dome: an ellipse much wider than the screen, so its sides fall away like an arch */
+.hd__dome {
+  position: absolute; z-index: -1; top: 0; left: 50%; width: 125vw; height: 100%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 0 0 / 44vw 44vw 0 0;   /* the same ellipse as the crest text's path (landing: 1 unit = 0.1vw) */
+  background: var(--color-bg);
+  box-shadow: 0 -40px 80px -50px color-mix(in srgb, var(--color-scrim) 60%, transparent);
+}
+/* the crest text */
+.hd__arc { position: absolute; left: 50%; top: 0; width: 125vw; height: auto; overflow: visible; pointer-events: none;
+  transform: translateX(-50%) translateY(calc((1 - var(--hd-p)) * 4vh)); opacity: calc(0.15 + var(--hd-p) * 0.85); }
+.hd__arc text { fill: var(--color-primary); font-family: var(--font-display); font-weight: var(--w-display, 700); letter-spacing: 0.06em; text-transform: uppercase; }
+/* the mark: place · logo · city, then a hairline down */
+.hd__mark { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-5); margin: 13vw 0 0;
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; font-weight: 600; color: var(--color-text); }
+.hd__logo { width: 4.5rem; height: auto; aspect-ratio: 490.9 / 410.6; color: var(--color-primary); fill: currentColor; }
+.hd__line { display: block; width: 1px; height: clamp(4rem, 10vh, 7rem); margin: var(--space-5) 0 var(--space-6); background: var(--color-text);
+  transform-origin: 50% 0; transform: scaleY(var(--hd-p)); }
+/* the statement's second half, the paragraph, the calls */
+.hd__body { display: grid; justify-items: center; gap: var(--space-5); max-width: 46rem; }
+:root:root body.lp .hd__title { margin: 0; font-size: var(--fs-h2); line-height: 1.02; text-transform: uppercase; letter-spacing: var(--tr-head); text-wrap: balance; }
+.hd__text { margin: 0; max-width: 40ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text-body); }
+.hd .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+/* the two arched photos at the sides (desktop); stacked under the copy on phones */
+.hd__pic { margin: 0; overflow: hidden; border-radius: 999px 999px var(--radius-md) var(--radius-md); aspect-ratio: 3 / 4; background: var(--color-bg-alt);
+  outline: var(--arch-surround); outline-offset: var(--arch-surround-gap); }
+.hd__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .hd__pic { position: absolute; width: clamp(12rem, 17vw, 18rem); }
+  .hd__pic--l { left: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2)); bottom: calc(var(--section-y) + 2rem); }
+  .hd__pic--r { right: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2)); bottom: calc(var(--section-y) + 9rem); }
+}
+@media (max-width: 899px) {
+  .hd { margin-top: -4vh; padding-top: 12vw; }
+  .hd__mark { margin-top: 16vw; gap: var(--space-3); font-size: var(--fs-small); }
+  .hd__logo { width: 3.25rem; }
+  .hd__pic { width: min(70vw, 18rem); margin-top: var(--space-6); }
+  .hd__pic--r { display: none; }
+}
+/* the copy enters once (labels/text fade-up, like the motion system) */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .hd:not(.is-in) .hd__body > * { opacity: 0; transform: translateY(18px); }
+  .hd.is-in .hd__body > * { transition: opacity var(--m-text) var(--m-ease), transform var(--m-text) var(--m-ease); }
+  .hd.is-in .hd__body > :nth-child(2) { transition-delay: var(--m-stagger); }
+  .hd.is-in .hd__body > :nth-child(3) { transition-delay: calc(var(--m-stagger) * 2); }
+}
+@media (prefers-reduced-motion: reduce) { .hd { --hd-p: 1; } }
