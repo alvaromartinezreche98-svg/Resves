@@ -273,7 +273,7 @@ def build(lang):
       <!-- 02 · The dome (v116, ref era-residence.com) -->
       <div class="sf-next hd" data-hd aria-labelledby="intro-title">
         <div class="hd__dome" aria-hidden="true"></div>
-        <svg class="hd__arc" viewBox="0 0 1250 700" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 114 330 A 590 590 0 0 1 1136 330" fill="none"/><text font-size="{min(32, round(32 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="0" data-hd-path data-reps="4">{(arc + " · ") * 4}</textPath></text></svg>
+        <svg class="hd__arc" viewBox="0 0 1250 700" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 105.4 325 A 600 600 0 0 1 1144.6 325" fill="none"/><text font-size="{min(19, round(19 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="0" data-hd-path data-reps="4">{(arc + " · ") * 4}</textPath></text></svg>
         <p class="hd__mark" aria-hidden="true"><span class="hd__lr hd__lr--1"><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg></span><span class="hd__lr hd__lr--2"><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg></span></p>
         <span class="hd__line" aria-hidden="true"></span>
         <!-- v119: an asymmetric editorial grid under the line — the wide arch on the left, the copy on the right -->
