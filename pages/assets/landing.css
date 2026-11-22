@@ -5553,3 +5553,17 @@ body.nf--404 .nf__links a {
   :root:root body.lp .fe--clean :is(.fe__brand, nav.fe__col, div.fe__col, .fe__contact) { padding-bottom: var(--space-5); }
   :root:root body.lp .fe--clean .fe__tag { font-size: var(--fs-lead); }
 }
+/* v143: the crest svg must be exactly as wide as the dome (125vw) — the global svg max-width shrank it, so its circle was smaller */
+:root:root body.lp .hd .hd__arc { width: 125vw; max-width: none; left: 50%; }
+
+/* ==========================================================================
+   v143 ONE SECTION-TITLE STYLE on every page: every section H2 (and the Other-solutions line) takes the same
+   size (--fs-h2), leading, tracking, weight and case as the page titles' system — capitals, key words large,
+   linking words in the small .heading-aside. (Column headings in the footer are labels, not titles.)
+   ========================================================================== */
+:root:root:root:root body.lp :is(main, footer) :is(h2, .mb__more-title):not(.visually-hidden, .label, .fe__h, .eyebrow),
+:root:root:root:root body.lp #main :is(h2, .mb__more-title):not(.visually-hidden, .label, .fe__h, .eyebrow) {
+  font-family: var(--font-display); font-weight: var(--fw-display, 700); font-size: var(--fs-h2); line-height: 1.02;
+  letter-spacing: var(--tr-head); text-transform: uppercase; text-wrap: balance;
+}
+:root:root:root:root body.lp .fe--clean h2.fe__title { line-height: 1.02; }
