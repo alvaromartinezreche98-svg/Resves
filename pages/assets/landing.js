@@ -1386,3 +1386,54 @@
     rev.forEach((el) => io.observe(el));
   } else rev.forEach((el) => el.classList.add('is-in'));
 })();
+
+
+/* ---------- v125 Contact: the preloader's cup and chair drawn as lines, then a trail to the Resvés pin ----------
+   Same shapes as the preloader (tools/make_preloader.py CUP / CHAIR, the logo's coordinates), here as strokes.
+   Scroll-linked: as the contact section comes up, the chair, then the cup draw in (stroke-dashoffset), then a
+   thin trail runs from them to the pin on the map. Desktop with motion only; one rAF per scroll; transform-free. */
+(() => {
+  const grid = document.querySelector('.ct__grid');
+  const pin = grid && grid.querySelector('.og__mk--home');
+  if (!grid || !pin || !('IntersectionObserver' in window)) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 900px)');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ct__draw'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  const mk = (d) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('vector-effect', 'non-scaling-stroke'); return p; };
+  const chairG = document.createElementNS(NS, 'g'), cupG = document.createElementNS(NS, 'g');
+  const chair = mk("M246,247H292Q306,247 306,261V303Q306,317 292,317H246Q232,317 232,303V261Q232,247 246,247ZM263,317H273V324H263ZM228,324H308Q316,324 316,332Q316,340 308,340H228Q220,340 220,332Q220,324 228,324ZM214,312H222V332H214ZM314,312H322V332H314ZM264,340H272V372H264ZM226,372H310Q314,372 314,376Q314,380 310,380H226Q222,380 222,376Q222,372 226,372ZM222,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM260,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM298,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0Z"), cup = mk("M196,62H276V112Q276,146 242,146H230Q196,146 196,112ZM276,74H286Q304,74 304,95Q304,116 286,116H276V104H285Q292,104 292,95Q292,86 285,86H276ZM186,152H304Q306,152 306,154V158Q306,162 302,162H188Q184,162 184,158V154Q184,152 186,152ZM222,50C214,40 230,32 222,20L228,17C238,31 222,39 230,48ZM246,50C238,40 254,32 246,20L252,17C262,31 246,39 254,48Z"), trail = mk('M0 0');
+  trail.setAttribute('class', 'ct__trail');
+  chairG.append(chair); cupG.append(cup); svg.append(chairG, cupG, trail); grid.append(svg);
+  let raf = 0, on = false;
+  const place = () => {
+    const g = grid.getBoundingClientRect(), p = pin.getBoundingClientRect(), map = grid.querySelector('.og__map').getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${Math.round(g.width)} ${Math.round(g.height)}`);
+    /* the still life sits in the free gap between the copy and the map (centred in it); no room → not drawn */
+    const copyR = Math.max(...[...grid.querySelectorAll('.ct__copy > *, .qm__alt li')].map((e) => e.getBoundingClientRect().right));
+    const room = map.left - copyR;
+    svg.style.visibility = room < 190 ? 'hidden' : '';
+    const s = 0.55, baseX = copyR - g.left + room / 2 - 45, baseY = map.top - g.top + map.height * 0.62;
+    chairG.setAttribute('transform', `translate(${(baseX - 208 * s).toFixed(1)} ${(baseY - 245 * s).toFixed(1)}) scale(${s})`);
+    const cs = s * 0.55;   /* the cup stands to the right of the chair, at seat height */
+    cupG.setAttribute('transform', `translate(${(baseX + 84 - 184 * cs).toFixed(1)} ${(baseY + 58 - 9 * cs).toFixed(1)}) scale(${cs})`);
+    const x0 = baseX + 84 + 128 * cs, y0 = baseY + 58 + 90 * cs, x1 = p.left - g.left + p.width / 2, y1 = p.top - g.top + p.height / 2;
+    trail.setAttribute('d', `M${x0.toFixed(1)} ${y0.toFixed(1)} C ${(x0 + 90).toFixed(1)} ${(y0 + 40).toFixed(1)}, ${(x1 - 80).toFixed(1)} ${(y1 + 120).toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+  };
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const run = () => {
+    raf = 0;
+    if (!on) return;
+    place();   /* the map settles in with a small scale: follow the pin where it really is */
+    const r = grid.getBoundingClientRect(), vh = innerHeight;
+    const p = rm.matches ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));   /* complete once the section's top is 30% down the screen */
+    chair.style.strokeDashoffset = (1 - seg(p, 0.15, 0.55)).toFixed(3);
+    cup.style.strokeDashoffset = (1 - seg(p, 0.35, 0.7)).toFixed(3);
+    trail.style.strokeDashoffset = (1 - seg(p, 0.6, 0.95)).toFixed(3);
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  const setup = () => { svg.style.display = wide.matches ? '' : 'none'; if (wide.matches) { place(); q(); } };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { place(); q(); } }, { rootMargin: '20% 0px' }).observe(grid);
+  addEventListener('scroll', q, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(setup));
+  addEventListener('load', setup); setup();
+})();

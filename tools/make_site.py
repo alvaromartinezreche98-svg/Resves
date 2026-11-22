@@ -297,7 +297,7 @@ def about(lang, c, community):
   </section>'''
     # community: the reviews carousel, with its own title here (the hero already says "not alone")
     cm = community
-    cm = cm.replace(' tm--dark', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
+    cm = cm.replace(' tm--dark', '').replace(' tm--panel', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
@@ -339,8 +339,22 @@ def build(key, lang):
     head = re.sub(r'<img class="preloader__still[^"]*" src="[^"]*"(?: srcset="[^"]*" sizes="[^"]*")? width="\d+" height="\d+"',
                   f'<img class="preloader__still" src="/img/{p["photos"][0]}-1600.webp" width="1600" height="1067"', head, count=1)
     # hero: photo slides, the page's title, facts and actions
-    hero_i = rest.index('<section class="sf-hero"'); hero_j = rest.index('</section>', hero_i) + len('</section>')
-    hero = rest[hero_i:hero_j]
+    hero_i = rest.index('<section class="sf-hero'); hero_j = rest.index('</section>', hero_i) + len('</section>')
+    # v125: the homepage hero is its own (centred, dome); inner pages keep the pinned hero → arch intro, taken
+    # from the offices page source and normalised (absolute paths, facts instead of the price, no offices label)
+    off = (PAGES / ('private-offices.html' if en else 'pt/escritorios-privados.html')).read_text()
+    oi = off.index('<section class="sf-hero'); oj = off.index('</section>', oi) + len('</section>')
+    hero = off[oi:oj]
+    hero = re.sub(r'([\s",])(?:\.\./)?((?:img|assets)/)', r'\1/\2', hero)
+    hero = re.sub(r'<p class="uh__price".*?</p>', '<ul class="uh__facts"></ul>', hero, count=1, flags=re.S)
+    hero = re.sub(r'\s*<p class="label un__eyebrow"[^>]*>[^<]*</p>', '', hero, count=1)
+    hero = re.sub(r'\s*<p class="lp-price">.*?</p>', '', hero, count=1, flags=re.S)
+    hero = hero.replace(' data-carry-src', '').replace('<p class="uh__sub" data-acf="hero_subtitle">', '<p class="uh__sub">')
+    visit = f'<a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>'
+    hero = re.sub(r'<div class="uh__actions">.*?</div>', lambda m: f'<div class="uh__actions">\n                {visit}\n                <a class="btn btn--on-dark" href="#">x{ARROW}</a>\n              </div>', hero, count=1, flags=re.S)
+    hero = re.sub(r'<div class="actions" data-page-cta>.*?</div>', lambda m: f'<div class="actions" data-page-cta>\n            {visit}\n            <a class="btn btn--outline" href="#">x{ARROW}</a>\n          </div>', hero, count=1, flags=re.S)
+    rest = rest[:hero_i] + hero + rest[hero_j:]
+    hero_j = hero_i + len(hero)
     slides = ''.join(f'\n        <div class="hs{" is-on" if k == 0 else ""}" data-hs data-duration="4">{img(n, lang, "100vw", lazy=k > 0).replace("<img ", "<img fetchpriority=\"high\" " if k == 0 else "<img ", 1)}</div>' for k, n in enumerate(p['photos']))
     hero = re.sub(r'(data-acf="hero_slides">).*?(\s*<div class="sf-hero__shade")', lambda m: m.group(1) + slides + m.group(2), hero, flags=re.S)
     hero = re.sub(r'(<p class="uh__kicker[^>]*>)[^<]*', lambda m: m.group(1) + p['kicker'], hero)

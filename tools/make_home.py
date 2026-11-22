@@ -348,7 +348,7 @@ def build(lang):
     cm_i, cm_j = section_between(src, '<section class="section tm', '</section>')
     cm = src[cm_i:cm_j]
     cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
-    cm = cm.replace(' tm--dark', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
+    cm = cm.replace(' tm--dark', ' tm--dark tm--panel').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # v125: the offices' dark header + floating carousel, here in a deep-green panel on the light ground
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
         f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '

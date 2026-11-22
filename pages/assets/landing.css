@@ -4879,3 +4879,35 @@ body.nf--404 .nf__links a {
   :root:root body.lp .mb--dark .mb__card:not(.mb__card--featured):hover { box-shadow: inset 0 0 0 1px var(--color-accent-text-on-dark); }
 }
 @media (max-width: 599px) { :root:root body.lp .mb--dark > .container { margin-inline: var(--space-3); padding-inline: var(--space-4); border-radius: var(--radius-lg); } }
+
+/* ==========================================================================
+   v125 HOMEPAGE: reviews in a deep-green panel · the contact map framed · the drawn cup & chair
+   ========================================================================== */
+/* reviews: the offices' dark header + floating cards, inside one panel on the light ground (no band edge) */
+:root:root body.lp .tm.tm--panel { background: transparent; color: var(--color-text-on-dark); }
+:root:root body.lp .tm--panel .tm__grid {
+  box-sizing: border-box; overflow: hidden;
+  padding: clamp(var(--space-7), 5vw, var(--space-9)) clamp(var(--space-5), 4vw, var(--space-8));
+  background: var(--color-surface-darkest); border: 1px solid var(--color-border-on-dark); border-radius: var(--radius-panel);
+}
+@media (max-width: 599px) { :root:root body.lp .tm--panel .tm__grid { padding: var(--space-6) var(--space-4); border-radius: var(--radius-lg); } }
+:root:root body.lp .tm--panel .tm__slot img { opacity: 1; }
+
+/* contact: copy and a framed map, closer together */
+@media (min-width: 900px) { :root:root body.lp .ct__grid { position: relative; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(var(--space-8), 8vw, 9rem); } }
+:root:root body.lp .ct .og__map {
+  width: min(100%, 30rem); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border), 0 30px 60px -45px color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+:root:root body.lp .ct .og__map > img { -webkit-mask-image: none; mask-image: none; object-fit: cover; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .ct .og__map:hover { box-shadow: inset 0 0 0 1px var(--color-primary), 0 30px 60px -45px color-mix(in srgb, var(--color-text) 45%, transparent); }
+  :root:root body.lp .ct .qm__alt a:hover { box-shadow: inset 0 0 0 1px var(--color-primary); }
+}
+:root:root body.lp .ct .qm__alt { margin-top: var(--space-2); }
+:root:root body.lp .ct .ct__actions { margin-top: var(--space-2); }
+/* the drawn still life (landing.js): the preloader's chair and cup as lines, then a trail to the pin */
+.ct__draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.ct__draw path { fill: none; stroke: var(--color-primary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ct__draw .ct__trail { stroke: var(--color-accent-text); stroke-width: 1.25; }
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { .ct__draw { display: none; } }
