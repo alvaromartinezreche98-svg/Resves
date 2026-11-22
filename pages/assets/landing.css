@@ -4831,3 +4831,51 @@ body.nf--404 .nf__links a {
 :root:root body.lp .sf-hero--dome .uh__kicker { order: 1; }
 :root:root body.lp .sf-hero--dome .uh__title { order: 2; }
 :root:root body.lp .sf-hero--dome .uh__tag { order: 3; }
+
+/* ==========================================================================
+   v124 HOMEPAGE RHYTHM — no two neighbours alike:
+   Act 3 About is flipped (story left, a layered visual right: the large arch, a small detail photo over its
+   corner, a hairline); Act 4 Memberships sits in one large deep-green panel (like the offices quote panel —
+   no full-bleed band, so no edge and no copy on a turning ground), the four cards as dark elevated cards
+   with hairlines, the featured one keeps its yellow. Tokens only.
+   ========================================================================== */
+/* Act 3 */
+.ab__visual { position: relative; justify-self: center; }
+.ab__detail { position: absolute; margin: 0; overflow: hidden; width: 42%; aspect-ratio: 1; left: -18%; bottom: 8%;
+  border-radius: var(--radius-lg); outline: 6px solid var(--color-bg); box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--color-text) 50%, transparent); }
+.ab__detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab__visual::before { content: ""; position: absolute; top: 12%; bottom: 0; right: calc(100% + clamp(var(--space-5), 3vw, var(--space-8))); width: 1px; background: var(--color-border); }
+@media (min-width: 900px) {
+  .ab__grid { grid-template-columns: minmax(0, 40rem) auto; }
+  .ab__copy { order: 1; }
+  .ab__visual { order: 2; }
+  .ab__visual::before { right: auto; left: calc(-1 * clamp(var(--space-8), 5vw, var(--space-9))); }
+}
+@media (max-width: 899px) { .ab__detail { left: auto; right: -4%; width: 36%; } .ab__visual::before { display: none; } }
+
+/* Act 4 */
+:root:root body.lp .mb--dark > .container {
+  padding: clamp(var(--space-7), 5vw, var(--space-9)) clamp(var(--space-5), 3.5vw, var(--space-8));
+  background: var(--color-surface-darkest); color: var(--color-text-on-dark);
+  border: 1px solid var(--color-border-on-dark); border-radius: var(--radius-panel);
+}
+:root:root body.lp .mb--dark :is(.mb__title, .mb__lead) { color: var(--color-text-on-dark); }
+:root:root body.lp .mb--dark .tw-hl { color: var(--color-accent-text-on-dark); }
+:root:root body.lp .mb--dark :is(.label, .eyebrow__title, .mb__vat) { color: var(--color-text-muted-on-dark); }
+:root:root body.lp .mb--dark .mb__head .link { color: var(--color-text-on-dark); }
+:root:root body.lp .mb--dark .mb__card:not(.mb__card--featured), :root:root body.lp .mb--dark .mb__other {
+  background: var(--color-surface-dark); color: var(--color-text-on-dark); box-shadow: inset 0 0 0 1px var(--color-border-on-dark);
+}
+:root:root body.lp .mb--dark .mb__card:not(.mb__card--featured) :is(.mb__name, .mb__line, .mb__price b, .mb__rows b),
+:root:root body.lp .mb--dark .mb__other :is(h3, .mb__price b, .mb__more-title) { color: var(--color-text-on-dark); }
+:root:root body.lp .mb--dark :is(.mb__text, .mb__other p) { color: color-mix(in srgb, var(--color-text-on-dark) 82%, transparent); }
+:root:root body.lp .mb--dark :is(.mb__note, .mb__price span, .mb__rows span) { color: var(--color-text-muted-on-dark); }
+:root:root body.lp .mb--dark :is(.mb__rows, .mb__rows li, .mb__more) { border-color: var(--color-border-on-dark); }
+:root:root body.lp .mb--dark .mb__more-title { color: var(--color-text-on-dark); }
+:root:root body.lp .mb--dark .mb__card--featured { background: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-accent); }
+:root:root body.lp .mb--dark .btn--outline { --btn-fg: var(--color-text-on-dark); --btn-ring: var(--color-border-on-dark); --btns-bg-h: var(--color-text-on-dark); --btns-fg-h: var(--color-surface-darkest); }
+:root:root body.lp .mb--dark .link { color: var(--color-text-on-dark); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .mb--dark .mb__card:not(.mb__card--featured):hover { box-shadow: inset 0 0 0 1px var(--color-accent-text-on-dark); }
+}
+@media (max-width: 599px) { :root:root body.lp .mb--dark > .container { margin-inline: var(--space-3); padding-inline: var(--space-4); border-radius: var(--radius-lg); } }

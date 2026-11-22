@@ -276,7 +276,10 @@ def build(lang):
   <!-- ============================================ 03 · About (v122, static; the stair is archived in docs/design-ideas/about-stair-v2) -->
   <section class="section ab" id="about" data-tone="paper" aria-labelledby="about-title">
     <div class="container ab__grid">
-      <figure class="ab__pic">{img('plant-wall-art', c['about_alts'][0], '(min-width: 900px) 34vw, 90vw')}</figure>
+      <div class="ab__visual">
+        <figure class="ab__pic">{img('plant-wall-art', c['about_alts'][0], '(min-width: 900px) 30vw, 90vw')}</figure>
+        <figure class="ab__detail">{img('kitchen-coffee-corner', c['about_alts'][2], '(min-width: 900px) 14vw, 40vw')}</figure>
+      </div>
       <div class="ab__copy">
         <p class="label">{c['about_label']}</p>
         <h2 id="about-title" class="ab__title">{c['ab_title']}</h2>
@@ -308,7 +311,7 @@ def build(lang):
                      f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
     memberships = f'''
   <!-- ============================================ 04 · Memberships & Offices (homepage copy; prices as corrected by the client) -->
-  <section class="section mb" id="memberships" data-tone="linen" aria-labelledby="mb-title">
+  <section class="section mb mb--dark" id="memberships" data-tone="linen" aria-labelledby="mb-title">
     <div class="container">
       <header class="mb__head">
         <p class="label">{c["mb_label"]}</p>
