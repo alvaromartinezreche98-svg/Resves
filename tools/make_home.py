@@ -282,9 +282,8 @@ def build(lang):
     hero = re.sub(r'<a class="un__caption"[^>]*>[^<]*</a>', f'<a class="un__caption" href="#about">{c["intro_caption"]}</a>', hero)
     hero = re.sub(r'(<p class="un__text"[^>]*>)[^<]*', r'\g<1>' + c['intro_text'], hero)
     hero = re.sub(r'\s*<p class="lp-price">.*?</p>', '', hero, flags=re.S)
-    hero = re.sub(r'<div class="actions" data-page-cta>.*?</div>', (
-        f'<div class="actions" data-page-cta>\n            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
-        f'            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>\n          </div>'), hero, count=1, flags=re.S)
+    hero = re.sub(r'<div class="actions" data-page-cta>.*?</div>', (   # v169: one call here — Book a visit is already in the header and the hero
+        f'<div class="actions" data-page-cta>\n            <a class="btn btn--primary" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>\n          </div>'), hero, count=1, flags=re.S)
     HOME_INTRO = 'offices'   # v154 (on request, for now): section 1 → 2 exactly like the offices page (pinned film flies into the arch, the 'un' intro); 'dome' brings back v116–v152
     if HOME_INTRO == 'dome':
         hero = hero.replace(' data-carry-src', '')
