@@ -10,7 +10,7 @@ usage: python3 tools/make_pt.py && python3 tools/make_home.py && python3 tools/m
 """
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_home import C as HOME, ARROW, PORTAL
+from make_home import C as HOME, ARROW, PORTAL, FEAT_NOTE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
@@ -212,26 +212,6 @@ FEAT_GROUPS = {
   ('rest', 'Pausa', ['coffee', 'lounge', 'wellbeing', 'art-culture']),
   ('care', 'Acesso e cuidado', ['location', 'hours', 'pet', 'cleaning', 'staff', 'community']),
  ],
-}
-FEAT_NOTE = {   # only what the live site or the client's answers say
- 'en': {'table-chair': 'On every dedicated desk. Bring your monitor or rent one from us.',
-        'meeting-room': 'For members, and by the hour for non-members (20€ / hour).',
-        'coffee': 'Free coffee and tea in a fully-equipped kitchen.',
-        'lounge': 'Lounge areas indoors and an outdoor terrace.',
-        'art-culture': 'Quirky artwork and small details in every corner.',
-        'location': 'A quiet street, a 5-minute walk from Rato and the Estrela Park.',
-        'hours': 'Around the clock with a dedicated desk or a private office. Hot desks: Monday to Friday, 9h–18h.',
-        'staff': 'On site Monday to Friday, 9:00–18:00.',
-        'community': 'Activities that bring people together.'},
- 'pt': {'table-chair': 'Em todas as secretárias dedicadas. Traz o teu monitor ou aluga um connosco.',
-        'meeting-room': 'Para membros e, à hora, para quem não é membro (20€ / hora).',
-        'coffee': 'Café e chá numa cozinha totalmente equipada.',
-        'lounge': 'Zonas de lounge e uma esplanada exterior.',
-        'art-culture': 'Peças de arte originais e pequenos detalhes em cada canto.',
-        'location': 'Numa rua calma, a 5 minutos do Largo do Rato e do Jardim da Estrela.',
-        'hours': 'A qualquer hora com secretária dedicada ou escritório privado. Hot desk: segunda a sexta, 9h–18h.',
-        'staff': 'No local de segunda a sexta, das 9h00 às 18h00.',
-        'community': 'Atividades que aproximam as pessoas.'},
 }
 
 

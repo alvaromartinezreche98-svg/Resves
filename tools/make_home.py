@@ -14,6 +14,27 @@ PAGES = ROOT / 'pages'
 PORTAL = 'https://portal.resvescowork.pt/home?&amp;v=latest'
 ARROW = '<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>'
 
+FEAT_NOTE = {   # only what the live site or the client's answers say
+ 'en': {'table-chair': 'On every dedicated desk. Bring your monitor or rent one from us.',
+        'meeting-room': 'For members, and by the hour for non-members (20€ / hour).',
+        'coffee': 'Free coffee and tea in a fully-equipped kitchen.',
+        'lounge': 'Lounge areas indoors and an outdoor terrace.',
+        'art-culture': 'Quirky artwork and small details in every corner.',
+        'location': 'A quiet street, a 5-minute walk from Rato and the Estrela Park.',
+        'hours': 'Around the clock with a dedicated desk or a private office. Hot desks: Monday to Friday, 9h–18h.',
+        'staff': 'On site Monday to Friday, 9:00–18:00.',
+        'community': 'Activities that bring people together.'},
+ 'pt': {'table-chair': 'Em todas as secretárias dedicadas. Traz o teu monitor ou aluga um connosco.',
+        'meeting-room': 'Para membros e, à hora, para quem não é membro (20€ / hora).',
+        'coffee': 'Café e chá numa cozinha totalmente equipada.',
+        'lounge': 'Zonas de lounge e uma esplanada exterior.',
+        'art-culture': 'Peças de arte originais e pequenos detalhes em cada canto.',
+        'location': 'Numa rua calma, a 5 minutos do Largo do Rato e do Jardim da Estrela.',
+        'hours': 'A qualquer hora com secretária dedicada ou escritório privado. Hot desk: segunda a sexta, 9h–18h.',
+        'staff': 'No local de segunda a sexta, das 9h00 às 18h00.',
+        'community': 'Atividades que aproximam as pessoas.'},
+}
+
 C = {
  'en': dict(
   lang='en', up='', home='/', other='/pt/', plans_page='/memberships/', features_page='/features/', about_page='/about/', offices='/private-offices/', contact='/#contact',
@@ -364,15 +385,22 @@ def build(lang):
         if k.startswith('#'): return f'<svg class="ft-ic" aria-hidden="true"><use href="{k}"/></svg>'
         return f'<img class="ft-ic" src="{up}img/icons/{k}.webp" width="64" height="64" alt="" loading="lazy" decoding="async">'
     HOME_FEATS = ('location', 'hours', 'meeting-room', 'pet', 'coffee', 'lounge', 'art-culture')
-    feats = ''.join(f'\n        <li>{ficon(k)}<span>{t}</span></li>' for k in HOME_FEATS for kk, t in c['features'] if kk == k)
+    # v145: a bento — Central Location large (2×2), 24/7 Access and Art & Local Culture wide (2×1), the rest single;
+    # the large and wide blocks carry the client's own line about the feature (FEAT_NOTE, shared with /features/)
+    SPAN = {'location': 'lg', 'hours': 'wide', 'art-culture': 'wide'}
+    notes = FEAT_NOTE['en' if lang == 'en' else 'pt']
+    def bento(k, t):
+        note = f'<p class="bn__note">{notes[k]}</p>' if k in SPAN and k in notes else ''
+        return f'\n        <li class="bn bn--{SPAN.get(k, "sm")}"><span class="bn__ic">{ficon(k)}</span><div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
+    feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
   <section class="section ftr" id="features" data-tone="paper" aria-labelledby="ftr-title">
     <div class="container">
       <header class="ftr__head"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></header>
-      <ul class="ftr__grid ftr__grid--short">{feats}
+      <ul class="ftr__bento">{feats}
       </ul>
-      <p class="ftr__more"><a class="btn btn--outline" href="{c["features_page"]}">{c["all_features"]}{ARROW}</a></p>
+      <p class="ftr__more"><a class="ftr__all" href="{c["features_page"]}"><span>{c["all_features"]}</span>{ARROW}</a></p>
     </div>
   </section>'''
     # ---------- community (reuse the offices section: reviews carousel), with the homepage copy
