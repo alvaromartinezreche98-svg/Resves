@@ -1431,7 +1431,10 @@
     const inner = inv.querySelector('.fe__invite-inner'), tt = inner.querySelector('.fe__title'), ac = inner.querySelector('.fe__actions');
     if (tt && ac) {
       const hdr = parseFloat(getComputedStyle(inv).paddingTop) || 72;
-      const visTop = inner.offsetTop + tt.offsetTop, visBot = inner.offsetTop + ac.offsetTop + ac.offsetHeight, c0 = (visTop + visBot) / 2;
+      const q0 = Math.min(1, Math.max(0, (vh - top) / (vh * 0.25)));
+      const gap = 28, collapse = Math.max(0, ac.offsetTop - (tt.offsetTop + tt.offsetHeight) - gap);   /* v147: the buttons close up under the headline as the location line fades */
+      inv.style.setProperty('--fe-col', (-q0 * collapse).toFixed(1) + 'px');
+      const visTop = inner.offsetTop + tt.offsetTop, visBot = inner.offsetTop + ac.offsetTop + ac.offsetHeight - q0 * collapse, c0 = (visTop + visBot) / 2;
       const stripTop = hdr + 12, stripBot = Math.min(vh, top), want = (stripTop + stripBot) / 2;
       const fit = Math.min(1, Math.max(0.7, (stripBot - stripTop - 32) / (visBot - visTop)));
       const q = Math.min(1, Math.max(0, (vh - top) / (vh * 0.25)));   /* fully placed early: the strip keeps shrinking after */

@@ -534,7 +534,9 @@ def build(lang):
     ic = lambda k: f'<svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
     tail = re.sub(r'<a class="fe__big" href="mailto:([^"]*)">', lambda m: f'<a class="fe__big" href="mailto:{m.group(1)}">{ic("mail")}', tail, count=1)
     tail = re.sub(r'(<a class="fe__big" href="tel:[^"]*">)([^<]*</a>)', lambda m: m.group(1) + ic('phone') + m.group(2) + (
-        f'\n          <a class="fe__wa" href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>{c["ft_wa"]}</a>'), tail, count=1)
+        f'\n          <div class="fe__pills"><a class="fe__wa" href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>{c["ft_wa"]}</a>'
+        f'<a class="fe__wa fe__ig" href="https://www.instagram.com/resvescowork/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>Instagram</a></div>'), tail, count=1)
+    tail = re.sub(r'\s*<ul class="fe__social">.*?</ul>', '', tail, count=1, flags=re.S)   # v147: Instagram joins WhatsApp in Contact
     tail = re.sub(r'\s*<li><a href="https://wa.me/[^"]*" rel="noopener" aria-label="WhatsApp">.*?</li>', '', tail, count=1, flags=re.S)
     tail = re.sub(r'(<a href="https://maps.google.com/[^"]*" rel="noopener")>([^<]*)</a>', lambda m: m.group(1) + ' class="fe__dir">' + ic('pin') + m.group(2) + '</a>', tail, count=1)
     nav_ft = ''.join(f'\n            <li><a href="{h}"><span>{t}</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>' for h, t in c['foot_nav'])

@@ -4468,10 +4468,10 @@ body.lp[data-tone="dark"] .lp-header.is-stuck::before { background: var(--color-
 :root:root body.lp .lp-header.is-stuck.is-veiled::before {
   background: color-mix(in srgb, var(--tone, var(--color-bg)) 94%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
-  box-shadow: inset 0 -1px 0 var(--color-border);
+  box-shadow: none;   /* v147: no hairline under the sticky header */
 }
 :root:root body.lp[data-tone="dark"] .lp-header.is-stuck.is-veiled::before {
-  background: color-mix(in srgb, var(--color-surface-darkest) 94%, transparent); box-shadow: inset 0 -1px 0 var(--color-border-on-dark);
+  background: color-mix(in srgb, var(--color-surface-darkest) 94%, transparent); box-shadow: none;
 }
 
 /* v114 fixes: the language pill's inner pills stay inside it (an older 44px min-height pushed them out) ·
@@ -5646,3 +5646,12 @@ body.nf--404 .nf__links a {
 }
 /* v146: the offices intro title lives in a narrow column of the pinned hero — a long client line, so it is set smaller there (only there) */
 :root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3vw, 6svh); }
+
+/* v147 footer: on the strip the two calls sit right under the headline (they close the gap the location line leaves);
+   Instagram is a pill under WhatsApp in Contact (same style), the brand column keeps logo + tagline */
+:root:root body.lp .fe--clean .fe__invite-inner .fe__actions { transform: translate3d(0, var(--fe-col, 0px), 0); }
+:root:root body.lp .fe--clean .fe__pills { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); }
+:root:root body.lp .fe--clean .fe__pills .fe__wa { margin-top: 0; }
+:root:root body.lp .fe--clean .fe__ig svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+:root:root body.lp .fe--clean .fe__ig svg circle:last-child { fill: currentColor; stroke: none; }
+@media (prefers-reduced-motion: reduce) { :root:root body.lp .fe--clean .fe__invite-inner .fe__actions { transform: none; } }
