@@ -1420,11 +1420,25 @@
     raf = 0;
     const vh = innerHeight, top = foot.getBoundingClientRect().top;
     const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.55)));
-    if (Math.abs(p - last) < 0.001) return;
-    last = p;
+    const key = top.toFixed(0);
+    if (key === last) return;
+    last = key;
     const gut = parseFloat(getComputedStyle(foot).paddingLeft) || 24;   /* the footer's own gutter: the strip lines up with its columns */
     const w = document.documentElement.clientWidth;
     inv.style.setProperty('--fe-p', p.toFixed(4));
+    /* v142: the headline and the two calls stay on the photo, centred in the strip left between the header and the
+       rising footer (the label and the location line fade away); a short strip scales them down a little */
+    const inner = inv.querySelector('.fe__invite-inner'), tt = inner.querySelector('.fe__title'), ac = inner.querySelector('.fe__actions');
+    if (tt && ac) {
+      const hdr = parseFloat(getComputedStyle(inv).paddingTop) || 72;
+      const visTop = inner.offsetTop + tt.offsetTop, visBot = inner.offsetTop + ac.offsetTop + ac.offsetHeight, c0 = (visTop + visBot) / 2;
+      const stripTop = hdr + 12, stripBot = Math.min(vh, top), want = (stripTop + stripBot) / 2;
+      const fit = Math.min(1, Math.max(0.7, (stripBot - stripTop - 32) / (visBot - visTop)));
+      const q = Math.min(1, Math.max(0, (vh - top) / (vh * 0.25)));   /* fully placed early: the strip keeps shrinking after */
+      inv.style.setProperty('--fe-ty', (q * (want - c0)).toFixed(1) + 'px');
+      inv.style.setProperty('--fe-sc', (1 - q * (1 - fit)).toFixed(3));
+      inv.style.setProperty('--fe-oy', (c0 - inner.offsetTop).toFixed(1) + 'px');
+    }
     inv.style.setProperty('--fe-s', (1 - p * (2 * gut) / w).toFixed(4));
   };
   const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };

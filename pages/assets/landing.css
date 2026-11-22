@@ -5525,3 +5525,31 @@ body.nf--404 .nf__links a {
 @media (min-width: 1100px) { :root:root body.lp .hd .hd__plans { flex-wrap: nowrap; } }
 /* the marquee lives on the crest only (30°–150° of the circle) and fades in and out at its ends */
 :root:root body.lp .hd__arc { -webkit-mask-image: linear-gradient(to right, transparent 4%, black 22%, black 78%, transparent 96%); mask-image: linear-gradient(to right, transparent 4%, black 22%, black 78%, transparent 96%); }
+
+/* ==========================================================================
+   v142 FOOTER: the headline and the two calls stay on the photo strip (label + location line fade away);
+   no hairline under the header; the watermark low and centred; the bar: © left — legal links beside Back to
+   top on the right; no language switch in the footer (it is in the header).
+   ========================================================================== */
+:root:root body.lp .fe--clean .fe__invite-inner { opacity: 1; transform: translate3d(0, var(--fe-ty, 0px), 0); }
+:root:root body.lp .fe--clean .fe__invite-inner :is(.fe__label, .fe__desc) { opacity: calc(1 - var(--fe-p, 0) * 2.2); }
+@media (prefers-reduced-motion: reduce) { :root:root body.lp .fe--clean .fe__invite-inner { transform: none; } }
+:root:root:root body.lp .lp-header::before { box-shadow: none; }
+:root:root:root body.lp .fe--clean .fe__word { left: 50%; right: auto; bottom: calc(var(--space-2) * -1); top: auto; transform: translateX(-50%); }
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap { grid-template-areas: "brand explore visit contact" "copy copy links back"; }
+  :root:root body.lp .fe--clean .fe__links { justify-self: end; align-self: center; padding-block: var(--space-5); margin-right: var(--space-6); }
+  :root:root body.lp .fe--clean .fe__legal > p { align-self: center; padding-block: var(--space-5); }
+  :root:root body.lp .fe--clean .fe__back { grid-area: back; align-self: center; }
+}
+:root:root body.lp .fe--clean .fe__invite-inner { transform: translate3d(0, var(--fe-ty, 0px), 0) scale(var(--fe-sc, 1)); transform-origin: 50% var(--fe-oy, 50%); }
+:root:root:root body.lp .fe--clean .fe__word { white-space: nowrap; }
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap { grid-template-areas: "brand explore visit contact" "copy links links back"; }
+  :root:root body.lp .fe--clean .fe__links { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: var(--space-5); }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  :root:root body.lp .fe--clean .fe__foot { padding-top: var(--space-6); }
+  :root:root body.lp .fe--clean :is(.fe__brand, nav.fe__col, div.fe__col, .fe__contact) { padding-bottom: var(--space-5); }
+  :root:root body.lp .fe--clean .fe__tag { font-size: var(--fs-lead); }
+}

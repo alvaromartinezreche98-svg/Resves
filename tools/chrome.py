@@ -20,6 +20,7 @@ canon = {}
 
 def clean_footer(f):
     f = re.sub(r'\s*<div class="fe__bg" aria-hidden="true">.*?</div>', '', f, count=1, flags=re.S)
+    f = re.sub(r'\s*<nav class="lang"[^>]*>.*?</nav>', '', f, count=1, flags=re.S)   # v142: no language switch in the footer (the header has it)
     if 'fe--clean' not in f:
         f = f.replace('<footer class="fe on-dark"', '<footer class="fe on-dark fe--clean"', 1)
     return f
