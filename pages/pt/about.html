@@ -299,20 +299,29 @@
         <div class="ct__actions"><a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="ct__map">
-        <a class="og__map" title="Dados do mapa © colaboradores do OpenStreetMap" data-acf="location_map" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" aria-label="Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa">
-          <img src="/img/map-campo-de-ourique.svg" width="600" height="900" alt="" decoding="async">
-          <!-- positions: % of the card, printed by tools/make_map.py from the OSM coordinates -->
-          <span aria-hidden="true" class="og__mk og__mk--place og__mk--right" style="left:13.64%;top:55.11%"><i></i><b>Mercado de Campo de Ourique</b></span>
-          <span aria-hidden="true" class="og__mk og__mk--place og__mk--park" style="left:60.62%;top:62.97%"><b>Jardim da Estrela</b></span>
-          <span aria-hidden="true" class="og__mk og__mk--metro og__mk--right" style="left:86.24%;top:34.97%"><i>M</i><b>Rato <small>5 min a pé</small></b></span>
-          <span class="og__mk og__mk--home" style="left:67.97%;top:43.12%"><i></i></span>
-          <span class="og__card" style="--px:67.97%;--py:43.12%" aria-hidden="true">
-            <span class="og__card-brand">Resvés <small>Cowork</small></span>
-            <span class="label og__find" data-acf="location_find_title">Visite-nos</span>
-            <span class="og__addr">Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa</span>
-            <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
-          </span>
-        </a>
+        <div class="nm" data-nm>
+          <svg class="nm__defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="nm-lisboa" clipPathUnits="objectBoundingBox"><path d="M0.0000 0.9626 L0.0387 0.9906 L0.0745 0.9825 L0.0971 1.0000 L0.3756 0.9296 L0.3789 0.9381 L0.4639 0.9168 L0.4685 0.9080 L0.5073 0.8980 L0.4737 0.8980 L0.4919 0.8937 L0.4931 0.8860 L0.5080 0.8823 L0.5058 0.8775 L0.5144 0.8754 L0.5163 0.8838 L0.5222 0.8823 L0.5219 0.8735 L0.5613 0.8639 L0.5849 0.8723 L0.5836 0.8768 L0.6591 0.8511 L0.6611 0.8626 L0.6828 0.8537 L0.6787 0.8524 L0.6901 0.8459 L0.6801 0.8458 L0.6990 0.8350 L0.6930 0.8443 L0.7289 0.8241 L0.8357 0.6864 L0.8426 0.6892 L0.8675 0.6605 L0.8693 0.6336 L0.9209 0.5152 L0.9363 0.4402 L0.9428 0.4417 L0.9429 0.4483 L0.9443 0.4413 L0.9520 0.4438 L0.9524 0.4417 L0.9365 0.4393 L0.9423 0.4103 L0.9613 0.4060 L0.9582 0.4001 L0.9698 0.3569 L0.9597 0.2891 L0.9650 0.2768 L0.9605 0.2765 L0.9646 0.2074 L0.9693 0.2063 L0.9647 0.2046 L0.9683 0.1421 L0.9870 0.1372 L1.0000 0.0014 L0.9090 0.0000 L0.8976 0.0668 L0.9109 0.2015 L0.8584 0.2048 L0.8135 0.1552 L0.7542 0.1308 L0.7512 0.1239 L0.7246 0.1274 L0.6564 0.1071 L0.6180 0.0874 L0.6084 0.0748 L0.5905 0.0783 L0.5835 0.0215 L0.5571 0.0049 L0.5465 0.0068 L0.5368 0.0197 L0.5114 0.0236 L0.4484 0.0970 L0.4212 0.1033 L0.4153 0.1210 L0.3920 0.1369 L0.3897 0.1505 L0.3609 0.1538 L0.3256 0.1698 L0.3073 0.1968 L0.2485 0.2448 L0.2323 0.2669 L0.2183 0.2925 L0.2261 0.3063 L0.2244 0.3143 L0.2030 0.3277 L0.2230 0.3409 L0.2215 0.3554 L0.1802 0.3749 L0.1648 0.3733 L0.1448 0.3950 L0.1474 0.4099 L0.1284 0.4372 L0.1680 0.5081 L0.1724 0.5589 L0.1388 0.6314 L0.1525 0.6879 L0.0772 0.7444 L0.0526 0.7846 L0.0453 0.8221 L0.0533 0.8546 L0.0262 0.8781 L0.0166 0.9308 L0.0239 0.9411 L0.0181 0.9485 L0.0080 0.9431 L0.0000 0.9626Z"/></clipPath></svg>
+          <div class="nm__shape" aria-hidden="true">
+            <div class="nm__canvas nm__canvas--map">
+              <img src="/img/map-campo-de-ourique.svg" width="600" height="900" alt="" decoding="async">
+              <svg class="nm__routes" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="nm__route" data-r="rato" d="M517.4 314.7 Q470 334 407.8 388.1"/><path class="nm__route" data-r="market" d="M81.8 496 Q250 468 407.8 388.1"/><path class="nm__route" data-r="estrela" d="M363.7 566.7 Q418 478 407.8 388.1"/></svg>
+            </div>
+          </div>
+          <svg class="nm__outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0.0000 0.9626 L0.0387 0.9906 L0.0745 0.9825 L0.0971 1.0000 L0.3756 0.9296 L0.3789 0.9381 L0.4639 0.9168 L0.4685 0.9080 L0.5073 0.8980 L0.4737 0.8980 L0.4919 0.8937 L0.4931 0.8860 L0.5080 0.8823 L0.5058 0.8775 L0.5144 0.8754 L0.5163 0.8838 L0.5222 0.8823 L0.5219 0.8735 L0.5613 0.8639 L0.5849 0.8723 L0.5836 0.8768 L0.6591 0.8511 L0.6611 0.8626 L0.6828 0.8537 L0.6787 0.8524 L0.6901 0.8459 L0.6801 0.8458 L0.6990 0.8350 L0.6930 0.8443 L0.7289 0.8241 L0.8357 0.6864 L0.8426 0.6892 L0.8675 0.6605 L0.8693 0.6336 L0.9209 0.5152 L0.9363 0.4402 L0.9428 0.4417 L0.9429 0.4483 L0.9443 0.4413 L0.9520 0.4438 L0.9524 0.4417 L0.9365 0.4393 L0.9423 0.4103 L0.9613 0.4060 L0.9582 0.4001 L0.9698 0.3569 L0.9597 0.2891 L0.9650 0.2768 L0.9605 0.2765 L0.9646 0.2074 L0.9693 0.2063 L0.9647 0.2046 L0.9683 0.1421 L0.9870 0.1372 L1.0000 0.0014 L0.9090 0.0000 L0.8976 0.0668 L0.9109 0.2015 L0.8584 0.2048 L0.8135 0.1552 L0.7542 0.1308 L0.7512 0.1239 L0.7246 0.1274 L0.6564 0.1071 L0.6180 0.0874 L0.6084 0.0748 L0.5905 0.0783 L0.5835 0.0215 L0.5571 0.0049 L0.5465 0.0068 L0.5368 0.0197 L0.5114 0.0236 L0.4484 0.0970 L0.4212 0.1033 L0.4153 0.1210 L0.3920 0.1369 L0.3897 0.1505 L0.3609 0.1538 L0.3256 0.1698 L0.3073 0.1968 L0.2485 0.2448 L0.2323 0.2669 L0.2183 0.2925 L0.2261 0.3063 L0.2244 0.3143 L0.2030 0.3277 L0.2230 0.3409 L0.2215 0.3554 L0.1802 0.3749 L0.1648 0.3733 L0.1448 0.3950 L0.1474 0.4099 L0.1284 0.4372 L0.1680 0.5081 L0.1724 0.5589 L0.1388 0.6314 L0.1525 0.6879 L0.0772 0.7444 L0.0526 0.7846 L0.0453 0.8221 L0.0533 0.8546 L0.0262 0.8781 L0.0166 0.9308 L0.0239 0.9411 L0.0181 0.9485 L0.0080 0.9431 L0.0000 0.9626Z"/></svg>
+          <div class="nm__canvas">
+            <button type="button" class="nm__lm nm__lm--metro" data-lm="rato" style="left:86.24%;top:34.97%" aria-label="Metro do Rato, 5 min a pé"><i aria-hidden="true">M</i><span class="nm__name" aria-hidden="true">Rato</span><span class="nm__tip" aria-hidden="true"><b>Metro do Rato</b><span>5 min a pé</span></span></button>
+            <button type="button" class="nm__lm nm__lm--place" data-lm="market" style="left:13.64%;top:55.11%" aria-label="Mercado de Campo de Ourique, ~12 min a pé"><i aria-hidden="true"></i><span class="nm__name" aria-hidden="true">Mercado de Campo de Ourique</span><span class="nm__tip" aria-hidden="true"><b>Mercado de Campo de Ourique</b><span>~12 min a pé</span></span></button>
+            <button type="button" class="nm__lm nm__lm--park" data-lm="estrela" style="left:60.62%;top:62.97%" aria-label="Jardim da Estrela, 5 min a pé"><i aria-hidden="true"></i><span class="nm__name" aria-hidden="true">Jardim da Estrela</span><span class="nm__tip" aria-hidden="true"><b>Jardim da Estrela</b><span>5 min a pé</span></span></button>
+            <span class="nm__home" style="left:67.97%;top:43.12%" aria-hidden="true"><i></i></span>
+            <a class="og__card nm__card" style="--px:67.97%;--py:43.12%" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" aria-label="Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa">
+              <span class="og__card-brand">Resvés <small>Cowork</small></span>
+              <span class="label og__find">Visita-nos</span>
+              <span class="og__addr">Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa</span>
+              <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <small class="nm__osm">© colaboradores do OpenStreetMap</small>
+        </div>
       </div>
     </div>
   </section>
@@ -325,13 +334,14 @@
 <footer class="fe on-dark" data-tone="dark" aria-labelledby="ft-title">
   <div class="fe__bg" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="/img/hero/hero-office-desks.webp" data-src="/img/hero/hero-office-desks.mp4" data-src-sm="/img/hero/hero-office-desks-640.mp4" data-fe-video></video></div>
   <div class="fe__invite">
+    <div class="fe__photo" aria-hidden="true"><img src="/img/lounge-window-plants-1600.webp" srcset="/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w, /img/lounge-window-plants-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
     <div class="container fe__invite-inner">
       <p class="label fe__label">Resvés Cowork · Campo de Ourique, Lisboa</p>
       <h2 class="fe__title" id="ft-title">O teu <small class="heading-aside">próximo</small> <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.</h2>
       <p class="fe__desc">Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.</p>
       <div class="fe__actions">
-        <a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--on-dark" href="/pt/escritorios-privados/">Escritórios privados<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary" href="/pt/escritorios-privados/#quote">Peça uma proposta<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--on-dark" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -341,34 +351,34 @@
       <div class="fe__panel">
         <div class="fe__brand">
           <a class="fe__logo" href="/" aria-label="Resvés Cowork, página inicial"><svg fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></a>
+          <p class="fe__tag">Trabalho independente, não sozinho.</p>
           <ul class="fe__social">
             <li><a href="https://www.instagram.com/resvescowork/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></a></li>
-            <li><a href="https://wa.me/351932034939" rel="noopener" aria-label="WhatsApp"><svg class="fe__wa" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
           </ul>
         </div>
         <nav class="fe__col" aria-label="Rodapé">
           <h2 class="fe__h">Explorar</h2>
           <ul>
-            <li><a href="/pt/">Início</a></li>
-            <li><a href="/pt/escritorios-privados/">Escritórios privados</a></li>
-            <li><a href="/pt/planos/">Planos</a></li>
-            <li><a href="/pt/o-espaco/">O espaço</a></li>
-            <li><a href="/pt/sobre-nos/">Sobre nós</a></li>
-            <li><a href="/pt/#contact">Contacto</a></li>
+            <li><a href="/pt/"><span>Início</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="/pt/escritorios-privados/"><span>Escritórios privados</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="/pt/planos/"><span>Planos</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="/pt/o-espaco/"><span>O espaço</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="/pt/sobre-nos/"><span>Sobre nós</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </nav>
         <div class="fe__col">
           <h2 class="fe__h">Visite-nos</h2>
           <address translate="no">Rua Saraiva de Carvalho 1C<br>1250-240 Lisboa</address>
           <p data-acf="hours">Equipa no local de segunda a sexta, das 9h00 às 18h00</p>
-          <a href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener">Como chegar</a>
+          <a href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" class="fe__dir"><svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Como chegar</a>
         </div>
         <div class="fe__contact">
           <h2 class="fe__h">Contacto</h2>
           <p class="fe__sub">Email</p>
-          <a class="fe__big" href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a>
+          <a class="fe__big" href="mailto:hello@resvescowork.pt"><svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>hello@resvescowork.pt</a>
           <p class="fe__sub">Telefone e WhatsApp</p>
-          <a class="fe__big" href="tel:+351932034939">+351 932 034 939</a>
+          <a class="fe__big" href="tel:+351932034939"><svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>+351 932 034 939</a>
+          <a class="fe__wa" href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
       </div>
       <div class="fe__legal">
