@@ -5197,3 +5197,43 @@ body.nf--404 .nf__links a {
 :root:root body.lp .fe--clean .fe__desc { color: var(--color-text-on-dark); }
 :root:root body.lp .fe--clean .fe__foot { position: relative; z-index: 1; background: var(--color-surface-darkest); }
 @media (prefers-reduced-motion: reduce) { .fe__photo { transform: none; } :root:root body.lp .fe--clean .fe__invite-inner { opacity: 1; } }
+
+/* ==========================================================================
+   v133 HOMEPAGE REVIEWS ON CREAM (.tm--light): same header grid and floating carousel as the offices band,
+   but on the page's cream — title and eyebrow left; quote, rating, 01 / 03 and the arrows right; elevated light
+   cards with a hairline and a soft shadow; terracotta quote marks; the card in focus full, its neighbours at 60%.
+   ========================================================================== */
+:root:root body.lp .tm.tm--light { color: var(--color-text); }
+:root:root body.lp .tm.tm--light :is(.label, .eyebrow, .eyebrow__title, .tm__label) { color: var(--color-text-muted); }
+:root:root body.lp .tm.tm--light .tm__title { color: var(--color-text); }
+:root:root body.lp .tm.tm--light .tw-hl { color: var(--color-accent-text); }
+:root:root body.lp .tm.tm--light .tm__slot { box-shadow: 0 0 0 1px var(--color-border); }
+:root:root body.lp .tm.tm--light .tm__intro { color: var(--color-text-body); }
+:root:root body.lp .tm.tm--light .tm__intro p:first-child { color: var(--color-text); }
+:root:root body.lp .tm.tm--light .tm__intro p + p { color: var(--color-text-body); }
+:root:root body.lp .tm.tm--light .link { color: var(--color-text); }
+:root:root body.lp .tm.tm--light .tm__rating { color: var(--color-text-muted); }
+:root:root body.lp .tm.tm--light .tm__rating b { color: var(--color-text); }
+:root:root body.lp .tm.tm--light :is(.tm__rating, .tc) .tc__stars { color: var(--color-accent); }
+:root:root body.lp .tm.tm--light .tm__btn { color: var(--color-text); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-border); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .tm.tm--light .tm__btn:hover { background: var(--color-text); color: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-text); }
+}
+:root:root body.lp .tm.tm--light .tm__count { color: var(--color-text-muted); }
+:root:root body.lp .tm.tm--light .tm__count b { color: var(--color-text); }
+:root:root body.lp .tm.tm--light .tc {
+  background: var(--color-card); color: var(--color-text); border: 1px solid var(--color-border);
+  box-shadow: 0 30px 60px -48px color-mix(in srgb, var(--color-shadow) 60%, transparent); opacity: .6;
+}
+:root:root body.lp .tm.tm--light .tc[data-pos="0"] {
+  opacity: 1; border-color: var(--color-border);
+  box-shadow: 0 40px 80px -44px color-mix(in srgb, var(--color-shadow) 75%, transparent), 0 0 0 1px var(--color-accent-text);
+}
+:root:root body.lp .tm.tm--light .tc .tc__q { color: var(--color-accent-text); }
+:root:root body.lp .tm.tm--light .tc blockquote, :root:root body.lp .tm.tm--light .tc blockquote p { color: var(--color-text-body); }
+:root:root body.lp .tm.tm--light .tc__avatar { background: var(--color-bg-alt); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-border); }
+:root:root body.lp .tm.tm--light .tc__who b { color: var(--color-text); }
+:root:root body.lp .tm.tm--light .tc__who span { color: var(--color-text-muted); }
+:root:root body.lp .tm.tm--light .tc__bar { background: var(--color-border); }
+:root:root body.lp .tm.tm--light .tc__bar i { background: var(--color-accent-text); }
+:root:root body.lp .tm.tm--light .tc__foot, :root:root body.lp .tm.tm--light .tc__who { align-items: center; }

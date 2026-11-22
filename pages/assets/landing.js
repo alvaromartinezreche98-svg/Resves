@@ -207,7 +207,7 @@
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
     : [...document.querySelectorAll('main > [data-tone], main > section > [data-tone].wi, footer[data-tone]')]
       .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
-      .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark, .mb--dark, .qm') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);   /* v117: the clean footer's deep green on every page */
+      .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);   /* v117: the clean footer's deep green on every page */
   if (!TONES.length) TONES.push([document.body, rgbOf('--color-bg')]);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';

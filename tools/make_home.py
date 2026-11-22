@@ -375,7 +375,8 @@ def build(lang):
     cm_i, cm_j = section_between(src, '<section class="section tm', '</section>')
     cm = src[cm_i:cm_j]
     cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
-    # v127: the offices' full-width green band as is (no panel) — the page ground fades into it
+    # v133: the offices' header + floating carousel, here on the cream (light cards) — no green band on the homepage
+    cm = cm.replace(' tm--dark', ' tm--dark tm--light', 1).replace('id="community" data-tone="dark"', 'id="community" data-tone="paper"', 1)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
         f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '
