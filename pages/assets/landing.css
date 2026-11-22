@@ -6379,3 +6379,17 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: min(100%, 80ch); }
 @media (min-width: 1024px) and (min-height: 680px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-4)) var(--space-5); } }
 @media (min-width: 1024px) and (min-height: 680px) and (max-height: 899px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-3)) var(--space-3); } }
+/* v192 What's included (desktop): narrower statement box, wider photo and steps; each step's lines rise in one after another, the block centred in its column */
+@media (min-width: 900px) {
+  .wi.is-pinned .ox { --col-p: calc(var(--c-w) * 0.31); --col-m: calc(var(--c-w) * 0.27); }
+  :root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) { align-items: center; }
+  :root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) > * { width: min(100%, 30rem); }
+  :root:root:root:root body.lp .wi.is-pinned .ox :is(.ox__num, .wi__h, .ox__side .wi__list li, .ox__side .ox__h2, .ox__side .wi__next) {
+    opacity: clamp(0, calc(var(--a, 0) * 2.2 - 1.1 - var(--k, 0) * 0.08), 1);
+    transform: translate3d(0, calc((1 - clamp(0, calc(var(--a, 0) * 2 - 1 - var(--k, 0) * 0.08), 1)) * 28px), 0);
+  }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(1) { --k: 1; } .wi.is-pinned .ox__side .wi__list li:nth-child(2) { --k: 2; }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(3) { --k: 3; } .wi.is-pinned .ox__side .wi__list li:nth-child(4) { --k: 4; }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(5) { --k: 5; } .wi.is-pinned .ox__side .wi__list li:nth-child(6) { --k: 6; }
+  .wi.is-pinned .ox__side .ox__h2 { --k: 4; }
+}
