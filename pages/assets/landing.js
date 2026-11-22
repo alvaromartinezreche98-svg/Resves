@@ -10,7 +10,7 @@
     const CONTENT = /^(IMG|VIDEO|PICTURE|SVG|CANVAS|IFRAME|BUTTON|A|P|H[1-6]|LI|SPAN|B|EM|STRONG|SMALL|LABEL|INPUT|TEXTAREA|SELECT|FIGURE|BLOCKQUOTE|ADDRESS|MARK|USE|PATH|RECT|CIRCLE|G|I)$/i;
     const filled = (el) => { const c = getComputedStyle(el).backgroundColor; return c && !/rgba?\([^)]*,\s*0\)$|transparent/.test(c); };
     const under = (el) => !header.contains(el) && el !== document.documentElement && el !== document.body &&
-      (CONTENT.test(el.tagName) || (el.tagName === 'DIV' || el.tagName === 'ARTICLE' || el.tagName === 'FORM') && filled(el) && !el.matches('section, main, footer, [data-wi], .wi__stage, .wi__track')) && !el.closest('.ox__objs');   /* v101: the stage photos read like the hero: no bar */
+      (CONTENT.test(el.tagName) || (el.tagName === 'DIV' || el.tagName === 'ARTICLE' || el.tagName === 'FORM') && filled(el) && !el.matches('section, main, footer, [data-wi], .wi__stage, .wi__track')) && !el.closest('.ox__objs, .cx.is-live .cx__media');   /* v160: the community photo, once full-bleed, reads like the hero: no bar */   /* v101: the stage photos read like the hero: no bar */
     let raf = 0;
     const veil = () => {
       raf = 0;
@@ -238,6 +238,8 @@
     for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
+    const cxS = document.querySelector('.cx.is-live');   /* v160: over the community photo (opened to full bleed, under the header) the header is the hero's */
+    if (cxS) { const r = cxS.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight); if (p >= 0.42 && r.bottom >= header.offsetHeight) tone = 'dark'; }   /* p ≥ .42 ⇔ the photo is (almost) full (home.js: g = inOut(p / .55)) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
 
