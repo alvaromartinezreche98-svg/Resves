@@ -5448,3 +5448,37 @@ body.nf--404 .nf__links a {
   :root:root body.lp .mb--others .mb__other .mb__price { grid-area: price; justify-self: end; margin: 0; text-align: right; }
   :root:root body.lp .mb--others .mb__other .link { grid-area: link; justify-self: end; align-self: end; }
 }
+
+/* ==========================================================================
+   v139 HOMEPAGE DOME: a true circle; the crest text on a concentric arc just inside its edge, gliding in from
+   the left along the orbit to its place; the logo rises row by row (RES, then VÉS — like the preloader's
+   wordmark), no side rules, then the stem; tighter spacing. The grid under it spans the page's content width;
+   its heading takes the site's H2 type.
+   ========================================================================== */
+.hd__dome { border-radius: 50% 50% 0 0 / 62.5vw 62.5vw 0 0; }
+:root:root body.lp .hd__arc { transform: translateX(-50%); opacity: 1; }
+.hd__arc text { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.hd.is-arced .hd__arc text { opacity: 1; }
+:root:root body.lp .hd .hd__mark { display: block; width: 4.5rem; margin: 2.5vw auto 0; gap: 0; }
+.hd__lr { display: block; overflow: hidden; aspect-ratio: 490.9 / 205.3; }
+.hd__lr .hd__logo { display: block; width: 100%; height: auto; aspect-ratio: 490.9 / 410.6; }
+.hd__lr--2 .hd__logo { margin-top: -41.82%; }
+:root:root body.lp .hd .hd__line { height: clamp(2.5rem, 6vh, 4rem); margin: var(--space-4) 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .hd .hd__lr .hd__logo { opacity: 1; transition: transform 1100ms var(--ease-out); }
+  html.m-js .hd .hd__lr--2 .hd__logo { transition-delay: 160ms; }
+  html.m-js .hd:not(.is-framed) .hd__lr .hd__logo { opacity: 1; transform: translateY(105%); }
+  html.m-js .hd.is-framed .hd__lr .hd__logo { transform: none; }
+  html.m-js:root:root body.lp .hd.is-framed .hd__line { transition-delay: 700ms; }
+}
+@media (max-width: 899px) {
+  :root:root body.lp .hd .hd__mark { width: 3.25rem; margin-top: 6vw; }
+}
+@media (min-width: 900px) {
+  :root:root body.lp .hd .hd__grid { width: 100%; max-width: var(--page-max); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; min-height: calc(100svh - var(--header-h) - var(--space-8)); }
+  :root:root body.lp .hd .hd__pic--l { justify-self: start; }
+}
+:root:root body.lp .hd .hd__title { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: var(--tr-head); text-transform: none; max-width: 16ch; text-wrap: balance; }
+.hd__lr--1 .hd__logo { clip-path: inset(0 0 50% 0); }
+.hd__lr--2 .hd__logo { clip-path: inset(50% 0 0 0); }
+@media (max-width: 899px) { :root:root body.lp .hd .hd__line { margin-bottom: var(--space-6); } }

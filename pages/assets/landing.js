@@ -1456,3 +1456,21 @@
   document.addEventListener('click', (e) => { if (!nm.contains(e.target)) clear(); });
   nm.addEventListener('keydown', (e) => { if (e.key === 'Escape') clear(); });
 })();
+
+
+/* ---------- v139 Homepage dome: the crest text glides in from the left along its arc (startOffset 18% → 50%) ---------- */
+(() => {
+  const hd = document.querySelector('[data-hd]'), tp = hd && hd.querySelector('[data-hd-path]');
+  if (!tp) return;
+  const done = () => { tp.setAttribute('startOffset', '50%'); hd.classList.add('is-arced'); };
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+  tp.setAttribute('startOffset', '18%');
+  const go = () => {
+    hd.classList.add('is-arced');
+    const t0 = performance.now(), D = 2000, ease = (t) => 1 - Math.pow(1 - t, 4);
+    const step = (now) => { const t = Math.min(1, (now - t0) / D); tp.setAttribute('startOffset', (18 + 32 * ease(t)).toFixed(2) + '%'); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+  io.observe(hd.querySelector('.hd__arc'));
+})();
