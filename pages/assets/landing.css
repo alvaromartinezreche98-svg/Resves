@@ -6300,3 +6300,11 @@ body.nf--404 .nf__links a {
 }
 @media (min-width: 1024px) and (max-height: 780px) { :root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-bottom: var(--space-4); } }
 :root:root:root:root body.lp .sf-hero .uh__offer .uh__price { border-top: 0; padding-top: 0; }   /* v180: no line in the hero offer box (shorter box) */
+/* v181 offices community: the rating centred; 01/03 + arrows at the right edge, just above the cards (same row) */
+@media (min-width: 600px) {
+  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__grid {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "main main main" "intro intro intro" ". rate nav" "lbl lbl lbl" "track track track";
+  }
+  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-self: center; }
+  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-self: end; align-self: end; }
+}
