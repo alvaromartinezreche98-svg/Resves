@@ -6462,3 +6462,8 @@ body.nf--404 .nf__links a {
 @media (min-width: 900px) { :root:root:root:root:root:root body.lp .wi.is-pinned .po2 { align-content: start; } }
 @media (min-width: 900px) and (max-height: 800px) { :root:root:root:root:root:root:root:root body.lp .po2__col > .po2__pic { aspect-ratio: 16 / 2.4; } :root:root:root:root:root:root body.lp .po2__intro .po2__text { font-size: var(--fs-small); } }
 @media (min-width: 900px) and (max-height: 780px) { :root:root:root:root:root:root:root:root body.lp #main .po2 #offices-title { font-size: 5.4vh; } :root:root:root:root:root:root body.lp .po2__foot { margin-top: var(--space-2); padding-top: var(--space-2); } }
+/* v196 offices intro (desktop): the arch back in the page's centre and a little wider; the title and copy columns share the sides equally */
+@media (min-width: 900px) {
+  body.has-quote-bar .sf-hero.is-pinned .sf-next.un { --un-cc: calc(var(--un-a) * 0.36); --un-cl: calc((var(--un-a) - var(--un-cc)) / 2); --un-fw: min(var(--un-cc), 64svh); }
+  :root:root:root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3.7vw, 7vh); }
+}
