@@ -1617,3 +1617,56 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
   run();
 })();
+
+
+/* ---------- v171 Offices "What's included" on phones / tablets (≤899px): a short pinned stepper ----------
+   The statement and the three groups sit on one held screen; each step of scroll fades the current one out and the
+   next one in (4 steps), then the page scrolls on as usual. Desktop keeps its own pinned scene. */
+(() => {
+  const ox = document.querySelector('.wi .ox');
+  if (!ox) return;
+  const base = [...ox.querySelectorAll(':scope > .ox__stage')];
+  if (base.length < 2) return;
+  let stages = base, split = [];   /* a stage with a second list (.ox__h2) becomes two steps on phones, so each fits one screen */
+  const mq = matchMedia('(max-width: 899px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let pin = null, cur = -1, raf = 0;
+  const frame = () => {
+    raf = 0;
+    if (!pin) return;
+    const r = ox.getBoundingClientRect(), len = Math.max(1, ox.offsetHeight - innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / len));
+    const i = Math.min(stages.length - 1, Math.floor(p * stages.length * 0.9999));
+    if (i !== cur) { cur = i; stages.forEach((s, k) => s.classList.toggle('is-cur', k === i)); ox.style.setProperty('--step', i); }
+  };
+  const q = () => { if (pin && !raf) raf = requestAnimationFrame(frame); };
+  const on = () => {
+    if (pin) return;
+    pin = document.createElement('div'); pin.className = 'ox__pin';
+    stages = [];
+    base.forEach((st) => {
+      stages.push(st);
+      const h2 = st.querySelector(':scope > .ox__h2');
+      if (!h2) return;
+      const extra = document.createElement('article'); extra.className = 'ox__stage ox__stage--split';
+      const moved = [h2]; let n = h2.nextElementSibling;
+      while (n && !n.matches('.wi__next, .ox__row')) { moved.push(n); n = n.nextElementSibling; }
+      moved.forEach((el) => extra.append(el));
+      split.push({ st, extra, moved, before: n });
+      stages.push(extra);
+    });
+    ox.append(pin); stages.forEach((s) => pin.append(s));
+    ox.classList.add('ox--steps'); ox.style.setProperty('--n', stages.length); cur = -1; frame();
+  };
+  const off = () => {
+    if (!pin) return;
+    split.forEach(({ st, extra, moved, before }) => { moved.forEach((el) => st.insertBefore(el, before)); extra.remove(); });
+    split = [];
+    base.forEach((s) => { s.classList.remove('is-cur'); ox.insertBefore(s, pin); });
+    stages = base;
+    pin.remove(); pin = null; ox.classList.remove('ox--steps');
+  };
+  const set = () => (mq.matches && !rm.matches ? on() : off());
+  mq.addEventListener('change', set); rm.addEventListener('change', set);
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
+  set();
+})();
