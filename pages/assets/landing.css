@@ -4555,7 +4555,7 @@ body.nf .fe--clean .fe__invite { padding-top: var(--section-y); }
 :root:root body.lp.nf { padding-bottom: 0; }   /* the footer is the page's last ground (no strip under it) */
 /* the contact section sits right above the footer on every page but the offices one: it keeps its own linen
    ground, so its dark copy never stands on the page ground while that turns deep green under the footer */
-:root:root body.lp .section.ct { background-color: var(--color-bg-alt); position: relative; z-index: 1; }
+
 
 /* ==========================================================================
    v118 404 — one screen, no footer: the site header, then two columns (arched photo · the copy), all inside
@@ -4706,3 +4706,11 @@ body.nf--404 .nf__links a {
   :root:root body.lp .hd .hd__title { font-size: min(var(--fs-h2), 3vw, 5.6vh); }
 }
 @media (min-width: 900px) and (max-height: 1000px) { :root:root body.lp .hd .hd__pic--r { display: none; } }
+
+/* v121 every ground change is the page's own (landing.js tone): no section paints its own ground, so nothing
+   draws an edge — the homepage dome takes the page tone too (landing.js) */
+:root:root body.lp :is(.st, .cx, .section.ct) { background: transparent; }
+/* the dome sits above the page's paper grain (body::after): it carries the same grain, so where it ends nothing shows */
+.hd__dome::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--grain); opacity: var(--grain-opacity); }
+/* About stair: the panel's label follows its panel (a later label rule kept every panel's label on, so "About · 02" sat over "About") */
+:root:root body.lp .st.is-live .st__panel > * { opacity: var(--b, 0); }

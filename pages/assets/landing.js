@@ -148,6 +148,7 @@
   const clearMedia = () => { hMedia.style.left = hMedia.style.top = hMedia.style.width = hMedia.style.height = ''; };
   let heroDoneAt = -1;
   const hdDome = hero && hero.hasAttribute('data-hero-static') ? hero.querySelector('[data-hd]') : null;
+  const hdBg = hdDome && hdDome.querySelector('.hd__dome');   /* v121: the dome is the page ground itself — same tone, no edge where it ends */
   const renderHero = () => {
     if (!hero.classList.contains('is-pinned')) return;
     if (!hTarget) measureHero();
@@ -218,22 +219,23 @@
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
       const isFoot = next[0].matches('footer, .fe') && !next[0].matches('.fe--clean');   /* v111: the clean footer's ground fades in like Community's */
+      const lateFoot = !wi && next[0].matches('.fe--clean');   /* v121: elsewhere the contact copy sits right above it — the ground turns later */
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
-      const at = isFoot ? scrollY + header.offsetHeight : line;
+      const at = isFoot ? scrollY + header.offsetHeight : lateFoot ? scrollY + innerHeight * 0.3 : line;
       if (at < nTop) {
-        const bl = isFoot ? header.offsetHeight : blend;
+        const bl = isFoot ? header.offsetHeight : lateFoot ? innerHeight * 0.3 : blend;
         const t = smooth(clamp((at - (nTop - bl)) / bl));
         col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
         break;
       }
     }
     const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
-    if (v !== lastTone) { lastTone = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); }   /* v115: never an inherited custom property on <body> (it made every element restyle on every scroll frame) */
+    if (v !== lastTone) { lastTone = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (hdBg) hdBg.style.backgroundColor = v; }   /* v115: never an inherited custom property on <body> (it made every element restyle on every scroll frame) */
     /* the header takes the tone of the section actually under it (so its text flips exactly when the
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
