@@ -281,6 +281,7 @@
   --green-700:  #2A4D3B;  /* hover / links. 8.48 on cream                           */
   --green-600:  #3B6650;  /* labels, icons. 5.88 on cream                           */
   --green-500:  #55876A;  /* the client's green, deepened: decoration only          */
+  --leaf-600:   #427147;  /* the client's leaf green (#67A16B) deepened only until cream text passes AA: 5.1:1 cream, 3.2 sun; v126 dark surfaces */
   /* Sage — soft secondary grounds */
   --sage-100:   #E7ECDF;  /* section ground. muted text 5.92                        */
   --sage-200:   #D5DECA;
@@ -330,15 +331,15 @@
   --color-surface:        var(--white);       /* cards, boxes, form card */
   --color-surface-raised: var(--cream-50);
   --color-surface-hover:  var(--cream-50);
-  --color-surface-dark:   var(--green-800);   /* featured card, dark bands */
-  --color-surface-darkest:var(--green-900);   /* footer */
+  --color-surface-dark:   var(--green-600);   /* v126: cards / call card on the leaf ground (a shade deeper: cream 5.9:1) */
+  --color-surface-darkest:var(--leaf-600);    /* v126: footer, dark panels and bands — the brand's leaf green, not forest */
   --color-brand-green:    var(--green-800);
   /* text */
   --color-text:           var(--ink);
   --color-text-body:      var(--grey-800);
   --color-text-muted:     var(--grey-600);
   --color-text-on-dark:   var(--cream-50);    /* 11.87 on green-800 */
-  --color-text-muted-on-dark: var(--sage-300);
+  --color-text-muted-on-dark: var(--sage-100);   /* v126: 4.5:1 on the leaf green */
   --color-label:          var(--green-600);   /* eyebrows: the green thread through every section */
   /* primary = deep green */
   --color-primary:        var(--green-800);

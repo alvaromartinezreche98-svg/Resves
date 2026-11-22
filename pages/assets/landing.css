@@ -4911,3 +4911,11 @@ body.nf--404 .nf__links a {
 .ct__draw path { fill: none; stroke: var(--color-primary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .ct__draw .ct__trail { stroke: var(--color-accent-text); stroke-width: 1.25; }
 @media (max-width: 899px), (prefers-reduced-motion: reduce) { .ct__draw { display: none; } }
+
+/* v126 leaf green: the dark surfaces now use the brand's leaf green (tokens.css --leaf-600); the call card in the
+   footer is a shade deeper with a brighter hairline; accent words on the green use the light sun (3.6:1 large);
+   the watermark is 6% cream */
+:root:root body.lp .fe--clean .fe__invite-inner { border-color: color-mix(in srgb, var(--color-text-on-dark) 25%, transparent); }
+:root:root body.lp :is(.fe, .tm--dark, .mb--dark, .qm) .tw-hl { color: var(--sun-300); }
+:root:root body.lp .fe--clean .fe__word { color: color-mix(in srgb, var(--color-text-on-dark) 6%, transparent); }
+:root:root body.lp :is(.fe--clean, .tm--dark, .mb--dark) :is(.label, .eyebrow__title) { color: var(--color-text-muted-on-dark); }

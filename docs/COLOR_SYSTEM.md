@@ -50,3 +50,10 @@ The dark theme follows the system setting; `<html data-theme="light">` or `"dark
 ink on cream 15.8 · body text 10.9 · muted text 6.4 (5.8 on linen, 5.9 on sage) · clay 600 on cream 4.5 ·
 cream on green 800 11.9 · sage 300 on green 800 7.1 · yellow on green 800 7.0 · ink on yellow 10.0.
 Checked on every page in both themes (phone and desktop) with a scripted audit of all visible text.
+
+## v126 (2026-11-22, on request): the leaf green
+The dark surfaces (footer and its call card, the dark panels and bands) use the brand's own leaf green instead of
+the forest green: `--leaf-600 #427147` — the client's #67A16B deepened only as far as needed for cream text to pass
+AA (5.1:1; the suggested #5E9465 gives 3.2:1, large text only). Cards / the call card on it: `--green-600`
+(a shade deeper, cream 5.9:1). Muted text on it: `--sage-100` (4.5:1). Accent words on it: `--sun-300` (3.6:1,
+headings only). Yellow buttons keep ink text.
