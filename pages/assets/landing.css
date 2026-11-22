@@ -6261,3 +6261,12 @@ body.nf--404 .nf__links a {
 :root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-content: center; }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-content: center; margin-top: calc(var(--space-2) * -1); }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__track { justify-self: stretch; text-align: left; margin-top: var(--space-4); }
+
+/* v177 OFFICES INTRO (desktop): the line under the title (photo + hairline gone); the arch's picture is what
+   flies on into the next section's left frame */
+@media (min-width: 900px) {
+  :root:root:root body.lp.has-quote-bar .sf-hero.is-pinned .un__thumb { display: none; }
+  :root:root:root body.lp.has-quote-bar .sf-hero.is-pinned .sf-next .un__caption {
+    top: calc(var(--un-top) + var(--un-tb, 15rem) + var(--space-5)); bottom: auto; padding-top: 0; border-top: 0; max-width: 24rem;
+  }
+}

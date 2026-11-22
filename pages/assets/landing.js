@@ -1272,7 +1272,8 @@
      centre and on to fill the screen while the section rises (its top 95% → 0 of the screen); at the pin it is
      stage 0's own full-bleed photo (same picture, same crop), then the wash and the copy arrive over it (--ox-txt).
      Scroll-driven, so it reverses; desktop with motion only (otherwise the photo simply sits in the stage). */
-  const thumb = document.querySelector('.un__thumb');
+  /* v177: the flight starts from the intro's arch (the hero's picture resting there), not from a small photo */
+  const thumb = document.querySelector('[data-hero-media]') || document.querySelector('.un__thumb');
   const full0 = fulls[0];
   if (thumb && full0) {
     const wide = matchMedia('(min-width: 900px)');
@@ -1295,8 +1296,8 @@
       /* v173: it lands in the middle column's arch frame (the photos are framed now, no longer full-bleed) */
       const objs = ox.querySelector('.ox__objs');
       const A = thumb.getBoundingClientRect(), T = objs.getBoundingClientRect(), e = io(t);
-      const rA = parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0, rT = T.width / 2, rB = 24;
-      const top = lerp(rA, rT, e).toFixed(1), bot = lerp(rA, rB, e).toFixed(1);
+      const rA = A.width / 2, rT = T.width / 2, rB = 24;   /* arch → arch */
+      const top = lerp(rA, rT, e).toFixed(1), bot = lerp(20, rB, e).toFixed(1);
       Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, T.left, e)}px`, top: `${lerp(A.top, T.top, e)}px`,
         width: `${lerp(A.width, T.width, e)}px`, height: `${lerp(A.height, T.height, e)}px`, borderRadius: `${top}px ${top}px ${bot}px ${bot}px` });
       flyer.firstChild.style.objectPosition = `${lerp(50, 60, e)}% 50%`;   /* ends on the stage photo's own crop */
@@ -1673,4 +1674,14 @@
   mq.addEventListener('change', set); rm.addEventListener('change', set);
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
   set();
+})();
+
+
+/* ---------- v177 Offices intro: the line sits right under the title, whatever its length ---------- */
+(() => {
+  const un = document.querySelector('.sf-hero .sf-next.un'), title = un && un.querySelector('#intro-title');
+  if (!title || !un.querySelector('.un__caption')) return;
+  const set = () => un.style.setProperty('--un-tb', `${title.offsetHeight}px`);
+  addEventListener('resize', set); addEventListener('load', set);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(set); set();
 })();
