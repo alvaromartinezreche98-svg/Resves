@@ -294,6 +294,12 @@ def build(lang):
         </div>
       </div>
 """
+    if HOME_INTRO == 'offices':   # v156: two columns — the copy (title, line, calls) centred on the left, the arch wider on the right; no photo + caption
+        hero = re.sub(r'\s*<figure class="un__thumb".*?</figure>', '', hero, count=1, flags=re.S)
+        hero = re.sub(r'\s*<a class="un__caption"[^>]*>[^<]*</a>', '', hero, count=1)
+        h2 = re.search(r'<h2 id="intro-title".*?</h2>', hero, re.S).group(0)
+        side = re.search(r'<div class="un__side.*?</div>\s*</div>', hero, re.S).group(0)
+        hero = hero.replace(h2, '', 1).replace(side, '<div class="un__copy">\n        ' + h2 + '\n        ' + side + '\n        </div>', 1)
     if HOME_INTRO == 'dome':
         hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
         # the dome goes after the stage (the film stays put behind it); the hero no longer pins

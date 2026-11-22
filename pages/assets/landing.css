@@ -5823,3 +5823,25 @@ body.nf--404 .nf__links a {
   :root:root body.lp .ct .nm { width: min(100%, 34rem); justify-self: end; }
 }
 @media (max-width: 1023px) { :root:root body.lp .ct .nm { width: min(100%, 30rem); margin-inline: auto; } }
+
+/* ==========================================================================
+   v156 HOMEPAGE INTRO (offices-style scene, .hp): two columns — the copy block (title, the location line,
+   the two calls) vertically centred on the left; the arch wider on the right. No photo + caption.
+   ========================================================================== */
+@media (min-width: 900px) {
+  body.hp .sf-hero.is-pinned .sf-next.un { --un-fw: min(calc((100vw - 2 * var(--un-g)) * 0.46), 44rem); }
+  :root:root body.lp.hp .sf-hero.is-pinned .un__frame { left: auto; right: var(--un-g); width: var(--un-fw); top: var(--un-top); bottom: var(--un-bot); }
+  :root:root body.lp.hp .sf-hero.is-pinned .un__frame img { object-fit: cover; }
+  body.hp .sf-hero.is-pinned .un__copy {
+    position: absolute; z-index: 2; left: var(--un-g); right: calc(var(--un-g) + var(--un-fw) + var(--un-gap) * 1.5);
+    top: var(--un-top); bottom: var(--un-bot); display: flex; flex-direction: column; justify-content: center; gap: var(--space-7);
+  }
+  :root:root body.lp.hp .sf-hero.is-pinned .un__copy > :is(.un__title, .un__side) { position: static; left: auto; right: auto; top: auto; bottom: auto; width: auto; }
+  :root:root:root:root body.lp.hp #main .sf-hero.is-pinned #intro-title { font-size: var(--fs-h2); max-width: 18ch; }
+  :root:root body.lp.hp .sf-hero.is-pinned .un__side { display: grid; gap: var(--space-5); justify-content: start; }
+  :root:root body.lp.hp .sf-hero.is-pinned .un__text { max-width: 46ch; }
+}
+@media (max-width: 899px) {
+  body.hp .sf-hero:not(.is-pinned) .un__copy { order: -1; display: grid; gap: var(--space-5); }
+}
+@media (min-width: 900px) { :root:root:root:root body.lp.hp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 4vw, 6.4svh); max-width: 20ch; } }
