@@ -6245,3 +6245,19 @@ body.nf--404 .nf__links a {
   }
   :root:root:root:root body.lp .wi.is-pinned .ox__intro > .label { justify-content: flex-start; text-align: left; align-self: flex-start; margin: 0; padding: 0; }
 }
+
+/* v176 OFFICES COMMUNITY: the head centred (label, title with its photo — which still flies in and opens the
+   line — the one lead sentence, rating + arrows on one row); the second intro paragraph left out (shorter) */
+:root:root:root body.lp.has-quote-bar .tm--light .tm__grid {
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "intro" "rate" "nav" "lbl" "track";
+  justify-items: center; text-align: center; row-gap: var(--space-4);
+}
+:root:root:root body.lp.has-quote-bar .tm--light :is(.tm__main, .tm__intro, .tm__rating, .tm__nav) { justify-self: center; align-self: auto; text-align: center; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__main { justify-items: center; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__title { justify-items: center; text-align: center; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__title > * { justify-self: center !important; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: 46ch; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__intro p + p { display: none; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-content: center; }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-content: center; margin-top: calc(var(--space-2) * -1); }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__track { justify-self: stretch; text-align: left; margin-top: var(--space-4); }
