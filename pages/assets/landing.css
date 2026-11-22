@@ -6393,3 +6393,37 @@ body.nf--404 .nf__links a {
   .wi.is-pinned .ox__side .wi__list li:nth-child(5) { --k: 5; } .wi.is-pinned .ox__side .wi__list li:nth-child(6) { --k: 6; }
   .wi.is-pinned .ox__side .ox__h2 { --k: 4; }
 }
+
+/* ==========================================================================
+   v193 WHAT'S INCLUDED (desktop): group 01 is there from the start; each group's lines rise in one after another
+   (time-based stagger when the group becomes current); the statement box centred
+   ========================================================================== */
+@media (min-width: 900px) {
+  :root:root:root:root:root body.lp .wi.is-pinned .ox :is(.ox__num, .wi__h, .ox__side .wi__list li, .ox__side .ox__h2, .ox__side .wi__next) {
+    opacity: 0; transform: translate3d(0, 26px, 0);
+    transition: opacity 500ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: 0s;
+  }
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__stage.is-current :is(.ox__num, .wi__h, .ox__side .wi__list li, .ox__side .ox__h2, .ox__side .wi__next) {
+    opacity: 1; transform: none; transition-delay: calc(var(--k, 0) * 90ms + 180ms);
+  }
+  .wi.is-pinned .ox .ox__num { --k: 0; } .wi.is-pinned .ox .wi__h { --k: 1; }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(1) { --k: 2; } .wi.is-pinned .ox__side .wi__list li:nth-child(2) { --k: 3; }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(3) { --k: 4; } .wi.is-pinned .ox__side .wi__list li:nth-child(4) { --k: 5; }
+  .wi.is-pinned .ox__side .wi__list li:nth-child(5) { --k: 6; } .wi.is-pinned .ox__side .wi__list li:nth-child(6) { --k: 7; }
+  .wi.is-pinned .ox__side .ox__h2 { --k: 5; } .wi.is-pinned .ox__side .ox__h2 + .wi__list li:nth-child(1) { --k: 6; }
+  .wi.is-pinned .ox__side .ox__h2 + .wi__list li:nth-child(2) { --k: 7; } .wi.is-pinned .ox__side .ox__h2 + .wi__list li:nth-child(3) { --k: 8; }
+  .wi.is-pinned .ox__side .wi__next { --k: 9; }
+  /* the statement box: centred */
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__intro { align-items: center; text-align: center; }
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__intro > .label { align-self: center; justify-content: center; text-align: center; }
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__intro .wi__title { text-align: center; justify-items: center; }
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__intro .wi__title > * { justify-self: center !important; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { :root:root:root:root:root body.lp .wi.is-pinned .ox :is(.ox__num, .wi__h, .ox__side .wi__list li, .ox__side .ox__h2, .ox__side .wi__next) { transition: none; opacity: 1; transform: none; } }
+@media (min-width: 900px) {
+  :root:root:root:root:root body.lp #main .wi.is-pinned .ox__intro #included-title { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  :root:root:root:root:root body.lp #main .wi.is-pinned .ox__intro #included-title > * { justify-self: auto; align-self: center; margin-inline: 0; }
+  :root:root:root:root:root body.lp .wi.is-pinned .ox__intro { padding-bottom: clamp(var(--space-7), 5vh, var(--space-8)); }
+}
+@media (min-width: 900px) { :root:root:root:root:root:root body.lp .wi.is-pinned .ox__intro { top: calc((var(--ox-top) + 100% - var(--ox-bot)) / 2); bottom: auto; height: auto; margin-block: 0; transform: translateY(-50%); } }
+@media (min-width: 900px) { :root:root:root:root:root:root body.lp .wi.is-pinned .ox__intro > * { translate: none; } }

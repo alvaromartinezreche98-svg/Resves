@@ -504,16 +504,18 @@
     const n = wiSlides.length - 1;                                      /* 4 */
     const pos = steps((p - SEG.s0) / (SEG.s1 - SEG.s0), n);
     st.setProperty('--pos', pos.toFixed(4));
-    if (window.resvesOx) window.resvesOx(pos);                         /* the floating objects follow the same steps (v91) */
     st.setProperty('--ia', (1 - clamp(pos * 2.4)).toFixed(3));
     wi.classList.toggle('is-intro-gone', pos * 2.4 >= 1);
     /* --a: the group's text (in the right box); --w: its photo wiping up over the previous one */
+    /* v193: the statement stays put in its own box, so group 01 is on from the start; the scroll walks 01 → 03 */
+    const gp = 1 + steps((p - SEG.s0) / (SEG.s1 - SEG.s0), n - 1);
+    if (window.resvesOx) window.resvesOx(gp);                          /* the photos follow the groups (v193: 01 from the start) */
     wiSlides.forEach((el, k) => {
       if (!k) return;
-      el.style.setProperty('--a', clamp(1 - Math.abs(pos - k)).toFixed(3));
-      el.style.setProperty('--w', clamp(pos - (k - 1)).toFixed(3));
-      el.style.setProperty('--o', clamp(pos - k).toFixed(3));                 /* --o: how far the next photo has come in over this one */
-      el.classList.toggle('is-current', Math.round(pos) === k);
+      el.style.setProperty('--a', clamp(1 - Math.abs(gp - k)).toFixed(3));
+      el.style.setProperty('--w', clamp(gp - (k - 1)).toFixed(3));
+      el.style.setProperty('--o', clamp(gp - k).toFixed(3));                 /* --o: how far the next photo has come in over this one */
+      el.classList.toggle('is-current', Math.round(gp) === k);
     });
     st.setProperty('--bx', ease(clamp((pos - 0.35) / 0.55)).toFixed(3));        /* the two boxes arrive with group 1 */
     renderCarry(pos);
