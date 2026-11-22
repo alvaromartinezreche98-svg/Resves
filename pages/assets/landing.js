@@ -239,7 +239,7 @@
     let tone = 'paper';
     for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
-    if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
+    /* v173: What's included is no longer full-bleed photos — the header keeps the page's tone there */   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     const cxS = document.querySelector('.cx.is-live');   /* v160: over the community photo (opened to full bleed, under the header) the header is the hero's */
     if (cxS) { const r = cxS.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight); if (p >= 0.42 && r.bottom >= header.offsetHeight) tone = 'dark'; }   /* p ≥ .42 ⇔ the photo is (almost) full (home.js: g = inOut(p / .55)) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
@@ -1292,10 +1292,13 @@
         fi.sizes = '100vw'; fi.srcset = full0.getAttribute('srcset') || ''; fi.src = full0.getAttribute('src');
         flyer.append(fi); document.body.append(flyer);
       }
-      const A = thumb.getBoundingClientRect(), S = stage.getBoundingClientRect(), e = io(t);
-      const rA = parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0;
-      Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, S.left, e)}px`, top: `${lerp(A.top, 0, e)}px`,
-        width: `${lerp(A.width, S.width, e)}px`, height: `${lerp(A.height, S.height, e)}px`, borderRadius: `${lerp(rA, 0, e)}px` });
+      /* v173: it lands in the middle column's arch frame (the photos are framed now, no longer full-bleed) */
+      const objs = ox.querySelector('.ox__objs');
+      const A = thumb.getBoundingClientRect(), T = objs.getBoundingClientRect(), e = io(t);
+      const rA = parseFloat(getComputedStyle(thumb).borderTopLeftRadius) || 0, rT = T.width / 2, rB = 24;
+      const top = lerp(rA, rT, e).toFixed(1), bot = lerp(rA, rB, e).toFixed(1);
+      Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, T.left, e)}px`, top: `${lerp(A.top, T.top, e)}px`,
+        width: `${lerp(A.width, T.width, e)}px`, height: `${lerp(A.height, T.height, e)}px`, borderRadius: `${top}px ${top}px ${bot}px ${bot}px` });
       flyer.firstChild.style.objectPosition = `${lerp(50, 60, e)}% 50%`;   /* ends on the stage photo's own crop */
     };
     const queueFly = () => { if (!frameDone) frameDone = requestAnimationFrame(fly); };
@@ -1645,13 +1648,14 @@
     stages = [];
     base.forEach((st) => {
       stages.push(st);
-      const h2 = st.querySelector(':scope > .ox__h2');
+      const h2 = st.querySelector('.ox__h2');
       if (!h2) return;
+      const home = h2.parentElement;
       const extra = document.createElement('article'); extra.className = 'ox__stage ox__stage--split';
       const moved = [h2]; let n = h2.nextElementSibling;
       while (n && !n.matches('.wi__next, .ox__row')) { moved.push(n); n = n.nextElementSibling; }
       moved.forEach((el) => extra.append(el));
-      split.push({ st, extra, moved, before: n });
+      split.push({ home, extra, moved, before: n });
       stages.push(extra);
     });
     ox.append(pin); stages.forEach((s) => pin.append(s));
@@ -1659,7 +1663,7 @@
   };
   const off = () => {
     if (!pin) return;
-    split.forEach(({ st, extra, moved, before }) => { moved.forEach((el) => st.insertBefore(el, before)); extra.remove(); });
+    split.forEach(({ home, extra, moved, before }) => { moved.forEach((el) => home.insertBefore(el, before)); extra.remove(); });
     split = [];
     base.forEach((s) => { s.classList.remove('is-cur'); ox.insertBefore(s, pin); });
     stages = base;
