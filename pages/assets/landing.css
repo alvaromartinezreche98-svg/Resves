@@ -5174,3 +5174,26 @@ body.nf--404 .nf__links a {
   .abs__breeze { top: calc(var(--header-h) + var(--anchor-h) + var(--space-2)); width: 42vw; }
   .abs__intro { padding-top: calc(var(--header-h) + var(--anchor-h) + 42vw * 0.62); }
 }
+
+/* ==========================================================================
+   v132 FINAL CALL ON A PHOTO · the footer rises over it (ref era-residence.com)
+   The call is one screen on a full-bleed photo (lounge by the window), darkened by the scrim so the cream
+   text reads; it stays put (sticky) while the footer's green panel scrolls up over it. As the footer comes,
+   the photo settles: it drops under the header and narrows to the page gutters, rounded — a framed strip of
+   it stays visible above the footer. The call's text fades as the footer passes. landing.js sets --fe-p
+   (0 → 1); the photo moves by transform only. Reduced motion: the photo just stays, the footer covers it.
+   ========================================================================== */
+.lp .fe.fe--clean, :root:root body.lp .fe.fe--clean { background: none; }
+:root:root body.lp .fe--clean .fe__invite {
+  --fe-p: 0;
+  position: sticky; top: 0; z-index: 0; height: 100svh; box-sizing: border-box; overflow: hidden;
+  display: grid; place-items: center; padding: var(--header-h) var(--page-gutter) 0;
+}
+.fe__photo { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-lg); transform-origin: 50% 0; will-change: transform;
+  transform: translate3d(0, calc(var(--fe-p) * (var(--header-h) + var(--space-3))), 0) scale(var(--fe-s, 1)); background: var(--color-surface-darkest); }
+.fe__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fe__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 55%, transparent), color-mix(in srgb, var(--color-scrim) 48%, transparent) 45%, color-mix(in srgb, var(--color-scrim) 65%, transparent)); }
+:root:root body.lp .fe--clean .fe__invite-inner { position: relative; z-index: 1; padding: 0; border: 0; opacity: calc(1 - var(--fe-p) * 1.8); }
+:root:root body.lp .fe--clean .fe__desc { color: var(--color-text-on-dark); }
+:root:root body.lp .fe--clean .fe__foot { position: relative; z-index: 1; background: var(--color-surface-darkest); }
+@media (prefers-reduced-motion: reduce) { .fe__photo { transform: none; } :root:root body.lp .fe--clean .fe__invite-inner { opacity: 1; } }

@@ -451,6 +451,8 @@ def build(lang):
     # v100: the offices footer is the compact solid one (.fe--clean, no film); the homepage keeps the film footer
     tail = tail.replace(' fe--clean', '', 1)
     tail = re.sub(r'(<footer class="fe on-dark"[^>]*>\n)', lambda m: m.group(1) + f'  <div class="fe__bg" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="{up}img/hero/hero-office-desks.webp" data-src="{up}img/hero/hero-office-desks.mp4" data-src-sm="{up}img/hero/hero-office-desks-640.mp4" data-fe-video></video></div>\n', tail, count=1)
+    # v132: the final call sits on a full-bleed photo; the footer rises over it and the photo settles into a framed strip (ref era-residence.com)
+    tail = tail.replace('<div class="fe__invite">', '<div class="fe__invite">\n    <div class="fe__photo" aria-hidden="true"><img src="/img/lounge-window-plants-1600.webp" srcset="/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w, /img/lounge-window-plants-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>', 1)
     tail = re.sub(r'(<p class="fe__desc">)[^<]*', r'\g<1>' + c['intro_text'], tail)
     tail = tail.replace('name="service" value="private-office"', 'name="service" value="coworking"')
     tail = re.sub(r'(<h2 class="fe__title" id="ft-title">).*?(</h2>)', r'\g<1>' + c['ft_cta_title'] + r'\g<2>', tail, flags=re.S)

@@ -1457,3 +1457,25 @@
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hd.classList.add('is-framed'); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
   io.observe(mark);
 })();
+
+
+/* ---------- v132 Footer: as the green panel rises over the final call's photo, the photo settles into a strip ---------- */
+(() => {
+  const fe = document.querySelector('.fe--clean'), inv = fe && fe.querySelector('.fe__invite'), foot = fe && fe.querySelector('.fe__foot');
+  if (!inv || !foot || !inv.querySelector('.fe__photo') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0, on = false, last = -1;
+  const run = () => {
+    raf = 0;
+    const vh = innerHeight, top = foot.getBoundingClientRect().top;
+    const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.55)));
+    if (Math.abs(p - last) < 0.001) return;
+    last = p;
+    const gut = parseFloat(getComputedStyle(foot).paddingLeft) || 24;   /* the footer's own gutter: the strip lines up with its columns */
+    const w = document.documentElement.clientWidth;
+    inv.style.setProperty('--fe-p', p.toFixed(4));
+    inv.style.setProperty('--fe-s', (1 - p * (2 * gut) / w).toFixed(4));
+  };
+  const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; q(); }, { rootMargin: '10% 0px' }).observe(fe);
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', () => { last = -1; q(); });
+})();
