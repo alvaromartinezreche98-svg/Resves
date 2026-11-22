@@ -5768,3 +5768,10 @@ body.nf--404 .nf__links a {
 }
 @media (prefers-reduced-motion: reduce) { .abs.is-pinned .abs__panel { transition: none; } }
 .abs.is-pinned .abs__pin { grid-template-columns: minmax(0, 1fr); }
+
+/* v152 HOMEPAGE SECTION 2: the crest text is gone — a single hairline arc, concentric with the dome, fading at its
+   ends, frames the logo + stem; the content moves up (one screen on desktop) */
+.hd__arc .hd__arcline { stroke: color-mix(in srgb, var(--color-text) 22%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+@media (min-width: 900px) {
+  :root:root body.lp .hd { padding-top: clamp(var(--space-7), 4.6vw, var(--space-9)); }
+}
