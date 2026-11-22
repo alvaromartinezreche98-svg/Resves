@@ -6308,3 +6308,12 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-self: center; }
   :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-self: end; align-self: end; }
 }
+/* v182 final call: the photo is framed to the content width (not full-bleed), rounded from the start; it narrows as the footer comes */
+:root:root:root body.lp .fe--clean .fe__photo {
+  inset: var(--header-h) max(var(--page-gutter), calc((100vw - var(--page-max)) / 2)) var(--space-6);
+  border-radius: var(--radius-lg); transform-origin: 50% 0;
+  transform: translate3d(0, calc(var(--fe-p) * var(--space-3)), 0) scale(var(--fe-s, 1));
+}
+:root:root:root body.lp .fe--clean .fe__invite-inner { padding-inline: var(--space-6); }
+@media (max-width: 767px) { :root:root:root body.lp .fe--clean .fe__photo { border-radius: 25px; } }
+:root:root:root:root body.lp .fe--clean .fe__invite { background: none; }   /* v182: the page ground shows around the framed photo (turns green with the footer) */

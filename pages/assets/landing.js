@@ -1486,7 +1486,7 @@
       inv.style.setProperty('--fe-sc', (1 - q * (1 - fit)).toFixed(3));
       inv.style.setProperty('--fe-oy', (c0 - inner.offsetTop).toFixed(1) + 'px');
     }
-    inv.style.setProperty('--fe-s', (1 - p * (2 * gut) / w).toFixed(4));
+    inv.style.setProperty('--fe-s', (1 - p * 0.18).toFixed(4));   /* v182: the framed photo narrows a little more as the footer rises */
   };
   const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; q(); }, { rootMargin: '10% 0px' }).observe(fe);
