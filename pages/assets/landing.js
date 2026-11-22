@@ -599,7 +599,7 @@
   const setModes = () => {
     const pin = !reduce && tall.matches && !hero.hasAttribute('data-hero-static');   /* v116: the homepage's film stays put under the dome */
     /* v164: on phones / tablets the hero pins too, so its film still folds into the intro's arch; the later scenes stay stacked */
-    const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && (tall.matches || narrow.matches);
+    const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && !hero.hasAttribute('data-hero-plain') && (tall.matches || narrow.matches);   /* v191: data-hero-plain — a full-screen hero that scrolls away; the intro below is its own contained section */
     hero.classList.toggle('is-pinned', pinHero);
     if (!pinHero) { clearMedia(); hStage.removeAttribute('style'); next.classList.add('is-on'); }
     if (!pin) {
@@ -1273,7 +1273,7 @@
      stage 0's own full-bleed photo (same picture, same crop), then the wash and the copy arrive over it (--ox-txt).
      Scroll-driven, so it reverses; desktop with motion only (otherwise the photo simply sits in the stage). */
   /* v177: the flight starts from the intro's arch (the hero's picture resting there), not from a small photo */
-  const thumb = document.querySelector('[data-hero-media]') || document.querySelector('.un__thumb');
+  const thumb = (document.querySelector('[data-hero-plain]') && document.querySelector('.un__frame')) || document.querySelector('[data-hero-media]') || document.querySelector('.un__thumb');
   const full0 = fulls[0];
   if (thumb && full0) {
     const wide = matchMedia('(min-width: 900px)');
