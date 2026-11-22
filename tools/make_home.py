@@ -489,10 +489,17 @@ def build(lang):
     # v130: the brand column carries the tagline; the contact column ends with two quick triggers
     tag = re.sub(r'<[^>]+>', ' ', c['sub']).replace('  ', ' ').strip()
     tail = tail.replace('</a>\n          <ul class="fe__social">', f'</a>\n          <p class="fe__tag">{tag}</p>\n          <ul class="fe__social">', 1)
-    tail = re.sub(r'(<a class="fe__big" href="tel:[^"]*">[^<]*</a>)', lambda m: m.group(1) + (
-        f'\n          <ul class="fe__quick"><li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>{c["ft_wa"]}</a></li>'
-        f'<li><a href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b2"]}</a></li></ul>'), tail, count=1)
-    nav_ft = ''.join(f'\n            <li><a href="{h}">{t}</a></li>' for h, t in c['foot_nav'])
+    # v136: one WhatsApp trigger (here, beside phone and email; not in the brand's social row), no second Book a visit
+    ICON = {'mail': '<path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+            'phone': '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+            'pin': '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'}
+    ic = lambda k: f'<svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
+    tail = re.sub(r'<a class="fe__big" href="mailto:([^"]*)">', lambda m: f'<a class="fe__big" href="mailto:{m.group(1)}">{ic("mail")}', tail, count=1)
+    tail = re.sub(r'(<a class="fe__big" href="tel:[^"]*">)([^<]*</a>)', lambda m: m.group(1) + ic('phone') + m.group(2) + (
+        f'\n          <a class="fe__wa" href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>{c["ft_wa"]}</a>'), tail, count=1)
+    tail = re.sub(r'\s*<li><a href="https://wa.me/[^"]*" rel="noopener" aria-label="WhatsApp">.*?</li>', '', tail, count=1, flags=re.S)
+    tail = re.sub(r'(<a href="https://maps.google.com/[^"]*" rel="noopener")>([^<]*)</a>', lambda m: m.group(1) + ' class="fe__dir">' + ic('pin') + m.group(2) + '</a>', tail, count=1)
+    nav_ft = ''.join(f'\n            <li><a href="{h}"><span>{t}</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>' for h, t in c['foot_nav'])
     tail = re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', r'\g<1>' + nav_ft + r'\g<2>', tail, count=1, flags=re.S)
     tail = re.sub(r'<nav class="lang" aria-label="([^"]*)">.*?</nav>', lambda m: (
         f'<nav class="lang" aria-label="{m.group(1)}"><a href="/" lang="en"{" aria-current=\"true\"" if en_cur else " hreflang=\"en\""}>EN</a>'

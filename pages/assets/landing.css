@@ -5319,3 +5319,31 @@ body.nf--404 .nf__links a {
   .nm__lm--metro { padding-left: var(--space-1); }
 }
 .nm__lm:is(:hover, :focus-visible, .is-on) { z-index: 5; }
+
+/* ==========================================================================
+   v136 FOOTER CLEAN-UP: one of each action (the call above holds Request a quote + Book a visit; WhatsApp
+   once, in Contact beside phone and email), small line icons, a balanced bar.
+   ========================================================================== */
+.fe__ic { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--color-text-muted-on-dark); }
+:root:root body.lp .fe--clean :is(.fe__big, .fe__dir) { display: inline-flex; align-items: center; gap: var(--space-2); }
+:root:root body.lp .fe--clean nav.fe__col a { display: inline-flex; align-items: center; gap: var(--space-2); }
+.fe__go { width: .9rem; height: .9rem; flex: none; opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out); color: var(--color-text-muted-on-dark); }
+:root:root body.lp .fe--clean nav.fe__col a:is(:hover, :focus-visible) .fe__go, :root:root body.lp .fe--clean nav.fe__col a[aria-current="page"] .fe__go { opacity: 1; transform: none; }
+@media (hover: none) { .fe__go { opacity: .5; transform: none; } }
+:root:root body.lp .fe--clean .fe__wa {
+  display: inline-flex; align-items: center; gap: var(--space-2); align-self: start; margin-top: var(--space-3);
+  min-height: 44px; padding: 0 var(--space-5) 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill);
+  background: var(--color-text-on-dark); color: var(--color-surface-darkest); text-decoration: none;
+  font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+:root:root body.lp .fe--clean .fe__wa svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) { :root:root body.lp .fe--clean .fe__wa:hover { background: var(--color-accent); color: var(--color-on-accent); } }
+:root:root body.lp .fe--clean .fe__contact { display: flex; flex-direction: column; align-items: flex-start; }
+:root:root body.lp .fe--clean .fe__quick { display: none; }
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap { grid-template-areas: "brand explore visit contact" "links links bar back" "copy copy bar back"; }
+  :root:root body.lp .fe--clean .fe__links { padding-block: var(--space-5) var(--space-2); }
+  :root:root body.lp .fe--clean .fe__legal > p { padding-bottom: var(--space-5); }
+  :root:root body.lp .fe--clean .fe__legal .lang { justify-self: end; margin-right: var(--space-7); }
+}
