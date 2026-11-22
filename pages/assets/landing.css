@@ -6234,3 +6234,14 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp #main .wi.is-pinned .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: min(var(--fs-h3), 2.4vw, 5vh); line-height: 1.05; }
   :root:root:root:root body.lp #main .wi.is-pinned .ox__intro #included-title { font-size: min(var(--fs-h2), 3.6vw, 7vh); }
 }
+/* v175: the statement box hugs its content (centred on the photo's height), padded evenly; the label aligned left */
+@media (min-width: 900px) {
+  :root:root:root body.lp .wi.is-pinned .ox::before { content: none; }
+  :root:root:root:root body.lp .wi.is-pinned .ox__intro {
+    height: fit-content; margin-block: auto; box-sizing: border-box;
+    left: calc(var(--c-l) + var(--col-p) + var(--col-g) - var(--ox-pad)); width: calc(var(--col-m) + var(--ox-pad) * 2);
+    padding: clamp(var(--space-6), 4vh, var(--space-8)) var(--ox-pad);
+    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  :root:root:root:root body.lp .wi.is-pinned .ox__intro > .label { justify-content: flex-start; text-align: left; align-self: flex-start; margin: 0; padding: 0; }
+}
