@@ -281,7 +281,7 @@
   --green-700:  #2A4D3B;  /* hover / links. 8.48 on cream                           */
   --green-600:  #3B6650;  /* labels, icons. 5.88 on cream                           */
   --green-500:  #55876A;  /* the client's green, deepened: decoration only          */
-  --leaf-600:   #427147;  /* the client's leaf green (#67A16B) deepened only until cream text passes AA: 5.1:1 cream, 3.2 sun; v126 dark surfaces */
+  --leaf-600:   #67A16B;  /* v168: the client's green exactly (resvescowork.pt), on request. Cream text on it 3.2:1 — large / bold text only */
   /* Sage — soft secondary grounds */
   --sage-100:   #E7ECDF;  /* section ground. muted text 5.92                        */
   --sage-200:   #D5DECA;
@@ -290,14 +290,14 @@
   --sage-700:   #56664B;  /* sage text: 5.55 on cream                               */
   /* Warm yellow — the action colour (Resvés' own yellow, a touch deeper) */
   --sun-300:    #FCD877;
-  --sun-500:    #F7B928;  /* button fill; ink on it 10.01; on green-800 7.03        */
+  --sun-500:    #F9BA24;  /* v168: the client's yellow exactly. Ink on it ~10:1 */
   --sun-600:    #E8A713;  /* hover / pressed. ink 8.37                              */
   --sun-700:    #B9820A;  /* shadow tint under yellow buttons only                  */
   /* Terracotta / clay — the second accent: words in headings, small warm details */
   --clay-300:   #E4B399;  /* accent on dark: 6.6 on green-800                       */
   --clay-400:   #D48E6C;  /* accent words in the dark theme: 6.52 on green-950      */
-  --clay-500:   #C2714F;  /* decoration fills only (3.27 on cream)                  */
-  --clay-600:   #A9593A;  /* accent text on cream 4.51 (passes at any size)         */
+  --clay-500:   #DD7C59;  /* v168: the client's brick exactly */
+  --clay-600:   #DD7C59;  /* v168: accent words — the client's brick exactly (2.7:1 on cream: display sizes only) */
   --clay-700:   #8A4630;  /* pressed / small accent text                            */
   /* Warm cream — grounds and surfaces */
   --cream-50:   #FCFAF6;  /* raised surfaces, text on dark                          */
@@ -478,6 +478,9 @@
   --color-primary-active: color-mix(in srgb, var(--leaf-600) 72%, var(--ink));
   --color-secondary-hover: var(--color-primary-hover);
 }
+
+/* v168 on the client's lighter green: secondary text on it is cream too (the muted sage was too faint) */
+:root { --color-text-muted-on-dark: var(--cream-50); --color-muted-on-dark: var(--cream-50); --clay-700: color-mix(in srgb, #DD7C59 78%, var(--ink)); }
 
 /* ==========================================================================
    DARK THEME — same roles, night values. Follows the system setting;

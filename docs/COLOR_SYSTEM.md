@@ -73,3 +73,12 @@ primary buttons, labels, links, focus ring, the featured card, dark surfaces, th
 the icon tint. Hover / pressed = the same green with a little `--ink` mixed in (no second green). The near-black
 ink, hairline borders and shadows keep their deep-green base; the light sage ground (`--color-bg-sage`) is a
 tinted cream, not a green fill.
+
+## v168 — the client's exact colours (on request)
+- Green `#67A16B` (`--leaf-600`, every green: buttons, labels, links, footer, featured card, WhatsApp).
+- Yellow `#F9BA24` (`--sun-500`, the call buttons; ink on it ≈ 10:1).
+- Brick `#DD7C59` (`--clay-500/600`, accent words).
+- Fonts unchanged: the client's site uses PT Sans (text, headings) and Ubuntu (labels) — already ours.
+- Contrast: cream/white on the green 3.2:1 and green text on cream ≈ 2.9:1 (pass only for large / bold text);
+  brick on cream ≈ 2.7:1 (display headings only). The earlier deepened values (#427147 green, #A9593A brick)
+  passed AA at any size — revert v168 to get them back.

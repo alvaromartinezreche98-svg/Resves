@@ -6079,3 +6079,5 @@ body.nf--404 .nf__links a {
   .sf-hero.is-pinned .un__frame { top: var(--un-ft, calc(var(--un-top) + 19svh)); height: var(--un-fh, 26svh); }
   .sf-hero.is-pinned .un__side { top: calc(var(--un-ft, calc(var(--un-top) + 19svh)) + var(--un-fh, 26svh) + var(--space-3)); }
 }
+/* v168: on the client's green the accent words stay cream (light yellow had too little contrast on the lighter green) */
+:root:root:root body.lp .fe--clean .fe__tag .tw-hl { color: var(--color-text-on-dark); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: .12em; }
