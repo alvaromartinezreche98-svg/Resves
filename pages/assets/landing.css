@@ -6206,3 +6206,31 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp #main .wi.is-pinned .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: min(var(--fs-h2), 3.2vw, 6.4vh); line-height: 1; max-width: none; }
 }
 @media (min-width: 900px) { .wi.is-pinned .ox { --ox-pad: var(--space-5); --col-g: clamp(var(--space-7), 4vw, var(--space-10)); } }
+
+/* ==========================================================================
+   v174 WHAT'S INCLUDED (desktop): photo left · the statement in a box in the middle (stays) · the steps on the
+   right, changing with scroll — number, title and list stacked
+   ========================================================================== */
+@media (min-width: 900px) {
+  .wi.is-pinned .ox { --col-p: calc(var(--c-w) * 0.28); --col-m: calc(var(--c-w) * 0.34); --col-g: clamp(var(--space-7), 4vw, var(--space-10)); }
+  :root:root body.lp .wi.is-pinned .ox__objs { left: var(--c-l); width: var(--col-p); }
+  :root:root body.lp .wi.is-pinned .ox::before {
+    left: calc(var(--c-l) + var(--col-p) + var(--col-g) - var(--ox-pad)); width: calc(var(--col-m) + var(--ox-pad) * 2);
+    border-radius: var(--radius-lg);
+  }
+  /* the statement: in the box, always there */
+  :root:root:root body.lp .wi.is-pinned .ox__intro {
+    left: calc(var(--c-l) + var(--col-p) + var(--col-g)); width: var(--col-m); top: var(--ox-top); bottom: var(--ox-bot);
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); opacity: 1; pointer-events: auto;
+  }
+  :root:root:root body.lp .wi.is-pinned .ox__intro > * { grid-column: auto; grid-row: auto; opacity: 1; transform: none; max-width: none; }
+  /* the steps: the right column, stacked */
+  :root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) {
+    left: calc(var(--c-l) + var(--col-p) + var(--col-m) + var(--col-g) * 2); width: auto; right: var(--c-l);
+    top: var(--ox-top); bottom: var(--ox-bot); display: flex; flex-direction: column; justify-content: center; gap: var(--space-3);
+  }
+  :root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) > * { grid-column: auto; grid-row: auto; align-self: stretch; }
+  :root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) > .ox__side { display: grid; gap: var(--space-3); }
+  :root:root:root:root body.lp #main .wi.is-pinned .ox :is(#wi-g01, #wi-g02, #wi-g03) { font-size: min(var(--fs-h3), 2.4vw, 5vh); line-height: 1.05; }
+  :root:root:root:root body.lp #main .wi.is-pinned .ox__intro #included-title { font-size: min(var(--fs-h2), 3.6vw, 7vh); }
+}
