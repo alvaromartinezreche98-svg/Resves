@@ -146,7 +146,7 @@
   --space-11: 10rem;   /* 160 */
   --space-12: 12rem;   /* 192 */
   /* One section rhythm: 64px on phones → 128px on wide screens (inset at the top AND bottom of every section). */
-  --section-y: clamp(var(--space-8), 2.5rem + 5vw, var(--space-10));   /* 64 → 112 at 1440 → 128 */
+  --section-y: clamp(var(--space-9), 2.5rem + 6vw, var(--space-10));   /* v157: 96 → 126 at 1440 → 128 */
   --headline-gap: clamp(var(--space-7), 2rem + 4vw, var(--space-9));  /* air under a section headline */
 
   /* ---------- Layout ---------- */
@@ -216,7 +216,7 @@
      every headline on the landing uses these, never a one-off value. */
 
   /* Motion: curves */
-  --m-ease:     cubic-bezier(0.22, 1, 0.36, 1);   /* reveals, settles: fast start, long soft end */
+  --m-ease:     cubic-bezier(0.16, 1, 0.3, 1);   /* reveals, settles: fast start, long soft end */
   --m-ease-io:  cubic-bezier(0.76, 0, 0.24, 1);   /* morphs between states: preloader, stage steps */
   --m-ease-ui:  cubic-bezier(0.33, 1, 0.68, 1);   /* hover and focus: a gentle settle */
   /* Motion: durations */

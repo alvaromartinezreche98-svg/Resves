@@ -334,7 +334,7 @@ def build(lang):
   <!-- ============================================ 03 · About (v151): one pinned horizontal track of four panels — the
        manifesto, then natural light, details, community. Phones / reduced motion: the panels stack. Earlier versions:
        docs/design-ideas/about-static-v3 (static), git 4d61bd8 (v128 track), 0059a51 (v131 rows + ivies) -->
-  <section class="section abs" id="about" data-tone="paper" aria-labelledby="about-title" data-abs>
+  <section class="section abs" id="about" data-tone="linen" aria-labelledby="about-title" data-abs>
     <div class="abs__run" data-abs-run>
       <div class="abs__pin">
         <div class="abs__track" data-abs-track>
@@ -409,7 +409,7 @@ def build(lang):
     feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
-  <section class="section ftr" id="features" data-tone="paper" aria-labelledby="ftr-title">
+  <section class="section ftr" id="features" data-tone="sage" aria-labelledby="ftr-title">
     <div class="container">
       <header class="ftr__head"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></header>
       <ul class="ftr__bento">{feats}
@@ -422,7 +422,7 @@ def build(lang):
     cm = src[cm_i:cm_j]
     cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
     # v133: the offices' header + floating carousel, here on the cream (light cards) — no green band on the homepage
-    cm = cm.replace(' tm--dark', ' tm--dark tm--light', 1).replace('id="community" data-tone="dark"', 'id="community" data-tone="paper"', 1)
+    cm = cm.replace(' tm--dark', ' tm--dark tm--light', 1).replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"', 1).replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"', 1)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
         f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '

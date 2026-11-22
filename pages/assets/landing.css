@@ -5845,3 +5845,16 @@ body.nf--404 .nf__links a {
   body.hp .sf-hero:not(.is-pinned) .un__copy { order: -1; display: grid; gap: var(--space-5); }
 }
 @media (min-width: 900px) { :root:root:root:root body.lp.hp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 4vw, 6.4svh); max-width: 20ch; } }
+
+/* ==========================================================================
+   v157 GENEROUS SPACING · ALTERNATING GROUNDS · ONE MOTION CURVE
+   Main sections breathe more (the inset under the header and at the foot both grow with the screen); next to
+   each other they alternate cream / sage / linen, the change carried by the scroll tone and the feathered
+   grounds (no line). The entrance system (data-m: label → heading → text → cards) runs on the brand curve.
+   ========================================================================== */
+@media (min-width: 1024px) and (min-height: 680px) {
+  :root:root:root body.lp main > :is(.section, .qm):not([hidden]) { padding-block: calc(var(--header-h) + clamp(var(--space-6), 7vh, var(--space-10))) clamp(var(--space-7), 8vh, var(--space-10)); }
+}
+@media (max-width: 1023px) {
+  :root:root:root body.lp main > .section:not([hidden]) { padding-block: var(--section-y); }
+}

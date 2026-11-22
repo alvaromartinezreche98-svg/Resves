@@ -175,7 +175,7 @@ def memberships(lang, c):
     </div>
   </section>
   <!-- v127: the other solutions on a screen of their own -->
-  <section class="section mb mb--page mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
+  <section class="section mb mb--page mb--others" id="other-solutions" data-tone="paper" aria-labelledby="mb-more-title">
     <div class="container">
       <div class="mb__more mb__more--3">
         <div class="mb__more-head"><h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
@@ -187,7 +187,7 @@ def memberships(lang, c):
   </section>
 
   <!-- ============================================ Comparison: for anyone choosing between two plans -->
-  <section class="section cmp" id="compare" data-tone="paper" aria-labelledby="cmp-title">
+  <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">
     <div class="container">
       <header class="cmp__head"><p class="label">{"Side by side" if en else "Lado a lado"}</p><h2 id="cmp-title" class="cmp__title">{cmp_title}</h2></header>
       <div class="cmp__wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
@@ -284,7 +284,7 @@ def about(lang, c, community):
   </section>'''
     # community: the reviews carousel, with its own title here (the hero already says "not alone")
     cm = community
-    cm = cm.replace(' tm--light', '').replace('id="community" data-tone="paper"', 'id="community" data-tone="dark"').replace(' tm--dark', '').replace(' tm--panel', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
+    cm = cm.replace(' tm--light', '').replace('id="community" data-tone="sage"', 'id="community" data-tone="dark"').replace('id="community" data-tone="paper"', 'id="community" data-tone="dark"').replace(' tm--dark', '').replace(' tm--panel', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
