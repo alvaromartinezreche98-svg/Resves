@@ -5131,3 +5131,55 @@ body.nf--404 .nf__links a {
   html.m-js:root:root body.lp .hd.is-framed .hd__line { transform-origin: 50% 0; transition: transform 900ms var(--ease-out) 1350ms; }
 }
 .hd__logo { transform-origin: 50% 60%; }
+
+/* ==========================================================================
+   v130 FINAL CTA + FOOTER (site-wide, ref era-residence.com): an open, centred call; an architectural footer
+   CTA: no box — eyebrow, the headline, the client's location line, then Request a quote (solid yellow) beside
+   Book a visit (outline), all centred, with generous room above and below.
+   Footer: four columns divided by hairlines — brand (logo, tagline, social) · Explore · Visit · Contact (email,
+   phone, WhatsApp / Book a visit) — then a hairline (cream 15%) and the bar: legal links · EN|PT · Back to top,
+   the company line under it. The wordmark watermark at 4%.
+   ========================================================================== */
+:root:root body.lp .fe--clean .fe__invite { padding: clamp(var(--space-9), 12vh, var(--space-11)) var(--page-gutter) clamp(var(--space-8), 10vh, var(--space-10)); }
+:root:root body.lp .fe--clean .fe__invite-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; justify-items: center; text-align: center;
+  gap: var(--space-5); padding: 0 0 clamp(var(--space-8), 9vh, var(--space-10)); border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text-on-dark) 15%, transparent);
+}
+:root:root body.lp .fe--clean :is(.fe__label, .fe__title, .fe__desc, .fe__actions) { grid-area: auto; justify-self: center; }
+:root:root body.lp .fe--clean .fe__title { max-width: 18ch; text-align: center; text-wrap: balance; }
+:root:root body.lp .fe--clean .fe__desc { display: block; margin: 0; max-width: 52ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text-muted-on-dark); text-wrap: pretty; }
+:root:root body.lp .fe--clean .fe__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-3); }
+
+:root:root body.lp .fe--clean .fe__foot { padding-top: clamp(var(--space-7), 7vh, var(--space-9)); }
+:root:root body.lp .fe--clean .fe__tag { margin: 0; max-width: 22ch; font-family: var(--font-display); font-size: var(--fs-h3); line-height: var(--lh-head); color: var(--color-text-on-dark); }
+:root:root body.lp .fe--clean .fe__quick { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+:root:root body.lp .fe--clean .fe__quick a {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); box-sizing: border-box;
+  border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--color-border-on-dark); color: var(--color-text-on-dark);
+  font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase; text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+:root:root body.lp .fe--clean .fe__quick svg { width: 1rem; height: 1rem; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .fe--clean .fe__quick a:hover { background: var(--color-text-on-dark); color: var(--color-surface-darkest); box-shadow: inset 0 0 0 1px var(--color-text-on-dark); }
+}
+:root:root body.lp .fe--clean .fe__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+:root:root body.lp .fe--clean .fe__wrap::before { border-top-color: color-mix(in srgb, var(--color-text-on-dark) 15%, transparent); }
+:root:root body.lp .fe--clean .fe__word { color: color-mix(in srgb, var(--color-text-on-dark) 4%, transparent); }
+
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: 0; row-gap: 0;
+    grid-template-areas: "brand explore visit contact" "links links bar back" "copy copy copy copy";
+  }
+  :root:root body.lp .fe--clean :is(.fe__brand, nav.fe__col, div.fe__col, .fe__contact) { padding: 0 var(--space-6) var(--space-8); border-top: 0; align-self: stretch; }
+  :root:root body.lp .fe--clean div.fe__brand.fe__brand { padding-left: 0; }
+  :root:root body.lp .fe--clean :is(nav.fe__col, div.fe__col, .fe__contact) { border-left: 1px solid color-mix(in srgb, var(--color-text-on-dark) 15%, transparent); }
+  :root:root body.lp .fe--clean div.fe__contact.fe__contact { padding-right: 0; }
+  :root:root body.lp .fe--clean .fe__wrap::before { grid-area: links; grid-row: 2; grid-column: 1 / -1; align-self: start; margin: 0; }
+  :root:root body.lp .fe--clean .fe__links { grid-area: links; align-self: center; margin: 0; padding-block: var(--space-5); }
+  :root:root body.lp .fe--clean .fe__legal .lang { grid-area: bar; justify-self: center; align-self: center; margin: 0; }
+  :root:root body.lp .fe--clean .fe__back { grid-area: back; justify-self: end; align-self: center; margin: 0 calc(var(--space-3) + 48px) 0 0; }
+  :root:root body.lp .fe--clean .fe__legal > p { grid-area: copy; align-self: start; padding-bottom: var(--space-2); }
+}
+:root:root body.lp .fe--clean .fe__invite { padding-bottom: 0; }

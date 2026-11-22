@@ -21,7 +21,7 @@ C = {
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
   nav=[('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community')],
-  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community'), ('/#contact', 'Contact')],
+  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community')],
   more_about='More about us', all_plans='Compare all plans', all_features='All features',
   nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
@@ -86,7 +86,7 @@ C = {
   ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
   map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
   ft_cta_title='Your <small class="heading-aside">next</small> <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.',
-  ft_b1='Book a visit', ft_b2='Private offices',
+  ft_b1='Request a quote', ft_b2='Book a visit', ft_wa='WhatsApp',
  ),
  'pt': dict(
   lang='pt-PT', up='../', home='/pt/', other='/', plans_page='/pt/planos/', features_page='/pt/o-espaco/', about_page='/pt/sobre-nos/', offices='/pt/escritorios-privados/', contact='/pt/#contact',
@@ -94,7 +94,7 @@ C = {
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marca uma visita.',
   og_title='O teu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
   nav=[('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós')],
-  foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/#contact', 'Contacto')],
+  foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós')],
   more_about='Mais sobre nós', all_plans='Comparar todos os planos', all_features='Todas as características',
   nav_label='Principal', cta='Marca uma visita',
   kicker='Coworking · Campo de Ourique, Lisboa',
@@ -159,7 +159,7 @@ C = {
   ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
   map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
   ft_cta_title='O teu <small class="heading-aside">próximo</small> <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.',
-  ft_b1='Marca uma visita', ft_b2='Escritórios privados',
+  ft_b1='Peça uma proposta', ft_b2='Marca uma visita', ft_wa='WhatsApp',
  ),
 }
 
@@ -466,8 +466,14 @@ def build(lang):
     tail = tail.replace('name="service" value="private-office"', 'name="service" value="coworking"')
     tail = re.sub(r'(<h2 class="fe__title" id="ft-title">).*?(</h2>)', r'\g<1>' + c['ft_cta_title'] + r'\g<2>', tail, flags=re.S)
     tail = re.sub(r'<div class="fe__actions">.*?</div>', (
-        f'<div class="fe__actions">\n        <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b1"]}{ARROW}</a>\n'
-        f'        <a class="btn btn--on-dark" href="{c["offices"]}">{c["ft_b2"]}{ARROW}</a>\n      </div>'), tail, count=1, flags=re.S)
+        f'<div class="fe__actions">\n        <a class="btn btn--primary" href="{c["offices"]}#quote">{c["ft_b1"]}{ARROW}</a>\n'
+        f'        <a class="btn btn--on-dark" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b2"]}{ARROW}</a>\n      </div>'), tail, count=1, flags=re.S)
+    # v130: the brand column carries the tagline; the contact column ends with two quick triggers
+    tag = re.sub(r'<[^>]+>', ' ', c['sub']).replace('  ', ' ').strip()
+    tail = tail.replace('</a>\n          <ul class="fe__social">', f'</a>\n          <p class="fe__tag">{tag}</p>\n          <ul class="fe__social">', 1)
+    tail = re.sub(r'(<a class="fe__big" href="tel:[^"]*">[^<]*</a>)', lambda m: m.group(1) + (
+        f'\n          <ul class="fe__quick"><li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>{c["ft_wa"]}</a></li>'
+        f'<li><a href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b2"]}</a></li></ul>'), tail, count=1)
     nav_ft = ''.join(f'\n            <li><a href="{h}">{t}</a></li>' for h, t in c['foot_nav'])
     tail = re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', r'\g<1>' + nav_ft + r'\g<2>', tail, count=1, flags=re.S)
     tail = re.sub(r'<nav class="lang" aria-label="([^"]*)">.*?</nav>', lambda m: (
