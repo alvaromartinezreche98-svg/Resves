@@ -60,7 +60,14 @@ def apply(html, dest):
         html = FOOTER.sub(lambda m: footer, html, count=1)
     else:   # the small pages: settled header, same footer, the sprite they need
         html = re.sub(r'<header class="nf__bar">.*?</header>', lambda m: header.replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1), html, count=1, flags=re.S)
-        html = re.sub(r'<footer class="nf__foot">.*?</footer>', lambda m: footer, html, count=1, flags=re.S)
+        if dest == '404.html':   # v118: the 404 is one screen — no footer; the Portuguese header waits in a template
+            html = re.sub(r'\s*<footer class="nf__foot">.*?</footer>', '', html, count=1, flags=re.S)
+            pt = canon.get('pt')
+            if pt:
+                pth = pt['header'].replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1)
+                html = html.replace('</main>', '</main>\n<template data-nf-header="pt">' + pth + '</template>', 1)
+        else:
+            html = re.sub(r'<footer class="nf__foot">.*?</footer>', lambda m: footer, html, count=1, flags=re.S)
         html = SPRITE.sub('', html)
         html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + c['sprite'], html, count=1)
     return html
