@@ -6379,32 +6379,3 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: min(100%, 80ch); }
 @media (min-width: 1024px) and (min-height: 680px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-4)) var(--space-5); } }
 @media (min-width: 1024px) and (min-height: 680px) and (max-height: 899px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-3)) var(--space-3); } }
-
-/* ==========================================================================
-   v191 OFFICES INTRO as a contained section (desktop): the hero is a plain full screen; the intro below is an
-   ordinary section — title + line left, the arch centred, the copy, price and calls right, its own height
-   ========================================================================== */
-@media (min-width: 900px) {
-  :root:root:root body.lp .sf-hero[data-hero-plain] .sf-next.un {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
-    grid-template-areas: "title frame side" "cap frame side"; column-gap: clamp(var(--space-6), 4vw, var(--space-9)); row-gap: var(--space-5);
-    align-items: start; max-width: var(--page-max); margin-inline: auto; box-sizing: border-box;
-    padding: var(--section-y) max(var(--page-gutter), calc((100vw - var(--page-max)) / 2));
-  }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un > * { position: static; width: auto; max-width: none; margin: 0; opacity: 1; transform: none; }
-  :root:root:root:root body.lp .sf-hero[data-hero-plain] #intro-title { grid-area: title; font-size: min(var(--fs-h2), 3.4vw); align-self: end; }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un__frame { grid-area: frame; visibility: visible; width: 100%; aspect-ratio: 4 / 5; height: auto; align-self: center; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un__thumb { display: none; }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un__caption { grid-area: cap; align-self: start; padding: 0; border: 0; max-width: 24rem; }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un__side { grid-area: side; align-self: center; display: grid; gap: var(--space-5); }
-  :root:root:root body.lp .sf-hero[data-hero-plain] .un__text .wd { color: inherit; }
-}
-
-/* v191 the offices landing in Space Grotesk (display, labels) + Hanken Grotesk (text) — on request, this page only */
-body.lp.has-quote-bar {
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: var(--font-text);
-  --font-label: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  font-family: var(--font-text);
-}
