@@ -284,5 +284,5 @@ body.lp .mb__card--featured :is(.mb__line, .mb__price b) { color: var(--color-te
   transition: opacity var(--m-ui) var(--m-ease-ui); }
 @media (hover: hover) { .lgs__grid li:hover img { opacity: 1; } }
 @media (max-width: 599px) { .lgs__grid img { height: 2.5rem; max-width: 6.5rem; } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lgs__grid img { filter: grayscale(1) invert(1); mix-blend-mode: screen; } }
+@media not all /* v172: no automatic dark theme — the site is light (was: prefers-color-scheme: dark) */ { :root:not([data-theme="light"]) .lgs__grid img { filter: grayscale(1) invert(1); mix-blend-mode: screen; } }
 :root[data-theme="dark"] .lgs__grid img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }

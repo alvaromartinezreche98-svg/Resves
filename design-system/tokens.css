@@ -487,7 +487,7 @@
    <html data-theme="light|dark"> forces either. Photos, the yellow action
    and the drawn map stay as they are; grounds go to deep green, text to cream.
    ========================================================================== */
-@media (prefers-color-scheme: dark) {
+@media not all /* v172: no automatic dark theme — the site is light (was: prefers-color-scheme: dark) */ {
   :root:not([data-theme="light"]) {
     --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-deep: #0B140F;
     --color-surface: #1B3126; --color-surface-raised: #213A2D; --color-surface-hover: #213A2D;

@@ -3514,7 +3514,7 @@ body.lp[data-tone="dark"] .lp-header::before { background: var(--color-scrim); }
 
 /* the client's icons are dark line art: in the dark theme they sit on a small cream chip */
 .lp :is(.ft-ic, .wi__ic) { background: var(--color-icon-chip); border-radius: var(--radius-md); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lp :is(.ft-ic, .wi__ic) { padding: 0.35rem; } }
+@media not all /* v172: no automatic dark theme — the site is light (was: prefers-color-scheme: dark) */ { :root:not([data-theme="light"]) .lp :is(.ft-ic, .wi__ic) { padding: 0.35rem; } }
 :root[data-theme="dark"] .lp :is(.ft-ic, .wi__ic) { padding: 0.35rem; }
 /* footer language switch: the inactive language reads on the green (it took the light-ground grey) */
 .lp .fe .lang a:not([aria-current]) { color: var(--color-text-muted-on-dark); }
@@ -6152,3 +6152,5 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp .ox--steps .ox__stage--split .ox__h2 { margin: 0; font-size: clamp(1.35rem, 5.6vw, 1.6rem); line-height: 1.05; }
   :root:root:root body.lp .ox--steps .ox__stage--split { justify-content: center; }
 }
+/* v172: the site is always light — form controls and scrollbars too, whatever the system setting */
+:root { color-scheme: light; }
