@@ -6270,3 +6270,6 @@ body.nf--404 .nf__links a {
     top: calc(var(--un-top) + var(--un-tb, 15rem) + var(--space-5)); bottom: auto; padding-top: 0; border-top: 0; max-width: 24rem;
   }
 }
+/* v178: the What's included group titles in the mixed-scale type — linking words small, on fewer lines */
+:root:root:root:root body.lp #main .wi .ox :is(#wi-g01, #wi-g02, #wi-g03, #wi-g04) { max-width: none; text-wrap: balance; }
+:root:root:root:root body.lp #main .wi .ox :is(#wi-g01, #wi-g02, #wi-g03, #wi-g04) .heading-aside { white-space: nowrap; }
