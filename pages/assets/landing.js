@@ -1458,19 +1458,32 @@
 })();
 
 
-/* ---------- v139 Homepage dome: the crest text glides in from the left along its arc (startOffset 18% → 50%) ---------- */
+/* ---------- v141 Homepage dome: the crest text runs along its arc as a slow, endless marquee (left → right) ----------
+   The line is written four times; the offset moves by exactly one copy and wraps, so the loop never jumps.
+   It runs only while the dome is on screen; reduced motion: still, one copy centred on the crest. */
 (() => {
   const hd = document.querySelector('[data-hd]'), tp = hd && hd.querySelector('[data-hd-path]');
   if (!tp) return;
-  const done = () => { tp.setAttribute('startOffset', '50%'); hd.classList.add('is-arced'); };
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
-  tp.setAttribute('startOffset', '18%');
-  const go = () => {
-    hd.classList.add('is-arced');
-    const t0 = performance.now(), D = 2000, ease = (t) => 1 - Math.pow(1 - t, 4);
-    const step = (now) => { const t = Math.min(1, (now - t0) / D); tp.setAttribute('startOffset', (18 + 32 * ease(t)).toFixed(2) + '%'); if (t < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  const svg = tp.closest('svg'), path = svg.querySelector('path'), text = tp.parentNode, reps = +tp.dataset.reps || 1;
+  hd.classList.add('is-arced');
+  let unit = 0, len = 0;
+  const measure = () => { unit = text.getComputedTextLength() / reps; len = path.getTotalLength(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    const still = () => { measure(); tp.setAttribute('startOffset', ((len - unit) / 2 - unit).toFixed(1)); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(still); return;
+  }
+  const V = 42;   /* path units per second (1 unit = 0.1vw): calm */
+  let on = false, raf = 0, last = 0, x = 0;
+  const tick = (now) => {
+    raf = 0; if (!on) return;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    x = (x + V * dt) % unit;
+    tp.setAttribute('startOffset', (x - unit).toFixed(2));
+    raf = requestAnimationFrame(tick);
   };
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
-  io.observe(hd.querySelector('.hd__arc'));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    measure();
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; last = 0; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(svg);
+    addEventListener('resize', measure);
+  });
 })();
