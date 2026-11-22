@@ -6368,3 +6368,6 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root body.lp .po2 .po2__area { display: flex; align-items: baseline; gap: var(--space-1); font-size: inherit; line-height: 1; min-height: 0; height: auto; }
 :root:root:root:root:root body.lp .po2 .po2__fig { line-height: .9; }
 :root:root:root:root:root body.lp .po2 .po2__price { padding-top: 0; }
+/* v186 office cards: 24px inside on every side; the line under the price one step smaller (one line) */
+:root:root:root:root:root body.lp .po2 .po2__col { padding: var(--space-5); }
+:root:root:root:root:root body.lp .po2 .po2__desc { font-size: var(--fs-small); line-height: var(--lh-small); }
