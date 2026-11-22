@@ -10,7 +10,7 @@ usage: python3 tools/make_pt.py && python3 tools/make_home.py && python3 tools/m
 """
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_home import C as HOME, ARROW, PORTAL, FEAT_NOTE
+from make_home import C as HOME, ARROW, PORTAL, FEAT_NOTE, partners_html, un_two_columns
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
@@ -363,12 +363,14 @@ def build(key, lang):
     hero = re.sub(r'<a class="un__caption"[^>]*>[^<]*</a>', f'<a class="un__caption" href="{p["caption"][1]}">{p["caption"][0]}</a>', hero)
     hero = re.sub(r'(<p class="un__text"[^>]*>)[^<]*', lambda m: m.group(1) + p['intro_text'], hero)
     hero = re.sub(r'(<div class="actions" data-page-cta>.*?<a class="btn btn--outline" href=")[^"]*(">)[^<]*', lambda m: m.group(1) + p['b2'][1] + m.group(2) + p['b2'][0], hero, count=1, flags=re.S)
+    hero = un_two_columns(hero)   # v162: the intro in two columns, like the homepage (fixes the overlaps)
     # body: page sections, then the shared visit block (contact + map)
     after = rest[hero_j:]
     ct_i = after.index('<!-- ============================================ 07 · Contact')
     cm_i = after.index('<section class="section tm'); cm_j = after.index('</section>', cm_i) + len('</section>')
     community = after[cm_i:cm_j]
     body = {'memberships': lambda: memberships(lang, c), 'features': lambda: features(lang, c), 'about': lambda: about(lang, c, community)}[key]()
+    if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     out = PAGES / (f'{key}.html' if en else f'pt/{key}.html')
     out.write_text(html)

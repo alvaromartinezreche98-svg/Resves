@@ -190,6 +190,32 @@ C = {
  ),
 }
 
+LOGOS = [('creative-mornings', 'CreativeMornings', 360, 114), ('equitybee', 'EquityBee', 347, 74), ('hubble', 'Hubble', 360, 98), ('photoweb', 'Photoweb', 265, 72), ('studio-graphene', 'Studio Graphene', 360, 83), ('time-out', 'Time Out', 360, 137), ('vaimo', 'Vaimo', 360, 117), ('whisk-cafe', 'Whisk Cafe', 182, 160), ('beer-or-coffee', 'Beer or Coffee', 189, 160), ('coworker', 'Coworker', 360, 83), ('croissant', 'Croissant', 360, 74), ('espaco-de-arquitectura', 'Espaço de Arquitectura', 160, 160), ('made-of-lisboa', 'Made of Lisboa', 336, 160), ('mealpreppro', 'MealPrepPro', 360, 66), ('melon-optics', 'Melon Optics', 356, 106), ('moonpay', 'MoonPay', 360, 66), ('nit', 'NiT', 308, 160), ('sonder', 'Sonder', 160, 160), ('startup', 'Startup Guide', 250, 145), ('tedx', 'TEDx', 360, 105), ('todoist', 'Todoist', 360, 90), ('welink', 'Welink', 288, 117)]
+
+
+def un_two_columns(hero):
+    """v156/v162: the intro ('un') in two columns — title + line + calls in one copy block, no small photo + caption"""
+    hero = re.sub(r'\s*<figure class="un__thumb".*?</figure>', '', hero, count=1, flags=re.S)
+    hero = re.sub(r'\s*<a class="un__caption"[^>]*>[^<]*</a>', '', hero, count=1)
+    h2 = re.search(r'<h2 id="intro-title".*?</h2>', hero, re.S).group(0)
+    side = re.search(r'<div class="un__side.*?</div>\s*</div>', hero, re.S).group(0)
+    return hero.replace(h2, '', 1).replace(side, '<div class="un__copy">\n        ' + h2 + '\n        ' + side + '\n        </div>', 1)
+
+
+def partners_html(c, tone):
+    """v162: the logos of the old site's "Clients & partners · As seen on" block (shown on request; which were members,
+    partners or press is still Q29). Used on the homepage and on About."""
+    logos = ''.join(f'\n        <li><img src="/img/logos/{k}.webp" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async"></li>' for k, n, w, h in LOGOS)
+    return f'''
+  <section class="section lgs" id="partners" data-tone="{tone}" aria-labelledby="lgs-title">
+    <div class="container">
+      <header class="lgs__head"><p class="label">{c["lg_label"]}</p><h2 id="lgs-title" class="lgs__title">{c["lg_title"]}</h2></header>
+      <ul class="lgs__grid">{logos}
+      </ul>
+    </div>
+  </section>'''
+
+
 def section_between(s, start, end):
     i = s.index(start); j = s.index(end, i) + len(end); return i, j
 
@@ -297,11 +323,7 @@ def build(lang):
       </div>
 """
     if HOME_INTRO == 'offices':   # v156: two columns — the copy (title, line, calls) centred on the left, the arch wider on the right; no photo + caption
-        hero = re.sub(r'\s*<figure class="un__thumb".*?</figure>', '', hero, count=1, flags=re.S)
-        hero = re.sub(r'\s*<a class="un__caption"[^>]*>[^<]*</a>', '', hero, count=1)
-        h2 = re.search(r'<h2 id="intro-title".*?</h2>', hero, re.S).group(0)
-        side = re.search(r'<div class="un__side.*?</div>\s*</div>', hero, re.S).group(0)
-        hero = hero.replace(h2, '', 1).replace(side, '<div class="un__copy">\n        ' + h2 + '\n        ' + side + '\n        </div>', 1)
+        hero = un_two_columns(hero)
     if HOME_INTRO == 'dome':
         hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
         # the dome goes after the stage (the film stays put behind it); the hero no longer pins
@@ -513,17 +535,8 @@ def build(lang):
       </div>
     </div>
   </section>'''
-    # ---------- clients & partners: the logos of the old site's block. The content map keeps it hidden until
-    # the client confirms which are real (Q29); ?logos=1 shows it in preview (home.js).
-    logos = ''.join(f'\n        <li><img src="{up}img/logos/{k}.webp" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async"></li>' for k, n, w, h in [('creative-mornings', 'CreativeMornings', 360, 114), ('equitybee', 'EquityBee', 347, 74), ('hubble', 'Hubble', 360, 98), ('photoweb', 'Photoweb', 265, 72), ('studio-graphene', 'Studio Graphene', 360, 83), ('time-out', 'Time Out', 360, 137), ('vaimo', 'Vaimo', 360, 117), ('whisk-cafe', 'Whisk Cafe', 182, 160), ('beer-or-coffee', 'Beer or Coffee', 189, 160), ('coworker', 'Coworker', 360, 83), ('croissant', 'Croissant', 360, 74), ('espaco-de-arquitectura', 'Espaço de Arquitectura', 160, 160), ('made-of-lisboa', 'Made of Lisboa', 336, 160), ('mealpreppro', 'MealPrepPro', 360, 66), ('melon-optics', 'Melon Optics', 356, 106), ('moonpay', 'MoonPay', 360, 66), ('nit', 'NiT', 308, 160), ('sonder', 'Sonder', 160, 160), ('startup', 'Startup Guide', 250, 145), ('tedx', 'TEDx', 360, 105), ('todoist', 'Todoist', 360, 90), ('welink', 'Welink', 288, 117)])
-    partners = f'''
-  <section class="section lgs" id="partners" data-tone="paper" aria-labelledby="lgs-title" hidden data-pending="Q29: client to confirm the logos">
-    <div class="container">
-      <header class="lgs__head"><p class="label">{c["lg_label"]}</p><h2 id="lgs-title" class="lgs__title">{c["lg_title"]}</h2></header>
-      <ul class="lgs__grid">{logos}
-      </ul>
-    </div>
-  </section>'''
+    partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
+
     main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n' + partners + '\n  ' + cm + '\n' + contact + '\n</main>\n')
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
