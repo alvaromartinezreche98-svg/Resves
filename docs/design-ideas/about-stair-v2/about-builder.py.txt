@@ -1,0 +1,27 @@
+# from tools/make_home.py (homepage About, v121) — builds the stair markup
+    # ---------- about: the saved "stair" (three photos step through the frame, one paragraph each)
+    pics = [('plant-wall-art', 0), ('lounge-window-plants', 1), ('kitchen-coffee-corner', 2)]
+    fig = ''.join(f'\n        <figure class="st__pic" data-st-pic><img src="{up}img/{n}-1600.webp" srcset="{up}img/{n}-800.webp 800w, {up}img/{n}-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" width="1600" height="1067" alt="{c["about_alts"][k]}" loading="lazy" decoding="async"></figure>' for n, k in pics)
+    ab = c['about']
+    third = ab[2]
+    fruit = 'fresh fruits' if lang == 'en' else 'e fruta'
+    third = third.replace(fruit, f'<span class="tbc" title="{c["fruit_tbc"]}">{fruit}</span>')
+    panels = [
+        f'<p class="label">{c["about_label"]} · 01</p><h2 id="about-title" class="st__h">{c["about_title"]}</h2><p class="st__big">{ab[0]}</p><a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>',
+        f'<p class="label">{c["about_label"]} · 02</p><p class="st__big">{ab[1]}</p>',
+        f'<p class="label">{c["about_label"]} · 03</p><p class="st__big">{third}</p><a class="link" href="{c["features_page"]}">{c["about_link"]}{ARROW}</a>',
+    ]
+    pan = ''.join(f'\n        <div class="st__panel" data-st-panel>{p}</div>' for p in panels)
+    about = f'''
+  <!-- ============================================ 03 · About — the saved Location "stair" (docs/design-ideas/location-stair-v1),
+       now standalone: the section pins; three photos step through the centre frame
+       (next below-right → frame → previous above-left), one paragraph each. Phones / reduced motion: stacked. -->
+  <section class="st" id="about" data-st data-tone="paper" aria-labelledby="about-title">
+    <div class="st__stage">
+      <div class="st__pics">{fig}
+      </div>
+      <div class="st__panels">{pan}
+      </div>
+      <p class="st__count" aria-hidden="true"><b data-st-count>01</b> / 03</p>
+    </div>
+  </section>'''

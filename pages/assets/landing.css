@@ -4714,3 +4714,38 @@ body.nf--404 .nf__links a {
 .hd__dome::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--grain); opacity: var(--grain-opacity); }
 /* About stair: the panel's label follows its panel (a later label rule kept every panel's label on, so "About · 02" sat over "About") */
 :root:root body.lp .st.is-live .st__panel > * { opacity: var(--b, 0); }
+
+/* ==========================================================================
+   v122 HOMEPAGE ABOUT — static editorial section (the stair is archived: docs/design-ideas/about-stair-v2)
+   The arch left (sized by height); right: label, heading, the lead paragraph, the two other paragraphs side
+   by side in smaller type, then "See the features" and a small photo card "More about us". One screen on
+   desktop, the two columns centred on each other. Tokens only; entrances come from the motion system.
+   ========================================================================== */
+.ab__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+.ab__pic { margin: 0; overflow: hidden; border-radius: 999px 999px var(--radius-md) var(--radius-md); aspect-ratio: 4 / 5; background: var(--color-bg-alt);
+  outline: var(--arch-surround); outline-offset: var(--arch-surround-gap); width: min(100%, 26rem); justify-self: center; }
+.ab__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-settle, 900ms) var(--m-ease-ui); }
+.ab__copy { display: grid; gap: clamp(var(--space-3), 2.2vh, var(--space-5)); justify-items: start; }
+.ab__copy > * { margin: 0; }
+:root:root body.lp .ab__title { font-size: var(--fs-h2); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+@media (min-width: 900px) { :root:root body.lp .ab__title { font-size: min(var(--fs-h2), 3.4vw, 6.4vh); } }
+.ab__lead { max-width: 44ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text); }
+.ab__more { display: grid; gap: var(--space-4); max-width: 46rem; }
+.ab__more p { margin: 0; font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-body); }
+.ab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.ab__card { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text); text-decoration: none;
+  font-size: var(--fs-small); font-weight: var(--fw-ui, 600); transition: box-shadow var(--m-ui) var(--m-ease-ui), transform var(--m-ui) var(--m-ease-ui); }
+.ab__card img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; display: block; }
+.ab__card span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ab__card .btn__icon { width: 1rem; height: 1rem; }
+@media (hover: hover) and (pointer: fine) {
+  .ab__pic:hover img { transform: scale(1.04); }
+  .ab__card:hover { box-shadow: inset 0 0 0 1px var(--color-primary); transform: translateY(-2px); }
+}
+@media (min-width: 900px) {
+  .lp .section.ab { min-height: calc(100svh - var(--header-h)); display: grid; align-content: center; padding-block: clamp(var(--space-6), 5vh, var(--space-9)); box-sizing: border-box; }
+  .ab__grid { grid-template-columns: auto minmax(0, 40rem); justify-content: center; column-gap: clamp(var(--space-8), 7vw, var(--space-10)); }
+  .ab__pic { width: auto; height: min(70svh, 40rem); }
+  .ab__more { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+}

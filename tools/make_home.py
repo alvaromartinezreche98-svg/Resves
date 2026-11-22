@@ -35,6 +35,7 @@ C = {
   hd_alts={'meeting-room': 'Meeting room with a long table and chairs, where workshops and gatherings take place', 'private-office-wood-door': 'Private office with a wooden door, a shared worktable and black task chairs'},
   intro_b2='Private offices',
   about_label='About', about_title='About',
+  ab_title='Small details <small class="heading-aside">in</small> <span class="tw-hl">every corner.</span>',
   about=[
    'The space is designed with a simplistic design that celebrates the natural light and quirky artwork, where each corner is filled with small details to promote productivity and a sense of community.',
    'The desks can be rented individually or as a group for companies, making it the ideal workspace for creative startups and professionals. Additionally, the four private offices are perfect for teams looking for privacy and a central location for their base in Lisbon.',
@@ -102,6 +103,7 @@ C = {
   hd_alts={'meeting-room': 'Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros', 'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas'},
   intro_b2='Escritórios privados',
   about_label='Sobre nós', about_title='Sobre nós',
+  ab_title='Pequenos detalhes <small class="heading-aside">em</small> <span class="tw-hl">cada canto.</span>',
   about=[
    'Com um design simples que salienta a luz natural de Lisboa, com tons de amarelo e a presença de peças de arte originais, cada canto do espaço do nosso coworking está preenchido com pequenos detalhes que incentivam a produtividade e realçam o sentido de partilha e comunidade.',
    'As nossas desks podem ser alugadas tanto de forma individual, como em grupo para empresas, proporcionando assim um espaço de trabalho ideal e flexível para profissionais e startups. Para além disso, os nossos quatro escritórios privados são perfeitos para equipas que procuram privacidade e uma base para desenvolverem o seu trabalho no centro de Lisboa.',
@@ -258,30 +260,31 @@ def build(lang):
     # the dome goes after the stage (the film stays put behind it); the hero no longer pins
     hero = re.sub(r'(\n    </div>\n  </section>)', lambda m: '\n    </div>' + dome + '  </section>', hero, count=1)
     hero = hero.replace('<section class="sf-hero" data-tone="paper" data-sf-hero', '<section class="sf-hero sf-hero--dome" data-tone="paper" data-sf-hero data-hero-static', 1)
-    # ---------- about: the saved "stair" (three photos step through the frame, one paragraph each)
-    pics = [('plant-wall-art', 0), ('lounge-window-plants', 1), ('kitchen-coffee-corner', 2)]
-    fig = ''.join(f'\n        <figure class="st__pic" data-st-pic><img src="{up}img/{n}-1600.webp" srcset="{up}img/{n}-800.webp 800w, {up}img/{n}-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" width="1600" height="1067" alt="{c["about_alts"][k]}" loading="lazy" decoding="async"></figure>' for n, k in pics)
+    # ---------- about (v122): a static editorial section — the arch left; label, heading, the three About
+    # paragraphs (client copy) and the two links right, with a small photo card. The stair is archived in
+    # docs/design-ideas/about-stair-v2.
     ab = c['about']
     third = ab[2]
     fruit = 'fresh fruits' if lang == 'en' else 'e fruta'
     third = third.replace(fruit, f'<span class="tbc" title="{c["fruit_tbc"]}">{fruit}</span>')
-    panels = [
-        f'<p class="label">{c["about_label"]} · 01</p><h2 id="about-title" class="st__h">{c["about_title"]}</h2><p class="st__big">{ab[0]}</p><a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>',
-        f'<p class="label">{c["about_label"]} · 02</p><p class="st__big">{ab[1]}</p>',
-        f'<p class="label">{c["about_label"]} · 03</p><p class="st__big">{third}</p><a class="link" href="{c["features_page"]}">{c["about_link"]}{ARROW}</a>',
-    ]
-    pan = ''.join(f'\n        <div class="st__panel" data-st-panel>{p}</div>' for p in panels)
+    def img(n, alt, sizes, eager=False):
+        return (f'<img src="{up}img/{n}-1600.webp" srcset="{up}img/{n}-800.webp 800w, {up}img/{n}-1600.webp 1600w" sizes="{sizes}" '
+                f'width="1600" height="1067" alt="{alt}" loading="lazy" decoding="async">')
     about = f'''
-  <!-- ============================================ 03 · About — the saved Location "stair" (docs/design-ideas/location-stair-v1),
-       now standalone: the section pins; three photos step through the centre frame
-       (next below-right → frame → previous above-left), one paragraph each. Phones / reduced motion: stacked. -->
-  <section class="st" id="about" data-st data-tone="paper" aria-labelledby="about-title">
-    <div class="st__stage">
-      <div class="st__pics">{fig}
+  <!-- ============================================ 03 · About (v122, static; the stair is archived in docs/design-ideas/about-stair-v2) -->
+  <section class="section ab" id="about" data-tone="paper" aria-labelledby="about-title">
+    <div class="container ab__grid">
+      <figure class="ab__pic">{img('plant-wall-art', c['about_alts'][0], '(min-width: 900px) 34vw, 90vw')}</figure>
+      <div class="ab__copy">
+        <p class="label">{c['about_label']}</p>
+        <h2 id="about-title" class="ab__title">{c['ab_title']}</h2>
+        <p class="ab__lead">{ab[0]}</p>
+        <div class="ab__more"><p>{ab[1]}</p><p>{third}</p></div>
+        <div class="ab__foot">
+          <a class="link" href="{c['features_page']}">{c['about_link']}{ARROW}</a>
+          <a class="ab__card" href="{c['about_page']}">{img('lounge-window-plants', '', '10rem')}<span>{c['more_about']}{ARROW}</span></a>
+        </div>
       </div>
-      <div class="st__panels">{pan}
-      </div>
-      <p class="st__count" aria-hidden="true"><b data-st-count>01</b> / 03</p>
     </div>
   </section>'''
     # ---------- memberships
