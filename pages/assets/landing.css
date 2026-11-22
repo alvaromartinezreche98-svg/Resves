@@ -5644,3 +5644,5 @@ body.nf--404 .nf__links a {
   .bn { padding: var(--space-4); gap: var(--space-3); }
   :root:root body.lp .ftr .ftr__head { margin-bottom: var(--space-4); }
 }
+/* v146: the offices intro title lives in a narrow column of the pinned hero — a long client line, so it is set smaller there (only there) */
+:root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3vw, 6svh); }
