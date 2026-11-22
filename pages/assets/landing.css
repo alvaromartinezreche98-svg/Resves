@@ -5858,3 +5858,7 @@ body.nf--404 .nf__links a {
 @media (max-width: 1023px) {
   :root:root:root body.lp main > .section:not([hidden]) { padding-block: var(--section-y); }
 }
+
+/* v158 GROUNDS like era-residence.com: only the page itself changes colour (landing.js tone, a long soft blend
+   while the seam crosses the screen); sections paint nothing of their own — no feathered edge, no band, no shadow */
+:root:root:root body.lp main > :is(.section, .qm)[data-tone] { background: none; }

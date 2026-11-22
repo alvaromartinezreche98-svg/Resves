@@ -221,9 +221,9 @@
       const isFoot = next[0].matches('footer, .fe') && (!next[0].matches('.fe--clean') || !!next[0].querySelector('.fe__photo'));   /* v134: a footer that opens on a photo turns the ground only as the photo reaches the header (hidden behind it: no green band above the photo) */   /* v111: the clean footer's ground fades in like Community's */
       const lateFoot = !isFoot && !(wi && wi.contains(next[0])) && !(wi && next[0].matches('.fe--clean'));   /* v121/v127: outside the offices' pinned stage every ground turns as the seam crosses the screen's upper part (60% → 30%), so the section above never sits on the next one's colour */
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
-      const at = isFoot ? scrollY + header.offsetHeight : lateFoot ? scrollY + innerHeight * 0.3 : line;
+      const at = isFoot ? scrollY + header.offsetHeight : lateFoot ? scrollY + innerHeight * 0.25 : line;   /* v158: the whole page ground turns as the seam travels from 85% to 25% of the screen (ref era-residence.com) */
       if (at < nTop) {
-        const bl = isFoot ? header.offsetHeight : lateFoot ? innerHeight * 0.3 : blend;
+        const bl = isFoot ? header.offsetHeight : lateFoot ? innerHeight * 0.6 : blend;
         const t = smooth(clamp((at - (nTop - bl)) / bl));
         col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
         break;
