@@ -6022,3 +6022,43 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn svg, :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn::after { display: none; }
   :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn { gap: 0; padding-inline: var(--space-2); font-size: var(--fs-eyebrow); letter-spacing: .02em; }
 }
+
+/* ==========================================================================
+   v166 PHONES (≤767px): one gutter, one rhythm, lighter motion
+   · every section's content sits on the same page gutter (the quote section lost its extra inset)
+   · one vertical rhythm: sections 64px apart, a head 24px above its content, 12px between cards / items —
+     less scrolling, sections closer to a screen each
+   · motion tuned for touch: shorter travel and durations, a quicker stagger (same order and curve)
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root {
+    --m-shift: 14px; --m-label-shift: 6px; --m-reveal: 700ms; --m-heading: 850ms; --m-label: 550ms;
+    --m-image: 1000ms; --m-settle: 1300ms; --m-stagger: 55ms; --m-seq: 80ms;
+  }
+  :root:root body.lp .qm .qm__inner { padding-inline: 0; }
+  :root:root:root body.lp main > :is(.section, .qm):not([hidden]) { padding-block: var(--space-8); }
+  :root:root:root body.lp main > .section.abs:not([hidden]) { padding-block: 0; }
+  :root:root:root body.lp :is(.mb__head, .fl__head, .fg__head, .cmp__head, .ftr__head, .lgs__head, .vl__head, .fq__head, .tm__head, .ct__head) { margin-bottom: var(--space-5); gap: var(--space-3); }
+  :root:root:root body.lp :is(.mb__grid, .fl__grid, .ftr__bento, .mb__more-list, .fg__groups, .abs__track) { gap: var(--space-3); }
+  :root:root:root body.lp .mb__more { gap: var(--space-5); }
+  :root:root:root body.lp :is(.ct__copy, .qm__copy, .hd__body, .vl__copy) { gap: var(--space-3); }
+  :root:root:root body.lp .ct__grid { gap: var(--space-6); }
+  :root:root:root body.lp .qm__grid { gap: var(--space-6); }
+  :root:root:root body.lp .abs__pin { padding-block: var(--space-8); gap: var(--space-4); }
+  :root:root:root body.lp .fe--clean .fe__foot { padding-top: var(--space-7); }
+  :root:root:root body.lp .fe--clean :is(.fe__brand, nav.fe__col, div.fe__col, .fe__contact) { padding-top: var(--space-4); }
+}
+/* v166 phones: long card stacks become native swipe rows (scroll-snap, the next card peeking at the gutter) —
+   the offices' price cards, the membership plans, the About story panels; the location photo shorter */
+@media (max-width: 767px) {
+  :root:root:root body.lp :is(.po2__grid, .mb__grid, .abs:not(.is-pinned) .abs__track) {
+    display: flex; flex-wrap: nowrap; gap: var(--space-3); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-gutter); scrollbar-width: none;
+    margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); padding-bottom: var(--space-2);
+  }
+  :root:root:root body.lp :is(.po2__grid, .mb__grid, .abs__track)::-webkit-scrollbar { display: none; }
+  :root:root:root body.lp :is(.po2__grid > *, .mb__grid > *, .abs:not(.is-pinned) .abs__track > *) { flex: 0 0 84%; scroll-snap-align: start; min-width: 0; transform: none; }
+  :root:root:root body.lp .wi:not(.is-pinned) .og__pic { aspect-ratio: 16 / 10; height: auto; }
+  :root:root:root body.lp .wi:not(.is-pinned) .og__pic img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 767px) { :root:root:root:root body.lp .abs:not(.is-pinned) .abs__track { margin-inline: 0; padding-inline: var(--page-gutter); } }
