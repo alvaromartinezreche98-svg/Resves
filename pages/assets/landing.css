@@ -6364,3 +6364,7 @@ body.nf--404 .nf__links a {
 }
 :root:root:root:root:root body.lp .po2 .po2__dim { margin: 0; }
 @media (max-width: 899px) { :root:root:root:root:root body.lp .po2 .po2__col > * { align-self: stretch; text-align: left; } :root:root:root:root:root body.lp .po2 :is(.po2__area, .po2__price) { justify-content: flex-start; justify-self: start; } }
+/* v185 office cards: the area line only as tall as its figure; no extra space above the price */
+:root:root:root:root:root body.lp .po2 .po2__area { display: flex; align-items: baseline; gap: var(--space-1); font-size: inherit; line-height: 1; min-height: 0; height: auto; }
+:root:root:root:root:root body.lp .po2 .po2__fig { line-height: .9; }
+:root:root:root:root:root body.lp .po2 .po2__price { padding-top: 0; }
