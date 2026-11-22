@@ -7,7 +7,7 @@ usage: python3 tools/make_pt.py && python3 tools/stage.py <out-dir>
 """
 import json, pathlib, re, shutil, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import eyebrow, motion, objects
+import eyebrow, motion, objects, chrome
 STAMP = time.strftime('%Y%m%d%H%M')
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -98,6 +98,7 @@ def main(out):
         html = eyebrow.apply(html)                       # eyebrow v2: the label as a title
         html = motion.apply(html)                        # motion system: data-m entrance roles
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
+        html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))

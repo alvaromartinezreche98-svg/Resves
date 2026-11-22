@@ -206,7 +206,7 @@
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
     : [...document.querySelectorAll('main > [data-tone], main > section > [data-tone].wi, footer[data-tone]')]
       .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
-      .map((el) => [el, rgbOf(TONE_TOKEN[el.dataset.tone] || '--color-bg')]);
+      .map((el) => [el, rgbOf(el.matches('.fe--clean') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);   /* v117: the clean footer's deep green on every page */
   if (!TONES.length) TONES.push([document.body, rgbOf('--color-bg')]);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';
@@ -233,7 +233,7 @@
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;

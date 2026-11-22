@@ -1,0 +1,66 @@
+"""One header and one footer on every page (v117, on request) — applied at build by tools/stage.py.
+
+The homepage (EN / PT) is the source: its header (logo · Private offices · Memberships · Features · About &
+community · EN|PT pill · Book a visit) and its footer (the compact dark one: call card, four columns, legal bar,
+watermark — no film). Every other page gets exactly those, with only what must differ per page:
+  · the EN|PT links point to the page's own twin (taken from the page before it is replaced)
+  · the current page is marked in the header and footer navigation (aria-current="page")
+The small pages (404, privacy, thank-you) had their own bar and one-line footer and load no script: they get the
+same header in its settled (stuck, veiled) state and the same footer, plus the icon sprite it uses.
+"""
+import re
+
+HEADER = re.compile(r'<header class="lp-header"[^>]*>.*?</header>', re.S)
+FOOTER = re.compile(r'<footer class="fe[ "][^>]*>.*?</footer>', re.S)
+LANG = re.compile(r'<nav class="lang" aria-label="(?:Language|Idioma)">.*?</nav>', re.S)
+SPRITE = re.compile(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">.*?</symbol>\s*</svg>', re.S)
+
+canon = {}
+
+
+def clean_footer(f):
+    f = re.sub(r'\s*<div class="fe__bg" aria-hidden="true">.*?</div>', '', f, count=1, flags=re.S)
+    if 'fe--clean' not in f:
+        f = f.replace('<footer class="fe on-dark"', '<footer class="fe on-dark fe--clean"', 1)
+    return f
+
+
+def mark_current(block, path):
+    """aria-current="page" on the link to this page — only in the site navigation (header nav, footer Explore)"""
+    def nav(m):
+        n = re.sub(r' aria-current="page"', '', m.group(0))
+        return re.sub(r'(<a href="%s")' % re.escape(path), r'\1 aria-current="page"', n)
+    return re.sub(r'<nav class="(?:lp-nav|fe__col)"[^>]*>.*?</nav>', nav, block, flags=re.S)
+
+
+def lang_of(dest):
+    return 'pt' if dest.startswith('pt/') or dest in ('politica-de-privacidade/index.html',) or '/obrigado/' in '/' + dest else 'en'
+
+
+def apply(html, dest):
+    lang = lang_of(dest)
+    if dest in ('index.html', 'pt/index.html'):
+        html = FOOTER.sub(lambda m: clean_footer(m.group(0)), html, count=1)
+        canon[lang] = {'header': HEADER.search(html).group(0), 'footer': FOOTER.search(html).group(0), 'sprite': SPRITE.search(html).group(0)}
+        return html
+    c = canon.get(lang)
+    if not c:
+        return html
+    path = '/' + dest[:-len('index.html')] if dest.endswith('index.html') else '/' + dest
+    own_lang = LANG.search(html)
+    header, footer = c['header'], c['footer']
+    if own_lang:
+        header = LANG.sub(lambda m: own_lang.group(0), header, count=1)
+        fl = re.search(r'<nav class="lang" aria-label="([^"]*)">.*?</nav>', footer[footer.find('fe__legal'):], re.S)
+        if fl:
+            footer = footer.replace(fl.group(0), re.sub(r'aria-label="[^"]*"', f'aria-label="{fl.group(1)}"', own_lang.group(0), count=1), 1)
+    header, footer = mark_current(header, path), mark_current(footer, path)
+    if HEADER.search(html):
+        html = HEADER.sub(lambda m: header, html, count=1)
+        html = FOOTER.sub(lambda m: footer, html, count=1)
+    else:   # the small pages: settled header, same footer, the sprite they need
+        html = re.sub(r'<header class="nf__bar">.*?</header>', lambda m: header.replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1), html, count=1, flags=re.S)
+        html = re.sub(r'<footer class="nf__foot">.*?</footer>', lambda m: footer, html, count=1, flags=re.S)
+        html = SPRITE.sub('', html)
+        html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + c['sprite'], html, count=1)
+    return html

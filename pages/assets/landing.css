@@ -4550,3 +4550,13 @@ body.lp::after { mix-blend-mode: normal; transform: translateZ(0); }
   .hd.is-in .hd__body > :nth-child(3) { transition-delay: calc(var(--m-stagger) * 2); }
 }
 @media (prefers-reduced-motion: reduce) { .hd { --hd-p: 1; } }
+
+/* v117 one header + one footer on every page: the small pages (404, privacy, thank-you) run no script, so the
+   header sits settled in the flow (sticky) and the footer carries its own deep green */
+.lp-header.lp-header--static { position: sticky; top: 0; }
+:root:root body.lp.nf .fe.fe--clean { background: var(--color-surface-darkest); margin-top: var(--section-y); }
+body.nf .fe--clean .fe__invite { padding-top: var(--section-y); }
+:root:root body.lp.nf { padding-bottom: 0; }   /* the footer is the page's last ground (no strip under it) */
+/* the contact section sits right above the footer on every page but the offices one: it keeps its own linen
+   ground, so its dark copy never stands on the page ground while that turns deep green under the footer */
+:root:root body.lp .section.ct { background-color: var(--color-bg-alt); position: relative; z-index: 1; }
