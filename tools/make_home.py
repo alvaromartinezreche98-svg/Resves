@@ -257,7 +257,9 @@ def build(lang):
     hero = re.sub(r'<div class="actions" data-page-cta>.*?</div>', (
         f'<div class="actions" data-page-cta>\n            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
         f'            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>\n          </div>'), hero, count=1, flags=re.S)
-    hero = hero.replace(' data-carry-src', '')
+    HOME_INTRO = 'offices'   # v154 (on request, for now): section 1 → 2 exactly like the offices page (pinned film flies into the arch, the 'un' intro); 'dome' brings back v116–v152
+    if HOME_INTRO == 'dome':
+        hero = hero.replace(' data-carry-src', '')
     # v116 (ref era-residence.com): the homepage keeps its film still (no flight into the arch — that is the
     # offices page's move); a cream dome — the brand's round-top arch — rises over it as the page scrolls.
     # The statement's first half runs along the dome's crest; the Resvés mark sits between "Campo de Ourique"
@@ -292,10 +294,11 @@ def build(lang):
         </div>
       </div>
 """
-    hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
-    # the dome goes after the stage (the film stays put behind it); the hero no longer pins
-    hero = re.sub(r'(\n    </div>\n  </section>)', lambda m: '\n    </div>' + dome + '  </section>', hero, count=1)
-    hero = hero.replace('<section class="sf-hero" data-tone="paper" data-sf-hero', '<section class="sf-hero sf-hero--dome" data-tone="paper" data-sf-hero data-hero-static', 1)
+    if HOME_INTRO == 'dome':
+        hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
+        # the dome goes after the stage (the film stays put behind it); the hero no longer pins
+        hero = re.sub(r'(\n    </div>\n  </section>)', lambda m: '\n    </div>' + dome + '  </section>', hero, count=1)
+        hero = hero.replace('<section class="sf-hero" data-tone="paper" data-sf-hero', '<section class="sf-hero sf-hero--dome" data-tone="paper" data-sf-hero data-hero-static', 1)
     # ---------- about (v122): a static editorial section — the arch left; label, heading, the three About
     # paragraphs (client copy) and the two links right, with a small photo card. The stair is archived in
     # docs/design-ideas/about-stair-v2.
