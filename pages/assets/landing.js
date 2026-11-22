@@ -1391,13 +1391,48 @@
 /* (v125 drawn cup & chair on the contact section: removed in v135) */
 
 
-/* ---------- v131 Homepage About: the three alternating rows reveal once as they enter (CSS does the motion) ---------- */
+/* ---------- v151 Homepage About: one pinned horizontal track of four panels ----------
+   ≥900px with motion: the run is one screen + the track's travel tall, the pin is sticky and the track moves with
+   translate3d by the run's progress (one rAF per scroll); a hairline + 01 / 04 follow. Otherwise the panels stack. */
 (() => {
-  const rows = [...document.querySelectorAll('.abs__row')];
-  if (!rows.length) return;
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { rows.forEach((r) => r.classList.add('is-in')); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
-  rows.forEach((r) => io.observe(r));
+  const sec = document.querySelector('[data-abs]');
+  if (!sec) return;
+  const run = sec.querySelector('[data-abs-run]'), track = sec.querySelector('[data-abs-track]');
+  const bar = sec.querySelector('[data-abs-bar]'), now = sec.querySelector('[data-abs-now]');
+  const panels = [...track.children];
+  const rm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 900px)');
+  let travel = 0, raf = 0, pinned = false, lastStep = -1, on = false;
+  const step = (p) => {
+    const i = Math.min(panels.length - 1, Math.round(p * (panels.length - 1)));
+    if (i !== lastStep) { lastStep = i; now.textContent = String(i + 1).padStart(2, '0'); panels.forEach((el, k) => el.classList.toggle('is-current', k === i)); }
+    bar.style.setProperty('--p', p.toFixed(4));
+  };
+  const frame = () => {
+    raf = 0;
+    if (!pinned) return;
+    const r = run.getBoundingClientRect(), len = r.height - innerHeight;
+    const p = len > 0 ? Math.min(1, Math.max(0, -r.top / len)) : 0;
+    track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`;
+    step(p);
+  };
+  const measure = () => {
+    pinned = wide.matches && !rm.matches;
+    sec.classList.toggle('is-pinned', pinned);
+    track.style.transform = '';
+    if (pinned) {
+      travel = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+      sec.style.setProperty('--travel', travel + 'px');
+    } else { sec.style.removeProperty('--travel'); panels.forEach((el) => el.classList.add('is-current')); }
+    frame();
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q(); }, { rootMargin: '10% 0px' }).observe(run);
+  addEventListener('scroll', () => { if (on && pinned) q(); }, { passive: true });
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  wide.addEventListener('change', measure); rm.addEventListener('change', measure);
+  addEventListener('load', measure);
+  measure();
 })();
 
 

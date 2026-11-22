@@ -58,7 +58,7 @@ C = {
   intro_b2='Private offices',
   about_label='About', about_title='About',
   ab_eyebrow='The concept · About Resvés',
-  ab_statement='The space <small class="heading-aside">is designed around</small> <span class="tw-hl">natural light,</span> thoughtful details <small class="heading-aside">and a</small> community <small class="heading-aside">that</small> feels like home.',
+  ab_statement='Natural light, <small class="heading-aside">thoughtful</small> details <small class="heading-aside">&amp; a</small> <span class="tw-hl">community.</span>',
   ab_scroll='Scroll',
   ab_steps=('Natural light', 'Details', 'Community'),
   ab_p1_title='Natural light <small class="heading-aside">&amp;</small> <span class="tw-hl">quirky artwork</span>',
@@ -133,7 +133,7 @@ C = {
   intro_b2='Escritórios privados',
   about_label='Sobre nós', about_title='Sobre nós',
   ab_eyebrow='O conceito · Sobre o Resvés',
-  ab_statement='Um espaço <small class="heading-aside">pensado em torno da</small> <span class="tw-hl">luz natural,</span> pequenos detalhes <small class="heading-aside">e uma</small> comunidade <small class="heading-aside">que se</small> sente como casa.',
+  ab_statement='Luz natural, <small class="heading-aside">pequenos</small> detalhes <small class="heading-aside">e uma</small> <span class="tw-hl">comunidade.</span>',
   ab_scroll='Deslize',
   ab_steps=('Luz natural', 'Detalhes', 'Comunidade'),
   ab_p1_title='Luz natural <small class="heading-aside">e</small> <span class="tw-hl">arte original</span>',
@@ -308,12 +308,11 @@ def build(lang):
                 f'width="1600" height="1067" alt="{alt}" loading="lazy" decoding="async">')
     energy = c['values'][1][c['values'][1].index('We often' if lang == 'en' else 'Ouvimos'):]
     def panel(n, pic, alt, step, title, text, link):
-        side = 'r' if n % 2 == 0 else 'l'   # 01 image left · 02 image right · 03 image left
         return f'''
-        <article class="abs__row abs__row--{side}" aria-labelledby="abs-p{n}">
+        <article class="abs__panel abs__panel--story" aria-labelledby="abs-p{n}">
           <figure class="abs__pic">{img(pic, alt, '(min-width: 900px) 52vw, 92vw')}</figure>
           <div class="abs__cap">
-            <p class="abs__step"><b>0{n}</b> {step}</p>
+            <p class="abs__step"><b>0{n + 1}</b> {step}</p>
             <h3 id="abs-p{n}" class="abs__h">{title}</h3>
             <p class="abs__text">{text}</p>
             {link}
@@ -323,20 +322,24 @@ def build(lang):
               + panel(2, 'kitchen-coffee-corner', c['about_alts'][2], c['ab_steps'][1], c['ab_title'], third, f'<a class="link" href="{c["features_page"]}">{c["about_link"]}{ARROW}</a>')
               + panel(3, 'community-coworking', c['cx_alt'], c['ab_steps'][2], c['cm_quote'], energy, f'<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>'))
     about = f'''
-  <!-- ============================================ 03 · About (v128): a centred manifesto with the hanging plants
-       swaying in the corner, then three rows alternating image and text (v131). The v122 static version is archived
-       in docs/design-ideas/about-static-v3 -->
+  <!-- ============================================ 03 · About (v151): one pinned horizontal track of four panels — the
+       manifesto, then natural light, details, community. Phones / reduced motion: the panels stack. Earlier versions:
+       docs/design-ideas/about-static-v3 (static), git 4d61bd8 (v128 track), 0059a51 (v131 rows + ivies) -->
   <section class="section abs" id="about" data-tone="paper" aria-labelledby="about-title" data-abs>
-    <div class="abs__intro">
-      <div class="abs__breeze" aria-hidden="true"><span class="abs__ivy abs__ivy--1"><img src="{up}img/ivy-1.webp" width="170" height="344" alt="" loading="lazy" decoding="async"></span><span class="abs__ivy abs__ivy--2"><img src="{up}img/ivy-2.webp" width="162" height="363" alt="" loading="lazy" decoding="async"></span><span class="abs__ivy abs__ivy--3"><img src="{up}img/ivy-3.webp" width="168" height="316" alt="" loading="lazy" decoding="async"></span></div>
-      <div class="container abs__manifesto">
-        <p class="label">{c['ab_eyebrow']}</p>
-        <h2 id="about-title" class="abs__title">{c['ab_statement']}</h2>
-        <p class="abs__lead">{ab[1]}</p>
+    <div class="abs__run" data-abs-run>
+      <div class="abs__pin">
+        <div class="abs__track" data-abs-track>
+          <article class="abs__panel abs__panel--intro">
+            <p class="label">{c['ab_eyebrow']}</p>
+            <h2 id="about-title" class="abs__title">{c['ab_statement']}</h2>
+            <p class="abs__lead">{ab[1]}</p>
+          </article>{panels}
+        </div>
+        <div class="container abs__progress" aria-hidden="true">
+          <span class="abs__count"><b data-abs-now>01</b> / 04</span>
+          <span class="abs__line"><i data-abs-bar></i></span>
+        </div>
       </div>
-      <p class="abs__cue" aria-hidden="true"><span>{c['ab_scroll']}</span><i></i></p>
-    </div>
-    <div class="container abs__rows">{panels}
     </div>
   </section>'''
     # ---------- memberships

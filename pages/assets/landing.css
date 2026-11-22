@@ -5709,3 +5709,62 @@ body.nf--404 .nf__links a {
   :root:root body.lp .hd .hd__pic--l { height: min(calc(100svh - var(--header-h) - 16rem), 38rem); }
 }
 :root:root:root:root body.lp #main .hd .hd__title { max-width: 20ch; }
+
+/* ==========================================================================
+   v151 HOMEPAGE ABOUT — one pinned horizontal track, four panels (replaces the v131 manifesto + rows)
+   Panel 1: the manifesto on a soft warm-light ground (a sun glow over the cream, a hairline frame). Panels 2–4:
+   a large photo and its caption. The pin holds one screen while vertical scroll pans the track; a hairline
+   progress bar and 01 / 04 sit along the bottom. Panels ease into focus (the current one full, the others a
+   little quieter). Below 900px or with reduced motion: the panels stack, nothing pinned.
+   ========================================================================== */
+:root:root body.lp main > .section.abs:not([hidden]) { display: block; min-height: 0; padding: 0; }
+.abs__breeze, .abs__cue, .abs__intro { display: none; }
+.abs__run { position: relative; }
+.abs__pin { display: grid; gap: var(--space-5); padding: calc(var(--header-h) + var(--space-6)) 0 var(--space-8); }
+.abs__track { display: grid; gap: var(--space-7); padding-inline: max(var(--page-gutter), (100vw - var(--page-max)) / 2); }
+.abs__panel { box-sizing: border-box; border-radius: var(--radius-lg); }
+.abs__panel--intro {
+  display: grid; align-content: center; gap: var(--space-5); padding: clamp(var(--space-6), 5vw, var(--space-9));
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--sun-300) 26%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--color-accent-text) 10%, transparent), transparent 65%),
+    var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.abs__panel--intro > * { margin: 0; }
+.abs__panel--intro .label { color: var(--color-text-muted); }
+.abs__lead { max-width: 52ch; color: var(--color-text-body); line-height: var(--lh-body); }
+.abs__panel--story { display: grid; gap: var(--space-5); align-content: start; }
+.abs__pic { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; background: var(--color-bg-alt); outline: 1px solid var(--color-border); outline-offset: var(--space-2); }
+.abs__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.abs__cap { display: grid; gap: var(--space-3); justify-items: start; align-content: end; }
+.abs__cap > * { margin: 0; }
+.abs__step { font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase; color: var(--color-text-muted); display: flex; gap: var(--space-3); align-items: center; }
+.abs__step b { color: var(--color-text); }
+.abs__step b::after { content: ""; display: inline-block; width: 2rem; height: 1px; margin-left: var(--space-3); vertical-align: middle; background: var(--color-border); }
+:root:root body.lp .abs__h { font-size: var(--fs-h3); line-height: var(--lh-head); letter-spacing: var(--tr-head); max-width: 18ch; text-wrap: balance; }
+.abs__text { color: var(--color-text-body); line-height: var(--lh-body); max-width: 44ch; }
+.abs__progress { display: none; }
+
+/* pinned (JS: .is-pinned on ≥900px with motion) */
+.abs.is-pinned .abs__run { height: calc(100svh + var(--travel, 300vw)); }
+.abs.is-pinned .abs__pin {
+  position: sticky; top: 0; height: 100svh; box-sizing: border-box; overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) auto; padding: calc(var(--header-h) + clamp(var(--space-4), 4vh, var(--space-7))) 0 clamp(var(--space-4), 4vh, var(--space-6));
+}
+.abs.is-pinned .abs__track { display: flex; width: max-content; height: 100%; min-height: 0; align-items: stretch; gap: clamp(var(--space-6), 4vw, var(--space-9)); will-change: transform; }
+.abs.is-pinned .abs__panel { flex: 0 0 auto; height: 100%; transition: opacity 700ms var(--ease-out); }
+.abs.is-pinned .abs__panel:not(.is-current) { opacity: .55; }
+.abs.is-pinned .abs__panel--intro { width: min(62vw, 56rem); }
+.abs.is-pinned .abs__panel--story { width: min(74vw, 70rem); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: clamp(var(--space-5), 3vw, var(--space-8)); align-items: end; }
+.abs.is-pinned .abs__pic { aspect-ratio: auto; height: calc(100% - 2 * var(--space-2)); margin: var(--space-2); }
+.abs.is-pinned .abs__progress { display: flex; align-items: center; gap: var(--space-5); font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: var(--tr-meta); color: var(--color-text-muted); }
+.abs__count b { color: var(--color-text); font-variant-numeric: tabular-nums; }
+.abs__line { position: relative; flex: 1; height: 1px; background: var(--color-border); overflow: hidden; }
+.abs__line i { position: absolute; inset: 0; background: var(--color-text); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+@media (max-width: 899px) {
+  .abs__panel--story .abs__pic { aspect-ratio: 4 / 3; }
+  .abs__pin { padding-top: var(--space-9); }
+}
+@media (prefers-reduced-motion: reduce) { .abs.is-pinned .abs__panel { transition: none; } }
+.abs.is-pinned .abs__pin { grid-template-columns: minmax(0, 1fr); }
