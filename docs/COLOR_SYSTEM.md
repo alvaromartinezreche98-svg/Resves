@@ -66,3 +66,10 @@ headings only). Yellow buttons keep ink text.
   sits on the neighbour's colour and there is no edge.
 - Desktop (≥1024 wide, ≥680 tall): main sections are min 100svh, content centred under the header,
   inner gaps scale with vh. "Other solutions" is its own short coda section (`#other-solutions`).
+
+## v159 — one green
+All saturated greens resolve to `--leaf-600` (#427147, the client's #67A16B deepened until cream text passes AA):
+primary buttons, labels, links, focus ring, the featured card, dark surfaces, the footer, the WhatsApp button,
+the icon tint. Hover / pressed = the same green with a little `--ink` mixed in (no second green). The near-black
+ink, hairline borders and shadows keep their deep-green base; the light sage ground (`--color-bg-sage`) is a
+tinted cream, not a green fill.

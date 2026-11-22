@@ -466,6 +466,20 @@
 
 /* short landscape screens (laptops ≤ 780px tall): buttons one step down, still ≥ 44px */
 /* ==========================================================================
+   v159 ONE GREEN (on request): every green fill, label, link, button and the WhatsApp button use the footer's
+   green — the client's #67A16B deepened only until cream text passes AA (--leaf-600). Hover / pressed states are
+   the same green with a little ink mixed in (no second green). The near-black ink, borders and shadows stay.
+   ========================================================================== */
+:root {
+  --green-500: var(--leaf-600); --green-600: var(--leaf-600); --green-700: var(--leaf-600); --green-800: var(--leaf-600);
+  --musgo-700: var(--leaf-600); --musgo-800: var(--leaf-600); --musgo-900: var(--leaf-600);
+  --whatsapp: var(--leaf-600); --icon-tint-sage: var(--leaf-600);
+  --color-primary-hover: color-mix(in srgb, var(--leaf-600) 84%, var(--ink));
+  --color-primary-active: color-mix(in srgb, var(--leaf-600) 72%, var(--ink));
+  --color-secondary-hover: var(--color-primary-hover);
+}
+
+/* ==========================================================================
    DARK THEME — same roles, night values. Follows the system setting;
    <html data-theme="light|dark"> forces either. Photos, the yellow action
    and the drawn map stay as they are; grounds go to deep green, text to cream.
