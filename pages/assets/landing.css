@@ -4749,3 +4749,85 @@ body.nf--404 .nf__links a {
   .ab__pic { width: auto; height: min(70svh, 40rem); }
   .ab__more { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
 }
+
+/* ==========================================================================
+   v123 HOMEPAGE HERO — its own architecture (the offices hero keeps the bottom-corner layout):
+   a full 100svh frame with a crisp bottom edge (the dome no longer peeks in — it rises only once you scroll),
+   the statement centred (label · two headline lines · tagline), and a full-width frosted bar on the
+   bottom edge: the four facts between hairlines on the left, the two calls and the film control on the
+   right. The film breathes with a slow zoom (stops with the pause button / reduced motion). Tokens only.
+   ========================================================================== */
+.hd { margin-top: 0; }
+@media (max-width: 899px) { .hd { margin-top: 0; } }
+@keyframes hero-kb { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-hero--dome .sf-hero__media { animation: hero-kb 26s ease-in-out infinite alternate; transform-origin: 50% 45%; }
+  .sf-hero--dome.is-paused .sf-hero__media { animation-play-state: paused; }
+}
+:root:root body.lp .sf-hero--dome .sf-hero__shade {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 22%),
+    radial-gradient(60% 45% at 50% 50%, color-mix(in srgb, var(--color-scrim) 45%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 30%),
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 12%, transparent), color-mix(in srgb, var(--color-scrim) 12%, transparent));
+}
+/* the frame */
+:root:root body.lp .sf-hero--dome .sf-hero__copy, :root:root body.lp .sf-hero--dome .uh__inner { height: 100%; }
+:root:root body.lp .sf-hero--dome .uh__inner {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center;
+  min-height: 100svh; box-sizing: border-box; padding: calc(var(--header-h) + var(--space-5)) var(--page-gutter) 0; gap: var(--space-5);
+}
+/* the statement, centred */
+:root:root body.lp .sf-hero--dome .uh__block { display: grid; justify-items: center; text-align: center; gap: var(--space-4); width: 100%; }
+:root:root body.lp .sf-hero--dome .uh__kicker { margin: 0; }
+:root:root body.lp .sf-hero--dome .uh__title { justify-items: center; text-align: center; width: auto; font-size: min(var(--fs-display), 8.4vw, 12vh); }
+:root:root body.lp .sf-hero--dome .uh__title :is(.uh__l1, .uh__l2) { justify-self: center; grid-column: 1; }
+:root:root body.lp .sf-hero--dome .uh__rule { display: none; }
+:root:root body.lp .sf-hero--dome .uh__tag { margin: var(--space-2) 0 0; max-width: none; font-size: var(--fs-lead); color: var(--color-text-on-dark); text-align: center; }
+:root:root body.lp .sf-hero--dome .uh__tag br { display: none; }
+/* the bar: full width on the frame's bottom edge */
+:root:root body.lp .sf-hero--dome .uh__foot {
+  position: relative; inset: auto; left: auto; right: auto; bottom: auto; align-self: end;
+  width: 100vw; max-width: none; margin: 0 calc(50% - 50vw); box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) max(var(--page-gutter), calc((100vw - var(--page-max)) / 2));
+  background: color-mix(in srgb, var(--color-scrim) 42%, transparent); border-top: 1px solid var(--color-border-on-dark);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+}
+:root:root body.lp .sf-hero--dome .uh__offer { display: flex; flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-5); margin: 0; padding: 0; border: 0; width: auto; }
+:root:root body.lp .sf-hero--dome .uh__facts { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; list-style: none; }
+:root:root body.lp .sf-hero--dome .uh__facts li { padding: 0 var(--space-5); border-left: 1px solid var(--color-border-on-dark); color: var(--color-text-muted-on-dark); }
+:root:root body.lp .sf-hero--dome .uh__facts li:first-child { padding-left: 0; border-left: 0; }
+:root:root body.lp .sf-hero--dome .uh__facts b { color: var(--color-text-on-dark); }
+:root:root body.lp .sf-hero--dome .uh__actions { display: flex; flex-wrap: nowrap; gap: var(--space-3); width: auto; }
+:root:root body.lp .sf-hero--dome .hs-ctrl { position: static; inset: auto; }
+@media (max-width: 1100px) and (min-width: 900px) { :root:root body.lp .sf-hero--dome .uh__facts li { padding: 0 var(--space-3); } }
+/* phones and tablets: the statement centred, the bar stacks (facts 2 × 2, calls full width) */
+@media (max-width: 899px) {
+  :root:root body.lp .sf-hero--dome .uh__inner { padding-top: calc(var(--header-h) + var(--space-8)); }
+  :root:root body.lp .sf-hero--dome .uh__title { font-size: min(var(--fs-display), 11vw); }
+  :root:root body.lp .sf-hero--dome .uh__foot { flex-direction: column; align-items: stretch; padding: var(--space-4) var(--page-gutter) var(--space-5); }
+  :root:root body.lp .sf-hero--dome .uh__offer { flex-direction: column; align-items: stretch; }
+  :root:root body.lp .sf-hero--dome .uh__facts { display: grid; grid-template-columns: 1fr 1fr; row-gap: var(--space-2); }
+  :root:root body.lp .sf-hero--dome .uh__facts li { padding: 0 var(--space-3); }
+  :root:root body.lp .sf-hero--dome .uh__facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  :root:root body.lp .sf-hero--dome .uh__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  :root:root body.lp .sf-hero--dome .hs-ctrl { display: none; }
+}
+@media (max-width: 420px) { :root:root body.lp .sf-hero--dome .uh__actions { grid-template-columns: 1fr; } }
+/* entrance: label, the two lines, the tagline, then the bar */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.is-preloading) .sf-hero--dome .uh__tag { animation: hd-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both; }
+  html:not(.is-preloading) .sf-hero--dome .uh__foot { animation: hd-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 640ms both; }
+}
+:root:root body.lp .sf-hero--dome .uh__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+:root:root body.lp .sf-hero--dome .uh__block { grid-row: 1; grid-column: 1 / -1; align-self: center; justify-self: center; margin: 0; }
+:root:root body.lp .sf-hero--dome .uh__foot { grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+:root:root body.lp .sf-hero--dome .uh__kicker { justify-content: center; }
+:root:root body.lp .sf-hero--dome .uh__title { grid-template-columns: minmax(0, 1fr); }
+:root:root body.lp .sf-hero--dome .uh__title > * { justify-self: center !important; text-align: center; }
+:root:root body.lp .sf-hero--dome .uh__block > * { justify-self: center; }
+:root:root body.lp .sf-hero--dome .uh__block { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+:root:root body.lp .sf-hero--dome .uh__block > * { grid-column: 1; grid-row: auto; }
+:root:root body.lp .sf-hero--dome .uh__kicker { order: 1; }
+:root:root body.lp .sf-hero--dome .uh__title { order: 2; }
+:root:root body.lp .sf-hero--dome .uh__tag { order: 3; }

@@ -824,7 +824,7 @@
   }, { passive: true });
 
   toggle.addEventListener('click', () => {
-    paused = !paused; hold(paused);
+    paused = !paused; hold(paused); hero.classList.toggle('is-paused', paused);   /* v123: the slow zoom stops with the film */
     toggle.setAttribute('aria-pressed', String(paused));
     const pt = document.documentElement.lang.startsWith('pt');
     label.textContent = paused ? (pt ? 'Retomar o vídeo' : 'Play the video') : (pt ? 'Pausar o vídeo' : 'Pause the video');
