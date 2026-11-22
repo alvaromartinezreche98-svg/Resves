@@ -1377,8 +1377,10 @@
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(run); };
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); run();
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hd.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
-    io.observe(hd.querySelector('.hd__body'));
-  } else hd.classList.add('is-in');
+  /* v119: each block of section 02 fades up once as it reaches the screen */
+  const rev = [...hd.querySelectorAll('.hd-r')];
+  if ('IntersectionObserver' in window && !rm.matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    rev.forEach((el) => io.observe(el));
+  } else rev.forEach((el) => el.classList.add('is-in'));
 })();

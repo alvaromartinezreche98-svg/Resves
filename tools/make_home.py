@@ -228,8 +228,9 @@ def build(lang):
     rest = f'{w[5]} <span class="tw-hl">{w[6]}</span>'
     place, city = [x.strip() for x in c['kicker'].split('·', 1)[1].split(',')]
     def pic(name, side):
-        return (f'<figure class="hd__pic hd__pic--{side}"><img src="{up}img/{name}-1600.webp" srcset="{up}img/{name}-800.webp 800w, {up}img/{name}-1600.webp 1600w" '
+        return (f'<figure class="hd__pic hd__pic--{side} hd-r"><img src="{up}img/{name}-1600.webp" srcset="{up}img/{name}-800.webp 800w, {up}img/{name}-1600.webp 1600w" '
                 f'sizes="(min-width: 900px) 22vw, 70vw" width="1600" height="1067" alt="{c["hd_alts"][name]}" loading="lazy" decoding="async"></figure>')
+    plans = ''.join(f'<li><a href="{c["offices"] if p is c["plans"][3] else c["plans_page"]}">{p["name"]}</a></li>' for p in c['plans'] if 'line' in p)
     dome = f"""
       <!-- 02 · The dome (v116, ref era-residence.com) -->
       <div class="sf-next hd" data-hd aria-labelledby="intro-title">
@@ -237,16 +238,20 @@ def build(lang):
         <svg class="hd__arc" viewBox="0 0 1250 520" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 75 440 A 550 372 0 0 1 1175 440" fill="none"/><text font-size="{min(40, round(40 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="50%" text-anchor="middle">{arc}</textPath></text></svg>
         <p class="hd__mark" aria-hidden="true"><span>{place}</span><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg><span>{city}</span></p>
         <span class="hd__line" aria-hidden="true"></span>
-        <div class="hd__body">
-          <h2 id="intro-title" class="hd__title"><span class="visually-hidden">{arc} </span>{rest}</h2>
-          <p class="hd__text">{c['intro_text']}</p>
-          <div class="actions" data-page-cta>
-            <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>
-            <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>
+        <!-- v119: an asymmetric editorial grid under the line — the wide arch on the left, the copy on the right -->
+        <div class="hd__grid">
+          {pic('meeting-room', 'l')}
+          <div class="hd__body">
+            <h2 id="intro-title" class="hd__title hd-r"><span class="visually-hidden">{arc} </span>{rest}</h2>
+            <p class="hd__text hd-r">{c['intro_text']}</p>
+            <ul class="hd__plans hd-r" aria-label="{c['mb_label']}">{plans}</ul>
+            <div class="actions hd-r" data-page-cta>
+              <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>
+              <a class="btn btn--outline" href="{c["offices"]}">{c["intro_b2"]}{ARROW}</a>
+            </div>
+            {pic('private-office-wood-door', 'r')}
           </div>
         </div>
-        {pic('meeting-room', 'l')}
-        {pic('private-office-wood-door', 'r')}
       </div>
 """
     hero = re.sub(r'\n\s*<!-- 02 · Introduction.*?<div class="oc__next sf-next un".*?\n      </div>\n', '\n', hero, count=1, flags=re.S)
