@@ -69,7 +69,7 @@ C = {
    'Our members have access to phone booths, various lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea, and fresh fruits.'],
   about_alts=['White wall with hanging plants and small framed prints above a desk', 'Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions', 'Kitchen corner with a coffee station, yellow chairs and a wall of postcards'],
   about_link='See the features', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
-  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">is all about</small> <span class="tw-hl">flexibility.</span>',
+  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">is all about</small><br><span class="tw-hl">flexibility.</span>',
   mb_lead='Choose a membership that <mark class="mk">best fits your needs</mark> and if you don’t find what you’re looking for, contact us.',
   vat='(Prices do not include taxes)',
   plans=[
@@ -144,7 +144,7 @@ C = {
    'Os nossos membros têm acesso a phone booths, zonas de lounge, uma zona exterior de esplanada e uma cozinha totalmente equipada com oferta de café, chá e fruta.'],
   about_alts=['Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária', 'Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas', 'Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais'],
   about_link='Ver características', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
-  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">é</small> <span class="tw-hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
+  mb_label='Memberships', mb_title='Coworking <small class="heading-aside">é</small><br><span class="tw-hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
   mb_lead='Escolhe uma membership que <mark class="mk">se adequa a ti</mark>, e se não encontrares o que procuras, fala connosco.',
   vat='(Os preços não incluem IVA)',
   plans=[
