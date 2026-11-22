@@ -83,7 +83,8 @@ C = {
   ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
   ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
-  ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
+  map_lms=(('rato', 'metro', 'M', 'Rato', 'Rato metro', '5 min walk'), ('market', 'place', '', 'Campo de Ourique Market', 'Campo de Ourique Market', '~12 min walk'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min walk')),
+  map_open='Open in Google Maps', ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
   map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
   ft_cta_title='Your <small class="heading-aside">next</small> <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.',
   ft_b1='Request a quote', ft_b2='Book a visit', ft_wa='WhatsApp',
@@ -156,7 +157,8 @@ C = {
   ct_label='Contacto', ct_title='Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
   ct_lead='Passa por cá para <mark class="mk">um café</mark> e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
-  ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
+  map_lms=(('rato', 'metro', 'M', 'Rato', 'Metro do Rato', '5 min a pé'), ('market', 'place', '', 'Mercado de Campo de Ourique', 'Mercado de Campo de Ourique', '~12 min a pé'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min a pé')),
+  map_open='Abrir no Google Maps', ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
   map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
   ft_cta_title='O teu <small class="heading-aside">próximo</small> <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.',
   ft_b1='Peça uma proposta', ft_b2='Marca uma visita', ft_wa='WhatsApp',
@@ -385,9 +387,33 @@ def build(lang):
     vals = f'<p>{energy}</p>'
     cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p>{vals}<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>' + r'\g<2>', cm, count=1, flags=re.S)
     # ---------- contact: visit block + the drawn map
-    map_i, map_j = section_between(src, '<a class="og__map"', '</a>')
-    mp = src[map_i:map_j]
-    mp = mp.replace(' data-og-map', '')
+    # v135: the map as an interactive piece — landmark buttons (tip with the walk + a dashed route to Resvés),
+    # a pulsing Resvés pin, and the address card as the one link to Google Maps. Positions = % of the 600×900
+    # drawing (tools/make_map.py, OSM coordinates). Walks: Rato and Estrela 5 min (the client's copy); the market
+    # ~12 min (≈820 m in a straight line on the OSM coordinates, so "3 min" would not be true).
+    LM_POS = {'rato': (86.24, 34.97), 'market': (13.64, 55.11), 'estrela': (60.62, 62.97)}
+    ROUTES = {'rato': 'M517.4 314.7 Q470 334 407.8 388.1', 'market': 'M81.8 496 Q250 468 407.8 388.1', 'estrela': 'M363.7 566.7 Q418 478 407.8 388.1'}
+    lms = ''.join(
+        f'\n            <button type="button" class="nm__lm nm__lm--{kind}" data-lm="{k}" style="left:{LM_POS[k][0]}%;top:{LM_POS[k][1]}%" aria-label="{full}, {walk}">'
+        f'<i aria-hidden="true">{glyph}</i><span class="nm__name" aria-hidden="true">{short}</span>'
+        f'<span class="nm__tip" aria-hidden="true"><b>{full}</b><span>{walk}</span></span></button>'
+        for k, kind, glyph, short, full, walk in c['map_lms'])
+    routes = ''.join(f'<path class="nm__route" data-r="{k}" d="{d}"/>' for k, d in ROUTES.items())
+    addr_flat = c['ct_addr'].replace('<br>', ', ')
+    mp = f'''<div class="nm" data-nm>
+          <div class="nm__canvas">
+            <img src="/img/map-campo-de-ourique.svg" width="600" height="900" alt="" decoding="async">
+            <svg class="nm__routes" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">{routes}</svg>{lms}
+            <span class="nm__home" style="left:67.97%;top:43.12%" aria-hidden="true"><i></i></span>
+            <a class="og__card nm__card" style="--px:67.97%;--py:43.12%" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" aria-label="{c['map_open']}: {addr_flat}">
+              <span class="og__card-brand">Resvés <small>Cowork</small></span>
+              <span class="label og__find">{c['ct_find']}</span>
+              <span class="og__addr">{c['ct_addr']}</span>
+              <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <small class="nm__osm">{c['osm']}</small>
+        </div>'''
     contact = f'''
   <!-- ============================================ 07 · Contact: visit block + the drawn map of Campo de Ourique -->
   <section class="section ct" id="contact" data-tone="linen" aria-labelledby="ct-title">

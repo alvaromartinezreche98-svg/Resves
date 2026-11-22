@@ -434,20 +434,23 @@
         <div class="ct__actions"><a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="ct__map">
-        <a class="og__map" title="Dados do mapa © colaboradores do OpenStreetMap" data-acf="location_map" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" aria-label="Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa">
-          <img src="../img/map-campo-de-ourique.svg" width="600" height="900" alt="" decoding="async">
-          <!-- positions: % of the card, printed by tools/make_map.py from the OSM coordinates -->
-          <span aria-hidden="true" class="og__mk og__mk--place og__mk--right" style="left:13.64%;top:55.11%"><i></i><b>Mercado de Campo de Ourique</b></span>
-          <span aria-hidden="true" class="og__mk og__mk--place og__mk--park" style="left:60.62%;top:62.97%"><b>Jardim da Estrela</b></span>
-          <span aria-hidden="true" class="og__mk og__mk--metro og__mk--right" style="left:86.24%;top:34.97%"><i>M</i><b>Rato <small>5 min a pé</small></b></span>
-          <span class="og__mk og__mk--home" style="left:67.97%;top:43.12%"><i></i></span>
-          <span class="og__card" style="--px:67.97%;--py:43.12%" aria-hidden="true">
-            <span class="og__card-brand">Resvés <small>Cowork</small></span>
-            <span class="label og__find" data-acf="location_find_title">Visite-nos</span>
-            <span class="og__addr">Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa</span>
-            <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
-          </span>
-        </a>
+        <div class="nm" data-nm>
+          <div class="nm__canvas">
+            <img src="/img/map-campo-de-ourique.svg" width="600" height="900" alt="" decoding="async">
+            <svg class="nm__routes" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="nm__route" data-r="rato" d="M517.4 314.7 Q470 334 407.8 388.1"/><path class="nm__route" data-r="market" d="M81.8 496 Q250 468 407.8 388.1"/><path class="nm__route" data-r="estrela" d="M363.7 566.7 Q418 478 407.8 388.1"/></svg>
+            <button type="button" class="nm__lm nm__lm--metro" data-lm="rato" style="left:86.24%;top:34.97%" aria-label="Metro do Rato, 5 min a pé"><i aria-hidden="true">M</i><span class="nm__name" aria-hidden="true">Rato</span><span class="nm__tip" aria-hidden="true"><b>Metro do Rato</b><span>5 min a pé</span></span></button>
+            <button type="button" class="nm__lm nm__lm--place" data-lm="market" style="left:13.64%;top:55.11%" aria-label="Mercado de Campo de Ourique, ~12 min a pé"><i aria-hidden="true"></i><span class="nm__name" aria-hidden="true">Mercado de Campo de Ourique</span><span class="nm__tip" aria-hidden="true"><b>Mercado de Campo de Ourique</b><span>~12 min a pé</span></span></button>
+            <button type="button" class="nm__lm nm__lm--park" data-lm="estrela" style="left:60.62%;top:62.97%" aria-label="Jardim da Estrela, 5 min a pé"><i aria-hidden="true"></i><span class="nm__name" aria-hidden="true">Jardim da Estrela</span><span class="nm__tip" aria-hidden="true"><b>Jardim da Estrela</b><span>5 min a pé</span></span></button>
+            <span class="nm__home" style="left:67.97%;top:43.12%" aria-hidden="true"><i></i></span>
+            <a class="og__card nm__card" style="--px:67.97%;--py:43.12%" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener" aria-label="Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa">
+              <span class="og__card-brand">Resvés <small>Cowork</small></span>
+              <span class="label og__find">Visita-nos</span>
+              <span class="og__addr">Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa</span>
+              <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <small class="nm__osm">© colaboradores do OpenStreetMap</small>
+        </div>
       </div>
     </div>
   </section>
