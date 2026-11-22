@@ -6081,3 +6081,17 @@ body.nf--404 .nf__links a {
 }
 /* v168: on the client's green the accent words stay cream (light yellow had too little contrast on the lighter green) */
 :root:root:root body.lp .fe--clean .fe__tag .tw-hl { color: var(--color-text-on-dark); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: .12em; }
+
+/* ==========================================================================
+   v170 PHONES: one-screen sections centred · every picture with 25px corners
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root:root:root:root body.lp main > :is(.section, .qm).is-screen {
+    min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    padding-top: calc(var(--header-h) + var(--space-5)); padding-bottom: var(--space-6);
+  }
+  :root:root:root:root body.lp :is(main figure:not(.cx__media), .og__pic, .ox__row, .un__frame, .un__thumb, .abs__pic, .fl__pic, .hd__pic, .nf__arch, .po2__pic, .wi__lbox, .fe__photo) {
+    border-radius: 25px; overflow: hidden;
+  }
+  :root:root:root:root body.lp :is(main figure:not(.cx__media), .og__pic, .ox__row, .abs__pic, .fl__pic, .nf__arch) img { border-radius: 0; }
+}

@@ -168,8 +168,9 @@
     hMedia.style.top = `${lerp(0, hTarget.y, m)}px`;
     hMedia.style.width = `${lerp(hTarget.W, hTarget.w, m)}px`;
     hMedia.style.height = `${lerp(hTarget.H, hTarget.h, m)}px`;
-    st.setProperty('--mr', `${lerp(0, 20, ease(clamp(m * 3)))}px`);
-    st.setProperty('--mrt', `${lerp(0, hTarget.w / 2, ease(m)).toFixed(1)}px`);   /* top rounds into an arch, like the preloader */
+    const phone = narrow.matches && innerWidth < 768;   /* v170: on phones every picture has 25px corners — the film lands as a rounded rectangle */
+    st.setProperty('--mr', `${lerp(0, phone ? 25 : 20, ease(clamp(m * 3)))}px`);
+    st.setProperty('--mrt', `${lerp(0, phone ? 25 : hTarget.w / 2, ease(m)).toFixed(1)}px`);   /* top rounds into an arch, like the preloader */
     st.setProperty('--shade-o', (1 - clamp((m - 0.5) / 0.4)).toFixed(3));
     [0.4, 0.5, 0.56, 0.62].forEach((s0, i) => st.setProperty(`--s${i + 1}`, ease(clamp((p - s0) / 0.2)).toFixed(3)));
     /* the intro plays its entrance (title word by word from the left, then the photo, then its line) once it arrives */
@@ -1576,14 +1577,18 @@
   const mq = matchMedia('(max-width: 899px)');
   let last = '';
   const fit = () => {
-    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (last) { un.style.removeProperty('--un-ft'); un.style.removeProperty('--un-fh'); last = ''; dispatchEvent(new Event('resize')); } return; }
-    const H = un.clientHeight, gap = 16, bar = 76;
-    const tb = title.offsetTop + title.offsetHeight;
-    const fh = Math.round(Math.max(160, Math.min(H * 0.46, H - tb - gap - side.offsetHeight - gap - bar)));
-    const key = `${Math.round(tb + gap)}|${fh}`;
+    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (last) { un.style.removeProperty('--un-ft'); un.style.removeProperty('--un-fh'); un.style.removeProperty('--un-top'); last = ''; dispatchEvent(new Event('resize')); } return; }
+    const H = un.clientHeight, gap = 16, bar = document.body.classList.contains('has-quote-bar') ? 76 : 16;
+    const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
+    const th = title.offsetHeight, sh = side.offsetHeight;
+    const fh = Math.round(Math.max(160, Math.min(H * 0.46, H - hdr - th - gap - sh - gap - bar)));
+    /* v170: the whole block (title, picture, copy) centred in the space between the header and the bar */
+    const total = th + gap + fh + gap + sh, top = Math.round(hdr + Math.max(0, (H - hdr - bar - total) / 2));
+    const key = `${top}|${fh}`;
     if (key === last) return;
     last = key;
-    un.style.setProperty('--un-ft', `${Math.round(tb + gap)}px`); un.style.setProperty('--un-fh', `${fh}px`);
+    un.style.setProperty('--un-top', `${top}px`);
+    un.style.setProperty('--un-ft', `${top + th + gap}px`); un.style.setProperty('--un-fh', `${fh}px`);
     dispatchEvent(new Event('resize'));   /* the hero re-measures its flight target */
   };
   let t = 0;
@@ -1591,4 +1596,24 @@
   addEventListener('load', fit);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   fit();
+})();
+
+
+/* ---------- v170 Phones: a section that fits one screen is one screen, its content centred under the header ---------- */
+(() => {
+  const mq = matchMedia('(max-width: 767px)');
+  const secs = [...document.querySelectorAll('main > section.section:not(.abs):not([hidden]), main > .qm')];
+  if (!secs.length) return;
+  const run = () => {
+    const header = document.querySelector('[data-lp-header]'), room = innerHeight - (header ? header.offsetHeight : 72);
+    secs.forEach((s) => {
+      s.classList.remove('is-screen');
+      if (mq.matches && s.offsetHeight <= room) s.classList.add('is-screen');
+    });
+  };
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 200); });
+  addEventListener('load', run);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+  run();
 })();
