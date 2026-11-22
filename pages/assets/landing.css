@@ -5655,3 +5655,13 @@ body.nf--404 .nf__links a {
 :root:root body.lp .fe--clean .fe__ig svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
 :root:root body.lp .fe--clean .fe__ig svg circle:last-child { fill: currentColor; stroke: none; }
 @media (prefers-reduced-motion: reduce) { :root:root body.lp .fe--clean .fe__invite-inner .fe__actions { transform: none; } }
+/* v148: the bar — © left, then Back to top, the legal links last on the right (clear of the floating WhatsApp button) */
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap { grid-template-areas: "brand explore visit contact" "copy copy back links"; }
+  :root:root body.lp .fe--clean .fe__back { grid-area: back; justify-self: end; margin: 0 var(--space-6) 0 0; }
+  :root:root body.lp .fe--clean .fe__links { grid-area: links; justify-self: end; margin-right: calc(var(--space-3) + 48px); }
+}
+@media (min-width: 1024px) {
+  :root:root body.lp .fe--clean .fe__wrap { grid-template-areas: "brand explore visit contact" "copy back links links"; }
+  :root:root body.lp .fe--clean .fe__links { flex-wrap: wrap; }
+}
