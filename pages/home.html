@@ -228,21 +228,54 @@
       </div>
   </section>
 
-  <!-- ============================================ 03 · About (v122, static; the stair is archived in docs/design-ideas/about-stair-v2) -->
-  <section class="section ab" id="about" data-tone="paper" aria-labelledby="about-title">
-    <div class="container ab__grid">
-      <div class="ab__visual">
-        <figure class="ab__pic"><img src="img/plant-wall-art-1600.webp" srcset="img/plant-wall-art-800.webp 800w, img/plant-wall-art-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 90vw" width="1600" height="1067" alt="White wall with hanging plants and small framed prints above a desk" loading="lazy" decoding="async"></figure>
-        <figure class="ab__detail"><img src="img/kitchen-coffee-corner-1600.webp" srcset="img/kitchen-coffee-corner-800.webp 800w, img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 14vw, 40vw" width="1600" height="1067" alt="Kitchen corner with a coffee station, yellow chairs and a wall of postcards" loading="lazy" decoding="async"></figure>
+  <!-- ============================================ 03 · About (v128): a centred manifesto with the hanging plants
+       swaying in the corner, then a pinned horizontal story of three panels. The v122 static version is archived
+       in docs/design-ideas/about-static-v3 -->
+  <section class="section abs" id="about" data-tone="paper" aria-labelledby="about-title" data-abs>
+    <div class="abs__intro">
+      <div class="abs__breeze" aria-hidden="true"><div class="abs__leaves"><img src="img/plant-wall-art-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></div><span class="abs__sun"></span></div>
+      <div class="container abs__manifesto">
+        <p class="label">The concept · About Resvés</p>
+        <h2 id="about-title" class="abs__title">The space is designed around <span class="tw-hl">natural light,</span> thoughtful details and a community that feels like home.</h2>
+        <p class="abs__lead">The desks can be rented individually or as a group for companies, making it the ideal workspace for creative startups and professionals. Additionally, the four private offices are perfect for teams looking for privacy and a central location for their base in Lisbon.</p>
+        <svg class="abs__emblem" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><g transform="translate(-210 -244)"><path pathLength="1" vector-effect="non-scaling-stroke" d="M246,247H292Q306,247 306,261V303Q306,317 292,317H246Q232,317 232,303V261Q232,247 246,247ZM263,317H273V324H263ZM228,324H308Q316,324 316,332Q316,340 308,340H228Q220,340 220,332Q220,324 228,324ZM214,312H222V332H214ZM314,312H322V332H314ZM264,340H272V372H264ZM226,372H310Q314,372 314,376Q314,380 310,380H226Q222,380 222,376Q222,372 226,372ZM222,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM260,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM298,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0Z"/></g><g transform="translate(28.8 65.6) scale(.55)"><path pathLength="1" vector-effect="non-scaling-stroke" d="M196,62H276V112Q276,146 242,146H230Q196,146 196,112ZM276,74H286Q304,74 304,95Q304,116 286,116H276V104H285Q292,104 292,95Q292,86 285,86H276ZM186,152H304Q306,152 306,154V158Q306,162 302,162H188Q184,162 184,158V154Q184,152 186,152ZM222,50C214,40 230,32 222,20L228,17C238,31 222,39 230,48ZM246,50C238,40 254,32 246,20L252,17C262,31 246,39 254,48Z"/></g></svg>
       </div>
-      <div class="ab__copy">
-        <p class="label">About</p>
-        <h2 id="about-title" class="ab__title">Small details <small class="heading-aside">in</small> <span class="tw-hl">every corner.</span></h2>
-        <p class="ab__lead">The space is designed with a simplistic design that celebrates the natural light and quirky artwork, where each corner is filled with small details to promote productivity and a sense of community.</p>
-        <div class="ab__more"><p>The desks can be rented individually or as a group for companies, making it the ideal workspace for creative startups and professionals. Additionally, the four private offices are perfect for teams looking for privacy and a central location for their base in Lisbon.</p><p>Our members have access to phone booths, various lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea, and <span class="tbc" title="To confirm with the client: answer B says coffee and tea only">fresh fruits</span>.</p></div>
-        <div class="ab__foot">
-          <a class="link" href="/features/">See the features<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="ab__card" href="/about/"><img src="img/lounge-window-plants-1600.webp" srcset="img/lounge-window-plants-800.webp 800w, img/lounge-window-plants-1600.webp 1600w" sizes="10rem" width="1600" height="1067" alt="" loading="lazy" decoding="async"><span>More about us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <p class="abs__cue" aria-hidden="true"><span>Scroll</span><i></i></p>
+    </div>
+    <div class="abs__run" data-abs-run>
+      <div class="abs__pin">
+        <div class="abs__track" data-abs-track>
+          <article class="abs__panel" aria-labelledby="abs-p1">
+            <figure class="abs__pic"><img src="img/lounge-window-plants-1600.webp" srcset="img/lounge-window-plants-800.webp 800w, img/lounge-window-plants-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 84vw" width="1600" height="1067" alt="Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions" loading="lazy" decoding="async"></figure>
+            <div class="abs__cap">
+              <p class="abs__step"><b>01</b> Natural light</p>
+              <h3 id="abs-p1" class="abs__h">Natural light <small class="heading-aside">&amp;</small> <span class="tw-hl">quirky artwork</span></h3>
+              <p class="abs__text">The space is designed with a simplistic design that celebrates the natural light and quirky artwork, where each corner is filled with small details to promote productivity and a sense of community.</p>
+              
+            </div>
+          </article>
+          <article class="abs__panel" aria-labelledby="abs-p2">
+            <figure class="abs__pic"><img src="img/kitchen-coffee-corner-1600.webp" srcset="img/kitchen-coffee-corner-800.webp 800w, img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 84vw" width="1600" height="1067" alt="Kitchen corner with a coffee station, yellow chairs and a wall of postcards" loading="lazy" decoding="async"></figure>
+            <div class="abs__cap">
+              <p class="abs__step"><b>02</b> Details</p>
+              <h3 id="abs-p2" class="abs__h">Small details <small class="heading-aside">in</small> <span class="tw-hl">every corner.</span></h3>
+              <p class="abs__text">Our members have access to phone booths, various lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea, and <span class="tbc" title="To confirm with the client: answer B says coffee and tea only">fresh fruits</span>.</p>
+              <a class="link" href="/features/">See the features<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="abs__panel" aria-labelledby="abs-p3">
+            <figure class="abs__pic"><img src="img/community-coworking-1600.webp" srcset="img/community-coworking-800.webp 800w, img/community-coworking-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 84vw" width="1600" height="1067" alt="Members at the long shared desks of Resvés, under the yellow ducts and the wall of hanging plants" loading="lazy" decoding="async"></figure>
+            <div class="abs__cap">
+              <p class="abs__step"><b>03</b> Community</p>
+              <h3 id="abs-p3" class="abs__h">“It’s all about the people”</h3>
+              <p class="abs__text">We often hear from our members that the energy here feels special. We say it’s because of the people.</p>
+              <a class="link" href="/about/">More about us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+        <div class="container abs__progress" aria-hidden="true">
+          <span class="abs__count"><b data-abs-now>01</b> — 03</span>
+          <span class="abs__line"><i data-abs-bar></i></span>
         </div>
       </div>
     </div>

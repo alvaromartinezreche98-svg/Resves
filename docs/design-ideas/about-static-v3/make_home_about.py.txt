@@ -1,0 +1,20 @@
+    about = f'''
+  <!-- ============================================ 03 · About (v122, static; the stair is archived in docs/design-ideas/about-stair-v2) -->
+  <section class="section ab" id="about" data-tone="paper" aria-labelledby="about-title">
+    <div class="container ab__grid">
+      <div class="ab__visual">
+        <figure class="ab__pic">{img('plant-wall-art', c['about_alts'][0], '(min-width: 900px) 30vw, 90vw')}</figure>
+        <figure class="ab__detail">{img('kitchen-coffee-corner', c['about_alts'][2], '(min-width: 900px) 14vw, 40vw')}</figure>
+      </div>
+      <div class="ab__copy">
+        <p class="label">{c['about_label']}</p>
+        <h2 id="about-title" class="ab__title">{c['ab_title']}</h2>
+        <p class="ab__lead">{ab[0]}</p>
+        <div class="ab__more"><p>{ab[1]}</p><p>{third}</p></div>
+        <div class="ab__foot">
+          <a class="link" href="{c['features_page']}">{c['about_link']}{ARROW}</a>
+          <a class="ab__card" href="{c['about_page']}">{img('lounge-window-plants', '', '10rem')}<span>{c['more_about']}{ARROW}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>'''

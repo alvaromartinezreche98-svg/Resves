@@ -1,0 +1,36 @@
+   v122 HOMEPAGE ABOUT — static editorial section (the stair is archived: docs/design-ideas/about-stair-v2)
+   The arch left (sized by height); right: label, heading, the lead paragraph, the two other paragraphs side
+   by side in smaller type, then "See the features" and a small photo card "More about us". One screen on
+.ab__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+.ab__pic { margin: 0; overflow: hidden; border-radius: 999px 999px var(--radius-md) var(--radius-md); aspect-ratio: 4 / 5; background: var(--color-bg-alt);
+.ab__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-settle, 900ms) var(--m-ease-ui); }
+.ab__copy { display: grid; gap: clamp(var(--space-3), 2.2vh, var(--space-5)); justify-items: start; }
+.ab__copy > * { margin: 0; }
+:root:root body.lp .ab__title { font-size: var(--fs-h2); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+@media (min-width: 900px) { :root:root body.lp .ab__title { font-size: min(var(--fs-h2), 3.4vw, 6.4vh); } }
+.ab__lead { max-width: 44ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text); }
+.ab__more { display: grid; gap: var(--space-4); max-width: 46rem; }
+.ab__more p { margin: 0; font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-body); }
+.ab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.ab__card { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+.ab__card img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; display: block; }
+.ab__card span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ab__card .btn__icon { width: 1rem; height: 1rem; }
+  .ab__pic:hover img { transform: scale(1.04); }
+  .ab__card:hover { box-shadow: inset 0 0 0 1px var(--color-primary); transform: translateY(-2px); }
+  .lp .section.ab { min-height: calc(100svh - var(--header-h)); display: grid; align-content: center; padding-block: clamp(var(--space-6), 5vh, var(--space-9)); box-sizing: border-box; }
+  .ab__grid { grid-template-columns: auto minmax(0, 40rem); justify-content: center; column-gap: clamp(var(--space-8), 7vw, var(--space-10)); }
+  .ab__pic { width: auto; height: min(70svh, 40rem); }
+  .ab__more { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+   the statement centred (label · two headline lines · tagline), and a full-width frosted bar on the
+/* phones and tablets: the statement centred, the bar stacks (facts 2 × 2, calls full width) */
+/* entrance: label, the two lines, the tagline, then the bar */
+.ab__visual { position: relative; justify-self: center; }
+.ab__detail { position: absolute; margin: 0; overflow: hidden; width: 42%; aspect-ratio: 1; left: -18%; bottom: 8%;
+.ab__detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab__visual::before { content: ""; position: absolute; top: 12%; bottom: 0; right: calc(100% + clamp(var(--space-5), 3vw, var(--space-8))); width: 1px; background: var(--color-border); }
+  .ab__grid { grid-template-columns: minmax(0, 40rem) auto; }
+  .ab__copy { order: 1; }
+  .ab__visual { order: 2; }
+  .ab__visual::before { right: auto; left: calc(-1 * clamp(var(--space-8), 5vw, var(--space-9))); }
+@media (max-width: 899px) { .ab__detail { left: auto; right: -4%; width: 36%; } .ab__visual::before { display: none; } }
