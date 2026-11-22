@@ -5347,3 +5347,44 @@ body.nf--404 .nf__links a {
   :root:root body.lp .fe--clean .fe__legal > p { padding-bottom: var(--space-5); }
   :root:root body.lp .fe--clean .fe__legal .lang { justify-self: end; margin-right: var(--space-7); }
 }
+
+/* ==========================================================================
+   v137 ONE H1 SCALE + HOMEPAGE HERO BAR
+   Every page title (hero H1s, the 404 / thank-you / privacy titles) uses the one display token: same size,
+   weight, tracking, leading and case everywhere — --fs-display, capped by the screen height so a hero always
+   fits its first screen. Homepage hero: the tagline is plain type (no highlighted box); the bottom bar is a
+   light frosted strip — facts divided by hairlines only, the two calls the same compact height, flush right.
+   ========================================================================== */
+:root:root:root body.lp h1:is(.uh__title, .nf__title, .lg__title), :root:root:root body.lp h1#hero-title {
+  font-size: min(var(--fs-display), 11vh); line-height: 0.98; font-weight: var(--fw-display, 700);
+  letter-spacing: var(--tr-display); text-transform: uppercase;
+}
+@media (max-width: 599px) { :root:root:root body.lp h1:is(.uh__title, .nf__title, .lg__title), :root:root:root body.lp h1#hero-title { font-size: min(var(--fs-display), 10.5vw); } }
+
+:root:root body.lp .sf-hero--dome .uh__tag { font-size: var(--fs-lead); line-height: var(--lh-lead); letter-spacing: var(--tr-sub); }
+:root:root body.lp .sf-hero--dome .uh__tag .uh__mark { background: none; padding: 0; box-shadow: none; color: var(--sun-300); }
+:root:root body.lp .sf-hero--dome .uh__foot {
+  background: color-mix(in srgb, var(--color-scrim) 22%, transparent); border-top: 1px solid color-mix(in srgb, var(--color-text-on-dark) 20%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding-block: var(--space-4);
+}
+:root:root body.lp .sf-hero--dome .uh__offer, :root:root body.lp .sf-hero--dome .uh__facts { border: 0; box-shadow: none; }
+:root:root body.lp .sf-hero--dome .uh__facts li { padding: var(--space-1) var(--space-6); border-left: 1px solid color-mix(in srgb, var(--color-text-on-dark) 20%, transparent); font: 700 var(--fs-eyebrow)/1.4 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase; }
+:root:root body.lp .sf-hero--dome .uh__facts li::before, :root:root body.lp .sf-hero--dome .uh__facts li::after { content: none; display: none; }
+:root:root body.lp .sf-hero--dome .uh__facts li:first-child { padding-left: 0; border-left: 0; }
+:root:root body.lp .sf-hero--dome .uh__actions { gap: var(--space-2); }
+:root:root body.lp .sf-hero--dome .uh__actions .btn { min-height: 44px; padding-block: 0; padding-inline: var(--space-5); font-size: var(--fs-eyebrow); }
+@media (max-width: 899px) {
+  :root:root body.lp .sf-hero--dome .uh__facts li { padding: var(--space-1) var(--space-3); }
+  :root:root body.lp .sf-hero--dome .uh__facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+/* v137 fixes: the homepage tagline on one line (the hidden <br> keeps a space); inner heroes: the title column stops before the offer panel, so a long title wraps instead of running under it */
+:root:root body.lp .sf-hero--dome .uh__tag .uh__mark::before { content: " "; }
+@media (min-width: 900px) { :root:root body.lp .sf-hero--dome .uh__tag { white-space: nowrap; } }
+@media (min-width: 1200px) {
+  :root:root:root body.lp .sf-hero:not(.sf-hero--dome) h1#hero-title { max-width: calc(min(100vw, var(--page-max)) - 2 * var(--page-gutter) - 31rem - 5vw); }
+}
+:root:root body.lp .sf-hero:not(.sf-hero--dome) .uh__title .ln { max-width: 100%; white-space: normal; }
+:root:root body.lp .sf-hero:not(.sf-hero--dome) .uh__title .ln > * { white-space: normal; }
+:root:root body.lp .sf-hero:not(.sf-hero--dome) .uh__title .heading-aside { white-space: nowrap; }
+:root:root:root body.lp .sf-hero:not(.sf-hero--dome) h1#hero-title { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 420px) { :root:root body.lp .sf-hero:not(.sf-hero--dome) .uh__actions { display: grid; grid-template-columns: minmax(0, 1fr); } }
