@@ -238,7 +238,7 @@ def build(lang):
         f'<span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em>{c["h1_b"]}</em></span></span></h1>'), hero, flags=re.S)
     hero = re.sub(r'\s*<p class="uh__sub"[^>]*>.*?</p>', '', hero, count=1, flags=re.S)
     # v123: the tagline sits under the centred headline (the offices hero keeps it in its bottom group)
-    hero = hero.replace('</h1>', f'</h1>\n            <p class="uh__sub uh__tag">{c["sub"]}</p>', 1)
+    # v149: the hero speaks with its eyebrow and title only (the tagline lives in the footer's brand column)
     facts = ''.join(f'<li>{f}</li>' for f in c['facts'])
     hero = re.sub(r'<p class="uh__price".*?</p>', f'<ul class="uh__facts">{facts}</ul>', hero, flags=re.S)
     hero = re.sub(r'<div class="uh__actions">.*?</div>', (
