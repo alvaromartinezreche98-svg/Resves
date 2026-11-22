@@ -4684,3 +4684,25 @@ body.nf--404 .nf__links a {
   html.m-js .hd .hd__body .hd-r:nth-child(3).is-in { transition-delay: 160ms; }
   html.m-js .hd .hd__body .hd-r:nth-child(4).is-in { transition-delay: 220ms; }
 }
+
+/* v120 homepage 02 — one screen on desktop: the grid under the dome's line takes the screen height below the
+   header; the arch is sized by height; the heading is smaller; both columns centre on each other */
+@media (min-width: 900px) {
+  .hd__grid {
+    min-height: calc(100svh - var(--header-h)); box-sizing: border-box;
+    padding-block: clamp(var(--space-5), 4vh, var(--space-8));
+    grid-template-columns: auto minmax(0, 34rem); justify-content: center; align-items: center;
+    column-gap: clamp(var(--space-8), 7vw, var(--space-10));
+  }
+  :root:root body.lp .hd .hd__pic--l { width: auto !important; height: min(68svh, 40rem); max-height: none; aspect-ratio: 4 / 5; }
+  :root:root body.lp .hd .hd__title { font-size: min(var(--fs-h2), 3.2vw, 6.2vh); line-height: 1; }
+  .hd .hd__body { gap: clamp(var(--space-3), 2.2vh, var(--space-5)); padding-inline: 0; }
+  .hd .hd__text { font-size: var(--fs-body); }
+  :root:root body.lp .hd .hd__pic--r { width: auto !important; height: min(18svh, 10rem); aspect-ratio: 4 / 3; justify-self: start; }
+}
+@media (min-width: 900px) and (max-height: 760px) { :root:root body.lp .hd .hd__pic--r { display: none; } }
+@media (min-width: 900px) {
+  .hd__grid { grid-template-columns: auto minmax(0, 38rem); }
+  :root:root body.lp .hd .hd__title { font-size: min(var(--fs-h2), 3vw, 5.6vh); }
+}
+@media (min-width: 900px) and (max-height: 1000px) { :root:root body.lp .hd .hd__pic--r { display: none; } }
