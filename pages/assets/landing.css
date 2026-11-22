@@ -5817,3 +5817,9 @@ body.nf--404 .nf__links a {
 @media (min-width: 1200px) { .mb__more--3 .mb__more-list { grid-template-columns: minmax(0, 1fr); } }
 :root:root:root:root body.lp #main .mb--others .mb__more-title { max-width: none; }
 @media (min-width: 900px) { :root:root:root body.lp .mb--others .mb__more { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+/* v155 contact: the lead as two sentences on two lines; the Lisbon map smaller, set to the right */
+:root:root body.lp .ct .ct__lead { max-width: none; }
+@media (min-width: 1024px) {
+  :root:root body.lp .ct .nm { width: min(100%, 34rem); justify-self: end; }
+}
+@media (max-width: 1023px) { :root:root body.lp .ct .nm { width: min(100%, 30rem); margin-inline: auto; } }

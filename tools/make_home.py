@@ -103,7 +103,7 @@ C = {
           'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
           'If you value collaboration, respect, honesty, creativity, growth, and a good laugh — you will be welcomed here!'],
   ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
-  ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
+  ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around.<br>Visits Monday to Friday, 10:00–17:00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
   map_lms=(('rato', 'metro', 'M', 'Rato', 'Rato metro', '5 min walk'), ('market', 'place', '', 'Campo de Ourique Market', 'Campo de Ourique Market', '~12 min walk'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min walk')),
   map_open='Open in Google Maps', ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
@@ -178,7 +178,7 @@ C = {
           'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
           'Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!'],
   ct_label='Contacto', ct_title='Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
-  ct_lead='Passa por cá para <mark class="mk">um café</mark> e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+  ct_lead='Passa por cá para <mark class="mk">um café</mark> e mostramos-te o espaço.<br>Visitas de segunda a sexta, das 10h00 às 17h00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
   map_lms=(('rato', 'metro', 'M', 'Rato', 'Metro do Rato', '5 min a pé'), ('market', 'place', '', 'Mercado de Campo de Ourique', 'Mercado de Campo de Ourique', '~12 min a pé'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min a pé')),
   map_open='Abrir no Google Maps', ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
@@ -458,7 +458,6 @@ def build(lang):
               <span class="og__card-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
             </a>
           </div>
-          <small class="nm__osm">{c['osm']}</small>
         </div>'''
     contact = f'''
   <!-- ============================================ 07 · Contact: visit block + the drawn map of Campo de Ourique -->
