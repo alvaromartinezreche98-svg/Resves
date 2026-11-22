@@ -1565,3 +1565,30 @@
   mq.addEventListener('change', () => { place(); if (!mq.matches) set(false); });
   place();
 })();
+
+
+/* ---------- v167 Phones: the intro's arch sized from the real copy — it starts just under the title, spans the
+   content width and takes the height left above the line, price and calls (never covered by the quote bar). ---------- */
+(() => {
+  const hero = document.querySelector('[data-sf-hero]'), un = hero && hero.querySelector('.sf-next.un');
+  const title = un && un.querySelector('#intro-title'), side = un && un.querySelector('.un__side');
+  if (!title || !side) return;
+  const mq = matchMedia('(max-width: 899px)');
+  let last = '';
+  const fit = () => {
+    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (last) { un.style.removeProperty('--un-ft'); un.style.removeProperty('--un-fh'); last = ''; dispatchEvent(new Event('resize')); } return; }
+    const H = un.clientHeight, gap = 16, bar = 76;
+    const tb = title.offsetTop + title.offsetHeight;
+    const fh = Math.round(Math.max(160, Math.min(H * 0.46, H - tb - gap - side.offsetHeight - gap - bar)));
+    const key = `${Math.round(tb + gap)}|${fh}`;
+    if (key === last) return;
+    last = key;
+    un.style.setProperty('--un-ft', `${Math.round(tb + gap)}px`); un.style.setProperty('--un-fh', `${fh}px`);
+    dispatchEvent(new Event('resize'));   /* the hero re-measures its flight target */
+  };
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  addEventListener('load', fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  fit();
+})();
