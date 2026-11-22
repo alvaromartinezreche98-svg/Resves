@@ -5862,3 +5862,6 @@ body.nf--404 .nf__links a {
 /* v158 GROUNDS like era-residence.com: only the page itself changes colour (landing.js tone, a long soft blend
    while the seam crosses the screen); sections paint nothing of their own — no feathered edge, no band, no shadow */
 :root:root:root body.lp main > :is(.section, .qm)[data-tone] { background: none; }
+/* v161: the footer tagline in the headings' type — display weight, capitals, key words large, the linking word small, the accent in light sun */
+:root:root:root body.lp .fe--clean .fe__tag { font-family: var(--font-display); font-weight: var(--fw-display, 700); font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.75rem); line-height: 1.02; letter-spacing: var(--tr-head); text-transform: uppercase; max-width: 12ch; }
+:root:root:root body.lp .fe--clean .fe__tag .tw-hl { color: var(--sun-300); }

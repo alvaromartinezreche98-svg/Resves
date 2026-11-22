@@ -109,6 +109,7 @@ C = {
   map_open='Open in Google Maps', ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
   map_aria='Open in Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisbon',
   ft_cta_title='Your <small class="heading-aside">next</small> <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.',
+  ft_tag='Work <small class="heading-aside">independently,</small> <span class="tw-hl">not alone.</span>',
   ft_b1='Request a quote', ft_b2='Book a visit', ft_wa='WhatsApp',
  ),
  'pt': dict(
@@ -184,6 +185,7 @@ C = {
   map_open='Abrir no Google Maps', ct_find='Visita-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',
   map_aria='Abrir no Google Maps: Rua Saraiva de Carvalho, 1C, Campo de Ourique, Lisboa',
   ft_cta_title='O teu <small class="heading-aside">próximo</small> <span class="tw-hl">capítulo</span> <small class="heading-aside">começa</small> aqui.',
+  ft_tag='Trabalho <small class="heading-aside">independente,</small> <span class="tw-hl">não sozinho.</span>',
   ft_b1='Peça uma proposta', ft_b2='Marca uma visita', ft_wa='WhatsApp',
  ),
 }
@@ -538,7 +540,7 @@ def build(lang):
         f'<div class="fe__actions">\n        <a class="btn btn--primary" href="{c["offices"]}#quote">{c["ft_b1"]}{ARROW}</a>\n'
         f'        <a class="btn btn--on-dark" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["ft_b2"]}{ARROW}</a>\n      </div>'), tail, count=1, flags=re.S)
     # v130: the brand column carries the tagline; the contact column ends with two quick triggers
-    tag = re.sub(r'<[^>]+>', ' ', c['sub']).replace('  ', ' ').strip()
+    tag = c['ft_tag']   # v161: the tagline in the headings' type (key words large, the linking word small)
     tail = tail.replace('</a>\n          <ul class="fe__social">', f'</a>\n          <p class="fe__tag">{tag}</p>\n          <ul class="fe__social">', 1)
     # v136: one WhatsApp trigger (here, beside phone and email; not in the brand's social row), no second Book a visit
     ICON = {'mail': '<path d="M3.5 6.5h17v11h-17z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
