@@ -1541,3 +1541,25 @@
     addEventListener('resize', measure);
   });
 })();
+
+
+/* ---------- v163 Header drawer (≤899px): the menu button opens the site links + EN|PT under the header ---------- */
+(() => {
+  const header = document.querySelector('[data-lp-header]'), btn = header && header.querySelector('[data-lp-burger]');
+  const nav = header && header.querySelector('#lp-menu'), lang = header && header.querySelector('.lp-header__end > .lang, .lp-nav > .lang');
+  if (!btn || !nav) return;
+  const end = header.querySelector('.lp-header__end'), label = btn.querySelector('.visually-hidden');
+  const mq = matchMedia('(max-width: 899px)');
+  const place = () => { if (!lang) return; if (mq.matches) { if (lang.parentElement !== nav) nav.append(lang); } else if (lang.parentElement !== end) end.prepend(lang); };
+  const set = (open) => {
+    header.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('lp-menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? label.dataset.close : label.dataset.open;
+  };
+  btn.addEventListener('click', () => set(!header.classList.contains('is-open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); btn.focus(); } });
+  mq.addEventListener('change', () => { place(); if (!mq.matches) set(false); });
+  place();
+})();

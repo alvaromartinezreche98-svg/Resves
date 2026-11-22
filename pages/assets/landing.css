@@ -5865,3 +5865,65 @@ body.nf--404 .nf__links a {
 /* v161: the footer tagline in the headings' type — display weight, capitals, key words large, the linking word small, the accent in light sun */
 :root:root:root body.lp .fe--clean .fe__tag { font-family: var(--font-display); font-weight: var(--fw-display, 700); font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.75rem); line-height: 1.02; letter-spacing: var(--tr-head); text-transform: uppercase; max-width: 12ch; }
 :root:root:root body.lp .fe--clean .fe__tag .tw-hl { color: var(--sun-300); }
+
+/* ==========================================================================
+   v163 HEADER ON PHONES / TABLETS (≤899px): one compact row — logo · Book a visit · menu button; the site links
+   and the EN|PT switch open as a drawer under the header (the content map: "on mobile the header becomes a
+   drawer menu"). Desktop unchanged.
+   ========================================================================== */
+.lp-burger { display: none; }
+@media (max-width: 899px) {
+  :root { --anchor-h: 0px; }
+  :root:root body.lp .lp-header .lp-header__inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: var(--header-h); padding-block: var(--space-2); }
+  :root:root body.lp .lp-header .site-logo { grid-column: 1; grid-row: 1; }
+  :root:root body.lp .lp-header .lp-header__end { grid-column: 2; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+  :root:root body.lp .lp-header .lp-header__end > .lang { display: none; }
+  :root:root body.lp .lp-header .lp-nav { display: none; }
+  .lp-burger {
+    display: inline-grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-pill);
+    background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; cursor: pointer;
+  }
+  .lp-burger i { display: block; width: 18px; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform var(--dur-base) var(--ease-out); }
+  .lp-header.is-open .lp-burger i:first-of-type { transform: translateY(3.75px) rotate(45deg); }
+  .lp-header.is-open .lp-burger i:last-of-type { transform: translateY(-3.75px) rotate(-45deg); }
+  .lp-burger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  /* the drawer */
+  :root:root body.lp .lp-header.is-open { color: var(--color-text); }
+  :root:root body.lp .lp-header.is-open::before { background: var(--color-bg); -webkit-backdrop-filter: none; backdrop-filter: none; opacity: 1; }
+  :root:root body.lp .lp-header.is-open .lp-nav {
+    display: grid; align-content: start; gap: var(--space-6);
+    position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0; z-index: 1; overflow-y: auto;
+    padding: var(--space-6) var(--page-gutter) calc(var(--space-8) + env(safe-area-inset-bottom));
+    background: var(--color-bg); margin: 0; animation: lp-drawer var(--dur-base) var(--ease-out);
+  }
+  :root:root body.lp .lp-header.is-open .lp-nav ul { display: grid; gap: 0; padding: 0; }
+  :root:root body.lp .lp-header.is-open .lp-nav li { border-bottom: 1px solid var(--color-border); }
+  :root:root body.lp .lp-header.is-open .lp-nav a {
+    display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding: var(--space-3) 0;
+    font-family: var(--font-display); font-weight: var(--fw-display, 700); font-size: var(--fs-h3); letter-spacing: var(--tr-head); text-transform: uppercase;
+    color: var(--color-text); background-image: none; text-shadow: none;
+  }
+  :root:root body.lp .lp-header.is-open .lp-nav a[aria-current="page"] { color: var(--color-accent-text); }
+  :root:root body.lp .lp-header.is-open .lp-nav .lang { display: inline-flex; justify-self: start; }
+  @keyframes lp-drawer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  html.lp-menu-open, html.lp-menu-open body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-burger i { transition: none; } :root:root body.lp .lp-header.is-open .lp-nav { animation: none; } }
+@media (max-width: 899px) {
+  /* EN|PT in the drawer: a plain two-pill switch (no sliding indicator) */
+  :root:root:root body.lp .lp-header.is-open .lp-nav .lang {
+    position: static; display: inline-flex; align-items: center; gap: var(--space-1); justify-self: start; width: auto; height: auto; min-height: 0;
+    padding: var(--space-1); border-radius: var(--radius-pill); background: none; box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  :root:root:root body.lp .lp-header.is-open .lp-nav .lang::before, :root:root:root body.lp .lp-header.is-open .lp-nav .lang::after { content: none; display: none; }
+  :root:root:root body.lp .lp-header.is-open .lp-nav .lang a {
+    position: static; display: grid; place-items: center; min-width: 3rem; min-height: 2.5rem; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+    font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: var(--tr-meta); color: var(--color-text); background: none; text-transform: uppercase;
+  }
+  :root:root:root body.lp .lp-header.is-open .lp-nav .lang a[aria-current="true"] { background: var(--color-text); color: var(--color-bg); }
+}
+@media (max-width: 899px) {
+  :root:root:root:root body.lp .lp-header.is-open::before { opacity: 1; visibility: visible; background: var(--color-bg); box-shadow: none; }
+  html.lp-menu-open .fab-wa { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}

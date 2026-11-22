@@ -38,8 +38,22 @@ def lang_of(dest):
     return 'pt' if dest.startswith('pt/') or dest in ('politica-de-privacidade/index.html',) or '/obrigado/' in '/' + dest else 'en'
 
 
+BURGER = ('<button class="lp-burger" type="button" aria-expanded="false" aria-controls="lp-menu" data-lp-burger>'
+          '<span class="visually-hidden" data-open="{o}" data-close="{c}">{o}</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>')
+
+
+def add_burger(html, lang):
+    """v163: phones/tablets — a menu button in the header (the nav opens as a drawer); added once on every page"""
+    if 'data-lp-burger' in html:
+        return html
+    o, c = ('Open menu', 'Close menu') if lang == 'en' else ('Abrir menu', 'Fechar menu')
+    html = html.replace('<nav class="lp-nav" aria-label=', '<nav class="lp-nav" id="lp-menu" aria-label=', 1)
+    return re.sub(r'(<a class="btn btn--primary btn--sm lp-header__cta"[^>]*>.*?</a>)', lambda m: m.group(1) + '\n      ' + BURGER.format(o=o, c=c), html, count=1, flags=re.S)
+
+
 def apply(html, dest):
     lang = lang_of(dest)
+    html = add_burger(html, lang)
     if dest in ('index.html', 'pt/index.html'):
         html = FOOTER.sub(lambda m: clean_footer(m.group(0)), html, count=1)
         canon[lang] = {'header': HEADER.search(html).group(0), 'footer': FOOTER.search(html).group(0), 'sprite': SPRITE.search(html).group(0)}
@@ -70,5 +84,8 @@ def apply(html, dest):
         else:
             html = re.sub(r'<footer class="nf__foot">.*?</footer>', lambda m: footer, html, count=1, flags=re.S)
         html = SPRITE.sub('', html)
+        # v163: the small pages load no script — a few lines open the header drawer on phones
+        html = html.replace('</body>', """<script>(function(){var h=document.querySelector('[data-lp-header]');if(!h)return;var b=h.querySelector('[data-lp-burger]'),n=h.querySelector('#lp-menu'),l=h.querySelector('.lp-header__end > .lang'),e=h.querySelector('.lp-header__end');if(!b||!n)return;var m=matchMedia('(max-width: 899px)'),t=b.querySelector('.visually-hidden');function p(){if(!l)return;if(m.matches){n.appendChild(l)}else{e.insertBefore(l,e.firstChild)}}function s(o){h.classList.toggle('is-open',o);document.documentElement.classList.toggle('lp-menu-open',o);b.setAttribute('aria-expanded',String(o));t.textContent=o?t.dataset.close:t.dataset.open}b.addEventListener('click',function(){s(!h.classList.contains('is-open'))});document.addEventListener('keydown',function(k){if(k.key==='Escape')s(false)});m.addEventListener('change',function(){p();if(!m.matches)s(false)});p()})();</script>
+</body>""", 1)
         html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + c['sprite'], html, count=1)
     return html
