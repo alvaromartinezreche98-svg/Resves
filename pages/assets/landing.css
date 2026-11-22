@@ -5106,3 +5106,28 @@ body.nf--404 .nf__links a {
 .abs.is-pinned .abs__track { height: 100%; min-height: 0; }
 .abs.is-pinned .abs__panel { width: min(76vw, 72rem); height: 100%; grid-template-rows: minmax(0, 1fr); }
 @media (min-width: 768px) and (max-width: 1099px) { .abs.is-pinned .abs__panel { grid-template-rows: minmax(0, 1fr) auto; } }
+
+/* ==========================================================================
+   v129 HOMEPAGE DOME — the mark centred and framed; a staggered entrance like the preloader
+   The place/city words are gone: two hairlines frame the logo (symmetric grid, so the logo sits exactly on the
+   centre line, with the crest text and the stem). Entrance (once, as the mark comes into view; landing.js adds
+   .is-framed): 1 · the hairlines draw in from the outside and meet at the logo's slot; 2 · the logo rises and
+   settles; 3 · the stem draws down. Reduced motion: shown settled.
+   ========================================================================== */
+:root:root body.lp .hd .hd__mark {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--space-5);
+  width: min(36rem, 72vw); justify-self: center; gap: 0 var(--space-5);
+}
+.hd__rule { display: block; height: 1px; background: var(--color-text); transform: scaleX(1); }
+.hd__rule--l { transform-origin: 0 50%; }
+.hd__rule--r { transform-origin: 100% 50%; }
+:root:root body.lp .hd .hd__line { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .hd:not(.is-framed) .hd__rule { transform: scaleX(0); }
+  html.m-js .hd:not(.is-framed) .hd__logo { opacity: 0; transform: translateY(10px) scale(.9); }
+  html.m-js:root:root body.lp .hd:not(.is-framed) .hd__line { transform: scaleY(0); }
+  html.m-js .hd.is-framed .hd__rule { transition: transform 1100ms var(--ease-out); }
+  html.m-js .hd.is-framed .hd__logo { transition: opacity 700ms var(--ease-out) 800ms, transform 1000ms var(--ease-out) 800ms; }
+  html.m-js:root:root body.lp .hd.is-framed .hd__line { transform-origin: 50% 0; transition: transform 900ms var(--ease-out) 1350ms; }
+}
+.hd__logo { transform-origin: 50% 60%; }

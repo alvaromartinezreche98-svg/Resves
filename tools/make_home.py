@@ -240,7 +240,6 @@ def build(lang):
     w = c['intro_words']
     arc = ' '.join(w[:5])
     rest = f'{w[5]} <span class="tw-hl">{w[6]}</span>'
-    place, city = [x.strip() for x in c['kicker'].split('·', 1)[1].split(',')]
     def pic(name, side):
         return (f'<figure class="hd__pic hd__pic--{side} hd-r"><img src="{up}img/{name}-1600.webp" srcset="{up}img/{name}-800.webp 800w, {up}img/{name}-1600.webp 1600w" '
                 f'sizes="(min-width: 900px) 22vw, 70vw" width="1600" height="1067" alt="{c["hd_alts"][name]}" loading="lazy" decoding="async"></figure>')
@@ -249,8 +248,8 @@ def build(lang):
       <!-- 02 · The dome (v116, ref era-residence.com) -->
       <div class="sf-next hd" data-hd aria-labelledby="intro-title">
         <div class="hd__dome" aria-hidden="true"></div>
-        <svg class="hd__arc" viewBox="0 0 1250 520" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 75 440 A 550 372 0 0 1 1175 440" fill="none"/><text font-size="{min(40, round(40 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="50%" text-anchor="middle">{arc}</textPath></text></svg>
-        <p class="hd__mark" aria-hidden="true"><span>{place}</span><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg><span>{city}</span></p>
+        <svg class="hd__arc" viewBox="0 0 1250 520" aria-hidden="true" focusable="false"><path id="hd-arc" d="M 70 440 A 555 370 0 0 1 1180 440" fill="none"/><text font-size="{min(32, round(32 * 42 / len(arc)))}"><textPath href="#hd-arc" startOffset="50%" text-anchor="middle">{arc}</textPath></text></svg>
+        <p class="hd__mark" aria-hidden="true"><i class="hd__rule hd__rule--l"></i><svg class="hd__logo" viewBox="0 0 490.9 410.6" focusable="false"><use href="#logo"/></svg><i class="hd__rule hd__rule--r"></i></p>
         <span class="hd__line" aria-hidden="true"></span>
         <!-- v119: an asymmetric editorial grid under the line — the wide arch on the left, the copy on the right -->
         <div class="hd__grid">
