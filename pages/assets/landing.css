@@ -6371,3 +6371,4 @@ body.nf--404 .nf__links a {
 /* v186 office cards: 24px inside on every side; the line under the price one step smaller (one line) */
 :root:root:root:root:root body.lp .po2 .po2__col { padding: var(--space-5); }
 :root:root:root:root:root body.lp .po2 .po2__desc { font-size: var(--fs-small); line-height: var(--lh-small); }
+:root:root:root:root body.lp .lp-nav a::after { content: none; display: none; }   /* v187: no dot under the header links */
