@@ -5927,3 +5927,98 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp .lp-header.is-open::before { opacity: 1; visibility: visible; background: var(--color-bg); box-shadow: none; }
   html.lp-menu-open .fab-wa { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 }
+
+/* ==========================================================================
+   v164 OFFICES ON PHONES / TABLETS (≤899px)
+   · the hero keeps only its quote call (Book a visit is in the header)
+   · the hero pins here too: its film folds into the intro's arch — title on top, the arch in the middle, the line,
+     price and the two calls under it (the small photo + caption wait for the stacked part)
+   · the sticky quote bar: two short lines and a compact call
+   ========================================================================== */
+@media (max-width: 899px) {
+  body.has-quote-bar .sf-hero .uh__actions [data-open-dialog="visit"] { display: none; }
+  body.has-quote-bar .sf-hero .uh__actions { grid-template-columns: minmax(0, 1fr); }
+
+  .sf-hero.is-pinned { height: 230svh; }
+  .sf-hero.is-pinned .sf-next.un { display: block; padding: 0; z-index: 3; pointer-events: none; --un-top: calc(var(--header-h) + var(--space-3)); }
+  .sf-hero.is-pinned .sf-next.un :is(a, button, .un__side) { pointer-events: auto; }
+  .sf-hero.is-pinned:not(.is-past) .sf-next.un :is(a, button, .un__side) { pointer-events: none; }
+  :root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title {
+    position: absolute; z-index: 2; left: var(--page-gutter); right: var(--page-gutter); top: var(--un-top); width: auto; max-width: none;
+    font-size: min(7.2vw, 3.6svh); line-height: 1.02;
+  }
+  .sf-hero.is-pinned .un__frame { position: absolute; left: 14vw; right: 14vw; width: auto; top: calc(var(--un-top) + 21svh); height: 31svh; bottom: auto; aspect-ratio: auto; visibility: hidden; }
+  .sf-hero.is-pinned :is(.un__thumb, .un__caption) { display: none; }
+  .sf-hero.is-pinned .un__side {
+    position: absolute; left: var(--page-gutter); right: var(--page-gutter); top: calc(var(--un-top) + 21svh + 31svh + var(--space-4)); bottom: auto;
+    display: grid; gap: var(--space-3);
+  }
+  .sf-hero.is-pinned :is(.un__label, .un__title) { opacity: var(--s1, 0); transform: translateY(calc((1 - var(--s1, 0)) * 20px)); }
+  .sf-hero.is-pinned .un__side { opacity: var(--s3, 0); transform: translateY(calc((1 - var(--s3, 0)) * 20px)); }
+  .lp .sf-hero.is-pinned .un__text { font-size: var(--fs-small); line-height: var(--lh-small); }
+  .lp .sf-hero.is-pinned .un .actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .lp .sf-hero.is-pinned .un .actions .btn { min-height: 44px; padding-inline: var(--space-3); font-size: var(--fs-eyebrow); justify-content: center; }
+  .sf-hero.is-pinned .un__text .wd { color: var(--color-text-muted); }
+  .sf-hero.is-pinned .un__text .wd.is-lit { color: var(--color-text); }
+
+  /* sticky quote bar */
+  :root:root body.lp .quote-bar { min-height: 0; padding-block: var(--space-2); padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); gap: var(--space-3); align-items: center; }
+  :root:root body.lp .quote-bar__info { line-height: 1.2; gap: 2px; }
+  :root:root body.lp .quote-bar__info .label { font-size: var(--fs-eyebrow); }
+  :root:root body.lp .quote-bar__price { font-size: var(--fs-small); white-space: nowrap; }
+  :root:root body.lp .quote-bar .btn { min-height: 40px; padding-inline: var(--space-4); font-size: var(--fs-eyebrow); white-space: nowrap; }
+}
+@media (max-width: 380px) { :root:root body.lp .quote-bar__price { font-size: var(--fs-eyebrow); } }
+
+/* ==========================================================================
+   v165 HEADER ON PHONES: everything compact — a smaller logo, EN|PT back in the header (small pill), a small
+   Book a visit, a small menu button. The menu opens as a floating rounded box with the same inset on every
+   side (the page dims behind it). Short phones: the intro's arch shrinks so the calls stay on screen.
+   ========================================================================== */
+@media (max-width: 899px) {
+  :root:root:root body.lp .lp-header .site-logo svg { width: 2.6rem; height: auto; }
+  :root:root:root body.lp .lp-header .lp-header__end { gap: var(--space-1); }
+  :root:root:root body.lp .lp-header .lp-header__end > .lang { display: inline-flex; transform: scale(.86); transform-origin: 100% 50%; margin-right: calc(var(--space-1) * -1); }
+  :root:root:root body.lp .lp-header .lp-header__cta { min-height: 36px; padding: 0 var(--space-3); font-size: var(--fs-eyebrow); gap: var(--space-2); }
+  :root:root:root body.lp .lp-header .lp-header__cta .btn__icon { width: .9rem; }
+  .lp-burger { width: 38px; height: 38px; gap: 5px; }
+  .lp-burger i { width: 16px; }
+  .lp-header.is-open .lp-burger i:first-of-type { transform: translateY(3.25px) rotate(45deg); }
+  .lp-header.is-open .lp-burger i:last-of-type { transform: translateY(-3.25px) rotate(-45deg); }
+
+  /* the menu: a floating rounded box, equal inset on every side */
+  :root:root:root:root body.lp .lp-header.is-open::before { opacity: 1; visibility: visible; background: color-mix(in srgb, var(--tone, var(--color-bg)) 94%, transparent); }
+  :root:root:root body.lp .lp-header.is-open .lp-nav {
+    position: fixed; top: calc(var(--header-h) + var(--space-2)); left: var(--space-3); right: var(--space-3); bottom: auto;
+    max-height: calc(100svh - var(--header-h) - var(--space-5)); overflow-y: auto;
+    padding: var(--space-4) var(--space-5) var(--space-5); border-radius: var(--radius-lg); background: var(--color-card);
+    box-shadow: 0 0 0 1px var(--color-border), 0 24px 48px -24px color-mix(in srgb, var(--color-shadow) 45%, transparent), 0 0 0 100vmax color-mix(in srgb, var(--color-scrim) 28%, transparent);
+    gap: 0;
+  }
+  :root:root:root body.lp .lp-header.is-open .lp-nav li:last-child { border-bottom: 0; }
+  :root:root:root body.lp .lp-header.is-open .lp-nav a { min-height: 3.25rem; font-size: var(--fs-lead); }
+  :root:root:root body.lp .lp-header.is-open .lp-nav .lang { display: none; }
+
+  /* short phones: the arch a little smaller so the calls stay on screen */
+  :root:root body.lp .quote-bar__info .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) and (max-height: 800px) {
+  .sf-hero.is-pinned .un__frame { top: calc(var(--un-top) + 19svh); height: 26svh; }
+  .sf-hero.is-pinned .un__side { top: calc(var(--un-top) + 19svh + 26svh + var(--space-3)); gap: var(--space-2); }
+  :root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title { font-size: min(6.8vw, 3.4svh); }
+}
+@media (max-width: 899px) {
+  :root:root:root body.lp .lp-header .lp-header__cta .btn__icon { display: none; }
+  .lp .sf-hero.is-pinned .un .actions .btn .btn__icon { display: none; }
+  .lp .sf-hero.is-pinned .un .actions .btn { white-space: nowrap; padding-inline: var(--space-2); }
+}
+@media (max-width: 400px) {
+  :root:root:root body.lp .lp-header .site-logo svg { width: 2.3rem; }
+  :root:root:root body.lp .lp-header .lp-header__end > .lang { transform: scale(.78); margin-right: calc(var(--space-2) * -1); }
+  :root:root:root body.lp .lp-header .lp-header__cta { padding: 0 var(--space-2); letter-spacing: 0; }
+}
+@media (max-width: 899px) {
+  :root:root:root:root body.lp .lp-header .lp-header__cta::after, :root:root:root:root body.lp .lp-header .lp-header__cta::before { content: none; display: none; }
+  :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn svg, :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn::after { display: none; }
+  :root:root:root:root body.lp .sf-hero.is-pinned .un .actions .btn { gap: 0; padding-inline: var(--space-2); font-size: var(--fs-eyebrow); letter-spacing: .02em; }
+}

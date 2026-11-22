@@ -114,6 +114,7 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const tall = matchMedia('(min-width: 900px) and (min-height: 640px)');
+  const narrow = matchMedia('(max-width: 899px)');
 
   /* ---------- 01 → 02 · Hero: entrance; on scroll the title splits and fades,
      then the picture (slides keep running) shrinks into the small frame at
@@ -596,9 +597,11 @@
   const onScrollAll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
   const setModes = () => {
     const pin = !reduce && tall.matches && !hero.hasAttribute('data-hero-static');   /* v116: the homepage's film stays put under the dome */
-    hero.classList.toggle('is-pinned', pin);
+    /* v164: on phones / tablets the hero pins too, so its film still folds into the intro's arch; the later scenes stay stacked */
+    const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && (tall.matches || narrow.matches);
+    hero.classList.toggle('is-pinned', pinHero);
+    if (!pinHero) { clearMedia(); hStage.removeAttribute('style'); next.classList.add('is-on'); }
     if (!pin) {
-      clearMedia();
       /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
       [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
       ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; });
@@ -612,7 +615,6 @@
       if (thumb) thumb.classList.remove('is-carried');
       if (hiddenPic) { hiddenPic.style.visibility = ''; hiddenPic = null; }
       if (tmSlot) { tmSlot.style.removeProperty('--slot-o'); tmSlot.style.removeProperty('--tg'); }
-      hStage.removeAttribute('style'); next.classList.add('is-on');
     }
     moveD = null; carryR = null; ogMapRect = null;
     if (wi) wi.classList.toggle('is-pinned', pin);
@@ -620,7 +622,7 @@
     hTarget = null; render();
   };
   setModes();
-  tall.addEventListener('change', setModes);
+  tall.addEventListener('change', setModes); narrow.addEventListener('change', setModes);
   addEventListener('scroll', onScrollAll, { passive: true });
   let resizeRaf = 0;
   addEventListener('resize', () => { if (resizeRaf) return; resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; hTarget = null; moveD = null; carryR = null; placeAnchor(); placeHeroAnchor(); render(); }); });
@@ -1550,7 +1552,7 @@
   if (!btn || !nav) return;
   const end = header.querySelector('.lp-header__end'), label = btn.querySelector('.visually-hidden');
   const mq = matchMedia('(max-width: 899px)');
-  const place = () => { if (!lang) return; if (mq.matches) { if (lang.parentElement !== nav) nav.append(lang); } else if (lang.parentElement !== end) end.prepend(lang); };
+  const place = () => { if (lang && lang.parentElement !== end) end.prepend(lang); };   /* v165: EN|PT stays in the header (compact) on phones too */
   const set = (open) => {
     header.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('lp-menu-open', open);
