@@ -5482,3 +5482,23 @@ body.nf--404 .nf__links a {
 .hd__lr--1 .hd__logo { clip-path: inset(0 0 50% 0); }
 .hd__lr--2 .hd__logo { clip-path: inset(50% 0 0 0); }
 @media (max-width: 899px) { :root:root body.lp .hd .hd__line { margin-bottom: var(--space-6); } }
+
+/* ==========================================================================
+   v140 · the contact map in the shape of Lisbon; the community label waits for the open photo
+   The map's frame is the city's own outline (true proportions): the drawing and the walking routes are clipped
+   to it, a hairline traces it and a soft shadow lifts it off the cream; the pins and the Resvés card sit on a
+   layer above, never cut. The neighbourhood drawing is placed so the four points sit well inside the shape.
+   ========================================================================== */
+:root:root body.lp .nm { height: auto; aspect-ratio: 1.0665; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.nm__defs { position: absolute; width: 0; height: 0; }
+.nm__shape { position: absolute; inset: 0; clip-path: url(#nm-lisboa); background: var(--color-bg-alt); }
+.nm { filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--color-shadow) 22%, transparent)); }
+.nm__outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.nm__outline path { fill: none; stroke: var(--color-border); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+:root:root body.lp .nm .nm__canvas { transform: translate(7%, -50%); }
+:root:root body.lp .nm .nm__canvas:not(.nm__canvas--map) { z-index: 2; }
+.nm__canvas--map .nm__routes { z-index: 1; }
+.nm__osm { bottom: 0; right: 0; }
+@media (max-width: 599px) { :root:root body.lp .nm { height: auto; } }
+
+:root:root body.lp .cx.is-live .cx__copy > .cx__in.eyebrow { opacity: var(--cx-i); transform: translate3d(0, calc((1 - var(--cx-i)) * 28px), 0); }
