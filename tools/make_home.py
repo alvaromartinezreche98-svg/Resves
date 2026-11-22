@@ -83,7 +83,7 @@ C = {
    dict(name='Private Offices', line='Fewer distractions, more collaboration.', text='Bring your team together in a private space where your ideas will become real and your business goals will be achieved. All private hubs are equipped with ergonomic chairs, premium worktables, access to a meeting room, phone booths, community events, coffee &amp; tea, and more.',
         note='Up to 20 people.', from_='From', price='1,100€', per='/ month', rows=[], cta=('Request Proposal', '/private-offices/', 'page'), featured=True),
   ],
-  other_label='Other Solutions', other_title='Elegant solutions to support your business and personal growth.',
+  other_label='Other Solutions', other_title='Elegant solutions <small class="heading-aside">to support your</small> business <small class="heading-aside">and</small> <span class="tw-hl">personal growth.</span>',
   others=[
    dict(name='Virtual Office', text='Receive your mail &amp; packages, and have your company registered at our desirable address.', price='540€', per='/ year', note='One time payment (valid for 12 months)', cta=('Contact Us', '#contact')),
    dict(name='Workshops &amp; Events', text='Host your workshop with Resvés. The space comes equipped with a whiteboard, coffee, water, wifi and a projector.', price='Upon request', per='', note='Up to 20 people.', cta=('Contact Us', '#contact')),
@@ -158,7 +158,7 @@ C = {
    dict(name='Escritórios Privados', line='Menos distrações, mais colaboração.', text='Junta a tua equipa num espaço privado, onde as tuas ideias se vão tornar realidade e os vossos objectivos serão alcançados. Todos os hubs privados estão equipados com cadeiras ergonómicas, mesas de trabalho premium e incluem acesso a sala de reuniões, phone booths, eventos da comunidade, café &amp; chá, e muito mais.',
         note='Até 20 pessoas.', from_='A partir de', price='1.100€', per='/ mês', rows=[], cta=('Pedir Proposta', '/pt/escritorios-privados/', 'page'), featured=True),
   ],
-  other_label='Outras Soluções', other_title='Soluções personalizadas para apoiar o teu crescimento e da tua equipa.',
+  other_label='Outras Soluções', other_title='Soluções personalizadas <small class="heading-aside">para apoiar o</small> teu crescimento <small class="heading-aside">e da</small> <span class="tw-hl">tua equipa.</span>',
   others=[
    dict(name='Escritório Virtual', text='Regista a tua empresa numa morada de prestígio no centro de Lisboa, recebe o teu correio e encomendas.', price='540€', per='/ ano', note='Pagamento único (válido por 12 meses)', cta=('Contacta-nos', '#contact')),
    dict(name='Workshops &amp; Eventos', text='Se pretende organizar um workshop ou event, o nosso Hall pode ser adaptado para vos receber. Disponibilizamos tela branca, café, água, wifi e projector.', price='Sob Pedido', per='', note='Até 20 pessoas.', cta=('Contacta-nos', '#contact')),
@@ -378,8 +378,10 @@ def build(lang):
   <section class="section mb mb--home mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
     <div class="container">
       <div class="mb__more">
-        <h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
-        <p class="mb__more-title">{c["other_title"]}</p>{others}
+        <div class="mb__more-head"><h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
+        <p class="mb__more-title">{c["other_title"]}</p></div>
+        <div class="mb__more-list">{others}
+        </div>
       </div>
     </div>
   </section>'''

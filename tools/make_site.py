@@ -178,8 +178,10 @@ def memberships(lang, c):
   <section class="section mb mb--page mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
     <div class="container">
       <div class="mb__more mb__more--3">
-        <h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
-        <p class="mb__more-title">{c["other_title"]}</p>{others}
+        <div class="mb__more-head"><h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
+        <p class="mb__more-title">{c["other_title"]}</p></div>
+        <div class="mb__more-list">{others}
+        </div>
       </div>
     </div>
   </section>
