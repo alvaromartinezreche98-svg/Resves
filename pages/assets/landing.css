@@ -5192,7 +5192,7 @@ body.nf--404 .nf__links a {
 .fe__photo { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-lg); transform-origin: 50% 0; will-change: transform;
   transform: translate3d(0, calc(var(--fe-p) * (var(--header-h) + var(--space-3))), 0) scale(var(--fe-s, 1)); background: var(--color-surface-darkest); }
 .fe__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fe__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 55%, transparent), color-mix(in srgb, var(--color-scrim) 48%, transparent) 45%, color-mix(in srgb, var(--color-scrim) 65%, transparent)); }
+.fe__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 68%, transparent), color-mix(in srgb, var(--color-scrim) 62%, transparent) 45%, color-mix(in srgb, var(--color-scrim) 76%, transparent)); }
 :root:root body.lp .fe--clean .fe__invite-inner { position: relative; z-index: 1; padding: 0; border: 0; opacity: calc(1 - var(--fe-p) * 1.8); }
 :root:root body.lp .fe--clean .fe__desc { color: var(--color-text-on-dark); }
 :root:root body.lp .fe--clean .fe__foot { position: relative; z-index: 1; background: var(--color-surface-darkest); }
@@ -5237,3 +5237,14 @@ body.nf--404 .nf__links a {
 :root:root body.lp .tm.tm--light .tc__bar { background: var(--color-border); }
 :root:root body.lp .tm.tm--light .tc__bar i { background: var(--color-accent-text); }
 :root:root body.lp .tm.tm--light .tc__foot, :root:root body.lp .tm.tm--light .tc__who { align-items: center; }
+
+/* v134: the photo's corners round only as it settles (full-bleed square at first); the final call's lines rise in */
+:root:root body.lp .fe--clean .fe__invite { background: var(--color-surface-darkest); }
+.fe__photo { border-radius: calc(var(--radius-lg) * var(--fe-p)); }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js .fe__invite-inner > * { transition: opacity 900ms var(--ease-out), transform 1200ms var(--ease-out); }
+  html.m-js .fe__invite-inner:not(.is-in) > * { opacity: 0; transform: translate3d(0, var(--space-7), 0); }
+  html.m-js .fe__invite-inner > :nth-child(2) { transition-delay: 90ms; }
+  html.m-js .fe__invite-inner > :nth-child(3) { transition-delay: 200ms; }
+  html.m-js .fe__invite-inner > :nth-child(4) { transition-delay: 300ms; }
+}

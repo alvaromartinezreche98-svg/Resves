@@ -218,8 +218,8 @@
       const next = TONES[i + 1];
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
-      const isFoot = next[0].matches('footer, .fe') && !next[0].matches('.fe--clean');   /* v111: the clean footer's ground fades in like Community's */
-      const lateFoot = !(wi && wi.contains(next[0])) && !(wi && next[0].matches('.fe--clean'));   /* v121/v127: outside the offices' pinned stage every ground turns as the seam crosses the screen's upper part (60% → 30%), so the section above never sits on the next one's colour */
+      const isFoot = next[0].matches('footer, .fe') && (!next[0].matches('.fe--clean') || !!next[0].querySelector('.fe__photo'));   /* v134: a footer that opens on a photo turns the ground only as the photo reaches the header (hidden behind it: no green band above the photo) */   /* v111: the clean footer's ground fades in like Community's */
+      const lateFoot = !isFoot && !(wi && wi.contains(next[0])) && !(wi && next[0].matches('.fe--clean'));   /* v121/v127: outside the offices' pinned stage every ground turns as the seam crosses the screen's upper part (60% → 30%), so the section above never sits on the next one's colour */
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
       const at = isFoot ? scrollY + header.offsetHeight : lateFoot ? scrollY + innerHeight * 0.3 : line;
       if (at < nTop) {
@@ -235,7 +235,7 @@
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     if (wi && wi.classList.contains('is-pinned') && wi.querySelector('[data-ox]') && !reduce && wi.getBoundingClientRect().top <= 0 && !wi.matches('.is-zooming, .is-po, .is-og')) tone = 'dark';   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
@@ -1478,4 +1478,14 @@
   const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; q(); }, { rootMargin: '10% 0px' }).observe(fe);
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', () => { last = -1; q(); });
+})();
+
+
+/* ---------- v134 Final call: its lines rise in, one after another, as the photo comes up ---------- */
+(() => {
+  const inner = document.querySelector('.fe--clean .fe__photo') && document.querySelector('.fe--clean .fe__invite-inner');
+  if (!inner) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { inner.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { inner.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  io.observe(inner);
 })();
