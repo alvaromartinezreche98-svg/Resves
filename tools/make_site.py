@@ -172,8 +172,13 @@ def memberships(lang, c):
       </header>
       <div class="mb__grid">{cards}
       </div>
+    </div>
+  </section>
+  <!-- v127: the other solutions on a screen of their own -->
+  <section class="section mb mb--page mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
+    <div class="container">
       <div class="mb__more mb__more--3">
-        <h3 class="label">{c["other_label"]}</h3>
+        <h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
         <p class="mb__more-title">{c["other_title"]}</p>{others}
       </div>
     </div>

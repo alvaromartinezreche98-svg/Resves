@@ -311,7 +311,7 @@ def build(lang):
                      f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
     memberships = f'''
   <!-- ============================================ 04 · Memberships & Offices (homepage copy; prices as corrected by the client) -->
-  <section class="section mb mb--dark" id="memberships" data-tone="linen" aria-labelledby="mb-title">
+  <section class="section mb mb--dark" id="memberships" data-tone="dark" aria-labelledby="mb-title">
     <div class="container">
       <header class="mb__head">
         <p class="label">{c["mb_label"]}</p>
@@ -322,8 +322,13 @@ def build(lang):
       </header>
       <div class="mb__grid">{cards}
       </div>
+    </div>
+  </section>
+  <!-- v127: the other solutions on a screen of their own (same green ground) -->
+  <section class="section mb mb--dark mb--others" id="other-solutions" data-tone="dark" aria-labelledby="mb-more-title">
+    <div class="container">
       <div class="mb__more">
-        <h3 class="label">{c["other_label"]}</h3>
+        <h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
         <p class="mb__more-title">{c["other_title"]}</p>{others}
       </div>
     </div>
@@ -348,7 +353,7 @@ def build(lang):
     cm_i, cm_j = section_between(src, '<section class="section tm', '</section>')
     cm = src[cm_i:cm_j]
     cm = re.sub(r'(<p class="label tm__in"[^>]*>)[^<]*', r'\g<1>' + c['cm_label'], cm)
-    cm = cm.replace(' tm--dark', ' tm--dark tm--panel').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # v125: the offices' dark header + floating carousel, here in a deep-green panel on the light ground
+    # v127: the offices' full-width green band as is (no panel) — the page ground fades into it
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
         f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '

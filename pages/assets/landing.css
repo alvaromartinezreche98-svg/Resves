@@ -4919,3 +4919,99 @@ body.nf--404 .nf__links a {
 :root:root body.lp :is(.fe, .tm--dark, .mb--dark, .qm) .tw-hl { color: var(--sun-300); }
 :root:root body.lp .fe--clean .fe__word { color: color-mix(in srgb, var(--color-text-on-dark) 6%, transparent); }
 :root:root body.lp :is(.fe--clean, .tm--dark, .mb--dark) :is(.label, .eyebrow__title) { color: var(--color-text-muted-on-dark); }
+
+/* ==========================================================================
+   v127 SITE-WIDE: no boxed colour sections · one section per screen (desktop)
+   The green sections (homepage Memberships + reviews, offices quote, the footer's call) are no longer
+   panels on the cream: they are ordinary full-width sections and the page ground itself fades from
+   cream into the leaf green as they arrive (landing.js tone walk — same as the offices Community band).
+   On desktop every main section is one screen tall at most and at least: content centred in the space
+   under the header, the inner gaps tightened so heading, text and cards read as one composition.
+   ========================================================================== */
+:root:root body.lp .mb--dark > .container { padding: 0; background: none; border: 0; border-radius: 0; }
+:root:root body.lp .qm .qm__grid { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+:root:root body.lp .fe--clean .fe__invite-inner {
+  padding: 0 0 clamp(var(--space-6), 4vw, var(--space-8)); background: none; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--color-border-on-dark);
+}
+@media (max-width: 599px) {
+  :root:root body.lp .mb--dark > .container { margin-inline: auto; padding: 0; border-radius: 0; }
+  :root:root body.lp .qm .qm__grid { padding: 0; border-radius: 0; }
+}
+
+@media (min-width: 1024px) and (min-height: 680px) {
+  :root:root body.lp main > :is(.section, .qm):not([hidden]) {
+    min-height: 100svh; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: calc(var(--header-h) + var(--space-5)) var(--space-6);
+  }
+}
+:root:root body.lp .mb--others .mb__more { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* v127 · compact compositions (desktop): heading → content gaps tightened so every section is one screen */
+@media (min-width: 1024px) and (min-height: 680px) {
+  :root:root body.lp main > .section :is(.mb__head, .fl__head, .fg__head, .cmp__head) { margin-bottom: clamp(var(--space-5), 4vh, var(--space-7)); gap: var(--space-3); }
+  :root:root body.lp .mb__card { padding: var(--space-5); }
+  /* Memberships (home): label + title on the left, the lead, VAT note and link on the right */
+  :root:root body.lp .mb--dark .mb__head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); justify-items: start; text-align: left;
+    column-gap: var(--space-8); row-gap: var(--space-2); align-items: end;
+  }
+  :root:root body.lp .mb--dark .mb__head > .label { grid-column: 1; grid-row: 1; }
+  :root:root body.lp .mb--dark .mb__head > .mb__title { grid-column: 1; grid-row: 2 / span 3; align-self: end; }
+  :root:root body.lp .mb--dark .mb__head > :is(.mb__lead, .mb__vat, .link) { grid-column: 2; justify-self: start; text-align: left; }
+  /* Floors: wider, calmer photos */
+  :root:root body.lp .fl__pic { aspect-ratio: 16 / 9; }
+  :root:root body.lp .fl__copy { padding: var(--space-5); }
+  /* All features: each group a full-width row of six — title above, icon over name and line */
+  :root:root body.lp .fg__groups { gap: clamp(var(--space-4), 3vh, var(--space-6)); }
+  :root:root body.lp .fg__group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); padding-top: var(--space-4); }
+  :root:root body.lp .fg__list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+  :root:root body.lp .fg__list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: var(--space-4); }
+  :root:root body.lp .fg__list .ft-ic { width: 2.5rem; height: 2.5rem; }
+}
+@media (min-width: 1024px) and (min-height: 680px) {
+  :root:root body.lp .mb--dark .mb__head > .mb__title { grid-row: 2 / span 3; }
+  :root:root body.lp .mb--dark .mb__head > .mb__lead { grid-row: 2; align-self: end; }
+  :root:root body.lp .mb--dark .mb__head > .mb__vat { grid-row: 3; }
+  :root:root body.lp .mb--dark .mb__head > .link { grid-row: 4; }
+  /* the other solutions are the plans' coda (same ground): their own height, not a whole screen */
+  :root:root body.lp main > .section.mb--others:not([hidden]) { min-height: 0; padding-block: var(--space-6) var(--space-9); }
+  /* All features: group name in a narrow column, four cards a row */
+  :root:root body.lp .fg__group { grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-5); padding-top: var(--space-4); }
+  :root:root body.lp .fg__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :root:root body.lp .fg__list li { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); }
+}
+@media (min-width: 1024px) and (min-height: 680px) {
+  /* reviews band: the intro, rating and arrows beside the heading (not under it), the cards right below */
+  :root:root body.lp .tm--dark .tm__grid { grid-template-areas: "main intro" "main rate" "main nav" "lbl lbl" "track track"; row-gap: var(--space-3); align-items: start; }
+  :root:root body.lp .tm--dark .tm__main { align-self: end; }
+  :root:root body.lp .tm--dark .tm__intro { align-self: end; }
+  :root:root body.lp .tm--dark :is(.tm__rating, .tm__nav) { justify-self: start; align-self: start; }
+}
+@media (min-width: 1024px) and (min-height: 680px) {
+  /* the inset follows the screen height: a little air under the header, less on short laptops */
+  :root:root body.lp main > :is(.section, .qm):not([hidden]) { padding-block: calc(var(--header-h) + clamp(var(--space-2), 2vh, var(--space-5))) clamp(var(--space-4), 3vh, var(--space-6)); }
+  :root:root body.lp main > .section :is(.mb__head, .fl__head, .fg__head, .cmp__head) { margin-bottom: clamp(var(--space-4), 3vh, var(--space-6)); }
+  :root:root body.lp .mb__card { gap: var(--space-2); }
+  :root:root body.lp .fg__groups { gap: clamp(var(--space-3), 2vh, var(--space-5)); }
+  :root:root body.lp .fg__group { padding-top: var(--space-3); }
+  :root:root body.lp .fg__list { gap: var(--space-2); }
+  :root:root body.lp .fg__list li { padding: var(--space-3) var(--space-4); }
+  :root:root body.lp .fg__list .ft-ic { width: 2rem; height: 2rem; }
+}
+@media (min-width: 1024px) and (min-height: 680px) {
+  :root:root body.lp .fq .lp-faq { gap: clamp(var(--space-4), 3vh, var(--space-7)); }
+  :root:root body.lp .fq .fq__head { gap: var(--space-3); }
+  :root:root body.lp .fq .faq { gap: var(--space-2); }
+}
+
+/* v127 · every section carries its own ground under its content, feathered top and bottom (no edge):
+   the scroll tone fills the seams between them, so a section's text is never on the next one's colour */
+:root:root body.lp main > :is(.section, .qm)[data-tone] {
+  --own: var(--color-bg);
+  background: linear-gradient(to bottom, transparent, var(--own) clamp(var(--space-7), 9vh, var(--space-9)), var(--own) calc(100% - clamp(var(--space-7), 9vh, var(--space-9))), transparent);
+}
+:root:root body.lp main > :is(.section, .qm)[data-tone="linen"] { --own: var(--color-bg-alt); }
+:root:root body.lp main > :is(.section, .qm)[data-tone="sage"] { --own: var(--color-bg-sage); }
+:root:root body.lp main > :is(.section, .qm)[data-tone="dark"] { --own: var(--color-surface-darkest); }

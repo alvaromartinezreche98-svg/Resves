@@ -57,3 +57,12 @@ the forest green: `--leaf-600 #427147` — the client's #67A16B deepened only as
 AA (5.1:1; the suggested #5E9465 gives 3.2:1, large text only). Cards / the call card on it: `--green-600`
 (a shade deeper, cream 5.9:1). Muted text on it: `--sage-100` (4.5:1). Accent words on it: `--sun-300` (3.6:1,
 headings only). Yellow buttons keep ink text.
+
+## v127 — no boxed colour sections · one section per screen
+- The green panels (homepage Memberships + reviews, offices quote form ground, footer call card) are gone:
+  those sections are full-width (`data-tone="dark"` → `--color-surface-darkest`).
+- Every main section paints its own tone token under its content, feathered top/bottom
+  (`clamp(--space-7, 9vh, --space-9)`); the scroll tone (landing.js) fills the seams, so text never
+  sits on the neighbour's colour and there is no edge.
+- Desktop (≥1024 wide, ≥680 tall): main sections are min 100svh, content centred under the header,
+  inner gaps scale with vh. "Other solutions" is its own short coda section (`#other-solutions`).

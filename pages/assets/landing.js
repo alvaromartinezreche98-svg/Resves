@@ -201,13 +201,13 @@
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
     ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
-    ['#community', 'deep'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'deep'],
+    ['#community', 'deep'], ['#faq', 'paper'], ['#quote', 'deep'], ['.fe', 'deep'],
   ];
   const TONES = wi
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
     : [...document.querySelectorAll('main > [data-tone], main > section > [data-tone].wi, footer[data-tone]')]
       .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
-      .map((el) => [el, rgbOf(el.matches('.fe--clean') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);   /* v117: the clean footer's deep green on every page */
+      .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark, .mb--dark, .qm') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);   /* v117: the clean footer's deep green on every page */
   if (!TONES.length) TONES.push([document.body, rgbOf('--color-bg')]);
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let lastTone = '';
@@ -219,7 +219,7 @@
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
       const isFoot = next[0].matches('footer, .fe') && !next[0].matches('.fe--clean');   /* v111: the clean footer's ground fades in like Community's */
-      const lateFoot = !wi && next[0].matches('.fe--clean');   /* v121: elsewhere the contact copy sits right above it — the ground turns later */
+      const lateFoot = !(wi && wi.contains(next[0])) && !(wi && next[0].matches('.fe--clean'));   /* v121/v127: outside the offices' pinned stage every ground turns as the seam crosses the screen's upper part (60% → 30%), so the section above never sits on the next one's colour */
       /* the navy footer: the tone (header bar + page ground) turns only as the footer reaches the header */
       const at = isFoot ? scrollY + header.offsetHeight : lateFoot ? scrollY + innerHeight * 0.3 : line;
       if (at < nTop) {
