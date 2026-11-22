@@ -71,7 +71,8 @@ def apply(html, dest):
             footer = footer.replace(fl.group(0), re.sub(r'aria-label="[^"]*"', f'aria-label="{fl.group(1)}"', own_lang.group(0), count=1), 1)
     header, footer = mark_current(header, path), mark_current(footer, path)
     if HEADER.search(html):
-        html = HEADER.sub(lambda m: header, html, count=1)
+        if dest not in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v183: the offices landing keeps its own header (content map: logo · Private offices · What's included · Location · Get a quote)
+            html = HEADER.sub(lambda m: header, html, count=1)
         html = FOOTER.sub(lambda m: footer, html, count=1)
     else:   # the small pages: settled header, same footer, the sprite they need
         html = re.sub(r'<header class="nf__bar">.*?</header>', lambda m: header.replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1), html, count=1, flags=re.S)

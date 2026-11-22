@@ -6257,7 +6257,6 @@ body.nf--404 .nf__links a {
 :root:root:root body.lp.has-quote-bar .tm--light .tm__title { justify-items: center; text-align: center; }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__title > * { justify-self: center !important; }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: 46ch; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__intro p + p { display: none; }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-content: center; }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-content: center; margin-top: calc(var(--space-2) * -1); }
 :root:root:root body.lp.has-quote-bar .tm--light .tm__track { justify-self: stretch; text-align: left; margin-top: var(--space-4); }
@@ -6317,3 +6316,38 @@ body.nf--404 .nf__links a {
 :root:root:root body.lp .fe--clean .fe__invite-inner { padding-inline: var(--space-6); }
 @media (max-width: 767px) { :root:root:root body.lp .fe--clean .fe__photo { border-radius: 25px; } }
 :root:root:root:root body.lp .fe--clean .fe__invite { background: none; }   /* v182: the page ground shows around the framed photo (turns green with the footer) */
+
+/* ==========================================================================
+   v183 OFFICES PAGE per the content map: its own header (logo · Private offices · What's included · Location ·
+   Get a quote); a trust line in the hero box; office cards with a photo and desks; Office 4's area left blank
+   (45 or 55 m² to confirm); the meeting-room-hours question out of the FAQ; a link to all Google reviews
+   ========================================================================== */
+.uh__trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font: 700 var(--fs-eyebrow)/1.4 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase; color: var(--color-text-on-dark); }
+.uh__trust li + li { padding-left: var(--space-4); border-left: 1px solid color-mix(in srgb, var(--color-text-on-dark) 25%, transparent); }
+:root:root body.lp.has-quote-bar .sf-hero .uh__trust { grid-row: 2; grid-column: 1; position: relative; z-index: 1; margin: calc(var(--space-2) * -1) var(--space-6) var(--space-4); }
+:root:root body.lp.has-quote-bar .sf-hero .uh__price { grid-row: 3; }
+:root:root body.lp.has-quote-bar .sf-hero .uh__foot::before { grid-row: 1 / 4; }
+:root:root body.lp.has-quote-bar .sf-hero .uh__actions { grid-row: 4; }
+.po2__pic { margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) var(--space-3); overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 16 / 10; background: var(--color-bg-alt); }
+.po2__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.po2__desks { margin: 0; font: 700 var(--fs-eyebrow)/1.2 var(--font-label); letter-spacing: var(--tr-meta); text-transform: uppercase; color: var(--color-text-muted); }
+.po2__col--combined .po2__desks { color: var(--color-text-on-dark); }
+.po2__area--tbc .po2__fig { opacity: .45; }
+.tm__all { grid-area: rate; justify-self: center; align-self: end; transform: translateY(calc(100% + var(--space-2))); font-size: var(--fs-small); }
+:root:root:root body.lp.has-quote-bar .tm--light .tm__all { grid-area: lbl; justify-self: center; transform: none; margin-top: calc(var(--space-2) * -1); }
+@media (max-width: 767px) { .po2__pic { border-radius: 25px; } }
+:root:root:root body.lp .po2__col > .po2__pic { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; width: auto; order: -1; }
+:root:root:root body.lp .po2__col > .po2__desks { grid-column: 1 / -1; }
+.uh__trust li + li { padding-left: 0; border-left: 0; }
+.uh__trust li + li::before { content: "·"; margin-right: var(--space-2); opacity: .6; }
+.uh__trust { column-gap: var(--space-2); }
+@media (max-width: 899px) { :root:root body.lp.has-quote-bar .sf-hero .uh__trust { margin-inline: var(--space-5); } }
+@media (min-width: 900px) { :root:root:root:root:root body.lp .wi.is-pinned .ox__intro { padding-bottom: clamp(var(--space-6), 4vh, var(--space-8)); } }
+@media (min-width: 900px) {
+  :root:root:root body.lp .po2__grid { grid-template-rows: repeat(8, auto); }
+  :root:root:root body.lp .po2 .po2__col { grid-row: span 8; }
+  :root:root:root body.lp .po2__col > .po2__pic { order: 0; grid-row: 1; aspect-ratio: 16 / 8; margin: 0 0 var(--space-1); }
+}
+@media (min-width: 900px) and (max-height: 860px) { :root:root:root body.lp .po2__col > .po2__pic { aspect-ratio: 16 / 6; } }
+@media (min-width: 900px) { :root:root:root:root body.lp .po2__col > .po2__pic { aspect-ratio: 16 / 6; } }
+@media (min-width: 900px) and (max-height: 860px) { :root:root:root:root body.lp .po2__col > .po2__pic { aspect-ratio: 16 / 4.5; } }
