@@ -6512,3 +6512,22 @@ body.nf--404 .nf__links a {
   }
 }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root body.lp .wi.is-pinned :is(.po2__grid, .po2 .po2__col) { transition: none; } }
+
+/* v199 WHAT'S INCLUDED (desktop): the steps box takes the photo's arch top and its outer ring; the step number and
+   the group titles sit centred under the arch (the lists stay left) */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox::before {
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    outline: var(--arch-surround); outline-offset: var(--arch-surround-gap);
+  }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) { padding-top: clamp(var(--space-6), 7vh, var(--space-9)); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) :is(.ox__num, .wi__h) { align-self: center; text-align: center; justify-content: center; margin-inline: auto; }
+}
+@media (min-width: 900px) and (max-height: 860px) {
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) { padding-top: var(--space-6); padding-bottom: var(--space-3); gap: var(--space-2); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__side { gap: var(--space-2); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__side .wi__list { gap: var(--space-2); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__side .wi__list li { font-size: var(--fs-small); line-height: 1.4; }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__side .ox__h2 { margin-top: var(--space-2); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .ox__side .wi__next { margin-top: var(--space-2); min-height: 0; padding-block: var(--space-3); }
+}
