@@ -7591,3 +7591,8 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { display: none; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__name { font-size: 1.3rem; }
 }
+
+/* v253 footer title like the hero's: the small words sit on the middle of the capitals */
+:root:root:root:root:root:root:root body.lp .fe .fe__title .heading-aside { vertical-align: 0.55em; }
+/* the one-line footer line fades out before the calls close up under the headline (no overlap mid-way) */
+:root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__desc { opacity: max(0, calc(1 - var(--fe-p, 0) * 6)); }

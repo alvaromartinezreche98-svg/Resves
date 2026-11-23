@@ -53,6 +53,11 @@ def add_burger(html, lang):
 
 def apply(html, dest):
     lang = lang_of(dest)
+    # v253 footer line, shortened on request (every page; the client's sentence stays in the sources)
+    html = html.replace('<p class="fe__desc">We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato, the beautiful Estrela Park and various great restaurants.</p>',
+                        '<p class="fe__desc">A quiet street in Campo de Ourique, 5 minutes from Rato.</p>')
+    html = html.replace('<p class="fe__desc">Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.</p>',
+                        '<p class="fe__desc">Uma rua calma em Campo de Ourique, a 5 minutos do Rato.</p>')
     if lang == 'pt':   # v225: the Portuguese logo leads to the Portuguese home
         html = html.replace('class="site-logo" href="/"', 'class="site-logo" href="/pt/"').replace('class="fe__logo" href="/"', 'class="fe__logo" href="/pt/"')
     html = add_burger(html, lang)
