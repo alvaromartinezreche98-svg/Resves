@@ -140,6 +140,12 @@ DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"
            r'\s*<p class="po2__text"[^>]*data-acf="offices_text"[^>]*>.*?</p>']   # v237: the offices head keeps one line
 
 
+# v241 hero: one call, centred — "Book a visit" (client copy) as the primary; "Get your quote" stays in the header and
+# the phone quote bar
+REGEX = [(r'(<div class="uh__actions">)\s*<a class="btn btn--primary" href="#quote">.*?</a>\s*', r'\1\n                '),
+         (r'(<div class="uh__actions">\s*<a class="btn) btn--on-dark(" href="[^"]*" data-open-dialog="visit")', r'\1 btn--primary\2')]
+
+
 def apply(html, dest):
     lang = PAGES.get(dest)
     if not SHORT or not lang:
@@ -151,6 +157,10 @@ def apply(html, dest):
         html, n = re.subn(pat, '', html, count=1, flags=re.S)
         if not n:
             raise SystemExit(f'short_copy: drop pattern not found on {dest}')
+    for pat, rep in REGEX:
+        html, n = re.subn(pat, rep, html, count=1, flags=re.S)
+        if not n:
+            raise SystemExit(f'short_copy: hero pattern not found on {dest}: {pat[:50]}')
     for old, new in (EN if lang == 'en' else PT):
         if old not in html:
             raise SystemExit(f'short_copy: not found on {dest}: {old[:70]}')
