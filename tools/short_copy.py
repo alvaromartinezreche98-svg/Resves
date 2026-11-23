@@ -143,7 +143,8 @@ DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"
 # v241 hero: one call, centred — "Book a visit" (client copy) as the primary; "Get your quote" stays in the header and
 # the phone quote bar
 REGEX = [(r'(<div class="uh__actions">)\s*<a class="btn btn--primary" href="#quote">.*?</a>\s*', r'\1\n                '),
-         (r'(<div class="uh__actions">\s*<a class="btn) btn--on-dark(" href="[^"]*" data-open-dialog="visit")', r'\1 btn--primary\2')]
+         (r'(<div class="uh__actions">\s*<a class="btn) btn--on-dark(" href="[^"]*" data-open-dialog="visit")', r'\1 btn--primary\2'),
+         (r'\s*<p class="uh__price" data-acf="hero_price">.*?</p>', '')]   # v244: the price is shown in the next section
 
 
 def apply(html, dest):
