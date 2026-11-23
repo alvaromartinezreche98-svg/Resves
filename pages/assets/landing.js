@@ -563,6 +563,7 @@
       Object.assign(wiZoom.style, { left: `${q.x}px`, top: `${q.y}px`, width: `${q.w}px`, height: `${q.h}px` });
       st.setProperty('--zr', `${q.r}px`);
       st.setProperty('--zrt', `${mB > 0 ? lerp(10, F.w / 2, mB) : q.r}px`);   /* the top rounds into the Location arch */
+      wiZoom.style.opacity = (mB > 0 ? clamp(mB * 4) : 1 - mA).toFixed(3);   /* v237: no photo in the pricing title — it fades into the title's centre and grows out of it into Location */
       wiZoom.classList.add('is-on');
     } else wiZoom.classList.remove('is-on');
     wi.classList.toggle('is-zooming', mA > 0);

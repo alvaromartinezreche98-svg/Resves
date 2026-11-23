@@ -45,8 +45,6 @@ EN = [
     ('>Parking options available nearby.<', '>Parking nearby.<'),
     # offices
     ('Find your fit · Different sizes · Competitive pricing', 'Find your fit · Different sizes'),
-    (">Whether you're a small team looking for a private base or a growing company in need of more room, we have different office sizes to match your needs.<",
-     '>From small teams to growing companies, there is an office size for you.<'),
     ('>A comfortable private office for a small team.<', '>For a small team.<'),
     ('>More room for your team and everyday collaboration.<', '>More room to work together.<'),
     ('>A spacious environment for larger teams.<', '>For larger teams.<'),
@@ -108,8 +106,6 @@ PT = [
     ('Próximo de cafés, restaurantes, do Mercado de Campo de Ourique e do Jardim da Estrela.', 'Perto de cafés, do Mercado de Campo de Ourique e do Jardim da Estrela.'),
     ('>Várias opções de estacionamento nas imediações.<', '>Estacionamento nas imediações.<'),
     ('Encontre o espaço ideal · Diferentes dimensões · Preços competitivos', 'Encontre o espaço ideal · Diferentes dimensões'),
-    ('>Seja uma pequena equipa à procura de um espaço privado ou uma empresa em crescimento que precisa de mais espaço, temos diferentes soluções para responder às necessidades do seu negócio.<',
-     '>De pequenas equipas a empresas em crescimento, temos um escritório à sua medida.<'),
     ('>Um escritório privado e confortável, ideal para uma pequena equipa.<', '>Para uma pequena equipa.<'),
     ('>Mais espaço para a sua equipa trabalhar e colaborar no dia a dia.<', '>Mais espaço para trabalhar em conjunto.<'),
     ('>Um espaço amplo e versátil, ideal para equipas maiores.<', '>Para equipas maiores.<'),
@@ -140,7 +136,8 @@ PT = [
 
 
 # the "Find your office" call at the end of What's included: the offices section follows right after it
-DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"[^>]*>.*?</a>']
+DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"[^>]*>.*?</a>',
+           r'\s*<p class="po2__text"[^>]*data-acf="offices_text"[^>]*>.*?</p>']   # v237: the offices head keeps one line
 
 
 def apply(html, dest):

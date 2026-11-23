@@ -203,8 +203,9 @@ Privacy: existing EN and PT text kept (REUSE), the stray "(Prices do not include
 
 Plain message in the page's language, links to Home, Private offices, Memberships, Contact. `noindex`. Already returns a real 404 today (keep).
 
-### Offices section v235 (23 Nov 2026)
-Photos removed from the office cards (which photo is which office is MISSING from the client). The four offices
-sit on one screen as a schedule: hairline columns, each office drawn as a floor plan to scale (side ∝ √m²) on a
-shared baseline with one dot per desk; Office 4's plan is dashed until its area is confirmed. While the section is
-pinned, scrolling walks a Musgo highlight across the plans. Phones: 2 × 2, the call is the round arrow by the name.
+### Offices section v237 (23 Nov 2026) — replaces v235
+Photos removed from the cards (which photo is which office is MISSING). The title has no picture or accent in it
+(the flying photo fades into the title's centre and grows out of it into Location). Under it one line and the
+"Free from January 2027" badge. Four soft floating cards (Papel on Linho, no outline, a light shadow, lift on hover):
+name · area · desks · hairline · price · one line · "Request a quote" as a text link with the site's hover arrow.
+Phones: 2 × 2. No scroll-driven states on the cards.
