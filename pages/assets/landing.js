@@ -857,6 +857,10 @@
     const was = visible; visible = e.isIntersecting;
     if (!paused && was !== visible) hold(!visible);
   }).observe(hero);
+  /* v201 the film always runs while the hero is on screen: back from another tab, or a clip that stopped on its own */
+  const keepOn = () => { if (!paused && visible && !document.hidden && started) { const v = vidOf(slides[idx]); if (v && v.src && v.paused) v.play().catch(() => {}); } };
+  document.addEventListener('visibilitychange', keepOn);
+  setInterval(keepOn, 1500);
 })();
 
 /* ---------- Community + FAQ: play their entrance once on screen ---------- */
