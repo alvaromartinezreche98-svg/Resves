@@ -7072,3 +7072,10 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root body.lp .modal textarea.field__input { min-height: 72px; }
 }
 @media (prefers-reduced-transparency: reduce) { :root:root:root:root:root body.lp .modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* v226 phones: the intro scene uses the gap landing.js measures (--un-gap) between picture and copy, and a little
+   more air inside the copy (label · text · price · calls) when the screen allows */
+@media (max-width: 899px) {
+  :root:root:root:root body.lp .sf-hero.is-pinned .un__side { top: calc(var(--un-ft, calc(var(--un-top) + 21svh)) + var(--un-fh, 31svh) + var(--un-gap, var(--space-4))); gap: clamp(var(--space-2), calc(var(--un-gap, 16px) * 0.5), var(--space-4)); }
+  :root:root:root:root body.lp .sf-hero.is-pinned .un__side .actions { margin-top: clamp(0px, calc(var(--un-gap, 16px) * 0.25), var(--space-2)); }
+}

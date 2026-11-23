@@ -1619,18 +1619,22 @@
   const mq = matchMedia('(max-width: 899px)');
   let last = '';
   const fit = () => {
-    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (last) { un.style.removeProperty('--un-ft'); un.style.removeProperty('--un-fh'); un.style.removeProperty('--un-top'); last = ''; dispatchEvent(new Event('resize')); } return; }
-    const H = un.clientHeight, gap = 16, bar = document.body.classList.contains('has-quote-bar') ? 76 : 16;
+    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (last) { un.style.removeProperty('--un-ft'); un.style.removeProperty('--un-fh'); un.style.removeProperty('--un-top'); un.style.removeProperty('--un-gap'); last = ''; dispatchEvent(new Event('resize')); } return; }
+    /* v226: the quote bar only shows after the hero, so the bottom keeps just the WhatsApp button's room; the spare
+       height becomes air between title, picture and copy (16–44px), the block centred between header and button */
+    const H = un.clientHeight, fab = document.querySelector('.fab-wa');
+    const bar = fab && fab.offsetHeight ? Math.round(fab.offsetHeight + (parseFloat(getComputedStyle(fab).bottom) || 16) + 12) : 16;
     const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
-    const th = title.offsetHeight, sh = side.offsetHeight;
-    const fh = Math.round(Math.max(160, Math.min(H * 0.46, H - hdr - th - gap - sh - gap - bar)));
-    /* v170: the whole block (title, picture, copy) centred in the space between the header and the bar */
-    const total = th + gap + fh + gap + sh, top = Math.round(hdr + Math.max(0, (H - hdr - bar - total) / 2));
-    const key = `${top}|${fh}`;
+    const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - bar - th - sh;
+    const gap = Math.round(Math.min(40, Math.max(18, room * 0.1)));
+    const fh = Math.round(Math.max(150, Math.min(H * 0.4, room - 2 * gap)));
+    const spare = Math.max(0, room - fh);
+    const top = Math.round(hdr + Math.max(0, (spare - 2 * gap) / 2));
+    const key = `${top}|${fh}|${gap}`;
     if (key === last) return;
     last = key;
     un.style.setProperty('--un-top', `${top}px`);
-    un.style.setProperty('--un-ft', `${top + th + gap}px`); un.style.setProperty('--un-fh', `${fh}px`);
+    un.style.setProperty('--un-ft', `${top + th + gap}px`); un.style.setProperty('--un-fh', `${fh}px`); un.style.setProperty('--un-gap', `${gap}px`);
     dispatchEvent(new Event('resize'));   /* the hero re-measures its flight target */
   };
   let t = 0;
