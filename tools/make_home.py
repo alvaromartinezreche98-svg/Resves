@@ -454,14 +454,14 @@ def build(lang):
             big, small, w, h = PHOTO[k]; cls = 'bn--photo'
             ss = f' srcset="{up}img/{small} 800w, {up}img/{big} 1600w" sizes="(min-width: 900px) 50vw, 100vw"' if small else ''
             pic = f'<span class="bn__bg" aria-hidden="true"><img src="{up}img/{big}"{ss} width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></span>'
-        return f'\n        <li class="bn {cls} bn--{k}">{pic}<span class="bn__ic">{ficon(k)}</span><div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
+        return f'\n        <li class="bn {cls} bn--{k}">{pic}<div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
     feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
   <section class="section ftr" id="features" data-tone="sage" aria-labelledby="ftr-title">
     <div class="container">
       <header class="ftr__head ftr__head--mag"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2>
-        <a class="ftr__all" href="{c["features_page"]}"><span>{c["all_features"]}</span>{ARROW}</a></header>
+        <a class="link ftr__all" href="{c["features_page"]}">{c["all_features"]}{ARROW}</a></header>
       <ul class="ftr__bento">{feats}
       </ul>
     </div>

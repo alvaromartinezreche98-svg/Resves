@@ -6896,3 +6896,29 @@ body.nf--404 .nf__links a {
 @media (prefers-reduced-motion: no-preference) {
   :root:root:root body.lp .mb--home .mb__grid[data-m="stagger"].m-in > * { --m-up: 32px; animation-delay: calc(var(--m-seq) * 2 + var(--m-i, 0) * var(--m-stagger)); }
 }
+
+/* ==========================================================================
+   v217 HOME FEATURES — clean-up
+   · one radius for every card and its picture: --radius-lg (24px), the photo clipped to it (no corner artefacts
+     while the picture zooms on hover);
+   · no icon chips: the cards carry the words only (generator: make_home.py);
+   · "All features" is the site's text link (green words + the short line that grows on hover), like every other
+     link on the page — the arrow icon stays replaced by the line (docs/BUTTONS_EYEBROWS.md);
+   · photo cards: a deeper deep-green gradient from the foot, clear at the top, so the white type always reads.
+   ========================================================================== */
+:root:root:root:root body.lp .ftr .bn { border-radius: var(--radius-lg); }
+:root:root:root:root body.lp .ftr .bn__bg { border-radius: inherit; overflow: hidden; }
+:root:root:root:root body.lp .ftr .bn__copy { padding-right: 0; }
+:root:root:root:root body.lp .ftr .bn--sm { justify-content: flex-end; }
+:root:root:root:root body.lp .ftr .bn__bg::after {
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--color-scrim) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-scrim) 72%, transparent) 26%,
+    color-mix(in srgb, var(--color-scrim) 30%, transparent) 52%,
+    transparent 78%);
+}
+:root:root:root:root body.lp .ftr .ftr__all {
+  min-height: 44px; font-family: inherit; font-size: var(--fs-body); font-weight: 700; letter-spacing: normal; text-transform: none;
+  color: var(--color-link); text-decoration: none;
+}
+:root:root:root:root body.lp .ftr .ftr__all:is(:hover, :focus-visible) { color: var(--color-link-hover); }
