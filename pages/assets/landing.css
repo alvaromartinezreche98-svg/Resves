@@ -7268,16 +7268,6 @@ body.nf--404 .nf__links a {
   content: ""; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--color-scrim) 30%, transparent);
 }
 /* title */
-:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title {
-  font-size: clamp(2.6rem, 1.6rem + 4vw, 5.75rem) !important; line-height: 0.98 !important; letter-spacing: -0.03em !important;
-  text-transform: none !important; font-weight: 700; color: var(--color-text-on-dark); text-align: left;
-}
-:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title :is(small, .heading-aside, em, .uh__hl, .ln, .ln > span) {
-  font: inherit; font-size: inherit !important; letter-spacing: inherit; text-transform: none; color: inherit; font-style: normal;
-  vertical-align: baseline; top: auto; margin: 0; padding: 0;
-}
-:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title .uh__rule { display: none; }
-:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title :is(.uh__l1, .uh__l2) { display: block; margin: 0; padding: 0; text-align: left; }
 /* the foot: plain type on a hairline, no glass card */
 :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__foot {
   background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -7293,7 +7283,6 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__price :is(.uh__from, .uh__per) { color: color-mix(in srgb, var(--color-text-on-dark) 78%, transparent); }
 :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__actions { justify-content: flex-start; }
 :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__kicker .eyebrow__title { color: var(--color-text-on-dark); }
-:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title :is(small, .heading-aside, em, .uh__hl) { opacity: 1; }
 :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero :is(.uh__sub, .uh__price) { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
 @media (min-width: 900px) {
   :root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__inner { padding-bottom: clamp(var(--space-6), 9vh, var(--space-9)); }
@@ -7409,3 +7398,8 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__name { color: var(--color-accent); }
 :root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__price b { color: var(--color-accent); }
 :root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__price { border-top-color: var(--color-border-on-dark); }
+/* v243 hero: the title keeps its original voice (small asides, sun-yellow "Lisbon") but stays centred; the subline
+   and price sit on the picture with no box */
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__glass {
+  padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
