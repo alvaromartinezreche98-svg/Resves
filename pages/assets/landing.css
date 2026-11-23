@@ -6992,3 +6992,27 @@ body.nf--404 .nf__links a {
 @media (max-width: 599px) { :root:root:root:root body.lp .ftr .bn__mark { top: var(--space-3); left: var(--space-4); } :root:root:root:root body.lp .ftr .bn__mark .ft-ic { width: 2.25rem; height: 2.25rem; } }
 @media (hover: hover) and (pointer: fine) { :root:root:root:root body.lp .ftr .bn:hover .bn__mark { transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root body.lp .ftr .bn__mark { transition: none; } :root:root:root:root body.lp .ftr .bn:hover .bn__mark { transform: none; } }
+
+/* ==========================================================================
+   v222 OFFICES "WHAT'S INCLUDED" INTRO entrance (stage 0, .ox__intro): when the section arrives (.wi.is-in) the
+   two title lines slide in from the sides and meet — "Your office." from the left, "Ready when you are." from
+   the right; the top label drops in from above as they meet; the lead and the text rise from below after.
+   Transform/opacity only; the section clips sideways so nothing scrolls horizontally. Reduced motion (or no
+   JS): no start states, the copy is simply there. Plays once (is-settled drops the transitions).
+   ========================================================================== */
+.wi { overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  :root.js:root:root:root body.lp .wi .ox__intro .wi__title .wi__half--a > * { transform: translate3d(-45vw, 0, 0); opacity: 0; }
+  :root.js:root:root:root body.lp .wi .ox__intro .wi__title .wi__half--b > * { transform: translate3d(45vw, 0, 0); opacity: 0; }
+  :root.js:root:root:root body.lp .wi .ox__intro .label.wi__in { transform: translate3d(0, -28px, 0); opacity: 0; }
+  :root.js:root:root:root body.lp .wi .ox__intro :is(.wi__lead, .wi__text).wi__in { transform: translate3d(0, 28px, 0); opacity: 0; }
+
+  :root:root:root:root:root body.lp .wi.is-in .ox__intro .wi__title .wi__half > * {
+    transform: none; opacity: 1;
+    transition: transform var(--m-image) var(--m-ease), opacity var(--m-text) var(--m-ease);
+  }
+  :root:root:root:root:root body.lp .wi.is-in .ox__intro .wi__title .wi__half--b > * { transition-delay: calc(var(--m-stagger) * 1.5); }
+  :root:root:root:root:root body.lp .wi.is-in .ox__intro .label.wi__in { transform: none; opacity: 1; transition: transform var(--m-text) var(--m-ease), opacity var(--m-text) var(--m-ease); transition-delay: calc(var(--m-stagger) * 4); }
+  :root:root:root:root:root body.lp .wi.is-in .ox__intro :is(.wi__lead, .wi__text).wi__in { transform: none; opacity: 1; transition: transform var(--m-text) var(--m-ease), opacity var(--m-text) var(--m-ease); transition-delay: calc(var(--m-stagger) * 6 + var(--k, 0) * var(--m-stagger)); }
+  :root:root:root:root:root:root body.lp .wi.is-settled .ox__intro :is(.wi__in, .wi__half > *) { transition: none; }
+}
