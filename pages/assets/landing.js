@@ -303,6 +303,8 @@
   const anchors = wi ? Object.fromEntries([...wi.querySelectorAll('[data-anchor]')].map((a) => [a.dataset.anchor, a])) : {};
   const po = wi && wi.querySelector('.po2');
   const poSlot = wi && wi.querySelector('[data-po-slot]');
+  const poGrid = po && po.querySelector('.po2__grid');
+  const poCards = poGrid ? [...poGrid.querySelectorAll('.po2__col')] : [];
   /* Scroll map of the pinned stage (share of the pinned range):
      4 → 36%  the four groups slide in
      38 → 47% the last photo shrinks into the frame before the pricing title
@@ -316,6 +318,11 @@
   const SEG = Object.fromEntries(Object.entries({ s0: 0.057, s1: 0.514, a0: 0.543, a1: 0.671, op: 0.07, b0: 0.786, b1: 0.9, o0: 0.94, o1: 0.99 })
     .map(([k, v]) => [k, v * 730 / 810]));
   SEG.c0 = SEG.b1 + 0.02; SEG.c1 = 0.975;
+  /* v198: the pricing hold gets 180svh more (stage 730 → 910svh), in which the four office cards slide one per
+     step. Everything before keeps its scroll px; everything after moves down by the inserted length. */
+  { const R0 = 630, R1 = 810, E = 180, H = SEG.a1 + SEG.op;
+    for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
+    SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + E / R1; }
   const steps = (t, n) => {                                             /* rests on each step */
     const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
     return Math.min(n, i + smooth(clamp((x - i - 0.15) / 0.7)));
@@ -564,6 +571,15 @@
     const poO = clamp((mA - 0.35) / 0.65) * (1 - clamp(mB * 2.2));
     st.setProperty('--po-o', poO.toFixed(3));
     wi.classList.toggle('is-po', poO > 0);
+    /* v198 the office cards: one card per scroll step, the current one in front (like the reviews) */
+    if (poCards.length && poGrid) {
+      const n = poCards.length, pc = steps((p - SEG.p0) / (SEG.p1 - SEG.p0), n - 1);
+      const c = poCards[0], gap = parseFloat(getComputedStyle(poGrid).columnGap) || 0, cw = c.offsetWidth + gap;
+      const per = cw ? (poGrid.clientWidth + gap) / cw : n;
+      poGrid.style.setProperty('--po-x', `${(-Math.max(0, Math.min(pc, n - per)) * cw).toFixed(1)}px`);
+      const cur = Math.round(pc);
+      poCards.forEach((el, k) => el.classList.toggle('is-current', k === cur));
+    }
     if ((poO > 0.5) !== wi.classList.contains('is-po-on')) { wi.classList.toggle('is-po-on', poO > 0.5); dispatchEvent(new Event('ctas:update')); }
     wi.classList.toggle('is-og', mB > 0);
     wi.classList.toggle('is-landed', mB >= 1);
@@ -612,6 +628,7 @@
       wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
       if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
       wiSlides.forEach((el) => { ['--a', '--w', '--o'].forEach((v) => el.style.removeProperty(v)); el.classList.remove('is-current'); });
+      if (poGrid) poGrid.style.removeProperty('--po-x'); poCards.forEach((el) => el.classList.remove('is-current'));
       if (wiStage) wiStage.removeAttribute('style');
       if (wi) { wi.style.removeProperty('--wg'); wi.classList.remove('is-carrying', 'is-po', 'is-po-on', 'is-og', 'is-landed', 'is-zooming', 'is-intro-gone'); }
       [wiFlyer, flyer].forEach((el) => el && (el.style.display = 'none'));

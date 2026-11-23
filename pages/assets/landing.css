@@ -6485,3 +6485,30 @@ body.nf--404 .nf__links a {
   }
   :root:root:root:root:root:root body.lp .wi.is-pinned .ox__intro { background: none; box-shadow: none; }
 }
+
+/* v198 OFFICES PRICING (desktop, pinned): the four office cards as a row like the reviews — wide cards, photo on
+   the left, details on the right; one card per scroll step, the current one in front (full strength, ring, shadow) */
+.wi.is-pinned { height: 910svh; }   /* landing.js SEG: +180svh for the pricing cards */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid {
+    display: flex; grid-template: none; gap: var(--space-6); overflow: visible; align-items: stretch;
+    transform: translate3d(var(--po-x, 0px), 0, 0); transition: transform 700ms var(--ease-out);
+  }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col {
+    flex: 0 0 39%; min-width: 0; display: grid; grid-row: auto;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr auto;
+    column-gap: var(--space-5); row-gap: var(--space-2); align-content: stretch; padding: var(--space-4);
+    opacity: .6; transition: opacity 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+  }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > * { grid-column: 2; align-self: auto; justify-self: stretch; text-align: left; }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > .po2__pic {
+    grid-column: 1; grid-row: 1 / 8; order: 0; aspect-ratio: auto; height: 100%; min-height: 15rem; margin: 0; align-self: stretch;
+  }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > .po2__pic img { width: 100%; height: 100%; object-fit: cover; }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 :is(.po2__area, .po2__price) { justify-content: flex-start; justify-self: start; }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current {
+    opacity: 1;
+    box-shadow: 0 40px 80px -44px color-mix(in srgb, var(--color-shadow) 75%, transparent), 0 0 0 1px var(--color-accent-text);
+  }
+}
+@media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root body.lp .wi.is-pinned :is(.po2__grid, .po2 .po2__col) { transition: none; } }
