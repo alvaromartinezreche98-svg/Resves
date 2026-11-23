@@ -237,7 +237,9 @@
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
     let tone = 'paper';
-    for (const el of toned) { if (el.getBoundingClientRect().top <= (wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
+    /* v202 the footer: the header turns green on the same frame as the page ground (a photo footer: when it reaches the header) */
+    const footLine = (el) => (!el.matches('.fe--clean') || el.querySelector('.fe__photo') ? lineV : wi ? innerHeight * 0.55 : innerHeight * 0.45);
+    for (const el of toned) { if (el.getBoundingClientRect().top <= (el.matches('footer, .fe') ? footLine(el) : wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     /* v173: What's included is no longer full-bleed photos — the header keeps the page's tone there */   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
     const cxS = document.querySelector('.cx.is-live');   /* v160: over the community photo (opened to full bleed, under the header) the header is the hero's */
