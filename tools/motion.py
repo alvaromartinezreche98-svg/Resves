@@ -95,3 +95,59 @@ def apply(page):
         out.append(page[last:off]); out.append(ins); last = off
     out.append(page[last:])
     return ''.join(out)
+
+
+# ---------- v228 headings: word-by-word masked reveal ----------
+# Every data-m="heading" is split at build into words: <span class="mw"><span class="mw__i" style="--wd:…">word</span></span>.
+# Each word rises out of its own mask (transform + opacity only); the delay per word is eased (gaps shrink along the
+# line, capped), so a heading reads as one wave. Words inside an accent (.tw-hl, em, mark, .uh__mark) get mw--acc and
+# arrive with a small settle. Only text nodes are wrapped; the heading's own markup (small asides, highlights, image
+# slots) stays as it is, and the spaces stay outside the spans so the line still wraps and balances normally.
+HEADING = re.compile(r'<(h[1-6]|p)\b([^>]*\bdata-m="heading"[^>]*)>(.*?)</\1>', re.S)
+TOKEN = re.compile(r'(<[^>]+>)')
+ACCENT = re.compile(r'class="[^"]*\b(tw-hl|uh__mark|mk)\b')
+
+
+def word_delay(i):
+    return min(620, round(58 * i ** 0.82))        # ms: 0, 58, 103, 143, 180, 215 … capped
+
+
+def split_heading(m):
+    tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+    if 'data-m-words' in attrs or 'class="mw' in inner:
+        return m.group(0)
+    out, stack, i = [], [], 0
+    for part in TOKEN.split(inner):
+        if not part:
+            continue
+        if part.startswith('<'):
+            name = re.match(r'</?\s*([a-zA-Z0-9]+)', part)
+            name = name.group(1).lower() if name else ''
+            if part.startswith('</'):
+                if stack: stack.pop()
+            elif not part.endswith('/>') and name not in VOID:
+                stack.append((name, bool(ACCENT.search(part)) or name in ('em', 'mark'), 'visually-hidden' in part or name in ('svg', 'script')))
+            out.append(part)
+            continue
+        if any(skip for _, _, skip in stack):
+            out.append(part); continue
+        acc = any(a for _, a, _ in stack)
+        for w in re.split(r'(\s+)', part):
+            if not w:
+                continue
+            if w.isspace():
+                out.append(w); continue
+            cls = 'mw mw--acc' if acc else 'mw'
+            out.append(f'<span class="{cls}"><span class="mw__i" style="--wd:{word_delay(i)}ms">{w}</span></span>')
+            i += 1
+    if i < 2:
+        return m.group(0)                          # one word: the block reveal is enough
+    return f'<{tag}{attrs} data-m-words>' + ''.join(out) + f'</{tag}>'
+
+
+_apply_marks = apply
+
+
+def apply(page):
+    page = _apply_marks(page)
+    return HEADING.sub(split_heading, page)

@@ -7088,3 +7088,41 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp .quote-bar__price { display: block; white-space: normal; line-height: 1.25; }
   :root:root:root:root body.lp .quote-bar > .btn { flex: none; padding-inline: var(--space-4); }
 }
+
+/* ==========================================================================
+   v228 TEXT MOTION — headings word by word, the block after them on a beat
+   tools/motion.py splits every data-m="heading" into .mw (mask) > .mw__i (word, --wd = eased delay).
+   Order in a heading block: heading (label with it, fade only) → 150ms → description / rest of the block.
+   Words rise from their own mask with a fade; accent words (.tw-hl, em, mark) come up last of their neighbours
+   with a small settle, and lift a touch on hover (fine pointers). transform + opacity only, once per element.
+   ========================================================================== */
+:root { --m-seq: 150ms; --m-word: 900ms; --m-word-shift: 105%; --m-acc-extra: 90ms; }
+:root:root body.lp [data-m-words] .mw {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding: 0.1em 0.06em 0.14em; margin: -0.1em -0.06em -0.14em;   /* room for accents, descenders and italics; no layout change */
+}
+:root:root body.lp [data-m-words] .mw__i { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the heading itself no longer clips as one block: its words do */
+  :root.m-js:root body.lp [data-m="heading"][data-m-words]:not(.m-in) { clip-path: none; }
+  :root:root body.lp [data-m="heading"][data-m-words].m-in { animation: none; }
+  :root.m-js:root body.lp [data-m="heading"][data-m-words]:not(.m-in) .mw__i { opacity: 0; transform: translate3d(0, var(--m-word-shift), 0); }
+  :root:root body.lp [data-m="heading"][data-m-words].m-in .mw__i {
+    animation: m-word var(--m-word) var(--m-ease) backwards;
+    animation-delay: calc(var(--m-k, 0) * var(--m-seq) + var(--wd, 0ms));
+  }
+  :root:root body.lp [data-m="heading"][data-m-words].m-in .mw--acc .mw__i {
+    animation-name: m-word-acc; animation-duration: calc(var(--m-word) * 1.15);
+    animation-delay: calc(var(--m-k, 0) * var(--m-seq) + var(--wd, 0ms) + var(--m-acc-extra));
+  }
+  /* hierarchy: the label shows with its heading (fade, no climb), everything after follows one beat later */
+  :root:root body.lp [data-m="label"].m-in { animation-delay: calc((var(--m-k, 0) + 1) * var(--m-seq)); }
+  :root:root body.lp [data-m="text"].m-in { animation-duration: calc(var(--m-reveal) * 1.1); }
+}
+@keyframes m-word     { from { opacity: 0; transform: translate3d(0, var(--m-word-shift), 0); } 40% { opacity: 1; } }
+@keyframes m-word-acc { from { opacity: 0; transform: translate3d(0, var(--m-word-shift), 0) rotate(4deg); } 45% { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:root body.lp [data-m-words] .mw--acc .mw__i { transition: transform 450ms var(--m-ease); }
+  :root:root body.lp [data-m-words] .mw--acc:hover .mw__i { transform: translate3d(0, -0.06em, 0); }
+}
+@media (max-width: 599px) { :root { --m-seq: 110ms; --m-word: 750ms; } }

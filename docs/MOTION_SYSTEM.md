@@ -53,3 +53,15 @@ The page is four scenes joined by hand-offs; each hand-off has one moving elemen
 Load CLS (first visit with the intro): 0.003; without the intro 0.003; phones 0. Scroll-driven scenes still move
 some boxes by layout (hero picture, Location arch): that is scroll-linked motion, not load shift.
 Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, always followed by the pixel diff.
+
+## v228 Text motion (23 Nov 2026)
+- `data-m="heading"` headings are split into words at build (`tools/motion.py`, `split_heading`): `.mw` (mask, overflow
+  hidden, padded so accents/descenders aren't cut, negative margin so nothing moves) › `.mw__i` (the word, `--wd` = eased
+  delay 0, 58, 103, 143 … ms, capped at 620). Words rise 105% + fade (`m-word`, `--m-word` 900ms; 750ms on phones).
+- Accent words (`.tw-hl`, `em`, `mark`, `.uh__mark`) get `.mw--acc`: +90ms, a slightly longer rise with a 4° settle;
+  on fine pointers they lift 0.06em on hover.
+- Hierarchy: the label shows with its heading; descriptions and the rest of the block follow one beat later
+  (`--m-seq` 150ms, 110ms on phones).
+- The scene titles on the offices page (hero lines, What's included halves, Offices, Location, Community, FAQ, quote)
+  keep their own choreography; one-word headings keep the block reveal.
+- End state verified against the previous build: same heading heights and positions (widths ±5px).
