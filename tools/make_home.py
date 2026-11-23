@@ -205,14 +205,28 @@ def un_two_columns(hero):
 def partners_html(c, tone):
     """v162: the logos of the old site's "Clients & partners · As seen on" block (shown on request; which were members,
     partners or press is still Q29). Used on the homepage and on About."""
-    logos = ''.join(f'\n        <li><img src="/img/logos/{k}.webp" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async"></li>' for k, n, w, h in LOGOS)
+    # v215: an endless, slow marquee in two rows running opposite ways — each row's logos once (named), then the
+    # same again for the seamless loop (aria-hidden, empty alts). Reduced motion: the named sets as a still grid.
+    li = lambda k, n, w, h, alt: f'\n          <li><img src="/img/logos/{k}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></li>'
+    def row(items, rev):
+        real = ''.join(li(k, n, w, h, n) for k, n, w, h in items)
+        echo = ''.join(li(k, n, w, h, '') for k, n, w, h in items)
+        return f'''
+    <div class="lgs__mq{' lgs__mq--rev' if rev else ''}">
+      <div class="lgs__run">
+        <ul class="lgs__set">{real}
+        </ul>
+        <ul class="lgs__set" aria-hidden="true">{echo}
+        </ul>
+      </div>
+    </div>'''
+    rows = row(LOGOS[0::2], False) + row(LOGOS[1::2], True)
     return f'''
   <section class="section lgs" id="partners" data-tone="{tone}" aria-labelledby="lgs-title">
     <div class="container">
       <header class="lgs__head"><p class="label">{c["lg_label"]}</p><h2 id="lgs-title" class="lgs__title">{c["lg_title"]}</h2></header>
-      <ul class="lgs__grid">{logos}
-      </ul>
     </div>
+{rows}
   </section>'''
 
 

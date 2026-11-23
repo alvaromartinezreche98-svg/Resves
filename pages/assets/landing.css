@@ -6800,3 +6800,44 @@ body.nf--404 .nf__links a {
   :root:root:root body.lp .ftr .ftr__bento[data-m="stagger"].m-in > * .bn__bg { animation-delay: inherit; }
   :root:root:root body.lp .ftr .ftr__bento[data-m="stagger"].m-in > * .bn__bg img { animation: m-settle var(--m-settle) var(--m-ease) backwards; animation-delay: inherit; }
 }
+
+/* ==========================================================================
+   v215 CLIENTS & PARTNERS — endless marquee (homepage + About)
+   One slow row, constant speed (linear is right for a conveyor), edges faded with a mask; the run pauses while the
+   pointer is over it and the logo under it comes up to full ink. Logos are monochrome: grayscale, darkened,
+   multiplied into the ground. Transform-only animation (compositor), the set is duplicated so -50% loops
+   seamlessly. Reduced motion: no movement — the first set wraps into a still, centred grid; the echo is hidden.
+   ========================================================================== */
+:root:root body.lp .lgs .lgs__head { margin-bottom: clamp(var(--space-6), 6vh, var(--space-9)); }
+.lgs__mq { position: relative; overflow: hidden; padding-block: var(--space-4);
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--color-text) 10%, var(--color-text) 90%, transparent);
+          mask-image: linear-gradient(to right, transparent, var(--color-text) 10%, var(--color-text) 90%, transparent); }
+.lgs__run { display: flex; width: max-content; animation: lgs-run 80s linear infinite; will-change: transform; }
+.lgs__set { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(var(--space-8), 5vw, var(--space-11)); padding-right: clamp(var(--space-8), 5vw, var(--space-11)); }
+.lgs__set li { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+:root:root body.lp .lgs__set img { display: block; width: auto; height: clamp(2.5rem, 3.4vw, 3.5rem); max-width: 9.5rem; object-fit: contain;
+  mix-blend-mode: multiply; filter: grayscale(1) brightness(0.55) contrast(1.15); opacity: 0.62;
+  transition: opacity var(--dur-base) var(--ease-out), filter var(--dur-base) var(--ease-out); }
+@keyframes lgs-run { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) and (pointer: fine) {
+  .lgs__mq:hover .lgs__run { animation-play-state: paused; }
+  :root:root body.lp .lgs__set li:hover img { opacity: 1; filter: grayscale(1) brightness(0.3) contrast(1.2); }
+}
+@media (max-width: 767px) {
+  .lgs__run { animation-duration: 55s; }
+  :root:root body.lp .lgs__set img { height: 2.25rem; max-width: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lgs__mq { -webkit-mask-image: none; mask-image: none; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--page-gutter); }
+  .lgs__run { animation: none; width: auto; display: block; }
+  .lgs__set { flex-wrap: wrap; justify-content: center; padding-right: 0; gap: var(--space-6) var(--space-8); }
+  .lgs__set[aria-hidden="true"] { display: none; }
+}
+/* v215b: two rows, the second runs the other way; each row is half the logos, so half the time at the same speed.
+   The section sizes to its content (no full-screen height around one strip). */
+.lgs__run { animation-duration: 46s; }
+.lgs__mq--rev .lgs__run { animation-direction: reverse; }
+.lgs__mq + .lgs__mq { margin-top: var(--space-2); }
+:root:root:root:root body.lp main > .section.lgs { min-height: 0; padding-block: clamp(var(--space-9), 12vh, var(--space-12)); }
+@media (max-width: 767px) { .lgs__run { animation-duration: 34s; } }
+@media (prefers-reduced-motion: reduce) { .lgs__mq + .lgs__mq { margin-top: var(--space-6); } }
