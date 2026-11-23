@@ -7403,3 +7403,15 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__glass {
   padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
+
+/* v245 offices hero title: always two lines ("Your next office" / "in Lisbon"), as large as the width allows
+   (line 1 ≈ 6.9em wide), capped by the height; the small words sit on the middle of the capitals, not on top */
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title {
+  font-size: min(8rem, calc((100vw - 2 * var(--page-gutter)) / 7), 14svh) !important; line-height: 0.98;
+}
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title :is(.uh__l1, .uh__l2, .ln, .ln > span, em) { white-space: nowrap; }
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title .heading-aside { vertical-align: 0.55em; }
+/* Portuguese line 1 ("O seu próximo escritório") is ≈ 9.75em wide */
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar:lang(pt) .sf-hero .uh__title {
+  font-size: min(8rem, calc((100vw - 2 * var(--page-gutter)) / 10), 14svh) !important;
+}
