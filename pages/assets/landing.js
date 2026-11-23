@@ -674,10 +674,12 @@
     const count = tm.querySelector('[data-tm-count]');
     const n = cards.length;
     let cur = 0, t0 = performance.now(), held = 0, hold = false, seen = false;
+    /* v247: from 900px all three reviews sit side by side — no slide, no auto-advance, none hidden */
+    const allOn = () => matchMedia('(min-width: 900px)').matches && !!tm.closest('.tm--light');
     const place = () => cards.forEach((c, k) => {
       let d = ((k - cur) % n + n) % n; if (d > n / 2) d -= n;
       c.dataset.pos = String(d);
-      c.setAttribute('aria-hidden', String(d !== 0));
+      c.setAttribute('aria-hidden', String(d !== 0 && !allOn()));
       c.style.setProperty('--tp', '0');
     }) || shift();
     /* v99 floating carousel (offices): the track slides so the current card leads, without running past the last one */
@@ -685,7 +687,7 @@
     const floating = !!tm.closest('.tm--dark');
     const shift = () => {
       if (!floating) return;
-      const per = matchMedia('(min-width: 900px)').matches ? 2.35 : 1;
+      const per = allOn() ? n : matchMedia('(min-width: 900px)').matches ? 2.35 : 1;
       track.style.setProperty('--tm-shift', String(Math.max(0, Math.min(cur, n - per))));
     };
     const go = (k) => { cur = (k + n) % n; place(); count.textContent = String(cur + 1).padStart(2, '0'); t0 = performance.now(); held = 0; };
@@ -701,7 +703,7 @@
     const loop = (now) => {
       raf = 0;
       if (!seen || document.hidden) return;
-      if (!hold) {
+      if (!hold && !allOn()) {
         const prog = Math.min(1, (held + now - t0) / 7000);
         cards[cur].style.setProperty('--tp', prog.toFixed(4));
         if (prog >= 1) go(cur + 1);

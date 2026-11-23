@@ -7418,3 +7418,84 @@ body.nf--404 .nf__links a {
 
 /* v246 section 02 title larger (54 → ~80px at 1440) */
 :root:root:root:root:root:root:root:root body.lp .hm:not([data-hm])#intro-title { font-size: min(clamp(2.35rem, 1.4rem + 4vw, 5.25rem), 9.5svh) !important; }
+
+/* ==========================================================================
+   v247 COMMUNITY / REVIEWS (home + offices) — ref slobodiandental.com "In their words"
+   Head: label, title and the two lines left-aligned on the left; the Google rating as a small white card on the
+   right. Below: the three reviews side by side as white cards (quote mark · words · hairline · stars · avatar +
+   name, "Google review" in small). No carousel from 900px (landing.js v247); phones keep the slider.
+   No dates and no Google link: neither is confirmed (the profile URL is still an open question).
+   ========================================================================== */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__grid { display: block; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main rate" "intro rate";
+    column-gap: var(--space-8); row-gap: var(--space-4); align-items: end; text-align: left; margin: 0 0 var(--space-7); max-width: none;
+  }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__main { grid-area: main; text-align: left; align-items: flex-start; justify-items: start; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__aside { display: contents; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__intro { grid-area: intro; text-align: left; max-width: 38rem; margin: 0; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__title { text-align: left; margin-inline: 0; max-inline-size: 16em; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__title :is(.sx__l1, .sx__l2) { justify-self: start; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__main .eyebrow { justify-content: flex-start; }
+  /* the rating card */
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating {
+    grid-area: rate; align-self: end; display: grid; grid-template-columns: auto; justify-items: start; gap: var(--space-2);
+    margin: 0; padding: var(--space-5) var(--space-6); min-width: 15rem; border: 0; border-radius: var(--radius-lg);
+    background: var(--color-raised); box-shadow: var(--shadow-rest); text-align: left;
+  }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating b { font-size: clamp(2.4rem, 1.8rem + 1.4vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-text); }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating > span { margin: 0; padding: 0; border: 0; font-size: var(--fs-small); color: var(--color-text-muted); }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating .tm__since { font-size: var(--fs-eyebrow); letter-spacing: 0.06em; text-transform: uppercase; }
+  /* the cards */
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light :is(.tm__stage, .tm__card) { width: 100%; max-width: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__cardhead { margin: 0 0 var(--space-4); justify-content: flex-start; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__cardhead .tm__q { display: none; }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch;
+    width: 100%; height: auto; min-height: 0; transform: none; translate: none; overflow: visible;
+  }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc {
+    position: relative; inset: auto; display: flex; flex-direction: column; gap: var(--space-5);
+    width: auto; max-width: none; height: auto; margin: 0; padding: var(--space-6);
+    opacity: 1; visibility: visible; transform: none; translate: none; scale: none; filter: none; pointer-events: auto; cursor: auto;
+    background: var(--color-raised); border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-rest);
+    transition: box-shadow var(--btn-time) var(--btn-curve), transform var(--btn-time) var(--btn-curve);
+  }
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__nav { display: none; }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc:hover { transform: translate3d(0, -4px, 0); box-shadow: var(--shadow-lift); }
+}
+/* card insides (all sizes) */
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc .tc__q { position: static; width: 22px; height: 16px; color: var(--color-accent); opacity: 1; margin: 0; }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc blockquote { margin: 0; }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc blockquote p { font-size: var(--fs-small); line-height: 1.65; color: var(--color-text); }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc figcaption {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "stars stars" "av who"; align-items: center; column-gap: var(--space-3); row-gap: var(--space-3);
+  margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--color-border);
+}
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc figcaption .tc__stars { grid-area: stars; justify-self: start; margin: 0; }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc figcaption .tc__avatar { grid-area: av; }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc figcaption .tc__who { grid-area: who; display: grid; gap: 2px; text-align: left; }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc figcaption .tc__who span { font-size: var(--fs-eyebrow); color: var(--color-text-muted); }
+:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc .tc__bar { display: none; }
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light :is(.tm__head, .tm__main, .tm__intro) { width: auto; max-width: none; margin-inline: 0; padding-inline: 0; transform: none; translate: none; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__head { width: 100%; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__intro { max-width: 38rem; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__intro p { margin-inline: 0; text-align: left; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc,
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc[data-pos] { background: var(--color-raised); opacity: 1; filter: none; }
+}
+:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc blockquote p { max-width: none; }
+:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating .tc__stars { color: var(--color-accent); }
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light :is(.tm__main, .tm__intro) { justify-self: start; align-self: end; text-align: left; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating { justify-self: end; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__main > * { margin-inline: 0; text-align: left; align-self: flex-start; justify-self: start; }
+  :root:root:root:root:root:root:root:root:root:root body.lp.hp .tm.tm--light :is(.tm__intro, .tm__intro *) { text-align: left; justify-items: start; justify-self: start; margin-inline: 0; }
+  :root:root:root:root:root:root:root:root:root:root body.lp.hp .tm.tm--light .tm__title :is(.sx__l1, .sx__l2, span) { justify-self: start; text-align: left; }
+}
+:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc :is(blockquote, blockquote p) { max-width: none; max-inline-size: none; width: auto; }
+:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tc blockquote { padding: 0; }
