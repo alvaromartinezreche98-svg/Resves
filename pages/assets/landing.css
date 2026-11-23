@@ -6647,3 +6647,73 @@ body.nf--404 .nf__links a {
   :root:root:root body.lp .abs.is-pinned .abs__panel--story .abs__cap { align-content: center; align-self: center; gap: var(--space-4); }
   :root:root:root body.lp .abs.is-pinned .abs__h { font-size: var(--fs-h2); line-height: var(--lh-head); max-width: 13ch; }
 }
+
+/* ==========================================================================
+   v212 HOME FEATURES — magazine head + asymmetric bento with photo cards
+   Head: left-aligned label + title, "All features" on the right, a hairline under it, generous air.
+   Bento (≥900): 4 columns × 3 rows —
+     "loc loc hrs meet" / "loc loc pet meet" / "cof lng art art"
+   Photo cards (entrance, meeting room, plant wall) carry the picture under a deep-green (musgo) wash with
+   white type; paper cards keep the icon chip. Hover (fine pointer): lift 4px, softer/longer shadow, the
+   photo zooms ~4%. Below 900: two columns, photo cards full width, dense packing.
+   ========================================================================== */
+:root:root body.lp .ftr .ftr__head--mag {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-5) var(--space-8);
+  justify-items: initial; text-align: start;
+  margin: 0 0 clamp(var(--space-7), 7vh, var(--space-10)); padding-bottom: clamp(var(--space-5), 4vh, var(--space-7));
+  border-bottom: 1px solid var(--color-border);
+}
+:root:root body.lp .ftr__lede { display: grid; gap: var(--space-4); }
+:root:root body.lp .ftr__lede > * { margin: 0; }
+:root:root body.lp .ftr .ftr__head--mag .ftr__title { max-width: none; text-align: start; }
+:root:root body.lp .ftr .ftr__head--mag .ftr__all { margin-bottom: var(--space-2); }
+
+:root:root body.lp .ftr .ftr__bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; grid-auto-rows: minmax(9rem, auto); gap: var(--space-3); }
+:root:root body.lp .ftr .bn { isolation: isolate; overflow: hidden; justify-content: space-between;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+:root:root body.lp .ftr .bn--photo { grid-column: span 2; min-height: 18rem; justify-content: flex-end; color: var(--color-text-on-dark); background: var(--color-scrim); box-shadow: none; }
+:root:root body.lp .ftr .bn--photo .bn__ic { position: absolute; top: var(--space-5); left: var(--space-5); background: var(--color-card); box-shadow: none; }
+:root:root body.lp .ftr .bn__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+:root:root body.lp .ftr .bn__bg img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); transition: transform 900ms var(--ease-out); }
+:root:root body.lp .ftr .bn__bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-scrim) 88%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 55%, transparent) 42%, color-mix(in srgb, var(--color-scrim) 12%, transparent) 78%); }
+:root:root body.lp .ftr .bn--photo .bn__name { color: var(--color-text-on-dark); }
+:root:root body.lp .ftr .bn--photo .bn__note { color: color-mix(in srgb, var(--color-text-on-dark) 88%, transparent); }
+:root:root body.lp .ftr .bn--location .bn__bg img { object-position: 35% 50%; }
+:root:root body.lp .ftr .bn--meeting-room .bn__bg img { object-position: 30% 50%; }
+
+@media (max-width: 899px) {
+  :root:root body.lp .ftr .ftr__head--mag { align-items: start; flex-direction: column; }
+  :root:root body.lp .ftr .bn--location { min-height: 22rem; }
+}
+@media (max-width: 599px) {
+  :root:root body.lp .ftr .bn--sm .bn__note { display: none; }
+  :root:root body.lp .ftr .bn--photo { min-height: 15rem; }
+  :root:root body.lp .ftr .bn--location { min-height: 19rem; }
+}
+@media (min-width: 900px) {
+  :root:root body.lp .ftr .ftr__bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(11rem, 24vh, 15rem), auto);
+    grid-template-areas: "loc loc hrs meet" "loc loc pet meet" "cof lng art art"; }
+  :root:root body.lp .ftr .bn { grid-column: auto; grid-row: auto; flex-direction: column; align-items: stretch; }
+  :root:root body.lp .ftr .bn--photo { min-height: 0; }
+  :root:root body.lp .ftr .bn--location { grid-area: loc; padding: var(--space-7); }
+  :root:root body.lp .ftr .bn--location .bn__ic { top: var(--space-7); left: var(--space-7); }
+  :root:root body.lp .ftr .bn--location .bn__name { font-size: var(--fs-h3); }
+  :root:root body.lp .ftr .bn--location .bn__note { font-size: var(--fs-body); line-height: var(--lh-body); }
+  :root:root body.lp .ftr .bn--hours { grid-area: hrs; }
+  :root:root body.lp .ftr .bn--meeting-room { grid-area: meet; }
+  :root:root body.lp .ftr .bn--pet { grid-area: pet; }
+  :root:root body.lp .ftr .bn--coffee { grid-area: cof; }
+  :root:root body.lp .ftr .bn--lounge { grid-area: lng; }
+  :root:root body.lp .ftr .bn--art-culture { grid-area: art; }
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:root body.lp .ftr .bn:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+  :root:root body.lp .ftr .bn--photo:hover { box-shadow: var(--shadow-lift); }
+  :root:root body.lp .ftr .bn:hover .bn__bg img { transform: scale(1.04); }
+  :root:root body.lp .ftr .bn--photo:hover .bn__ic { transform: none; background: var(--color-card); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root body.lp .ftr .bn, :root:root body.lp .ftr .bn__bg img { transition: none; }
+  :root:root body.lp .ftr .bn:hover, :root:root body.lp .ftr .bn:hover .bn__bg img { transform: none; }
+}

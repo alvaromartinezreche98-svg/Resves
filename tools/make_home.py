@@ -88,7 +88,7 @@ C = {
    dict(name='Virtual Office', text='Receive your mail &amp; packages, and have your company registered at our desirable address.', price='540€', per='/ year', note='One time payment (valid for 12 months)', cta=('Contact Us', '#contact')),
    dict(name='Workshops &amp; Events', text='Host your workshop with Resvés. The space comes equipped with a whiteboard, coffee, water, wifi and a projector.', price='Upon request', per='', note='Up to 20 people.', cta=('Contact Us', '#contact')),
   ],
-  ft_label='Features', ft_title='Everything <small class="heading-aside">you need,</small> <span class="tw-hl">features</span>',
+  ft_label='Features', ft_title='Everything <small class="heading-aside">you</small> <span class="tw-hl">need.</span>',
   features=[('location', 'Central Location'), ('hours', '24/7 Access'), ('meeting-room', 'Meeting Room &amp; Phone Booths'), ('community', 'Community'), ('pet', 'Pet-friendly'),
             ('table-chair', 'Ergonomic Chair &amp; Premium table'), ('coffee', 'Coffee &amp; Tea'), ('lounge', 'Lounge Areas'), ('staff', 'Happy Staff'), ('print', 'Printer &amp; Mail Services'),
             ('internet', 'High Speed Internet'), ('locker', 'Locker'), ('wellbeing', 'Wellbeing Program'), ('art-culture', 'Art &amp; Local Culture'), ('cleaning', 'Cleaning &amp; Disinfection')],
@@ -164,7 +164,7 @@ C = {
    dict(name='Escritório Virtual', text='Regista a tua empresa numa morada de prestígio no centro de Lisboa, recebe o teu correio e encomendas.', price='540€', per='/ ano', note='Pagamento único (válido por 12 meses)', cta=('Contacta-nos', '#contact')),
    dict(name='Workshops &amp; Eventos', text='Se pretende organizar um workshop ou event, o nosso Hall pode ser adaptado para vos receber. Disponibilizamos tela branca, café, água, wifi e projector.', price='Sob Pedido', per='', note='Até 20 pessoas.', cta=('Contacta-nos', '#contact')),
   ],
-  ft_label='Características', ft_title='Tudo <small class="heading-aside">o que precisas,</small> <span class="tw-hl">características</span>',
+  ft_label='Características', ft_title='Tudo <small class="heading-aside">o que</small> <span class="tw-hl">precisas.</span>',
   features=[('location', 'Localização Central'), ('hours', 'Acesso 24/7'), ('meeting-room', 'Sala de Reuniões e Phone Booths'), ('community', 'Comunidade'), ('pet', 'Pet-friendly'),
             ('table-chair', 'Cadeiras Ergonómicas e Mesas Premium'), ('coffee', 'Café &amp; Chá'), ('lounge', 'Zonas Lounge'), ('staff', 'Staff Simpático'), ('print', 'Impressora e Serviços de Correio'),
             ('internet', 'Internet Rápida'), ('locker', 'Cacifos'), ('wellbeing', 'Programa de Bem-Estar'), ('art-culture', 'Arte e Cultura Local'), ('cleaning', 'Limpeza e Desinfeção')],
@@ -424,20 +424,30 @@ def build(lang):
     HOME_FEATS = ('location', 'hours', 'meeting-room', 'pet', 'coffee', 'lounge', 'art-culture')
     # v145: a bento — Central Location large (2×2), 24/7 Access and Art & Local Culture wide (2×1), the rest single;
     # the large and wide blocks carry the client's own line about the feature (FEAT_NOTE, shared with /features/)
-    SPAN = {'location': 'lg', 'hours': 'wide', 'art-culture': 'wide'}
+    # v212: an asymmetric bento (landing.css v212 places each card by its key): three photo cards — the entrance
+    # (Central Location, 2×2), the meeting room (tall) and the plant wall (Art & Local Culture, wide) — under a
+    # deep-green wash; the rest are paper cards. Every card with a client line shows it.
+    PHOTO = {'location': ('hero/hero-entrance.webp', None, 1280, 720),
+             'meeting-room': ('meeting-room-1600.webp', 'meeting-room-800.webp', 1600, 1067),
+             'art-culture': ('plant-wall-art-1600.webp', 'plant-wall-art-800.webp', 1600, 1067)}
     notes = FEAT_NOTE['en' if lang == 'en' else 'pt']
     def bento(k, t):
-        note = f'<p class="bn__note">{notes[k]}</p>' if k in SPAN and k in notes else ''
-        return f'\n        <li class="bn bn--{SPAN.get(k, "sm")}"><span class="bn__ic">{ficon(k)}</span><div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
+        note = f'<p class="bn__note">{notes[k]}</p>' if k in notes else ''
+        pic, cls = '', 'bn--sm'
+        if k in PHOTO:
+            big, small, w, h = PHOTO[k]; cls = 'bn--photo'
+            ss = f' srcset="{up}img/{small} 800w, {up}img/{big} 1600w" sizes="(min-width: 900px) 50vw, 100vw"' if small else ''
+            pic = f'<span class="bn__bg" aria-hidden="true"><img src="{up}img/{big}"{ss} width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></span>'
+        return f'\n        <li class="bn {cls} bn--{k}">{pic}<span class="bn__ic">{ficon(k)}</span><div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
     feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
   <section class="section ftr" id="features" data-tone="sage" aria-labelledby="ftr-title">
     <div class="container">
-      <header class="ftr__head"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></header>
+      <header class="ftr__head ftr__head--mag"><div class="ftr__lede"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></div>
+        <a class="ftr__all" href="{c["features_page"]}"><span>{c["all_features"]}</span>{ARROW}</a></header>
       <ul class="ftr__bento">{feats}
       </ul>
-      <p class="ftr__more"><a class="ftr__all" href="{c["features_page"]}"><span>{c["all_features"]}</span>{ARROW}</a></p>
     </div>
   </section>'''
     # ---------- community (reuse the offices section: reviews carousel), with the homepage copy
