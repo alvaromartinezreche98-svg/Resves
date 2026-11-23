@@ -218,3 +218,10 @@ one line on the right, the call across the bottom. The title keeps its photo (th
 ### Offices section v242 (23 Nov 2026) — replaces v239
 The four offices side by side on one screen again (v237's soft floating cards), wider (84rem), the last card
 (Offices 3 + 4) in Musgo with the price in sun. Title keeps its photo. Phones: 2 × 2.
+
+### Offices section v252 (23 Nov 2026) — replaces v242
+Photo cards with a frosted info panel (ref Outspace kit), 2 × 2, rising in one after another when the pricing scene
+arrives (phones: one column, each as it scrolls in). The photos are general pictures of the space (plant wall,
+kitchen, meeting room, coworking floor), decorative (alt ""), NOT the offices themselves — which photo is which
+office is still MISSING; swap them when the client answers. Panel: name · m² + desks · one line · call | price + VAT.
+The last card's panel is Musgo. Short screens (≤820px high) drop the one line so all four + the call row fit.
