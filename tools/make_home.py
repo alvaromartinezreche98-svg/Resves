@@ -253,7 +253,7 @@ def build(lang):
     # keep the business JSON-LD (same business), drop the offices FAQ
     blocks = re.findall(r'<script type="application/ld\+json">.*?</script>\n?', head, re.S)
     for b in blocks:
-        if '"FAQPage"' in b: head = head.replace(b, '')
+        if '"FAQPage"' in b or '"BreadcrumbList"' in b: head = head.replace(b, '')
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Resvés Cowork", "url": "https://resvescowork.pt/", "inLanguage": "en-GB" if lang == 'en' else 'pt-PT'}
     head = head.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(site, ensure_ascii=False) + '\n</script>\n</head>') if '</head>' in head else head
     head = head.replace(f'href="{up}assets/landing.css', f'href="{up}assets/landing.css').replace(

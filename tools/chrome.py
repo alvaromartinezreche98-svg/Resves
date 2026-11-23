@@ -53,6 +53,8 @@ def add_burger(html, lang):
 
 def apply(html, dest):
     lang = lang_of(dest)
+    if lang == 'pt':   # v225: the Portuguese logo leads to the Portuguese home
+        html = html.replace('class="site-logo" href="/"', 'class="site-logo" href="/pt/"').replace('class="fe__logo" href="/"', 'class="fe__logo" href="/pt/"')
     html = add_burger(html, lang)
     if dest in ('index.html', 'pt/index.html'):
         html = FOOTER.sub(lambda m: clean_footer(m.group(0)), html, count=1)
@@ -73,6 +75,10 @@ def apply(html, dest):
     if HEADER.search(html):
         if dest not in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v183: the offices landing keeps its own header (content map: logo · Private offices · What's included · Location · Get a quote)
             html = HEADER.sub(lambda m: header, html, count=1)
+        if dest == 'pt/escritorios-privados/index.html':   # v225: the offices copy is formal (o seu); the shared footer is written in tu (K13/Q35)
+            footer = footer.replace('>O teu <', '>O seu <', 1).replace('>Marca uma visita<', '>Marque uma visita<')
+        if dest in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v225: Book a visit from the offices page asks about an office
+            footer = footer.replace('data-plan="coworking"', 'data-plan="private-office"')
         html = FOOTER.sub(lambda m: footer, html, count=1)
     else:   # the small pages: settled header, same footer, the sprite they need
         html = re.sub(r'<header class="nf__bar">.*?</header>', lambda m: header.replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1), html, count=1, flags=re.S)
