@@ -7204,3 +7204,37 @@ body.nf--404 .nf__links a {
 @media (prefers-reduced-motion: reduce) {
   :root:root:root:root:root:root:root:root body.lp :is(.btn, .link), :root:root:root:root:root:root:root:root body.lp :is(.btn, .link)::after { transition-duration: 0ms; }
 }
+
+/* ==========================================================================
+   v232 BUTTONS — no icon at rest; the arrow appears on hover
+   At rest a button is just its label, centred. On hover (fine pointers) a minimal arrow fades in and slides up to
+   the label's end while the label moves half the arrow's width left: label + arrow stay centred, the button keeps
+   its size (transform + opacity only, 0.4s on the site curve). Text links keep their place; the arrow follows them.
+   The label span (.btn__t) comes from tools/btn_label.py; icon buttons (WhatsApp, phone) keep their icon only.
+   ========================================================================== */
+:root { --btn-arrow-w: 0.95rem; --btn-arrow-gap: 0.55rem; }
+:root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link)::after { content: none; display: none; }
+:root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link) .btn__t {
+  position: relative; display: inline-block;
+  transition: transform var(--btn-time) var(--btn-curve);
+}
+:root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link) .btn__t::after {
+  content: ""; position: absolute; top: 50%; left: calc(100% + var(--btn-arrow-gap));
+  width: var(--btn-arrow-w); height: 0.7rem; margin-top: -0.35rem; background: currentColor; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1 6.2 6l-5 5'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+                linear-gradient(black, black) center / 100% var(--btn-line-weight) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1 6.2 6l-5 5'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+                linear-gradient(black, black) center / 100% var(--btn-line-weight) no-repeat;
+  opacity: 0; transform: translate3d(-0.45rem, 0, 0);
+  transition: opacity var(--btn-time) var(--btn-curve), transform var(--btn-time) var(--btn-curve);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root:root body.lp .btn:is(:hover, :focus-visible) .btn__t { transform: translate3d(calc((var(--btn-arrow-w) + var(--btn-arrow-gap)) / -2), 0, 0); }
+  :root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link):is(:hover, :focus-visible) .btn__t::after { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link) .btn__t, :root:root:root:root:root:root:root:root:root body.lp :is(.btn, .link) .btn__t::after { transition-duration: 0ms; }
+}
+/* v232 small pills (header CTA, quote bar, Contact Us, .btn--sm): a smaller arrow so label + arrow keep their side room */
+:root:root:root:root:root:root:root:root:root body.lp :is(.btn--sm, .lp-header__cta, .quote-bar .btn, .mb--others .mb__other .link) { --btn-arrow-w: 0.72rem; --btn-arrow-gap: 0.4rem; }
+@media (min-width: 900px) { :root:root:root:root:root:root:root:root:root body.lp .lp-header .lp-header__cta.btn { padding-inline: var(--space-5); } }

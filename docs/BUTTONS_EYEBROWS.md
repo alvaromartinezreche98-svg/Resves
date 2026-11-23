@@ -36,3 +36,12 @@ Tokens: `design-system/tokens.css` ("Buttons v2", "Eyebrow v2"). Styles: `pages/
   box-shadow on a button is the 1px inset ring of the outline; no drop/glow/coloured shadows, no hover lift.
 - Where a layout hides the line (header CTA and intro calls on phones, offices card row), the arrow stays hidden.
 - Styles: `pages/assets/landing.css` block v231.
+
+## v232 No icon at rest (23 Nov 2026) — replaces v231's line
+- At rest a button is only its label, centred (no line, no icon). On hover/focus (fine pointers) a minimal arrow
+  (shaft + chevron) fades in and slides up to the label's end while the label moves half the arrow's width left,
+  so label + arrow stay centred and the button keeps its size (transform + opacity, 0.4s site curve).
+- The label span `.btn__t` is added at build by `tools/btn_label.py` (stage.py). Buttons that start with an icon
+  (WhatsApp, phone) keep that icon and get no arrow. Text links: the arrow appears after the words, no shift.
+- Small pills (header CTA, quote bar, Contact Us, `.btn--sm`) use a smaller arrow; the header CTA has 24px side
+  padding on desktop. Touch: no hover, so no arrow.
