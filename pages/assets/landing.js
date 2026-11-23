@@ -1674,7 +1674,7 @@
     stages = [];
     base.forEach((st) => {
       stages.push(st);
-      const h2 = st.querySelector('.ox__h2');
+      const h2 = null;   /* v205: group 3 stays one step on phones (its second list follows on, under a small title) */
       if (!h2) return;
       const home = h2.parentElement;
       const extra = document.createElement('article'); extra.className = 'ox__stage ox__stage--split';
