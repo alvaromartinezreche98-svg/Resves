@@ -396,10 +396,12 @@ def build(lang):
         attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
                  'anchor': f'href="{href}"', 'page': f'href="{href}"'}[kind]
         cls = 'btn btn--primary' if p.get('featured') else 'btn btn--outline'
+        # v216: a hairline icon leads each card's practical note (hours / access / team / size)
+        ic = '<svg class="mb__ic" aria-hidden="true"><use href="#' + ('wi-clock', 'wi-clock', 'wi-desk', 'wi-users')[min(c['plans'].index(p), 3)] + '"/></svg>'
         price = f'<p class="mb__price">{"<span>" + p["from_"] + "</span> " if p["from_"] else ""}<b>{p["price"]}</b>{" <span>" + p["per"] + "</span>" if p["per"] else ""}</p>'
         return (f'\n        <article class="mb__card{" mb__card--featured" if p.get("featured") else ""}">'
                 f'<h3 class="mb__name">{p["name"]}</h3><p class="mb__line">{p["line"]}</p><p class="mb__text">{p["text"]}</p>'
-                f'{"<p class=\"mb__note\">" + p["note"] + "</p>" if p["note"] else ""}{rows}{price}'
+                f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}{price}'
                 f'<a class="{cls}" {attrs}>{name}{ARROW}</a></article>')
     cards = ''.join(plan(p) for p in c['plans'])
     others = ''.join(f'\n        <article class="mb__other"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'

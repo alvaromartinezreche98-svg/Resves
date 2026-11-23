@@ -6841,3 +6841,58 @@ body.nf--404 .nf__links a {
 :root:root:root:root body.lp main > .section.lgs { min-height: 0; padding-block: clamp(var(--space-9), 12vh, var(--space-12)); }
 @media (max-width: 767px) { .lgs__run { animation-duration: 34s; } }
 @media (prefers-reduced-motion: reduce) { .lgs__mq + .lgs__mq { margin-top: var(--space-6); } }
+
+/* v216a OTHER SOLUTIONS "Contact Us" pill: the site's button language (docs/BUTTONS_EYEBROWS.md) — no arrow icon
+   (the site hides them); a trailing line that grows on hover while the pill fills ink. Touch: the line is there. */
+:root:root:root:root body.lp .mb--others .mb__other .link { gap: var(--space-3); }
+:root:root:root:root body.lp .mb--others .mb__other .link::after {
+  content: ""; display: block; position: static; flex: none; width: var(--btn-line, 1.375rem); height: var(--btn-line-weight, 1.5px);
+  border-radius: 1px; background: currentColor; transform: none; transition: width var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root body.lp .mb--others .mb__other .link:is(:hover, :focus-visible) { gap: var(--space-3); }
+  :root:root:root:root body.lp .mb--others .mb__other .link:is(:hover, :focus-visible)::after { width: var(--btn-line-hover, 2.25rem); }
+}
+
+/* ==========================================================================
+   v216 HOMEPAGE MEMBERSHIPS — boutique cards
+   No outlines: paper cards floating on the paper ground with a barely-there shadow; on hover (fine pointers) the
+   card rises 6px and the shadow deepens softly. More air inside (larger insets, steadier rhythm), the line in
+   ink, the practical note led by a hairline icon, the price block pinned to the foot. Private Offices is the
+   spotlight: a soft sage-on-paper ground, the clay rule under its name, a deeper shadow — no hard ring.
+   Calls keep the site's pill language: outline fills green on hover, the primary darkens; the line grows.
+   Entrance: the four cards follow the head one after another (motion system stagger, offset two beats).
+   ========================================================================== */
+:root:root:root body.lp .mb--home .mb__grid { gap: var(--space-4); align-items: stretch; }
+:root:root:root body.lp .mb--home .mb__card {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(var(--space-5), 2.2vw, var(--space-7));
+  border: 0; border-radius: var(--radius-lg); background: var(--color-raised); color: var(--color-text);
+  box-shadow: var(--shadow-rest);
+  transition: transform var(--dur-media) var(--ease-out), box-shadow var(--dur-media) var(--ease-out);
+}
+:root:root:root body.lp .mb--home .mb__card > * { margin: 0; }
+:root:root:root body.lp .mb--home .mb__card .mb__name { font-size: var(--fs-h3); line-height: var(--lh-head); }
+:root:root:root body.lp .mb--home .mb__card .mb__line { font-weight: 700; color: var(--color-text); max-width: 30ch; }
+:root:root:root body.lp .mb--home .mb__card .mb__text { color: var(--color-text-body); }
+:root:root:root body.lp .mb--home .mb__card .mb__note { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+:root:root:root body.lp .mb--home .mb__ic { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.05em; color: var(--color-primary); }
+:root:root:root body.lp .mb--home .mb__card .mb__rows { margin-top: var(--space-2); border-top: 0; }
+:root:root:root body.lp .mb--home .mb__card .mb__rows li { border-color: color-mix(in srgb, var(--color-border) 70%, transparent); }
+:root:root:root body.lp .mb--home .mb__card .mb__price { margin-top: auto; padding-top: var(--space-5); }
+:root:root:root body.lp .mb--home .mb__card .btn { width: 100%; justify-content: center; }
+:root:root:root body.lp .mb--home .mb__card--featured {
+  background: color-mix(in srgb, var(--salvia-300) 42%, var(--color-raised));
+  box-shadow: var(--shadow-lift);
+}
+:root:root:root body.lp .mb--home .mb__card--featured .mb__ic { color: var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root body.lp .mb--home .mb__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  :root:root:root body.lp .mb--home .mb__card--featured:hover { box-shadow: 0 2px 4px color-mix(in srgb, var(--color-shadow) 8%, transparent), 0 36px 64px -30px color-mix(in srgb, var(--color-shadow) 45%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root body.lp .mb--home .mb__card { transition: none; }
+  :root:root:root body.lp .mb--home .mb__card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root body.lp .mb--home .mb__grid[data-m="stagger"].m-in > * { --m-up: 32px; animation-delay: calc(var(--m-seq) * 2 + var(--m-i, 0) * var(--m-stagger)); }
+}
