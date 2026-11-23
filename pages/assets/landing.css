@@ -6615,3 +6615,27 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > :is(.po2__area, .po2__price) { margin-block: 0; }
   :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > .po2__link { margin-top: 0; }
 }
+
+/* v210 HOME COMMUNITY: the picture stays a box. The scroll scene still opens the framed card, but it now
+   stops at the page width (gutter / page-max) under the header, rounded, instead of going full bleed.
+   The copy sits inside the box. Static version (reduced motion / no JS) is the same box. */
+:root:root body.lp .cx {
+  --cx-bx: max(var(--page-gutter), calc(50% - var(--page-max) / 2));
+  --cx-bt: var(--space-6); --cx-bb: var(--space-6);
+  --cx-pad: clamp(var(--space-5), 4vw, var(--space-10));
+}
+:root:root body.lp .cx:not(.is-live) .cx__media { inset: var(--cx-bt) var(--cx-bx) var(--cx-bb); border-radius: var(--radius-lg); }
+:root:root body.lp .cx .cx__copy {
+  max-width: none; margin-inline: 0;
+  padding: calc(var(--cx-bt) + var(--section-y)) calc(var(--cx-bx) + var(--cx-pad)) calc(var(--cx-bb) + clamp(var(--space-6), 7vh, var(--space-10)));
+}
+:root:root body.lp .cx.is-live { --cx-bt: calc(var(--header-h) + var(--space-4)); }
+:root:root body.lp .cx.is-live .cx__media {
+  clip-path: inset(calc(var(--cx-bt) + (1 - var(--cx-g, 0)) * (var(--cx-ty) - var(--cx-bt)))
+                    calc(var(--cx-bx) + (1 - var(--cx-g, 0)) * (var(--cx-tx) - var(--cx-bx)))
+                    calc(var(--cx-bb) + (1 - var(--cx-g, 0)) * (var(--cx-ty) - var(--cx-bb)))
+                    calc(var(--cx-bx) + (1 - var(--cx-g, 0)) * (var(--cx-tx) - var(--cx-bx))) round var(--radius-lg));
+}
+@media (max-width: 767px) {
+  :root:root body.lp .cx { --cx-pad: var(--space-5); --cx-bb: var(--space-4); }
+}

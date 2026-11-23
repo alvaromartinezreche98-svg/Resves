@@ -242,8 +242,7 @@
     for (const el of toned) { if (el.getBoundingClientRect().top <= (el.matches('footer, .fe') ? footLine(el) : wi ? innerHeight * 0.8 : el.matches('.fe--clean') && !el.querySelector('.fe__photo') ? innerHeight * 0.45 : lineV)) tone = el.dataset.tone; }   /* elsewhere the contact section keeps its own ground above the footer: the header turns as the footer reaches it */   /* v111/v115: the dark bands count once the page ground has half turned (the tone line), so the header's text follows the ground */
     if (hdDome && hdDome.getBoundingClientRect().top > lineV + 4) tone = 'dark';   /* v116: over the homepage film (until the dome reaches the header) the header is the hero's */
     /* v173: What's included is no longer full-bleed photos — the header keeps the page's tone there */   /* v107: over What's included's full-bleed photos the header is the hero's (light, yellow call) */
-    const cxS = document.querySelector('.cx.is-live');   /* v160: over the community photo (opened to full bleed, under the header) the header is the hero's */
-    if (cxS) { const r = cxS.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight); if (p >= 0.42 && r.bottom >= header.offsetHeight) tone = 'dark'; }   /* p ≥ .42 ⇔ the photo is (almost) full (home.js: g = inOut(p / .55)) */
+    /* v210: no header override over the community picture (it stays a box) */
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   };
 
