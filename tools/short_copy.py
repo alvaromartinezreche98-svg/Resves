@@ -32,7 +32,6 @@ EN = [
     ('<small class="heading-aside">Your</small> office, <small class="heading-aside">fully</small> equipped</h3>', 'Your office</h3>'),
     ('Everything <small class="heading-aside">beyond your</small> office</h3>', 'Beyond your office</h3>'),
     ('<small class="heading-aside">A</small> community <small class="heading-aside">to be part of</small></h3>', 'Community</h3>'),
-    ('<small class="heading-aside">A</small> location <small class="heading-aside">that makes life</small> easier</h3>', 'Location</h3>'),
     ('All-inclusive · Ready from day one · No hidden hassles', 'All-inclusive · Ready from day one'),
     ('>Everything you need to work, grow and feel at home.<', '>Everything you need to work and grow.<'),
     ('>Forget the hassle of setting up and managing an office. Our private spaces come with the essentials already in place, so you can focus on your business while we handle the workspace.<',
@@ -44,8 +43,6 @@ EN = [
     ('Invitations to workshops, events and community gatherings.', 'Workshops, events and community gatherings.'),
     ('Opportunities to connect with an international network of entrepreneurs, tech professionals, artists and creatives.', 'An international network of entrepreneurs and creatives.'),
     ('Exclusive perks and discounts from our trusted local partners, including restaurants.', 'Perks and discounts from local partners.'),
-    ('Central Lisbon location, just a 5-minute walk from Rato metro station.', '5-minute walk from Rato metro.'),
-    ('Close to cafés, restaurants, Campo de Ourique Market and Jardim da Estrela.', 'Near cafés, Campo de Ourique Market and Jardim da Estrela.'),
     ('>Parking options available nearby.<', '>Parking nearby.<'),
     # offices
     ('Find your fit · Different sizes · Competitive pricing', 'Find your fit · Different sizes'),
@@ -81,21 +78,6 @@ EN = [
     # quote
     (">Tell us a little about your team and what you're looking for. We'll get back to you with the best available options and a tailored quote.<",
      ">Tell us about your team. We'll reply with the best options and a tailored quote.<"),
-    # v250 What's included cards: one short line each
-    ('>Furnished office, ready to move in.<', '>Furnished, ready to move in.<'),
-    ('>Flexible layout for your team.<', '>Flexible layout.<'),
-    ('>Water and electricity included.<', '>Water and electricity.<'),
-    ('>24/7 building access.<', '>24/7 access.<'),
-    ('>Shared kitchen with free coffee, tea and fruit.<', '>Kitchen with coffee, tea and fruit.<'),
-    ('>Shared coworking areas.<', '>Coworking areas.<'),
-    ('>Printer and scanner credits.<', '>Print and scan credits.<'),
-    ('>On-site team support.<', '>On-site support.<'),
-    ('>Business address and mail handling.<', '>Business address and mail.<'),
-    ('>Workshops, events and community gatherings.<', '>Workshops and events.<'),
-    ('>An international network of entrepreneurs and creatives.<', '>An international network.<'),
-    ('>Perks and discounts from local partners.<', '>Local partner perks.<'),
-    ('>5-minute walk from Rato metro.<', '>5 min from Rato metro.<'),
-    ('>Near cafés, Campo de Ourique Market and Jardim da Estrela.<', '>Near the market and Jardim da Estrela.<'),
 ]
 
 PT = [
@@ -109,7 +91,6 @@ PT = [
     ('<small class="heading-aside">O seu</small> escritório, <small class="heading-aside">totalmente</small> equipado</h3>', 'O seu escritório</h3>'),
     ('<small class="heading-aside">Mais do que um</small> escritório</h3>', 'Além do escritório</h3>'),
     ('<small class="heading-aside">Faça parte de uma</small> comunidade</h3>', 'Comunidade</h3>'),
-    ('<small class="heading-aside">Uma</small> localização <small class="heading-aside">que facilita o</small> dia a dia</h3>', 'Localização</h3>'),
     ('Tudo incluído · Pronto a utilizar · Sem complicações', 'Tudo incluído · Pronto a utilizar'),
     ('>Tudo o que precisa para trabalhar, crescer e sentir-se em casa.<', '>Tudo o que precisa para trabalhar e crescer.<'),
     ('>Esqueça as preocupações com a instalação e gestão de um escritório. Os nossos espaços privados estão equipados com tudo o que precisa para começar a trabalhar desde o primeiro dia. Concentre-se no seu negócio — nós tratamos do espaço.<',
@@ -123,8 +104,6 @@ PT = [
     ('Convites para workshops, eventos e encontros da comunidade.', 'Workshops, eventos e encontros da comunidade.'),
     ('Oportunidade de criar ligações com uma rede internacional de empreendedores, profissionais de tecnologia, artistas e criativos.', 'Uma rede internacional de empreendedores e criativos.'),
     ('Vantagens e descontos exclusivos junto dos nossos parceiros locais, incluindo restaurantes.', 'Vantagens e descontos em parceiros locais.'),
-    ('Localização central em Lisboa, a apenas 5 minutos a pé da estação de metro do Rato.', 'A 5 minutos a pé do metro do Rato.'),
-    ('Próximo de cafés, restaurantes, do Mercado de Campo de Ourique e do Jardim da Estrela.', 'Perto de cafés, do Mercado de Campo de Ourique e do Jardim da Estrela.'),
     ('>Várias opções de estacionamento nas imediações.<', '>Estacionamento nas imediações.<'),
     ('Encontre o espaço ideal · Diferentes dimensões · Preços competitivos', 'Encontre o espaço ideal · Diferentes dimensões'),
     ('>Um escritório privado e confortável, ideal para uma pequena equipa.<', '>Para uma pequena equipa.<'),
@@ -153,25 +132,12 @@ PT = [
     ('quote-bar__price">Desde <b>1.100 €</b> / escritório / mês + IVA<', 'quote-bar__price">Desde <b>1.100 €</b> / mês + IVA<'),
     ('>Conte-nos um pouco sobre a sua equipa e aquilo que procura. Entraremos em contacto consigo para apresentar as melhores opções disponíveis e uma proposta ajustada às suas necessidades.<',
      '>Fale-nos da sua equipa. Respondemos com as melhores opções e uma proposta à medida.<'),
-    # v250
-    ('>Escritório mobilado e pronto a utilizar.<', '>Mobilado, pronto a usar.<'),
-    ('>Layout adaptável à sua equipa.<', '>Layout flexível.<'),
-    ('>Água e eletricidade incluídas.<', '>Água e eletricidade.<'),
-    ('>Acesso ao edifício 24 horas por dia, 7 dias por semana.<', '>Acesso 24/7.<'),
-    ('>Cozinha partilhada com café, chá e fruta de cortesia.<', '>Cozinha com café, chá e fruta.<'),
-    ('>Áreas comuns de coworking.<', '>Áreas de coworking.<'),
-    ('>Apoio da nossa equipa no dia a dia.<', '>Apoio no local.<'),
-    ('>Morada para sede e gestão de correspondência.<', '>Morada e correspondência.<'),
-    ('>Workshops, eventos e encontros da comunidade.<', '>Workshops e eventos.<'),
-    ('>Uma rede internacional de empreendedores e criativos.<', '>Uma rede internacional.<'),
-    ('>Vantagens e descontos em parceiros locais.<', '>Vantagens em parceiros locais.<'),
-    ('>A 5 minutos a pé do metro do Rato.<', '>A 5 min do metro do Rato.<'),
-    ('>Perto de cafés, do Mercado de Campo de Ourique e do Jardim da Estrela.<', '>Perto do Mercado e do Jardim da Estrela.<'),
 ]
 
 
 # the "Find your office" call at the end of What's included: the offices section follows right after it
-DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"[^>]*>.*?</a>',
+DROP_RE = [r'\s*<h3 id="wi-g04"[^>]*>.*?</h3>\s*<ul class="wi__list">.*?</ul>',   # v251: Location leaves What's included (its own section follows)
+           r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"[^>]*>.*?</a>',
            r'\s*<p class="po2__text"[^>]*data-acf="offices_text"[^>]*>.*?</p>']   # v237: the offices head keeps one line
 
 

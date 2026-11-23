@@ -7511,3 +7511,8 @@ body.nf--404 .nf__links a {
 @media (max-width: 899px) { :root:root:root:root:root:root:root body.lp .wi .wi__ic { width: 1.9rem; height: 1.9rem; } }
 :root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage :is(.ox__h, .ox__h2) { text-align: left; align-self: flex-start; justify-self: start; width: 100%; margin-inline: 0; }
 :root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ox__num { text-align: left; align-self: flex-start; justify-self: start; width: 100%; margin-inline: 0; }
+
+/* v251 What's included cards: the copy keeps a proper inner margin from the arch (counter, title, list on one edge) */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage { padding-left: clamp(1.75rem, 3vw, 3rem); padding-right: clamp(1.75rem, 3vw, 3rem); box-sizing: border-box; }
+}
