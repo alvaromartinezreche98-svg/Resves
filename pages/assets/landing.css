@@ -6248,18 +6248,18 @@ body.nf--404 .nf__links a {
 
 /* v176 OFFICES COMMUNITY: the head centred (label, title with its photo — which still flies in and opens the
    line — the one lead sentence, rating + arrows on one row); the second intro paragraph left out (shorter) */
-:root:root:root body.lp.has-quote-bar .tm--light .tm__grid {
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__grid {
   grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "intro" "rate" "nav" "lbl" "track";
   justify-items: center; text-align: center; row-gap: var(--space-4);
 }
-:root:root:root body.lp.has-quote-bar .tm--light :is(.tm__main, .tm__intro, .tm__rating, .tm__nav) { justify-self: center; align-self: auto; text-align: center; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__main { justify-items: center; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__title { justify-items: center; text-align: center; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__title > * { justify-self: center !important; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: 46ch; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-content: center; }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-content: center; margin-top: calc(var(--space-2) * -1); }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__track { justify-self: stretch; text-align: left; margin-top: var(--space-4); }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light :is(.tm__main, .tm__intro, .tm__rating, .tm__nav) { justify-self: center; align-self: auto; text-align: center; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__main { justify-items: center; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__title { justify-items: center; text-align: center; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__title > * { justify-self: center !important; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro { max-width: 46ch; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__rating { justify-content: center; }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__nav { justify-content: center; margin-top: calc(var(--space-2) * -1); }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__track { justify-self: stretch; text-align: left; margin-top: var(--space-4); }
 
 /* v177 OFFICES INTRO (desktop): the line under the title (photo + hairline gone); the arch's picture is what
    flies on into the next section's left frame */
@@ -6273,39 +6273,39 @@ body.nf--404 .nf__links a {
 :root:root:root:root body.lp #main .wi .ox :is(#wi-g01, #wi-g02, #wi-g03, #wi-g04) { max-width: none; text-wrap: balance; }
 :root:root:root:root body.lp #main .wi .ox :is(#wi-g01, #wi-g02, #wi-g03, #wi-g04) .heading-aside { white-space: nowrap; }
 /* v179 offices community fits one screen: rating and the arrows share one row, tighter rhythm, compact cards */
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__grid {
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "main main" "intro intro" "rate nav" "lbl lbl" "track track";
   column-gap: var(--space-6); row-gap: var(--space-3);
 }
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-self: end; align-self: center; }
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-self: start; align-self: center; margin: 0; }
-:root:root:root:root body.lp.has-quote-bar .tm--light :is(.tm__main, .tm__intro, .tm__track) { grid-column: 1 / -1; }
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__track { margin-top: var(--space-3); }
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { font-size: var(--fs-body); }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__rating { justify-self: end; align-self: center; }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__nav { justify-self: start; align-self: center; margin: 0; }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light :is(.tm__main, .tm__intro, .tm__track) { grid-column: 1 / -1; }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__track { margin-top: var(--space-3); }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro { font-size: var(--fs-body); }
 @media (min-width: 900px) {
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tc { padding: var(--space-5) var(--space-6); gap: var(--space-3); }
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tc .tc__q { width: 28px; height: 22px; }
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tc blockquote p { font-size: var(--fs-body); line-height: 1.55; }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tc { padding: var(--space-5) var(--space-6); gap: var(--space-3); }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tc .tc__q { width: 28px; height: 22px; }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tc blockquote p { font-size: var(--fs-body); line-height: 1.55; }
 }
 @media (max-width: 599px) {
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tm__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "intro" "rate" "nav" "lbl" "track"; }
-  :root:root:root:root body.lp.has-quote-bar .tm--light :is(.tm__rating, .tm__nav) { justify-self: center; }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "intro" "rate" "nav" "lbl" "track"; }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light :is(.tm__rating, .tm__nav) { justify-self: center; }
 }
 @media (min-width: 1024px) and (min-height: 680px) { :root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + clamp(var(--space-4), 4vh, var(--space-7))) clamp(var(--space-5), 5vh, var(--space-8)); } }
 @media (min-width: 1024px) and (max-height: 820px) {
-  :root:root:root:root body.lp.has-quote-bar #main .tm--light .tm__title { font-size: min(var(--fs-h2), 6.6vh); }
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tc blockquote p { font-size: var(--fs-small); }
-  :root:root:root:root body.lp.has-quote-bar .tm--light .tc { padding: var(--space-4) var(--space-5); }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) #main .tm--light .tm__title { font-size: min(var(--fs-h2), 6.6vh); }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tc blockquote p { font-size: var(--fs-small); }
+  :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tc { padding: var(--space-4) var(--space-5); }
 }
 @media (min-width: 1024px) and (max-height: 780px) { :root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-bottom: var(--space-4); } }
 :root:root:root:root body.lp .sf-hero .uh__offer .uh__price { border-top: 0; padding-top: 0; }   /* v180: no line in the hero offer box (shorter box) */
 /* v181 offices community: the rating centred; 01/03 + arrows at the right edge, just above the cards (same row) */
 @media (min-width: 600px) {
-  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__grid {
+  :root:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__grid {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "main main main" "intro intro intro" ". rate nav" "lbl lbl lbl" "track track track";
   }
-  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__rating { justify-self: center; }
-  :root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__nav { justify-self: end; align-self: end; }
+  :root:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__rating { justify-self: center; }
+  :root:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__nav { justify-self: end; align-self: end; }
 }
 /* v182 final call: the photo is framed to the content width (not full-bleed), rounded from the start; it narrows as the footer comes */
 :root:root:root body.lp .fe--clean .fe__photo {
@@ -6334,7 +6334,7 @@ body.nf--404 .nf__links a {
 .po2__col--combined .po2__desks { color: var(--color-text-on-dark); }
 .po2__area--tbc .po2__fig { opacity: .45; }
 .tm__all { grid-area: rate; justify-self: center; align-self: end; transform: translateY(calc(100% + var(--space-2))); font-size: var(--fs-small); }
-:root:root:root body.lp.has-quote-bar .tm--light .tm__all { grid-area: lbl; justify-self: center; transform: none; margin-top: calc(var(--space-2) * -1); }
+:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__all { grid-area: lbl; justify-self: center; transform: none; margin-top: calc(var(--space-2) * -1); }
 @media (max-width: 767px) { .po2__pic { border-radius: 25px; } }
 :root:root:root body.lp .po2__col > .po2__pic { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; width: auto; order: -1; }
 :root:root:root body.lp .po2__col > .po2__desks { grid-column: 1 / -1; }
@@ -6374,9 +6374,9 @@ body.nf--404 .nf__links a {
 :root:root:root:root body.lp .lp-nav a::after { content: none; display: none; }   /* v187: no dot under the header links */
 :root:root:root:root:root:root body.lp .po2 .po2__col { padding: var(--space-4); }   /* v188: 16px inside the office cards */
 @media (min-width: 1024px) { :root:root:root:root body.lp .fe--clean .fe__links { margin-right: 0; justify-self: end; justify-content: flex-end; } }   /* v189: legal links flush with the content right edge */
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: 62ch; }   /* v190: each intro paragraph on two lines */
-:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: min(100%, 68ch); } :root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro p { max-width: none; }
-:root:root:root:root:root body.lp.has-quote-bar .tm--light .tm__intro { max-width: min(100%, 80ch); }
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro { max-width: 62ch; }   /* v190: each intro paragraph on two lines */
+:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro { max-width: min(100%, 68ch); } :root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro p { max-width: none; }
+:root:root:root:root:root body.lp:is(.has-quote-bar, .hp) .tm--light .tm__intro { max-width: min(100%, 80ch); }
 @media (min-width: 1024px) and (min-height: 680px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-4)) var(--space-5); } }
 @media (min-width: 1024px) and (min-height: 680px) and (max-height: 899px) { :root:root:root:root:root body.lp main > .section.tm--light:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-3)) var(--space-3); } }
 /* v192 What's included (desktop): narrower statement box, wider photo and steps; each step's lines rise in one after another, the block centred in its column */
@@ -6976,3 +6976,10 @@ body.nf--404 .nf__links a {
 @media (max-width: 599px) { :root:root:root:root body.lp .ftr .bn__line { top: var(--space-4); left: var(--space-4); width: 1.75rem; height: 1.75rem; } }
 @media (hover: hover) and (pointer: fine) { :root:root:root:root body.lp .ftr .bn:hover .bn__line { transform: translateY(-2px) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root body.lp .ftr .bn__line { transition: none; } :root:root:root:root body.lp .ftr .bn:hover .bn__line { transform: none; } }
+
+/* v220 HOME COMMUNITY = the offices community layout (rules above now read body:is(.has-quote-bar, .hp)):
+   centred head — label, title, the quote line + paragraph, "More about us" — then rating and arrows on one row,
+   then the cards. The homepage intro keeps its own three parts, centred. */
+:root:root:root:root:root body.lp.hp .tm--light .tm__intro { display: grid; justify-items: center; gap: var(--space-2); }
+:root:root:root:root:root body.lp.hp .tm--light .tm__intro > * { margin: 0; }
+:root:root:root:root:root body.lp.hp .tm--light .tm__intro .link { margin-top: var(--space-2); }
