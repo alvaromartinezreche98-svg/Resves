@@ -209,3 +209,8 @@ Photos removed from the cards (which photo is which office is MISSING). The titl
 "Free from January 2027" badge. Four soft floating cards (Papel on Linho, no outline, a light shadow, lift on hover):
 name · area · desks · hairline · price · one line · "Request a quote" as a text link with the site's hover arrow.
 Phones: 2 × 2. No scroll-driven states on the cards.
+
+### Offices section v239 (23 Nov 2026) — replaces v237's floating grid
+Back to the wide cards that slide one per scroll step (current one framed, the last — Offices 3 + 4 — green), on
+request; no photos in them (still MISSING which is which). Inside: name across, area + desks on the left, price +
+one line on the right, the call across the bottom. The title keeps its photo (the flight from What's included).
