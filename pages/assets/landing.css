@@ -6593,3 +6593,25 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current .po2__desc { white-space: nowrap; max-width: none; }
 }
 @media (min-width: 900px) { :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid { min-width: 0; width: 100%; max-width: 100%; justify-self: stretch; } }
+
+/* v208 OFFICES PRICING (desktop): the current card grows as a whole (scale), not wider; inside every card the
+   details sit centred in the height with a little more air between them */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid { padding-block: var(--space-4); }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col {
+    flex-basis: 39%; grid-template-rows: repeat(7, auto); align-content: center; row-gap: var(--space-3);
+    transform-origin: 50% 50%; transform: scale(0.96);
+    transition: opacity 500ms var(--ease-out), box-shadow 500ms var(--ease-out), transform 600ms var(--ease-out);
+  }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current { flex-basis: 39%; transform: scale(1.04); z-index: 1; }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current .po2__desc { white-space: normal; }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > .po2__link { margin-top: var(--space-2); }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > :is(.po2__area, .po2__price) { margin-block: var(--space-1); }
+}
+@media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col { transition: none; } }
+@media (min-width: 900px) and (max-height: 820px) {
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid { padding-block: var(--space-2); }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col { row-gap: var(--space-2); }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > :is(.po2__area, .po2__price) { margin-block: 0; }
+  :root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col > .po2__link { margin-top: 0; }
+}

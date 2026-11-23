@@ -591,7 +591,7 @@
         });
       }
       const cur = Math.round(pc);
-      const onW = parseFloat(poCards[Math.min(n - 1, Math.max(0, cur))].style.getPropertyValue('--po-on')) || base;
+      const onW = base;   /* v208: the current card grows by scale, not width */
       const maxX = Math.max(0, (n - 1) * cw + onW - gw);
       poGrid.style.setProperty('--po-x', `${(-Math.min(Math.max(0, pc) * cw, maxX)).toFixed(1)}px`);
       poCards.forEach((el, k) => el.classList.toggle('is-current', k === cur));
