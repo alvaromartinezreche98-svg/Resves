@@ -185,7 +185,6 @@ T = [
   ('<p class="po2__desks">12 desks</p>', '<p class="po2__desks">12 secretárias</p>'),
   ('<p class="po2__desks">20 desks</p>', '<p class="po2__desks">20 secretárias</p>'),
   ('title="To confirm with the client: 45 or 55 m²"', 'title="A confirmar com o cliente: 45 ou 55 m²"'),
-  ('rel="noopener">All reviews on Google</a>', 'rel="noopener">Ver todas as avaliações no Google</a>'),
   ('<span>Rated 4.9 out of 5 on Google</span>', '<span>Classificação de 4,9 em 5 no Google</span>'),
   ('<b>4.9</b>', '<b>4,9</b>'),
   ('aria-label="What our members say"', 'aria-label="O que dizem os nossos membros"'),
