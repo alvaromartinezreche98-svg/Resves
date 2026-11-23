@@ -214,3 +214,7 @@ Phones: 2 × 2. No scroll-driven states on the cards.
 Back to the wide cards that slide one per scroll step (current one framed, the last — Offices 3 + 4 — green), on
 request; no photos in them (still MISSING which is which). Inside: name across, area + desks on the left, price +
 one line on the right, the call across the bottom. The title keeps its photo (the flight from What's included).
+
+### Offices section v242 (23 Nov 2026) — replaces v239
+The four offices side by side on one screen again (v237's soft floating cards), wider (84rem), the last card
+(Offices 3 + 4) in Musgo with the price in sun. Title keeps its photo. Phones: 2 × 2.
