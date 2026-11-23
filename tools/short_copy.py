@@ -63,9 +63,9 @@ EN = [
     # community
     ('More than an office · A place to connect', 'More than an office'),
     ('<p>Enjoy the privacy and focus of your own office while staying connected to everything happening around you.</p>',
-     '<p>The focus of your own office, with everything happening around you.</p>'),
+     '<p>Your own office, with an international community around you.</p>'),
     ("<p>At Resvés, you'll find more than a place to work. You'll become part of an international community of people sharing ideas, experiences and opportunities.</p>",
-     '<p>Join an international community sharing ideas and opportunities.</p>'),
+     ''),
     # FAQ (visible answers and the FAQPage JSON-LD)
     ('A few things you might be wondering before making <mark class="mk">your move</mark>.', 'Quick answers before <mark class="mk">your move</mark>.'),
     ('We offer private offices in sizes from 17 m² to 70 m², suitable for teams with different space needs.', 'From 17 m² to 70 m², for teams of different sizes.'),
@@ -124,9 +124,9 @@ PT = [
     ('>A poucos passos de cafés e restaurantes locais.<', '>A poucos passos de cafés e restaurantes.<'),
     ('Mais do que um escritório · Um espaço para criar ligações', 'Mais do que um escritório'),
     ('<p>Desfrute da privacidade e tranquilidade do seu próprio escritório, sem perder a ligação a tudo o que acontece à sua volta.</p>',
-     '<p>A tranquilidade do seu próprio escritório, com tudo a acontecer à sua volta.</p>'),
+     '<p>O seu próprio escritório, com uma comunidade internacional à sua volta.</p>'),
     ('<p>No Resvés, encontra muito mais do que um local de trabalho. Faz parte de uma comunidade internacional de pessoas que partilham ideias, experiências e oportunidades.</p>',
-     '<p>Faça parte de uma comunidade internacional que partilha ideias e oportunidades.</p>'),
+     ''),
     ('Tem dúvidas antes de escolher o seu novo escritório? <mark class="mk">Estamos aqui para ajudar.</mark>', 'Respostas rápidas antes de <mark class="mk">escolher</mark>.'),
     ('Disponibilizamos escritórios privados com áreas entre 17 m² e 70 m², adequados a equipas de diferentes dimensões e necessidades.', 'Entre 17 m² e 70 m², para equipas de diferentes dimensões.'),
     ('Os nossos escritórios são mobilados e incluem internet de alta velocidade, <span class="tbc" title="To confirm with the client: water, electricity and daily cleaning">água, eletricidade, limpeza diária</span> e acesso ao edifício 24 horas por dia, 7 dias por semana. Beneficia ainda do acesso às áreas comuns, salas de reunião, cabines telefónicas e à comunidade Resvés.',

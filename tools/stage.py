@@ -88,6 +88,7 @@ def main(out):
     import short_copy
     import heading_marker
     import btn_label
+    import rating_card
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -105,6 +106,7 @@ def main(out):
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
+        html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
