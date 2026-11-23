@@ -361,8 +361,10 @@
     const frame = { x: col(2), y: top, w: colW, h: colH, r: colW / 2, o: 1 };
     /* the map (a 2:3 drawing, markers in % of it) fills the middle column as far as the height allows */
     const whereH = ogWhere ? ogWhere.offsetHeight : 0;
-    const mw = Math.max(160, Math.min(colW, (colH - whereH - 16) * 2 / 3)), mh = mw * 1.5;
-    ogMapRect = { x: col(1) + (colW - mw) / 2, y: top + Math.max(0, (colH - whereH - 16 - mh) / 2), w: mw, h: mh };
+    /* v240: a little larger (it may use most of the two gaps; its soft edges sit under nothing) and exactly centred
+       on the page and in the room under the header; its faded foot may pass behind the 'find us' cards */
+    const mw = Math.max(160, Math.min(colW + gap * 1.6, colH * 2 / 3)), mh = mw * 1.5;
+    ogMapRect = { x: (W - mw) / 2, y: top + Math.max(0, (colH - mh) / 2), w: mw, h: mh };
     wiStage.style.setProperty('--og-list-max', `${Math.round(colW)}px`);
     if (ogWhere) Object.assign(ogWhere.style, { left: `${col(1)}px`, width: `${colW}px`, top: `${H - bottom - whereH}px` });
     wiStage.style.setProperty('--og-tr', `${Math.round(col(0) + colW)}px`);   /* the copy column ends where the first third ends */
