@@ -6467,3 +6467,21 @@ body.nf--404 .nf__links a {
   body.has-quote-bar .sf-hero.is-pinned .sf-next.un { --un-cc: calc(var(--un-a) * 0.36); --un-cl: calc((var(--un-a) - var(--un-cc)) / 2); --un-fw: min(var(--un-cc), 64svh); }
   :root:root:root:root:root:root body.lp #main .sf-hero.is-pinned #intro-title { font-size: min(var(--fs-h2), 3.7vw, 7vh); }
 }
+
+/* v197 WHAT'S INCLUDED (desktop): the photo a little shorter; the right column (the steps) now carries the card
+   ground, its box exactly the photo's height; the middle statement sits on the page ground, no box */
+@media (min-width: 900px) {
+  .wi.is-pinned .ox { --fr-in: clamp(var(--space-5), 6vh, var(--space-9)); --st-l: calc(var(--c-l) + var(--col-p) + var(--col-m) + var(--col-g) * 2); }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .ox__objs { top: calc(var(--ox-top) + var(--fr-in)); bottom: calc(var(--ox-bot) + var(--fr-in)); }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .ox::before {
+    content: ""; position: absolute; z-index: 1; left: var(--st-l); right: var(--c-l); width: auto;
+    top: calc(var(--ox-top) + var(--fr-in)); bottom: calc(var(--ox-bot) + var(--fr-in));
+    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--color-border);
+    opacity: var(--ox-in, 1);
+  }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .ox__stage:not(.ox__intro) {
+    left: calc(var(--st-l) + var(--ox-pad)); right: calc(var(--c-l) + var(--ox-pad));
+    top: calc(var(--ox-top) + var(--fr-in)); bottom: calc(var(--ox-bot) + var(--fr-in)); z-index: 2;
+  }
+  :root:root:root:root:root:root body.lp .wi.is-pinned .ox__intro { background: none; box-shadow: none; }
+}
