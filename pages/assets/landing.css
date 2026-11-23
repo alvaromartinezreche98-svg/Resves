@@ -7079,3 +7079,12 @@ body.nf--404 .nf__links a {
   :root:root:root:root body.lp .sf-hero.is-pinned .un__side { top: calc(var(--un-ft, calc(var(--un-top) + 21svh)) + var(--un-fh, 31svh) + var(--un-gap, var(--space-4))); gap: clamp(var(--space-2), calc(var(--un-gap, 16px) * 0.5), var(--space-4)); }
   :root:root:root:root body.lp .sf-hero.is-pinned .un__side .actions { margin-top: clamp(0px, calc(var(--un-gap, 16px) * 0.25), var(--space-2)); }
 }
+
+/* v227 phones: the pinned quote bar never lets its copy run under the button — the copy takes the room left,
+   the label ellipsises, the price may wrap to two lines; the button keeps its size with a little less padding */
+@media (max-width: 767px) {
+  :root:root:root:root body.lp .quote-bar__info { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  :root:root:root:root body.lp .quote-bar__info .label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :root:root:root:root body.lp .quote-bar__price { display: block; white-space: normal; line-height: 1.25; }
+  :root:root:root:root body.lp .quote-bar > .btn { flex: none; padding-inline: var(--space-4); }
+}

@@ -134,3 +134,7 @@ The alternative is to keep v2 as it is (clay action, moss bands). It is defensib
 | "Drag" cursor badge on the gallery | Optional | Fine on desktop, adds nothing on phones; low priority |
 | 13-section homepage wireframe | **Revise** | Shorter now that offices, memberships, the space and about have their own pages. Home becomes a summary that routes to them |
 | Persian annotations and placeholder data in prototypes | Remove in Phase 03 | Working notes only |
+
+## Short copy on the offices page (2026-11-23)
+
+On request, the offices page (EN + PT) shows a shortened version of the client's copy. The client's text stays word for word in the sources (C3); `tools/short_copy.py` swaps the short lines in at build, offices page only. `SHORT = False` returns to the client's copy. Kept as they were: H1, SEO title and meta description, prices, office names, areas and desks, review quotes, form text. Unconfirmed items keep their "to confirm" mark. The FAQ JSON-LD follows the visible answers. **Needs the client's approval before launch.**

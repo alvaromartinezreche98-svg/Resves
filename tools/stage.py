@@ -85,6 +85,7 @@ def main(out):
     sys.path.insert(0, str(ROOT / 'tools'))
     import make_pages
     import make_site
+    import short_copy
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -99,6 +100,7 @@ def main(out):
         html = motion.apply(html)                        # motion system: data-m entrance roles
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
         html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
+        html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
