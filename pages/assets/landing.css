@@ -7417,7 +7417,7 @@ body.nf--404 .nf__links a {
 }
 
 /* v246 section 02 title larger (54 → ~80px at 1440) */
-:root:root:root:root:root:root:root:root body.lp .hm:not([data-hm])#intro-title { font-size: min(clamp(2.35rem, 1.4rem + 4vw, 5.25rem), 9.5svh) !important; }
+:root:root:root:root:root:root:root:root body.lp .hm:not([data-hm])#intro-title { font-size: min(clamp(2.1rem, 1.2rem + 3.2vw, 4rem), 8svh) !important; }   /* v248: a little smaller (80 → 64px) */
 
 /* ==========================================================================
    v247 COMMUNITY / REVIEWS (home + offices) — ref slobodiandental.com "In their words"
