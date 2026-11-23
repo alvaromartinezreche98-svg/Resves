@@ -7238,3 +7238,11 @@ body.nf--404 .nf__links a {
 /* v232 small pills (header CTA, quote bar, Contact Us, .btn--sm): a smaller arrow so label + arrow keep their side room */
 :root:root:root:root:root:root:root:root:root body.lp :is(.btn--sm, .lp-header__cta, .quote-bar .btn, .mb--others .mb__other .link) { --btn-arrow-w: 0.72rem; --btn-arrow-gap: 0.4rem; }
 @media (min-width: 900px) { :root:root:root:root:root:root:root:root:root body.lp .lp-header .lp-header__cta.btn { padding-inline: var(--space-5); } }
+
+/* v233 no highlighted words anywhere (on request): <mark>, .mk, .uh__mark, .tw-mark read as plain text — no yellow
+   block, no padding, the paragraph's own colour and weight (not bold), no wipe-in */
+:root:root:root:root:root:root body :is(mark, .mk, .uh__mark, .tw-mark),
+:root:root:root:root:root:root body :is(mark, .mk, .uh__mark, .tw-mark).is-lit {
+  background: none; padding: 0; margin: 0; border-radius: 0; box-shadow: none; text-shadow: inherit;
+  color: inherit; font-weight: inherit; font-style: inherit; transition: none;
+}
