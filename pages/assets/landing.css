@@ -7596,3 +7596,22 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root body.lp .fe .fe__title .heading-aside { vertical-align: 0.55em; }
 /* the one-line footer line fades out before the calls close up under the headline (no overlap mid-way) */
 :root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__desc { opacity: max(0, calc(1 - var(--fe-p, 0) * 6)); }
+
+/* v254 hero subline: two lines with air between them, a size up; line 1 white, line 2 a softer cream; the words
+   arrive one by one after the title (when the hero is ready), rising a little — transform + opacity only */
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sub {
+  display: grid; justify-items: center; row-gap: 0.35em; margin: 0;
+  font-size: clamp(1.2rem, 0.95rem + 0.75vw, 1.6rem); line-height: 1.3; letter-spacing: -0.005em;
+}
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sl { display: block; }
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sl--1 { color: var(--color-text-on-dark); font-weight: 600; }
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sl--2 { color: color-mix(in srgb, var(--color-text-on-dark) 72%, transparent); font-weight: 400; }
+:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .sw { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js:root body.lp.has-quote-bar .sf-hero:not(.is-ready) .uh__sub .sw { opacity: 0; transform: translate3d(0, 0.55em, 0); }
+  :root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero.is-ready .uh__sub .sw {
+    animation: sw-in 700ms var(--m-ease) backwards;
+    animation-delay: calc(6 * var(--m-stagger) + 160ms + var(--wi, 0) * 70ms);
+  }
+}
+@keyframes sw-in { from { opacity: 0; transform: translate3d(0, 0.55em, 0); } }
