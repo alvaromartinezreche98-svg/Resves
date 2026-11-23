@@ -81,6 +81,21 @@ EN = [
     # quote
     (">Tell us a little about your team and what you're looking for. We'll get back to you with the best available options and a tailored quote.<",
      ">Tell us about your team. We'll reply with the best options and a tailored quote.<"),
+    # v250 What's included cards: one short line each
+    ('>Furnished office, ready to move in.<', '>Furnished, ready to move in.<'),
+    ('>Flexible layout for your team.<', '>Flexible layout.<'),
+    ('>Water and electricity included.<', '>Water and electricity.<'),
+    ('>24/7 building access.<', '>24/7 access.<'),
+    ('>Shared kitchen with free coffee, tea and fruit.<', '>Kitchen with coffee, tea and fruit.<'),
+    ('>Shared coworking areas.<', '>Coworking areas.<'),
+    ('>Printer and scanner credits.<', '>Print and scan credits.<'),
+    ('>On-site team support.<', '>On-site support.<'),
+    ('>Business address and mail handling.<', '>Business address and mail.<'),
+    ('>Workshops, events and community gatherings.<', '>Workshops and events.<'),
+    ('>An international network of entrepreneurs and creatives.<', '>An international network.<'),
+    ('>Perks and discounts from local partners.<', '>Local partner perks.<'),
+    ('>5-minute walk from Rato metro.<', '>5 min from Rato metro.<'),
+    ('>Near cafés, Campo de Ourique Market and Jardim da Estrela.<', '>Near the market and Jardim da Estrela.<'),
 ]
 
 PT = [
@@ -138,6 +153,20 @@ PT = [
     ('quote-bar__price">Desde <b>1.100 €</b> / escritório / mês + IVA<', 'quote-bar__price">Desde <b>1.100 €</b> / mês + IVA<'),
     ('>Conte-nos um pouco sobre a sua equipa e aquilo que procura. Entraremos em contacto consigo para apresentar as melhores opções disponíveis e uma proposta ajustada às suas necessidades.<',
      '>Fale-nos da sua equipa. Respondemos com as melhores opções e uma proposta à medida.<'),
+    # v250
+    ('>Escritório mobilado e pronto a utilizar.<', '>Mobilado, pronto a usar.<'),
+    ('>Layout adaptável à sua equipa.<', '>Layout flexível.<'),
+    ('>Água e eletricidade incluídas.<', '>Água e eletricidade.<'),
+    ('>Acesso ao edifício 24 horas por dia, 7 dias por semana.<', '>Acesso 24/7.<'),
+    ('>Cozinha partilhada com café, chá e fruta de cortesia.<', '>Cozinha com café, chá e fruta.<'),
+    ('>Áreas comuns de coworking.<', '>Áreas de coworking.<'),
+    ('>Apoio da nossa equipa no dia a dia.<', '>Apoio no local.<'),
+    ('>Morada para sede e gestão de correspondência.<', '>Morada e correspondência.<'),
+    ('>Workshops, eventos e encontros da comunidade.<', '>Workshops e eventos.<'),
+    ('>Uma rede internacional de empreendedores e criativos.<', '>Uma rede internacional.<'),
+    ('>Vantagens e descontos em parceiros locais.<', '>Vantagens em parceiros locais.<'),
+    ('>A 5 minutos a pé do metro do Rato.<', '>A 5 min do metro do Rato.<'),
+    ('>Perto de cafés, do Mercado de Campo de Ourique e do Jardim da Estrela.<', '>Perto do Mercado e do Jardim da Estrela.<'),
 ]
 
 

@@ -7504,3 +7504,10 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root:root:root:root body.lp .tm .tm__rating .tm__src { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-small); font-weight: 600; color: var(--color-text); }
 :root:root:root:root:root:root:root:root:root:root body.lp .tm .tm__rating .tm__g { width: 1.1rem; height: 1.1rem; flex: none; }
 @media (min-width: 900px) { :root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__rating { min-width: 0; padding: var(--space-5) var(--space-6) var(--space-5) var(--space-5); } }
+
+/* v250 What's included cards: group titles left like their lists; icons a size smaller (52 → 38px) */
+:root:root:root:root:root:root:root body.lp .wi :is(.ox__h, .ox__h2) { text-align: left; justify-self: start; align-self: flex-start; width: 100%; }
+:root:root:root:root:root:root:root body.lp .wi .wi__ic { width: 2.4rem; height: 2.4rem; }
+@media (max-width: 899px) { :root:root:root:root:root:root:root body.lp .wi .wi__ic { width: 1.9rem; height: 1.9rem; } }
+:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage :is(.ox__h, .ox__h2) { text-align: left; align-self: flex-start; justify-self: start; width: 100%; margin-inline: 0; }
+:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ox__num { text-align: left; align-self: flex-start; justify-self: start; width: 100%; margin-inline: 0; }
