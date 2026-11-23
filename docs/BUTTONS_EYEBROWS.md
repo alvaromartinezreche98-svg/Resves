@@ -26,3 +26,13 @@ Tokens: `design-system/tokens.css` ("Buttons v2", "Eyebrow v2"). Styles: `pages/
 - Produced from the plain label at build (`tools/eyebrow.py`, run by `tools/stage.py`); one ACF text field.
 - Not converted: small utility labels inside components (address "Find us here", dialog caption, testimonial caption,
   quote bar).
+
+## v231 Boutique hover (23 Nov 2026) — replaces the growing line
+- One curve for every button and text link: `0.4s cubic-bezier(0.16, 1, 0.3, 1)` (colour, ring, arrow).
+- The trailing line keeps its length (22px; 16px small; 14px links). On hover/focus (fine pointers) the arrow head
+  is revealed at its tip (clip-path on a 1-element mask: shaft + chevron) and the arrow slides 3px forward. The
+  label never moves and the button keeps its width. On press (touch too) the same arrow shows, scale 0.985.
+- Depth by tone only: primary one palette shade deeper (Musgo on light, sun on dark/yellow), outlines fill. The only
+  box-shadow on a button is the 1px inset ring of the outline; no drop/glow/coloured shadows, no hover lift.
+- Where a layout hides the line (header CTA and intro calls on phones, offices card row), the arrow stays hidden.
+- Styles: `pages/assets/landing.css` block v231.

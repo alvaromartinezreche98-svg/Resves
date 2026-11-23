@@ -7157,3 +7157,50 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) { font-size: var(--fs-hm) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; text-transform: none !important; }
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) :is(span, em, small) { text-transform: none; }
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) .heading-aside { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; vertical-align: baseline; }
+
+/* ==========================================================================
+   v231 BUTTONS — boutique hover: tone, not shadow; the line becomes an arrow
+   One rule set for every pill (.btn: hero, cards, footer, forms, dialogs) and every text link (.link).
+   · Motion: colour, ring and the arrow move on one physical curve (0.4s cubic-bezier(0.16, 1, 0.3, 1)).
+   · The trailing line keeps its width (no more widening): on hover the arrow head is revealed at its tip and the
+     whole arrow slides 3px forward — the label never moves, the button never changes size.
+   · Depth only by tone: primary steps one palette shade (Musgo / sun), secondary fills; the only "shadow" left is
+     the 1px inset ring that draws the outline. No drop, glow or coloured shadows; no lift on hover.
+   · Where a page hides the line (header CTA and the intro calls on phones, the offices card row), the arrow stays hidden.
+   ========================================================================== */
+:root { --btn-curve: cubic-bezier(0.16, 1, 0.3, 1); --btn-time: 0.4s; --btn-arrow-head: 0.42rem; }
+:root:root:root:root:root:root:root:root body.lp .btn {
+  box-shadow: inset 0 0 0 1px var(--btn-ring, transparent);
+  transition: background-color var(--btn-time) var(--btn-curve), color var(--btn-time) var(--btn-curve),
+              box-shadow var(--btn-time) var(--btn-curve), transform var(--btn-time) var(--btn-curve);
+}
+:root:root:root:root:root:root:root:root body.lp .btn:is(:hover, :focus-visible) { transform: none; }
+:root:root:root:root:root:root:root:root body.lp .btn:active { transform: scale(0.985); transition-duration: 120ms; }
+/* the line keeps its length on every state */
+:root:root:root:root:root:root:root:root body.lp .btn { --btn-line-now: var(--btn-line); }
+:root:root:root:root:root:root:root:root body.lp .link { --link-line: 0.875rem; }
+/* the arrow: shaft (the old line) + head (an SVG mask at the tip), the head clipped away at rest */
+:root:root:root:root:root:root:root:root body.lp :is(.btn, .link)::after {
+  height: 0.7rem; border-radius: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1 6.2 6l-5 5'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+                linear-gradient(black, black) center / 100% var(--btn-line-weight) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1 6.2 6l-5 5'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+                linear-gradient(black, black) center / 100% var(--btn-line-weight) no-repeat;
+  clip-path: inset(calc(50% - var(--btn-line-weight) / 2) 0.2rem calc(50% - var(--btn-line-weight) / 2) 0);
+  transform: translate3d(0, 0, 0);
+  transition: clip-path var(--btn-time) var(--btn-curve), transform var(--btn-time) var(--btn-curve), opacity var(--btn-time) var(--btn-curve);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root body.lp :is(.btn, .link):is(:hover, :focus-visible)::after { clip-path: inset(0); transform: translate3d(3px, 0, 0); }
+}
+:root:root:root:root:root:root:root:root body.lp :is(.btn, .link):active::after { clip-path: inset(0); transform: translate3d(3px, 0, 0); }
+/* Other Solutions' Contact Us pill: same fixed-length arrow (it used to grow) */
+:root:root:root:root:root:root:root:root body.lp .mb--others .mb__other .link::after, :root:root:root:root:root:root:root:root body.lp .mb--others .mb__other .link:is(:hover, :focus-visible)::after { width: var(--btn-line, 1.375rem); }
+/* tone: the existing variables already step primary one shade (Musgo / sun) and fill the outlines; the yellow
+   form submits (their colour is set directly) get their own deeper sun */
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root body.lp :is(.qm .qm__form, .modal) .form__foot .btn[type="submit"]:hover { --btn-bg: var(--color-accent-hover); background: var(--color-accent-hover); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root:root body.lp :is(.btn, .link), :root:root:root:root:root:root:root:root body.lp :is(.btn, .link)::after { transition-duration: 0ms; }
+}
