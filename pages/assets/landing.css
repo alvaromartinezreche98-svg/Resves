@@ -6488,7 +6488,7 @@ body.nf--404 .nf__links a {
 
 /* v198 OFFICES PRICING (desktop, pinned): the four office cards as a row like the reviews — wide cards, photo on
    the left, details on the right; one card per scroll step, the current one in front (full strength, ring, shadow) */
-.wi.is-pinned { height: 910svh; }   /* landing.js SEG: +180svh for the pricing cards */
+.wi.is-pinned { height: 730svh; }   /* v246: the +180svh pricing-card hold removed (landing.js SEG E = 0) */
 @media (min-width: 900px) {
   :root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid {
     display: flex; grid-template: none; gap: var(--space-6); overflow: visible; align-items: stretch;
@@ -7415,3 +7415,6 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root:root body.lp.has-quote-bar:lang(pt) .sf-hero .uh__title {
   font-size: min(8rem, calc((100vw - 2 * var(--page-gutter)) / 10), 14svh) !important;
 }
+
+/* v246 section 02 title larger (54 → ~80px at 1440) */
+:root:root:root:root:root:root:root:root body.lp .hm:not([data-hm])#intro-title { font-size: min(clamp(2.35rem, 1.4rem + 4vw, 5.25rem), 9.5svh) !important; }

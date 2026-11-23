@@ -321,9 +321,9 @@
   SEG.c0 = SEG.b1 + 0.02; SEG.c1 = 0.975;
   /* v198: the pricing hold gets 180svh more (stage 730 → 910svh), in which the four office cards slide one per
      step. Everything before keeps its scroll px; everything after moves down by the inserted length. */
-  { const R0 = 630, R1 = 810, E = 180, H = SEG.a1 + SEG.op;
+  { const R0 = 630, R1 = 630, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
-    SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + E / R1; }
+    SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + Math.max(E, 1) / R1; }
   const steps = (t, n) => {                                             /* rests on each step */
     const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
     return Math.min(n, i + smooth(clamp((x - i - 0.15) / 0.7)));
