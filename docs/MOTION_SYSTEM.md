@@ -76,3 +76,12 @@ Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, alw
   lines 140ms apart, 780ms per bar. Bars are removed when done. Reduced motion: no bars, titles shown.
 - This replaces the earlier title entrances on that page (What's included halves from the sides, Community/FAQ lines
   sliding in, quote lines). The intro title keeps its scroll-driven word reveal and only takes the new type.
+
+## v230 Offices section titles: letter-by-letter fill (23 Nov 2026, ref piergorelli.com) — replaces the v229 marker bars
+- landing.js v230 splits each `data-hm` title into words (no break inside a word) and letters (`.hm__c`, `data-c`).
+  A letter is an outline (`-webkit-text-stroke`, its own colour, the accent word stays accent); its solid copy
+  (`::before`) fades in (opacity, 320ms) when the fill reaches it. The fill follows the title's way up the screen,
+  and creeps on with time while the title is visible (2.6s), so titles in pinned scenes fill too. Once, never back.
+- The rAF loop runs only while a waiting title is on screen; a 500ms look catches panels that fade in without a scroll.
+- `aria-label` on the title gives screen readers the whole sentence; the letter spans are `aria-hidden`.
+- Reduced motion or no script: solid titles.

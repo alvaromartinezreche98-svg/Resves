@@ -7133,36 +7133,27 @@ body.nf--404 .nf__links a {
    The old composition (small aside words, lines pushed left/right, halves flying in) is flattened: every word
    at the same size, the title reads as one balanced sentence; the accent word keeps its colour.
    ========================================================================== */
-:root { --fs-hm: min(clamp(2rem, 1.1rem + 2.6vw, 3.4rem), 6.4vh); --hm-line: 140ms; --hm-bar: 780ms; }
+:root { --fs-hm: min(clamp(2rem, 1.1rem + 2.6vw, 3.4rem), 6.4vh); }
 :root:root:root:root:root:root:root body.lp .hm[data-hm] {
   position: relative; display: block; max-inline-size: 15em;
   font-size: var(--fs-hm) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; font-weight: 700; text-transform: none !important;
   text-wrap: balance;
 }
 :root:root:root:root:root:root:root body.lp .hm:is([data-acf="included_title"], [data-acf="offices_title"], [data-acf="community_title"], [data-acf="faq_title"]) { margin-inline: auto; text-align: center; }
-:root:root:root:root:root:root:root body.lp .hm[data-hm] :is(span, em, small, b, strong):not(.hm__w, .hm__bar, .po2__slot, .tm__slot, .tw-hl) {
+:root:root:root:root:root:root:root body.lp .hm[data-hm] :is(span, em, small, b, strong):not(.hm__w, .hm__c, .po2__slot, .tm__slot, .tw-hl) {
   display: inline; position: static; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit;
   white-space: normal; margin: 0; padding: 0; transform: none; translate: none; opacity: 1; clip-path: none; animation: none; transition: none;
 }
 :root:root:root:root:root:root:root body.lp .hm[data-hm] .tw-hl { display: inline; font: inherit; letter-spacing: inherit; text-transform: none; transform: none; translate: none; opacity: 1; animation: none; transition: none; white-space: normal; }
 :root:root:root:root:root:root:root body.lp .hm :is(.po2__slot, .tm__slot) { vertical-align: -0.12em; }
-/* the reveal */
-:root:root:root:root:root:root:root body.lp .hm .hm__w { display: inline; }
-:root:root:root:root:root:root:root body.lp .hm.is-hm:not(.is-hm-done) .hm__w { opacity: 0; }
-:root:root:root:root:root:root:root body.lp .hm.is-hm.is-hm-in .hm__w { opacity: 1; transition: opacity 1ms linear calc(var(--li, 0) * var(--hm-line) + var(--hm-bar) * 0.5); }
-:root:root:root:root:root:root:root body.lp .hm .hm__bar {
-  position: absolute; z-index: 1; display: block; background: currentColor; pointer-events: none;
-  transform: scaleX(0); transform-origin: left center;
+/* v230 the fill (ref piergorelli.com): letters drawn as outlines, a solid copy fades in letter by letter (landing.js v230) */
+:root:root:root:root:root:root:root body.lp .hm .hm__w { display: inline; white-space: nowrap; }
+:root:root:root:root:root:root:root body.lp .hm.is-hm:not(.is-hm-done) .hm__c { position: relative; display: inline-block; color: transparent; -webkit-text-stroke: max(1px, 0.022em) var(--ink, currentColor); }
+:root:root:root:root:root:root:root body.lp .hm.is-hm:not(.is-hm-done) .hm__c::before {
+  content: attr(data-c); position: absolute; inset: 0; color: var(--ink, currentColor); -webkit-text-stroke: 0;
+  opacity: 0; transition: opacity 320ms var(--m-ease); pointer-events: none;
 }
-:root:root:root:root:root:root:root body.lp .hm.is-hm-in .hm__bar { animation: hm-bar var(--hm-bar) cubic-bezier(0.7, 0, 0.3, 1) both; animation-delay: calc(var(--li, 0) * var(--hm-line)); }
-:root:root:root:root:root:root:root body.lp .hm.is-hm-done .hm__bar { display: none; }
+:root:root:root:root:root:root:root body.lp .hm.is-hm:not(.is-hm-done) .hm__c.is-f::before { opacity: 1; }
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) { font-size: var(--fs-hm) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; text-transform: none !important; }
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) :is(span, em, small) { text-transform: none; }
 :root:root:root:root:root:root:root body.lp .hm:not([data-hm]) .heading-aside { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; vertical-align: baseline; }
-@keyframes hm-bar {
-  0%    { transform: scaleX(0); transform-origin: left center; }
-  50%   { transform: scaleX(1); transform-origin: left center; }
-  50.1% { transform: scaleX(1); transform-origin: right center; }
-  100%  { transform: scaleX(0); transform-origin: right center; }
-}
-@media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root:root body.lp .hm .hm__bar { display: none; } }
