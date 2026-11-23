@@ -6488,7 +6488,7 @@ body.nf--404 .nf__links a {
 
 /* v198 OFFICES PRICING (desktop, pinned): the four office cards as a row like the reviews — wide cards, photo on
    the left, details on the right; one card per scroll step, the current one in front (full strength, ring, shadow) */
-.wi.is-pinned { height: 850svh; }   /* v255: +120svh for the tall office cards to rise into view (landing.js SEG E = 120) */
+.wi.is-pinned { height: 730svh; }   /* v246: the +180svh pricing-card hold removed (landing.js SEG E = 0) */
 @media (min-width: 900px) {
   :root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid {
     display: flex; grid-template: none; gap: var(--space-6); overflow: visible; align-items: stretch;
@@ -7516,82 +7516,6 @@ body.nf--404 .nf__links a {
 @media (min-width: 900px) {
   :root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage { padding-left: clamp(1.75rem, 3vw, 3rem); padding-right: clamp(1.75rem, 3vw, 3rem); box-sizing: border-box; }
 }
-
-/* ==========================================================================
-   v252 OFFICES — photo cards with a frosted info panel (ref Outspace "Discuss Room"), 2 × 2, entering one after
-   another. The photos are general pictures of the space (which photo is which office is still MISSING from the
-   client), so they are decorative (alt ""). Panel: name · m² + desks · one line · hairline · call | price.
-   The last card's panel is Musgo. Desktop: the cards rise in when the pricing scene arrives (.wi.is-po-on);
-   elsewhere when they scroll in (.reveal.is-in). transform + opacity only.
-   ========================================================================== */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current {
-  position: relative; display: block; overflow: hidden; isolation: isolate;
-  height: clamp(13rem, 26svh, 19rem); padding: 0; border-radius: var(--radius-lg);
-  background: var(--color-surface-dark); box-shadow: none;
-}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__pic {
-  position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; order: 0;
-}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--btn-curve); }
-@media (hover: hover) and (pointer: fine) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:hover .po2__pic img { transform: scale(1.04); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:hover { transform: none; box-shadow: none; }
-}
-/* the panel */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel {
-  position: absolute; right: var(--space-4); bottom: var(--space-4); width: min(64%, 24rem);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); row-gap: var(--space-1); align-items: baseline;
-  padding: var(--space-4) var(--space-5); border-radius: calc(var(--radius-lg) * 0.75);
-  background: color-mix(in srgb, var(--color-scrim) 62%, transparent);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--color-text-on-dark);
-}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__panel { background: color-mix(in srgb, var(--color-surface-dark) 88%, transparent); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel > * { margin: 0; padding: 0; border: 0; text-align: left; color: inherit; grid-column: auto; grid-row: auto; order: 0; }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__name { grid-column: 1 / -1; font-family: var(--font-display, inherit); font-size: clamp(1.35rem, 1rem + 0.9vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; text-transform: none; color: var(--color-text-on-dark); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__area { grid-column: 1; display: inline-flex; align-items: baseline; gap: 0.15em; }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__fig { font-size: 1.05rem; font-weight: 700; color: var(--color-text-on-dark); letter-spacing: 0; line-height: 1.2; }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__unit { font-size: 0.85rem; color: var(--color-muted-on-dark); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desks { grid-column: 2; justify-self: end; font-size: var(--fs-eyebrow); color: var(--color-muted-on-dark); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { grid-column: 1 / -1; font-size: var(--fs-small); color: color-mix(in srgb, var(--color-text-on-dark) 86%, transparent); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel :is(.po2__link, .po2__price) { margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border-on-dark); align-self: center; }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__link { grid-column: 1; grid-row: 5; min-height: 0; font-size: var(--fs-small); font-weight: 700; color: var(--color-accent); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__price { grid-column: 2; grid-row: 5; display: block; justify-self: end; text-align: right; white-space: nowrap; }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__price b { font-size: 1.25rem; color: var(--color-text-on-dark); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__price span { display: none; }
-/* entrance: one after another */
-@media (prefers-reduced-motion: no-preference) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned:not(.is-po-on) .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .po2 .po2__col.reveal:not(.is-in) { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.985); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col { transition: opacity 700ms var(--m-ease), transform 900ms var(--m-ease); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col:nth-child(2) { transition-delay: 140ms; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col:nth-child(3) { transition-delay: 280ms; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col:nth-child(4) { transition-delay: 420ms; }
-}
-@media (max-width: 899px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: 15.5rem; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); width: auto; padding: var(--space-3) var(--space-4); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { display: block; }
-}
-/* fit one screen: shorter cards, a tighter head; the VAT note stays under the price */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__price span { display: block; font-size: 0.7rem; letter-spacing: 0.04em; color: var(--color-muted-on-dark); }
-@media (min-width: 900px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: clamp(11.5rem, 23svh, 17.5rem); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__head { margin-bottom: clamp(var(--space-4), 3.2svh, var(--space-6)); row-gap: var(--space-2); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel { padding: var(--space-3) var(--space-5); bottom: var(--space-3); right: var(--space-3); }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel :is(.po2__link, .po2__price) { margin-top: var(--space-1); padding-top: var(--space-2); }
-}
-@media (min-width: 900px) and (max-height: 820px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: 20svh; min-height: 9.5rem; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { display: none; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__name { font-size: 1.3rem; }
-}
-
 /* v253 footer title like the hero's: the small words sit on the middle of the capitals */
 :root:root:root:root:root:root:root body.lp .fe .fe__title .heading-aside { vertical-align: 0.55em; }
 /* the one-line footer line fades out before the calls close up under the headline (no overlap mid-way) */
@@ -7615,17 +7539,3 @@ body.nf--404 .nf__links a {
   }
 }
 @keyframes sw-in { from { opacity: 0; transform: translate3d(0, 0.55em, 0); } }
-
-/* v255 offices: taller photo cards (4:3, like the reference) so the picture reads; the panel keeps its place */
-@media (min-width: 900px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: auto; min-height: 0; aspect-ratio: 4 / 3; max-height: 34rem; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { display: block; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel { bottom: var(--space-5); right: var(--space-5); padding: var(--space-5) var(--space-6); width: min(64%, 26rem); }
-}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__name { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); }
-@media (max-width: 899px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: auto; aspect-ratio: 4 / 4.2; }
-}
-@media (min-width: 900px) { :root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 { clip-path: inset(var(--header-h, 72px) 0 0 0); } }

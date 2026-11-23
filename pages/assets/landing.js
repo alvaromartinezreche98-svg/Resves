@@ -321,7 +321,7 @@
   SEG.c0 = SEG.b1 + 0.02; SEG.c1 = 0.975;
   /* v198: the pricing hold gets 180svh more (stage 730 → 910svh), in which the four office cards slide one per
      step. Everything before keeps its scroll px; everything after moves down by the inserted length. */
-  { const R0 = 630, R1 = 750, E = 120, H = SEG.a1 + SEG.op;   /* v255: 120svh in which the tall office cards rise into view (was 0 in v246, 180 before) */
+  { const R0 = 630, R1 = 630, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
     SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + Math.max(E, 1) / R1; }
   const steps = (t, n) => {                                             /* rests on each step */
@@ -575,16 +575,27 @@
     st.setProperty('--po-o', poO.toFixed(3));
     wi.classList.toggle('is-po', poO > 0);
     /* v198 the office cards: one card per scroll step, the current one in front (like the reviews) */
-    /* v255: the offices are tall photo cards (2 × 2): while the pricing scene holds, its content rises by however
-       much it is taller than the screen, so the second row and the call row come into view (transform only) */
-    if (po) {
-      const inner = po.querySelector('.po2__inner');
-      if (inner) {
-        const padTop = parseFloat(getComputedStyle(po).paddingTop) || 0;
-        const over = Math.max(0, padTop + inner.offsetHeight + 24 - wiStage.clientHeight);
-        const k = smooth(clamp((p - SEG.p0) / (SEG.p1 - SEG.p0)));
-        inner.style.transform = over ? `translate3d(0, ${(-over * k).toFixed(1)}px, 0)` : '';
+    if (poCards.length && poGrid) {
+      const n = poCards.length, pc = steps((p - SEG.p0) / (SEG.p1 - SEG.p0), n - 1);
+      const gap = parseFloat(getComputedStyle(poGrid).columnGap) || 0, gw = poGrid.clientWidth;
+      const base = gw * 0.39, cw = base + gap;                           /* a resting card (flex-basis 39%) */
+      if (poGrid.dataset.w !== String(gw)) {                             /* v207 the current card widens so its description is one line */
+        poGrid.dataset.w = String(gw);
+        const c0 = poCards[0], cs = getComputedStyle(c0), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), cg = parseFloat(cs.columnGap) || 0;
+        const ph = (base - pad - cg) * 0.85 / 1.85;
+        poGrid.style.setProperty('--po-ph', `${ph.toFixed(1)}px`);
+        poCards.forEach((el) => {
+          const d = el.querySelector('.po2__desc'); if (!d) return;
+          const keep = d.style.cssText; d.style.cssText = 'white-space:nowrap;width:max-content;max-width:none';
+          const dw = d.getBoundingClientRect().width; d.style.cssText = keep;
+          el.style.setProperty('--po-on', `${Math.max(base, Math.ceil(ph + cg + pad + dw + 4)).toFixed(0)}px`);
+        });
       }
+      const cur = Math.round(pc);
+      const onW = base;   /* v208: the current card grows by scale, not width */
+      const maxX = Math.max(0, (n - 1) * cw + onW - gw);
+      poGrid.style.setProperty('--po-x', `${(-Math.min(Math.max(0, pc) * cw, maxX)).toFixed(1)}px`);
+      poCards.forEach((el, k) => el.classList.toggle('is-current', k === cur));
     }
     if ((poO > 0.5) !== wi.classList.contains('is-po-on')) { wi.classList.toggle('is-po-on', poO > 0.5); dispatchEvent(new Event('ctas:update')); }
     wi.classList.toggle('is-og', mB > 0);
