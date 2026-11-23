@@ -443,6 +443,13 @@ def build(lang):
     # v212: an asymmetric bento (landing.css v212 places each card by its key): three photo cards — the entrance
     # (Central Location, 2×2), the meeting room (tall) and the plant wall (Art & Local Culture, wide) — under a
     # deep-green wash; the rest are paper cards. Every card with a client line shows it.
+    # v219: the paper cards carry a monoline icon (1.4px stroke, no chip) drawn for this bento
+    LINE_IC = {
+      'hours': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+      'pet': '<circle cx="5.5" cy="10.5" r="1.9"/><circle cx="9.3" cy="6.3" r="1.9"/><circle cx="14.7" cy="6.3" r="1.9"/><circle cx="18.5" cy="10.5" r="1.9"/><path d="M12 12.3c-2.6 0-5.2 3-5.2 5.3 0 1.6 1.2 2.6 2.7 2.6 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.5 0 2.7-1 2.7-2.6 0-2.3-2.6-5.3-5.2-5.3Z"/>',
+      'coffee': '<path d="M4 9.5h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9.5Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.6M12 3.5c0 1 1 1.5 1 2.6"/><path d="M3 21.5h14"/>',
+      'lounge': '<path d="M5 11V8.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V11"/><path d="M3 13.2a2 2 0 0 1 4 0V15h10v-1.8a2 2 0 0 1 4 0V18H3v-4.8Z"/><path d="M5.5 18v2M18.5 18v2"/>',
+    }
     PHOTO = {'location': ('hero/hero-entrance.webp', None, 1280, 720),
              'meeting-room': ('meeting-room-1600.webp', 'meeting-room-800.webp', 1600, 1067),
              'art-culture': ('plant-wall-art-1600.webp', 'plant-wall-art-800.webp', 1600, 1067)}
@@ -454,7 +461,9 @@ def build(lang):
             big, small, w, h = PHOTO[k]; cls = 'bn--photo'
             ss = f' srcset="{up}img/{small} 800w, {up}img/{big} 1600w" sizes="(min-width: 900px) 50vw, 100vw"' if small else ''
             pic = f'<span class="bn__bg" aria-hidden="true"><img src="{up}img/{big}"{ss} width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></span>'
-        return f'\n        <li class="bn {cls} bn--{k}">{pic}<div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
+        line = '' if k in PHOTO else LINE_IC.get(k, '')
+        if line: line = f'<svg class="bn__line" viewBox="0 0 24 24" aria-hidden="true">{line}</svg>'
+        return f'\n        <li class="bn {cls} bn--{k}">{pic}{line}<div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
     feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
     features = f'''
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
