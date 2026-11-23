@@ -6639,3 +6639,11 @@ body.nf--404 .nf__links a {
 @media (max-width: 767px) {
   :root:root body.lp .cx { --cx-pad: var(--space-5); --cx-bb: var(--space-4); }
 }
+
+/* v211 HOME ABOUT track (desktop): the story captions sit in the vertical middle of the panel (beside the photo's
+   centre, not at its foot) and the panel titles are section-size (--fs-h2). Phones keep the stacked panels. */
+@media (min-width: 900px) {
+  :root:root:root body.lp .abs.is-pinned .abs__panel--story { align-items: center; }
+  :root:root:root body.lp .abs.is-pinned .abs__panel--story .abs__cap { align-content: center; align-self: center; gap: var(--space-4); }
+  :root:root:root body.lp .abs.is-pinned .abs__h { font-size: var(--fs-h2); line-height: var(--lh-head); max-width: 13ch; }
+}
