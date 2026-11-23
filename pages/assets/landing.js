@@ -576,10 +576,24 @@
     /* v198 the office cards: one card per scroll step, the current one in front (like the reviews) */
     if (poCards.length && poGrid) {
       const n = poCards.length, pc = steps((p - SEG.p0) / (SEG.p1 - SEG.p0), n - 1);
-      const c = poCards[0], gap = parseFloat(getComputedStyle(poGrid).columnGap) || 0, cw = c.offsetWidth + gap;
-      const per = cw ? (poGrid.clientWidth + gap) / cw : n;
-      poGrid.style.setProperty('--po-x', `${(-Math.max(0, Math.min(pc, n - per)) * cw).toFixed(1)}px`);
+      const gap = parseFloat(getComputedStyle(poGrid).columnGap) || 0, gw = poGrid.clientWidth;
+      const base = gw * 0.39, cw = base + gap;                           /* a resting card (flex-basis 39%) */
+      if (poGrid.dataset.w !== String(gw)) {                             /* v207 the current card widens so its description is one line */
+        poGrid.dataset.w = String(gw);
+        const c0 = poCards[0], cs = getComputedStyle(c0), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), cg = parseFloat(cs.columnGap) || 0;
+        const ph = (base - pad - cg) * 0.85 / 1.85;
+        poGrid.style.setProperty('--po-ph', `${ph.toFixed(1)}px`);
+        poCards.forEach((el) => {
+          const d = el.querySelector('.po2__desc'); if (!d) return;
+          const keep = d.style.cssText; d.style.cssText = 'white-space:nowrap;width:max-content;max-width:none';
+          const dw = d.getBoundingClientRect().width; d.style.cssText = keep;
+          el.style.setProperty('--po-on', `${Math.max(base, Math.ceil(ph + cg + pad + dw + 4)).toFixed(0)}px`);
+        });
+      }
       const cur = Math.round(pc);
+      const onW = parseFloat(poCards[Math.min(n - 1, Math.max(0, cur))].style.getPropertyValue('--po-on')) || base;
+      const maxX = Math.max(0, (n - 1) * cw + onW - gw);
+      poGrid.style.setProperty('--po-x', `${(-Math.min(Math.max(0, pc) * cw, maxX)).toFixed(1)}px`);
       poCards.forEach((el, k) => el.classList.toggle('is-current', k === cur));
     }
     if ((poO > 0.5) !== wi.classList.contains('is-po-on')) { wi.classList.toggle('is-po-on', poO > 0.5); dispatchEvent(new Event('ctas:update')); }
@@ -630,7 +644,7 @@
       wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
       if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
       wiSlides.forEach((el) => { ['--a', '--w', '--o'].forEach((v) => el.style.removeProperty(v)); el.classList.remove('is-current'); });
-      if (poGrid) poGrid.style.removeProperty('--po-x'); poCards.forEach((el) => el.classList.remove('is-current'));
+      if (poGrid) { poGrid.style.removeProperty('--po-x'); delete poGrid.dataset.w; } poCards.forEach((el) => el.classList.remove('is-current'));
       if (wiStage) wiStage.removeAttribute('style');
       if (wi) { wi.style.removeProperty('--wg'); wi.classList.remove('is-carrying', 'is-po', 'is-po-on', 'is-og', 'is-landed', 'is-zooming', 'is-intro-gone'); }
       [wiFlyer, flyer].forEach((el) => el && (el.style.display = 'none'));

@@ -6581,3 +6581,15 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root:root body.lp .po2__foot .actions .btn :is(svg, .btn__icon) { display: none; }
   :root:root:root:root:root:root body.lp .po2__foot .actions .btn::after { content: none; }
 }
+
+/* v207 OFFICES PRICING (desktop): the current card widens until its description sits on one line (landing.js sets
+   --po-on per card); the photo keeps its width */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col {
+    grid-template-columns: var(--po-ph, minmax(0, 0.85fr)) minmax(0, 1fr);
+    transition: opacity 500ms var(--ease-out), box-shadow 500ms var(--ease-out), flex-basis 600ms var(--ease-out);
+  }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current { flex-basis: var(--po-on, 39%); }
+  :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 .po2__col.is-current .po2__desc { white-space: nowrap; max-width: none; }
+}
+@media (min-width: 900px) { :root:root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid { min-width: 0; width: 100%; max-width: 100%; justify-self: stretch; } }
