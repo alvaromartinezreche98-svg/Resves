@@ -65,3 +65,14 @@ Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, alw
 - The scene titles on the offices page (hero lines, What's included halves, Offices, Location, Community, FAQ, quote)
   keep their own choreography; one-word headings keep the block reveal.
 - End state verified against the previous build: same heading heights and positions (widths ±5px).
+
+## v229 Offices section titles: one size + marker reveal (23 Nov 2026, ref ownthepatch.co.uk)
+- `tools/heading_marker.py` (run by stage.py, offices EN + PT only) marks the section titles `.hm` and, except the
+  intro title, `data-hm`. Type: `--fs-hm` (54px at 1440, 32px on phones), sentence case, the small aside words at
+  full size, the line pieces flattened into one balanced sentence; the accent word keeps its colour.
+- `landing.js` v229 splits a `data-hm` title into words, groups them by drawn line and lays one `.hm__bar` (text
+  colour) over each line. When the title is really visible (`checkVisibility` with opacity; re-checked every 500ms
+  for the pinned scenes) the bar grows from the left, the line's words switch on under it, the bar leaves to the right;
+  lines 140ms apart, 780ms per bar. Bars are removed when done. Reduced motion: no bars, titles shown.
+- This replaces the earlier title entrances on that page (What's included halves from the sides, Community/FAQ lines
+  sliding in, quote lines). The intro title keeps its scroll-driven word reveal and only takes the new type.

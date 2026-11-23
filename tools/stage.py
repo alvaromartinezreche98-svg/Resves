@@ -86,6 +86,7 @@ def main(out):
     import make_pages
     import make_site
     import short_copy
+    import heading_marker
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -101,6 +102,7 @@ def main(out):
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
         html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
+        html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))

@@ -1727,3 +1727,71 @@
   addEventListener('resize', set); addEventListener('load', set);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(set); set();
 })();
+
+
+/* ---------- v229 Offices section titles: marker reveal (ref ownthepatch.co.uk) ----------
+   Each [data-hm] title is split into words (text nodes only; its markup stays), the words are grouped into the lines the
+   browser actually drew, and each line gets a bar (.hm__bar, the text colour) laid over it. On reveal a bar grows from the
+   left, the line's words switch on under it, and the bar leaves to the right; lines follow one another. The reveal waits
+   until the title is really on screen (several titles live in pinned scenes that fade panels in), and runs once.
+   transform + opacity only; with reduced motion, or without this script, the titles simply show. */
+(() => {
+  const hs = [...document.querySelectorAll('[data-hm]')];
+  if (!hs.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const SKIP = 'svg, img, picture, .hm__bar, .visually-hidden, [aria-hidden="true"]';
+  const split = (h) => {
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const s = document.createElement('span'); s.className = 'hm__w'; s.textContent = w; frag.appendChild(s);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  };
+  const lay = (h) => {
+    h.querySelectorAll('.hm__bar').forEach((b) => b.remove());
+    const box = h.getBoundingClientRect(), lines = [];
+    h.querySelectorAll('.hm__w').forEach((w) => {
+      const r = w.getBoundingClientRect(); if (!r.width) return;
+      let l = lines.find((x) => Math.abs(x.mid - (r.top + r.height / 2)) < r.height * 0.45);
+      if (!l) { l = { mid: r.top + r.height / 2, top: r.top, bottom: r.bottom, left: r.left, right: r.right, words: [] }; lines.push(l); }
+      l.top = Math.min(l.top, r.top); l.bottom = Math.max(l.bottom, r.bottom); l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right); l.words.push(w);
+    });
+    lines.sort((a, b) => a.mid - b.mid).forEach((l, i) => {
+      l.words.forEach((w) => w.style.setProperty('--li', i));
+      const b = document.createElement('span'); b.className = 'hm__bar'; b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = `--li:${i};left:${l.left - box.left}px;top:${l.top - box.top}px;width:${l.right - l.left}px;height:${l.bottom - l.top}px`;
+      h.appendChild(b);
+    });
+    h.style.setProperty('--hm-lines', lines.length);
+  };
+  hs.forEach((h) => { split(h); lay(h); h.classList.add('is-hm'); });
+  const pending = new Set(hs);
+  const seen = (h) => {
+    const r = h.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight * 0.85 || !r.width) return false;
+    return h.checkVisibility ? h.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+  };
+  const done = (h) => { const n = +getComputedStyle(h).getPropertyValue('--hm-lines') || 1; setTimeout(() => h.classList.add('is-hm-done'), 1100 + n * 140); };
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    pending.forEach((h) => { if (seen(h)) { lay(h); h.classList.add('is-hm-in'); pending.delete(h); done(h); } });
+    if (!pending.size) { removeEventListener('scroll', onScroll); clearInterval(tick); }
+  };
+  /* pinned scenes fade panels in after the scroll has stopped: look again every half second while any title waits */
+  const tick = setInterval(() => { if (!document.hidden) check(); }, 500);
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+  addEventListener('scroll', onScroll, { passive: true });
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => pending.forEach(lay), 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { pending.forEach(lay); check(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) hs.forEach((h) => h.classList.add('is-hm-in', 'is-hm-done')); });
+  check();
+})();

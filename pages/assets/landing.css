@@ -7126,3 +7126,43 @@ body.nf--404 .nf__links a {
   :root:root body.lp [data-m-words] .mw--acc:hover .mw__i { transform: translate3d(0, -0.06em, 0); }
 }
 @media (max-width: 599px) { :root { --m-seq: 110ms; --m-word: 750ms; } }
+
+/* ==========================================================================
+   v229 OFFICES SECTION TITLES — one size, sentence case, marker reveal (ref ownthepatch.co.uk)
+   tools/heading_marker.py marks .hm (+ data-hm for the reveal); landing.js v229 draws one bar per drawn line.
+   The old composition (small aside words, lines pushed left/right, halves flying in) is flattened: every word
+   at the same size, the title reads as one balanced sentence; the accent word keeps its colour.
+   ========================================================================== */
+:root { --fs-hm: min(clamp(2rem, 1.1rem + 2.6vw, 3.4rem), 6.4vh); --hm-line: 140ms; --hm-bar: 780ms; }
+:root:root:root:root:root:root:root body.lp .hm[data-hm] {
+  position: relative; display: block; max-inline-size: 15em;
+  font-size: var(--fs-hm) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; font-weight: 700; text-transform: none !important;
+  text-wrap: balance;
+}
+:root:root:root:root:root:root:root body.lp .hm:is([data-acf="included_title"], [data-acf="offices_title"], [data-acf="community_title"], [data-acf="faq_title"]) { margin-inline: auto; text-align: center; }
+:root:root:root:root:root:root:root body.lp .hm[data-hm] :is(span, em, small, b, strong):not(.hm__w, .hm__bar, .po2__slot, .tm__slot, .tw-hl) {
+  display: inline; position: static; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit;
+  white-space: normal; margin: 0; padding: 0; transform: none; translate: none; opacity: 1; clip-path: none; animation: none; transition: none;
+}
+:root:root:root:root:root:root:root body.lp .hm[data-hm] .tw-hl { display: inline; font: inherit; letter-spacing: inherit; text-transform: none; transform: none; translate: none; opacity: 1; animation: none; transition: none; white-space: normal; }
+:root:root:root:root:root:root:root body.lp .hm :is(.po2__slot, .tm__slot) { vertical-align: -0.12em; }
+/* the reveal */
+:root:root:root:root:root:root:root body.lp .hm .hm__w { display: inline; }
+:root:root:root:root:root:root:root body.lp .hm.is-hm:not(.is-hm-done) .hm__w { opacity: 0; }
+:root:root:root:root:root:root:root body.lp .hm.is-hm.is-hm-in .hm__w { opacity: 1; transition: opacity 1ms linear calc(var(--li, 0) * var(--hm-line) + var(--hm-bar) * 0.5); }
+:root:root:root:root:root:root:root body.lp .hm .hm__bar {
+  position: absolute; z-index: 1; display: block; background: currentColor; pointer-events: none;
+  transform: scaleX(0); transform-origin: left center;
+}
+:root:root:root:root:root:root:root body.lp .hm.is-hm-in .hm__bar { animation: hm-bar var(--hm-bar) cubic-bezier(0.7, 0, 0.3, 1) both; animation-delay: calc(var(--li, 0) * var(--hm-line)); }
+:root:root:root:root:root:root:root body.lp .hm.is-hm-done .hm__bar { display: none; }
+:root:root:root:root:root:root:root body.lp .hm:not([data-hm]) { font-size: var(--fs-hm) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; text-transform: none !important; }
+:root:root:root:root:root:root:root body.lp .hm:not([data-hm]) :is(span, em, small) { text-transform: none; }
+:root:root:root:root:root:root:root body.lp .hm:not([data-hm]) .heading-aside { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; vertical-align: baseline; }
+@keyframes hm-bar {
+  0%    { transform: scaleX(0); transform-origin: left center; }
+  50%   { transform: scaleX(1); transform-origin: left center; }
+  50.1% { transform: scaleX(1); transform-origin: right center; }
+  100%  { transform: scaleX(0); transform-origin: right center; }
+}
+@media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root:root body.lp .hm .hm__bar { display: none; } }
