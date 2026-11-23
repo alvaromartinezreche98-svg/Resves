@@ -7016,3 +7016,11 @@ body.nf--404 .nf__links a {
   :root:root:root:root:root body.lp .wi.is-in .ox__intro :is(.wi__lead, .wi__text).wi__in { transform: none; opacity: 1; transition: transform var(--m-text) var(--m-ease), opacity var(--m-text) var(--m-ease); transition-delay: calc(var(--m-stagger) * 6 + var(--k, 0) * var(--m-stagger)); }
   :root:root:root:root:root:root body.lp .wi.is-settled .ox__intro :is(.wi__in, .wi__half > *) { transition: none; }
 }
+
+/* v223 COMMUNITY REVIEWS (homepage + offices): the cards back down to the intro's scale — the review a touch
+   smaller than the description above (fs-small vs 17px), compact insets and rhythm, so the cards read lighter. */
+:root:root:root:root:root body.lp .tm.tm--light .tc { padding: var(--space-5) var(--space-6); gap: var(--space-3); }
+:root:root:root:root:root body.lp .tm.tm--light .tc blockquote p { font-size: calc(var(--fs-body) * 0.92); line-height: 1.6; }
+:root:root:root:root:root body.lp .tm.tm--light .tc .tc__q { top: var(--space-5); right: var(--space-5); width: 18px; height: 14px; }
+:root:root:root:root:root body.lp .tm.tm--light .tc__avatar { width: 2.25rem; height: 2.25rem; font-size: var(--fs-eyebrow); }
+@media (max-width: 767px) { :root:root:root:root:root body.lp .tm.tm--light .tc { padding: var(--space-4) var(--space-5); } }
