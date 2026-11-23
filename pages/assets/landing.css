@@ -6488,7 +6488,7 @@ body.nf--404 .nf__links a {
 
 /* v198 OFFICES PRICING (desktop, pinned): the four office cards as a row like the reviews — wide cards, photo on
    the left, details on the right; one card per scroll step, the current one in front (full strength, ring, shadow) */
-.wi.is-pinned { height: 730svh; }   /* v246: the +180svh pricing-card hold removed (landing.js SEG E = 0) */
+.wi.is-pinned { height: 850svh; }   /* v255: +120svh for the tall office cards to rise into view (landing.js SEG E = 120) */
 @media (min-width: 900px) {
   :root:root:root:root:root:root body.lp .wi.is-pinned .po2__grid {
     display: flex; grid-template: none; gap: var(--space-6); overflow: visible; align-items: stretch;
@@ -7615,3 +7615,17 @@ body.nf--404 .nf__links a {
   }
 }
 @keyframes sw-in { from { opacity: 0; transform: translate3d(0, 0.55em, 0); } }
+
+/* v255 offices: taller photo cards (4:3, like the reference) so the picture reads; the panel keeps its place */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: auto; min-height: 0; aspect-ratio: 4 / 3; max-height: 34rem; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__desc { display: block; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel { bottom: var(--space-5); right: var(--space-5); padding: var(--space-5) var(--space-6); width: min(64%, 26rem); }
+}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__panel .po2__name { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); }
+@media (max-width: 899px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col,
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.is-current { height: auto; aspect-ratio: 4 / 4.2; }
+}
+@media (min-width: 900px) { :root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned .po2 { clip-path: inset(var(--header-h, 72px) 0 0 0); } }

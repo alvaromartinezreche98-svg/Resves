@@ -225,3 +225,6 @@ arrives (phones: one column, each as it scrolls in). The photos are general pict
 kitchen, meeting room, coworking floor), decorative (alt ""), NOT the offices themselves — which photo is which
 office is still MISSING; swap them when the client answers. Panel: name · m² + desks · one line · call | price + VAT.
 The last card's panel is Musgo. Short screens (≤820px high) drop the one line so all four + the call row fit.
+- v255: the cards are taller (4:3, like the reference) so the photos read; the pricing scene holds 120svh again,
+  during which its content rises by the part that is taller than the screen (second row and call row), clipped
+  under the header. Phones: one column, cards 4:4.2.
