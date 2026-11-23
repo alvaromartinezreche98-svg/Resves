@@ -6545,3 +6545,12 @@ body.nf--404 .nf__links a {
     radial-gradient(70% 60% at 18% 88%, color-mix(in srgb, var(--color-scrim) 38%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 70%);
 }
 :root:root:root body.lp.has-quote-bar .sf-hero .sf-hero__shade::after { content: none; }
+
+/* v203 WHAT'S INCLUDED (phone): the statement centred — label, title, lead and paragraph */
+@media (max-width: 767px) {
+  :root:root:root:root:root:root body.lp #main .wi .ox__intro { align-items: center; text-align: center; justify-items: center; }
+  :root:root:root:root:root:root body.lp #main .wi .ox__intro > * { align-self: center; justify-self: center; text-align: center; margin-inline: auto; }
+  :root:root:root:root:root:root body.lp #main .wi .ox__intro > .label { justify-content: center; }
+  :root:root:root:root:root:root body.lp #main .wi .ox__intro #included-title { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  :root:root:root:root:root:root body.lp #main .wi .ox__intro #included-title > * { justify-self: auto; align-self: center; margin-inline: 0; }
+}
