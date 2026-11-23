@@ -444,7 +444,7 @@ def build(lang):
   <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
   <section class="section ftr" id="features" data-tone="sage" aria-labelledby="ftr-title">
     <div class="container">
-      <header class="ftr__head ftr__head--mag"><div class="ftr__lede"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2></div>
+      <header class="ftr__head ftr__head--mag"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2>
         <a class="ftr__all" href="{c["features_page"]}"><span>{c["all_features"]}</span>{ARROW}</a></header>
       <ul class="ftr__bento">{feats}
       </ul>

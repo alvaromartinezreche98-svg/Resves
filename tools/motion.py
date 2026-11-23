@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 EXCLUDE_ANCESTOR = {'sf-hero', 'wi', 'st', 'cx', 'tm', 'fq', 'qm', 'og', 'po2', 'modal', 'preloader', 'quote-bar', 'faq__a', 'lg__doc', 'uh', 'un'}
 OWN_ENTRANCE = re.compile(r'(__in\b|\bsf-in\b|\breveal\b|\bsf-reveal\b|\bw\b)')
 BLOCK = re.compile(r'(__head\b|__copy\b|\bmb__more-head\b)')                  # a heading block: its children enter as one sequence
-STAGGER = re.compile(r'(__grid\b|__list\b|\bftr__bento\b|\blgs__grid\b)')
+STAGGER = re.compile(r'(__grid\b|__list\b|\bmb__more-list\b|\bftr__bento\b|\blgs__grid\b)')
 IMAGE_BOX = re.compile(r'(\bct__map\b)')
 NOT_STAGGER = {'ct__grid', 'vl__grid'}           # layout grids of two blocks: each block animates on its own
 TEXT_BOX = re.compile(r'(\bcmp__wrap\b|\bcmp__vat\b)')
@@ -62,7 +62,9 @@ class Marker(HTMLParser):
                 role = 'label'
             elif tag in ('h1', 'h2') or (tag == 'h3' and re.search(r'__(title|h)\b', cls)):
                 role = 'heading'
-            elif in_block or re.search(r'__more\b', cls) or TEXT_BOX.search(cls):
+            elif tag == 'p' and 'mb__more-title' in classes:
+                role = 'heading'   # v214: Other Solutions' big line rises like a heading
+            elif in_block or (re.search(r'__more(?![-\w])', cls) and 'mb__more' not in classes) or TEXT_BOX.search(cls):   # v214: .mb__more is a layout (head + list), not one text block
                 role = 'text'
             if role and in_block:
                 k = self.block_k[-1]; self.block_k[-1] += 1

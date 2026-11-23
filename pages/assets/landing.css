@@ -6744,3 +6744,59 @@ body.nf--404 .nf__links a {
   :root:root:root body.lp .ftr .bn { padding: var(--space-4) var(--space-5); }
   :root:root:root body.lp .ftr .bn__copy { gap: var(--space-1); }
 }
+
+/* ==========================================================================
+   v214 HOME FEATURES head (flat markup: label, title, link) + OTHER SOLUTIONS redesign + entrances
+   Features head: a two-column grid — label and title on the left, "All features" bottom-right, hairline under.
+   Other Solutions (homepage + /memberships/): the line floats in its column, vertically centred, with air;
+   the cards step — odd ones lean left, even ones lean right — so they read as a staggered pair, not a stack.
+   "Contact Us" becomes a small outlined pill; on hover it fills ink and an arrow slides in (fine pointers);
+   on touch the arrow is always there.
+   Motion (tools/motion.py marks, landing.js observer): label → title (clip rise) → link as one wave; the cards
+   follow the head (offset two beats) one after another; the photo cards' pictures settle from a small zoom.
+   Transform/opacity/clip only, fill backwards (hover untouched), nothing under reduced motion → no CLS.
+   ========================================================================== */
+:root:root:root body.lp .ftr .ftr__head--mag { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--space-8); row-gap: var(--space-3); }
+:root:root:root body.lp .ftr .ftr__head--mag > .label { grid-column: 1; }
+:root:root:root body.lp .ftr .ftr__head--mag > .ftr__title { grid-column: 1; }
+:root:root:root body.lp .ftr .ftr__head--mag > .ftr__all { grid-column: 2; grid-row: 2; align-self: end; }
+@media (max-width: 899px) {
+  :root:root:root body.lp .ftr .ftr__head--mag { grid-template-columns: minmax(0, 1fr); }
+  :root:root:root body.lp .ftr .ftr__head--mag > .ftr__all { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+/* Other Solutions: cards step */
+@media (min-width: 900px) {
+  :root:root:root body.lp .mb--others .mb__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: clamp(var(--space-8), 7vw, var(--space-12)); align-items: center; }
+  :root:root:root body.lp .mb--others .mb__more-head { align-self: center; padding-block: var(--space-8); }
+  :root:root:root body.lp .mb--others .mb__more-list { gap: var(--space-5); }
+  :root:root:root body.lp .mb--others .mb__more-list .mb__other:nth-child(odd) { margin-right: clamp(var(--space-6), 5vw, var(--space-10)); }
+  :root:root:root body.lp .mb--others .mb__more-list .mb__other:nth-child(even) { margin-left: clamp(var(--space-6), 5vw, var(--space-10)); }
+}
+/* Contact Us: minimal pill, arrow slides in on hover */
+:root:root:root body.lp .mb--others .mb__other .link {
+  display: inline-flex; align-items: center; gap: 0; min-height: 44px; margin-top: var(--space-4); padding: 0 var(--space-5);
+  border-radius: var(--radius-pill); color: var(--color-text); background: transparent; text-decoration: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 28%, transparent);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-small); letter-spacing: var(--tr-sub);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), gap var(--dur-base) var(--ease-out);
+}
+:root:root:root body.lp .mb--others .mb__other .link::after { display: none; }
+:root:root:root body.lp .mb--others .mb__other .link .btn__icon { width: 0; height: 1rem; opacity: 0; transform: translateX(-6px); flex-shrink: 0;
+  transition: width var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+:root:root:root body.lp .mb--others .mb__other .link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root body.lp .mb--others .mb__other .link:is(:hover, :focus-visible) { gap: var(--space-2); color: var(--color-text-on-dark); background: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+  :root:root:root body.lp .mb--others .mb__other .link:is(:hover, :focus-visible) .btn__icon { width: 1rem; opacity: 1; transform: none; }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  :root:root:root body.lp .mb--others .mb__other .link { gap: var(--space-2); }
+  :root:root:root body.lp .mb--others .mb__other .link .btn__icon { width: 1rem; opacity: 1; transform: none; }
+}
+
+/* entrances: the cards follow their head */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root body.lp :is(.mb--others .mb__more-list, .ftr .ftr__bento)[data-m="stagger"].m-in > * { animation-delay: calc(var(--m-seq) * 2 + var(--m-i, 0) * var(--m-stagger)); }
+  :root:root:root body.lp .ftr .ftr__bento[data-m="stagger"].m-in > * .bn__bg { animation-delay: inherit; }
+  :root:root:root body.lp .ftr .ftr__bento[data-m="stagger"].m-in > * .bn__bg img { animation: m-settle var(--m-settle) var(--m-ease) backwards; animation-delay: inherit; }
+}
