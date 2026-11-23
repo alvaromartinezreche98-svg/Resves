@@ -179,7 +179,7 @@ T = [
   ('<p>At Resvés, you\'ll find more than a place to work. You\'ll become part of an international community of people sharing ideas, experiences and opportunities.</p>',
    '<p>No Resvés, encontra muito mais do que um local de trabalho. Faz parte de uma comunidade internacional de pessoas que partilham ideias, experiências e oportunidades.</p>'),
   ('aria-label="5 out of 5 stars"', 'aria-label="5 de 5 estrelas"'),
-  ('<li><b>4.9</b> on Google · 143 reviews</li><li>Since February 2019</li><li>5 min from Rato metro</li>', '<li><b>4,9</b> no Google · 143 avaliações</li><li>Desde fevereiro de 2019</li><li>5 min do metro do Rato</li>'),
+  ('<span class="tm__since" data-acf="since">Since February 2019</span>', '<span class="tm__since" data-acf="since">Desde fevereiro de 2019</span>'),
   ('<p class="po2__desks">6 desks</p>', '<p class="po2__desks">6 secretárias</p>'),
   ('<p class="po2__desks">8 desks</p>', '<p class="po2__desks">8 secretárias</p>'),
   ('<p class="po2__desks">12 desks</p>', '<p class="po2__desks">12 secretárias</p>'),
