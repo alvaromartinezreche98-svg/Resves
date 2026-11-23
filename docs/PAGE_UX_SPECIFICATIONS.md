@@ -202,3 +202,9 @@ Privacy: existing EN and PT text kept (REUSE), the stray "(Prices do not include
 ## 10. 404
 
 Plain message in the page's language, links to Home, Private offices, Memberships, Contact. `noindex`. Already returns a real 404 today (keep).
+
+### Offices section v235 (23 Nov 2026)
+Photos removed from the office cards (which photo is which office is MISSING from the client). The four offices
+sit on one screen as a schedule: hairline columns, each office drawn as a floor plan to scale (side ∝ √m²) on a
+shared baseline with one dot per desk; Office 4's plan is dashed until its area is confirmed. While the section is
+pinned, scrolling walks a Musgo highlight across the plans. Phones: 2 × 2, the call is the round arrow by the name.
