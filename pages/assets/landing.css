@@ -7306,7 +7306,6 @@ body.nf--404 .nf__links a {
    text link (the site's hover arrow). Left-aligned throughout.
    ========================================================================== */
 :root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__title h2 .tw-hl { color: inherit; }
-:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__slot { display: inline-block; width: 0; height: 1em; margin: 0; padding: 0; overflow: hidden; vertical-align: middle; border: 0; background: none; }
 :root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__head { row-gap: var(--space-3); margin-bottom: clamp(var(--space-5), 5vh, var(--space-8)); }
 :root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__intro { gap: var(--space-3); }
 :root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__lead { color: var(--color-text-muted); }
