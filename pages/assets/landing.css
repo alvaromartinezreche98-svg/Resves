@@ -7246,3 +7246,10 @@ body.nf--404 .nf__links a {
   background: none; padding: 0; margin: 0; border-radius: 0; box-shadow: none; text-shadow: inherit;
   color: inherit; font-weight: inherit; font-style: inherit; transition: none;
 }
+
+/* v234 What's included cards: the group titles plain like the other titles — one size, sentence case, no small asides */
+:root:root:root:root:root:root body.lp .wi :is(.ox__h, .ox__h2) {
+  font-size: clamp(1.45rem, 1.15rem + 0.7vw, 1.85rem) !important; line-height: 1.1 !important; letter-spacing: -0.015em !important;
+  font-weight: 700; text-transform: none !important;
+}
+:root:root:root:root:root:root body.lp .wi :is(.ox__h, .ox__h2) .heading-aside { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; vertical-align: baseline; }

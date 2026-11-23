@@ -24,7 +24,11 @@ EN = [
     ('<span class="w" style="--w:0">Discover</span> <span class="w" style="--w:1">fully</span>', '<span class="w" style="--w:1">Fully</span>'),
     ('>Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.<',
      '>Move in and get straight to work, with the flexibility of coworking and a community around you.<'),
-    # what's included
+    # what's included: card titles, plain and short
+    ('<small class="heading-aside">Your</small> office, <small class="heading-aside">fully</small> equipped</h3>', 'Your office</h3>'),
+    ('Everything <small class="heading-aside">beyond your</small> office</h3>', 'Beyond your office</h3>'),
+    ('<small class="heading-aside">A</small> community <small class="heading-aside">to be part of</small></h3>', 'Community</h3>'),
+    ('<small class="heading-aside">A</small> location <small class="heading-aside">that makes life</small> easier</h3>', 'Location</h3>'),
     ('All-inclusive · Ready from day one · No hidden hassles', 'All-inclusive · Ready from day one'),
     ('>Everything you need to work, grow and feel at home.<', '>Everything you need to work and grow.<'),
     ('>Forget the hassle of setting up and managing an office. Our private spaces come with the essentials already in place, so you can focus on your business while we handle the workspace.<',
@@ -83,6 +87,10 @@ PT = [
     ('totalmente equipados e no coração de', 'equipados, no coração de'),
     ('>Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.<',
      '>Entre e comece logo a trabalhar, com a flexibilidade de um coworking e uma comunidade à sua volta.<'),
+    ('<small class="heading-aside">O seu</small> escritório, <small class="heading-aside">totalmente</small> equipado</h3>', 'O seu escritório</h3>'),
+    ('<small class="heading-aside">Mais do que um</small> escritório</h3>', 'Além do escritório</h3>'),
+    ('<small class="heading-aside">Faça parte de uma</small> comunidade</h3>', 'Comunidade</h3>'),
+    ('<small class="heading-aside">Uma</small> localização <small class="heading-aside">que facilita o</small> dia a dia</h3>', 'Localização</h3>'),
     ('Tudo incluído · Pronto a utilizar · Sem complicações', 'Tudo incluído · Pronto a utilizar'),
     ('>Tudo o que precisa para trabalhar, crescer e sentir-se em casa.<', '>Tudo o que precisa para trabalhar e crescer.<'),
     ('>Esqueça as preocupações com a instalação e gestão de um escritório. Os nossos espaços privados estão equipados com tudo o que precisa para começar a trabalhar desde o primeiro dia. Concentre-se no seu negócio — nós tratamos do espaço.<',
@@ -131,12 +139,21 @@ PT = [
 ]
 
 
+# the "Find your office" call at the end of What's included: the offices section follows right after it
+DROP_RE = [r'\s*<a class="btn btn--primary wi__next"[^>]*data-acf="included_cta"[^>]*>.*?</a>']
+
+
 def apply(html, dest):
     lang = PAGES.get(dest)
     if not SHORT or not lang:
         return html
     for d in DROP:
         html = html.replace('\n' + d, '').replace(d, '')
+    import re
+    for pat in DROP_RE:
+        html, n = re.subn(pat, '', html, count=1, flags=re.S)
+        if not n:
+            raise SystemExit(f'short_copy: drop pattern not found on {dest}')
     for old, new in (EN if lang == 'en' else PT):
         if old not in html:
             raise SystemExit(f'short_copy: not found on {dest}: {old[:70]}')
