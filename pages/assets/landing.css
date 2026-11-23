@@ -6717,3 +6717,30 @@ body.nf--404 .nf__links a {
   :root:root body.lp .ftr .bn, :root:root body.lp .ftr .bn__bg img { transition: none; }
   :root:root body.lp .ftr .bn:hover, :root:root body.lp .ftr .bn:hover .bn__bg img { transform: none; }
 }
+
+/* v213 HOME FEATURES (desktop): the whole section — label, title, hairline, bento — fits one screen under the
+   header: tighter head spacing, and the three bento rows share what the screen has left. */
+@media (min-width: 900px) {
+  :root:root:root body.lp #features.ftr { padding-block: var(--space-6); }
+  :root:root:root body.lp .ftr .ftr__head--mag { margin-bottom: var(--space-5); padding-bottom: var(--space-4); }
+  :root:root:root body.lp .ftr .ftr__lede { gap: var(--space-2); }
+  :root:root:root body.lp .ftr .ftr__bento { grid-auto-rows: clamp(8rem, calc((100svh - var(--header-h) - var(--fs-h2) - 11.5rem) / 3), 15rem); }
+  :root:root:root body.lp .ftr .bn { padding: var(--space-5); gap: var(--space-2); }
+  :root:root:root body.lp .ftr .bn--location { padding: var(--space-6); }
+  :root:root:root body.lp .ftr .bn--location .bn__ic { top: var(--space-6); left: var(--space-6); }
+  :root:root:root body.lp .ftr .bn--photo .bn__ic { width: 2.75rem; height: 2.75rem; }
+  :root:root:root body.lp .ftr .bn--sm .bn__ic { width: 2.75rem; height: 2.75rem; }
+  :root:root:root body.lp .ftr .bn__ic .ft-ic { width: 1.9rem; height: 1.9rem; }
+}
+/* v213b: every card's icon sits in its top-right corner (out of the text's flow), so short screens keep the full
+   title + line; the chips never shrink. Short screens (≤ 820px tall) tighten the card insets. */
+@media (min-width: 900px) {
+  :root:root:root body.lp .ftr .bn { justify-content: flex-end; }
+  :root:root:root body.lp .ftr .bn .bn__ic { position: absolute; top: var(--space-4); right: var(--space-4); left: auto; flex-shrink: 0; }
+  :root:root:root body.lp .ftr .bn--location .bn__ic { top: var(--space-5); right: var(--space-5); left: auto; }
+  :root:root:root body.lp .ftr .bn__copy { padding-right: var(--space-8); }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  :root:root:root body.lp .ftr .bn { padding: var(--space-4) var(--space-5); }
+  :root:root:root body.lp .ftr .bn__copy { gap: var(--space-1); }
+}
