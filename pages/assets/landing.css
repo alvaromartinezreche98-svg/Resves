@@ -8473,3 +8473,17 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
 /* v303 phones: the circle is a ready layer (only ever scaled down here, so it stays sharp) — the compositor moves it,
    no repaint of a 1200px disc on every scroll frame */
 @media (max-width: 899px) { html.trav-phone:root:root .trav__c { will-change: transform, opacity; backface-visibility: hidden; } }
+
+/* v305 phones — a photo inside a title opens after its title: the words rise first (line rise, .is-lr), then the
+   photo's slot widens from nothing to its size, pushing the words apart, while the picture settles from a slight zoom */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm :is(.po2__slot, .tm__slot) {
+    display: inline-block; overflow: hidden; visibility: visible !important; width: 0 !important; margin-right: 0 !important; opacity: 0;
+    transition: width 900ms cubic-bezier(0.65, 0, 0.35, 1), margin-right 900ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms ease;
+  }
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm :is(.po2__slot, .tm__slot) img { transform: scale(1.35); transition: transform 1100ms cubic-bezier(0.33, 1, 0.68, 1); }
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm.is-lr .po2__slot { width: 1.75em !important; margin-right: 0.22em !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm.is-lr .tm__slot { width: 1.3em !important; margin-right: 0.18em !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm.is-lr :is(.po2__slot, .tm__slot) { opacity: 1; transition-delay: calc(var(--lr-d, 0ms) + 1000ms); }
+  html:root:root:root:root:root:root:root:root:root body.lp h2.hm.is-lr :is(.po2__slot, .tm__slot) img { transform: none; transition-delay: calc(var(--lr-d, 0ms) + 1000ms); }
+}
