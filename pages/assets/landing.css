@@ -8176,3 +8176,5 @@ html:root:root:root:root:root:root body.lp .fe .bi.fe__ic {
   width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border-radius: 50%;
   background: var(--color-raised); color: var(--color-text);
 }
+/* v285 footer contact chips a size smaller (40 → 32px) */
+html:root:root:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 32px; height: 32px; padding: 6px; }
