@@ -2121,7 +2121,7 @@
     if (arrived) intro.querySelectorAll('[data-lr]:not(.is-lr)').forEach((el) => el.classList.add('is-lr'));   /* never left waiting on a fast scroll */
     /* v271: leaving section 02 the drawing erases (the same strokes, backwards) before its circle sets off */
     const unEl = hero.querySelector('.sf-next.un');
-    if (unEl) unEl.classList.toggle('is-erased', y >= heroEnd - vh * (phone ? 0.02 : 0.16));   /* phones: section 02 is on screen only briefly */
+    if (unEl) unEl.classList.toggle('is-erased', y >= heroEnd - vh * (phone ? 0.02 : 0.07));   /* v322: the strokes erase only just before the circle sets off (Y1 = −0.05vh) — no long 'circle without drawing' moment */   /* phones: section 02 is on screen only briefly */
     const drawn = hero.querySelector('.un.is-drawn');
     document.documentElement.classList.toggle('trav-past', y >= G1 && y < PAST);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;
