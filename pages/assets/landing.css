@@ -8426,3 +8426,22 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   /* v298 phones: Explore and Visit as two full rows, one under the other (not side by side) */
   html:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col, html:root:root:root:root:root:root:root:root:root body.lp .fe div.fe__col:not(.fe__contact) { grid-column: 1 / -1 !important; padding-right: 0 !important; }
 }
+
+/* ==========================================================================
+   v300 PHONES — features → pricing without an empty screen: the pricing is already in place at the top (under the
+   view) when the last group ends; the ground fades on a timer, and the pricing's parts enter one by one (--gi),
+   titles rising line by line on the same beat. Nothing waits for more scroll.
+   ========================================================================== */
+@media (max-width: 899px) {
+  html.trav-phone body.lp .ox__phspace { height: 470svh !important; margin-bottom: -220svh !important; }
+  html.trav-phone.trav-fade :is(.trav__fill, .fxv, .trav__c) { transition: opacity 650ms cubic-bezier(0.33, 1, 0.68, 1) !important; }
+  html.trav-phone.trav-fade .fxv { transition-duration: 380ms !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2[data-lr-gate] :is(.po2__head p:not([data-lr]), .po2__col, .po2__foot) {
+    opacity: 0 !important; transform: translate3d(0, 24px, 0) !important; transition: none !important;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2[data-lr-gate].gate-go :is(.po2__head p:not([data-lr]), .po2__col, .po2__foot) {
+    opacity: 1 !important; transform: none !important;
+    transition: opacity 600ms ease, transform 900ms var(--lr-ease) !important; transition-delay: calc(250ms + var(--gi, 0) * 110ms) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) { html.trav-phone body.lp .po2[data-lr-gate] :is(.po2__head p, .po2__col, .po2__foot) { opacity: 1 !important; transform: none !important; } }

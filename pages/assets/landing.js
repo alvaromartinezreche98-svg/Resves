@@ -1980,8 +1980,8 @@
     raf = 0;
     els.forEach((el) => {
       const on = el.classList.contains('is-lr');
-      const ogp = el.closest('.og__one');   /* v287: Location's column follows its own switch */
-      if (ogp) { const go = ogp.classList.contains('og-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
+      const ogp = el.closest('.og__one') || (document.documentElement.classList.contains('trav-phone') && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
+      if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
       if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * (innerWidth < 900 ? 0.16 : 0.36))) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
@@ -2038,6 +2038,11 @@
      spacer after it gives the scroll for: circle arrives → swells into the ground → the three groups → the ground fades.
      The section 02 drawing sits by the price, where the circle sets off. */
   const phoneMQ = matchMedia('(max-width: 899px)');
+  const po2 = wi.querySelector('.po2');
+  if (po2) {   /* v300: the pricing's parts, in reading order, each with its turn (--gi) */
+    po2.setAttribute('data-lr-gate', '');
+    [...po2.querySelectorAll('.po2__head p, .po2__head h2, .po2__col, .po2__foot')].forEach((el, i) => { el.style.setProperty('--gi', i); if (el.hasAttribute('data-lr') || el.matches('h2')) el.style.setProperty('--lr-d', `${i * 110}ms`); });
+  }
   const space = document.createElement('div'); space.className = 'ox__phspace'; space.setAttribute('aria-hidden', 'true'); intro.after(space);
   const placeOrb = () => {
     if (!phoneMQ.matches) { orb.style.removeProperty('top'); return; }
@@ -2076,9 +2081,12 @@
       const S0 = space.getBoundingClientRect().top + y - vh, Hs = space.offsetHeight;
       /* v292: the spacer pulls the next section up by one screen (margin-bottom −100svh), so the pricing starts rising at
          E while the ground fades — no empty screen after the features */
-      const E = S0 + Hs - vh;
-      Y1 = heroEnd - vh * 0.05; Y2 = S0; G0 = S0 + vh * 0.3; G1 = G0 + vh * 0.5; G2 = E - vh * 0.1; G3 = E + vh * 0.4;
+      /* v300: the pricing already sits at the top of the screen, under the view, when the last group ends (spacer
+         margin −220svh); there the ground fades out on a timer (no scroll) and the pricing enters part by part */
+      const P0 = po2 ? po2.getBoundingClientRect().top + y : S0 + Hs;
+      Y1 = heroEnd - vh * 0.05; Y2 = S0; G0 = S0 + vh * 0.3; G1 = G0 + vh * 0.5; G2 = P0 - 2; G3 = P0 + vh;
       GE = G2; PAST = S0 + Hs + vh;   /* the statement stays stuck (hidden) to the end of its box, under the pricing */
+      if (po2) po2.classList.toggle('gate-go', y >= G2);
     } else {
       const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
       const d = S.s1 - S.s0;
@@ -2115,7 +2123,9 @@
     else if (y < G0) c = T;
     else if (y < G1) { const k = ease(clamp((y - G0) / (G1 - G0))); c = { x: lerp(T.x, F.x, k), y: lerp(T.y, F.y, k), d: lerp(T.d, F.d, k) }; fo = clamp((k - 0.6) / 0.35); vo = clamp((k - 0.85) / 0.15); }
     else if (y < G2) { c = F; fo = 1; vo = 1; }
+    else if (phone) { c = F; fo = 0; vo = 0; co = 0; }   /* v300: the fade itself is a transition (.trav-fade) */
     else { const k = ease(clamp((y - G2) / (G3 - G2))); c = F; fo = clamp(1 - k); vo = clamp(1 - k * 2.5); co = clamp(1 - k); }   /* v270: the ground simply fades; the pricing rises right after */
+    document.documentElement.classList.toggle('trav-fade', !!phone && y >= G2);
     circ.style.transform = `translate3d(${(c.x - B / 2).toFixed(1)}px, ${(c.y - B / 2).toFixed(1)}px, 0) scale(${(c.d / B).toFixed(4)})`;
     fill.style.opacity = fo.toFixed(3);
     circ.style.opacity = co.toFixed(3);
