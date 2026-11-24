@@ -8745,3 +8745,5 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.
    (60–100 ms hitches near the footer); now it restyles body and the header. */
 @property --tone { syntax: '*'; inherits: false; }
 .lp-header, .lp-header::before { --tone: inherit; }
+/* v321 section 02: the caption under the title in the same size as the copy in the right column (section text size) */
+html:root:root:root:root:root:root:root:root:root:root body.lp .un .un__caption { font-size: var(--fs-sec-desc) !important; line-height: 1.45 !important; max-width: 24ch; text-wrap: balance; }
