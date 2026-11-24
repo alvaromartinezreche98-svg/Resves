@@ -559,7 +559,8 @@
     if (mA > 0 && mB < 1) {
       const s = wiStage.getBoundingClientRect();
       const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
-      const L = box(wiLast), S = box(poSlot), F = box(ogFirst);
+      /* v264: with the left photo gone (travelling circle), the photo grows out of the centre where the circle closed */
+      const L = document.documentElement.classList.contains('trav-ready') ? { x: s.width / 2 - 20, y: s.height / 2 - 20, w: 40, h: 40 } : box(wiLast), S = box(poSlot), F = box(ogFirst);
       const Ln = { x: S.x + S.w / 2 - 1.5, y: S.y, w: 3, h: S.h };   /* a thin upright line where the photo will open */
       const q = mB > 0
         ? { x: lerp(S.x, F.x, mB), y: lerp(S.y, F.y, mB), w: lerp(S.w, F.w, mB), h: lerp(S.h, F.h, mB), r: lerp(10, 22, mB) }
@@ -1918,13 +1919,16 @@
     const S = window.resvesSEG;
     const on = desk.matches && S && wi.classList.contains('is-pinned') && hero.classList.contains('is-pinned');
     document.documentElement.classList.toggle('trav-ready', !!on);
-    if (!on) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; document.documentElement.classList.remove('trav-on'); return; }
+    if (!on) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; document.documentElement.classList.remove('trav-on'); const fl = document.querySelector('.ox-flyer'); if (fl) fl.style.opacity = ''; return; }
     const y = scrollY, vh = innerHeight, vw = innerWidth;
     const heroEnd = hero.getBoundingClientRect().top + y + hero.offsetHeight - vh;
     const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
     const d = S.s1 - S.s0;
     const Y1 = heroEnd - vh * 0.05, Y2 = wiTop + R * S.s0 * 0.5, G0 = wiTop + R * S.s0, G1 = wiTop + R * (S.s0 + d * 0.2),
           G2 = wiTop + R * (S.s1 - d * 0.06), G3 = wiTop + R * S.a0;
+    /* v264: section 02's picture no longer has a left frame to land in: it fades as it leaves its arch */
+    const flyer = document.querySelector('.ox-flyer');
+    if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
     const drawn = hero.querySelector('.un.is-drawn');
     document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;

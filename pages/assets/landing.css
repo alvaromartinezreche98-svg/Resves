@@ -7758,3 +7758,6 @@ html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:roo
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col:nth-child(3) { transition-delay: 240ms; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__col:nth-child(4) { transition-delay: 360ms; }
 }
+/* v264 What's included (desktop): the left photo is no longer needed — the statement in its circle is the scene */
+@media (min-width: 900px) { html.trav-ready body.lp .wi.is-pinned .ox > .ox__objs { opacity: 0 !important; visibility: hidden; } }
+@media (min-width: 900px) { html.trav-ready body.lp .wi [data-wi-carry] { opacity: 0 !important; visibility: hidden; } }
