@@ -1980,7 +1980,7 @@
     raf = 0;
     els.forEach((el) => {
       const on = el.classList.contains('is-lr');
-      const ogp = el.closest('.og__one') || (document.documentElement.classList.contains('trav-phone') && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
+      const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
       if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * (innerWidth < 900 ? 0.16 : 0.36))) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
@@ -2151,4 +2151,33 @@
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
   frame();
+})();
+
+
+/* ---------- v306 Phones: a section loads as a whole, not element by element ----------
+   On a phone, the moment a section comes in (one scroll is enough), all its parts start from the top and enter in
+   order on a timer — label, title (line by line), text, cards, list, form… — instead of each part waiting until it is
+   itself on screen. Scrolling back above the section resets it, so it plays again next time. Pricing (v300) and
+   Location (v287) already work this way; this covers community, FAQ, the quote section and the footer. */
+(() => {
+  if (innerWidth >= 900 || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const secs = [...new Set(document.querySelectorAll('main #community, main #faq, main .fq, main #quote, footer .fe__invite, footer .fe__foot'))];
+  const PARTS = ['.label', 'h2', 'p', '.btn', '.tm__rating', '.tm__track', '.tm__nav', '.faq__item', 'ul.qm__alt > li', '.qm__form',
+                 '.fe__brand', '.fe__col', '.fe__contact > *', '.fe__pills', '.fe__legal > *', '.fe__actions > *'].join(',');
+  secs.forEach((sec) => {
+    const all = [...sec.querySelectorAll(PARTS)].filter((el) => !el.closest('.fxv, .fe__word, [aria-hidden="true"], .visually-hidden, .fe__photo') && el.offsetParent !== null);
+    const parts = all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
+    if (!parts.length) return;
+    sec.setAttribute('data-lr-gate', '');
+    parts.forEach((el, i) => {
+      const k = Math.min(i, 12);
+      el.style.setProperty('--gi', k); el.classList.add('ph-part');
+      [el, ...el.querySelectorAll('[data-lr]')].forEach((x) => { if (x.hasAttribute('data-lr')) x.style.setProperty('--lr-d', `${k * 110}ms`); });
+    });
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('gate-go');
+    else if (e.boundingClientRect.top > 0) e.target.classList.remove('gate-go');   /* back above it: ready to play again */
+  }), { rootMargin: '0px 0px -12% 0px' });
+  secs.forEach((sec) => sec.hasAttribute('data-lr-gate') && io.observe(sec));
 })();
