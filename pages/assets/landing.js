@@ -1956,10 +1956,11 @@
     circ.style.opacity = co.toFixed(3);
     view.style.opacity = vo.toFixed(3);
     view.classList.toggle('is-on', vo > 0.5);
-    const g = y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (wiTop + R * (S.s1 - d * 0.06) - G1))));
+    /* v275: no group is current until the view is actually visible, so group 01 plays its entrance too */
+    const g = vo <= 0.5 ? -1 : y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (wiTop + R * (S.s1 - d * 0.06) - G1))));
     if (g !== lastG) {
       lastG = g;
-      num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;
+      if (g >= 0) num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;
       [...titles.children].forEach((t, i) => t.classList.toggle('is-current', i === g));
       [...groups.children].forEach((u, i) => u.classList.toggle('is-current', i === g));
     }

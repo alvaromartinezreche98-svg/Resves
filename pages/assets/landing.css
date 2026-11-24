@@ -7999,3 +7999,8 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.has-trav:root:root .fxv .wi__t { max-width: 11em; margin-inline: auto; text-wrap: balance; }
   html.has-trav:root:root:root .fxv .wi__icon::before { width: 92%; left: 4%; right: auto; top: 14%; bottom: auto; }
 }
+/* v275: round caps showed as dots before a line began to draw — each line stays hidden until its own draw starts */
+@media (min-width: 900px) {
+  html.has-trav .fxv .wi__line path { opacity: 0; }
+  html.has-trav .fxv__group.is-current .wi__line path { opacity: 1; transition-property: stroke-dashoffset, opacity; transition-duration: 1100ms, 1ms; }
+}
