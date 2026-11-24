@@ -8632,3 +8632,60 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
     border-radius: 50vw 50vw 0 0 / 50vw 50vw 0 0 !important; transform-origin: 50% 100%;
   }
 }
+
+/* ==========================================================================
+   v315 PHONES — the office cards, refined: name + desks tag · big area + price · a size bar (m² against the largest
+   office, from the cards' own figures) · note · a full-width request row with its arrow in a disc. The combined offer
+   stays the green one. One inset (20px), hairlines in currentColor, no decoration that says nothing.
+   ========================================================================== */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "name desks" "area price" "meter meter" "desc desc" "link link" !important;
+    grid-template-rows: auto auto auto auto auto !important;
+    row-gap: var(--space-3) !important; column-gap: var(--space-4) !important; align-items: end;
+    padding: var(--space-5) var(--space-5) var(--space-3) !important; border-radius: var(--radius-lg) !important;
+    background: var(--color-surface) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 7%, transparent), 0 18px 40px -28px color-mix(in srgb, var(--color-text) 45%, transparent) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.po2__col--combined { background: var(--color-brand-green, var(--color-primary)) !important; color: var(--color-text-on-dark) !important; }
+  /* head row */
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__name { grid-area: name !important; border: 0 !important; padding: 0 !important; align-self: center; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__desks {
+    grid-area: desks !important; align-self: center; justify-self: end; padding: 4px 10px !important; border-radius: var(--radius-pill);
+    background: color-mix(in srgb, currentColor 8%, transparent); border: 0 !important; letter-spacing: 0.08em;
+  }
+  /* figures */
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__area { grid-area: area !important; margin: var(--space-2) 0 0 !important; align-self: end; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__fig { font-size: 3rem !important; line-height: 0.9; letter-spacing: -0.03em; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__price { grid-area: price !important; align-self: end; justify-items: end; gap: 0; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__price b { font-size: 1.625rem !important; line-height: 1; letter-spacing: -0.02em; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__price span { margin-top: 4px; }
+  /* the size bar */
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::after {
+    content: "" !important; display: block !important; grid-area: meter; height: 4px; border-radius: 4px; margin: var(--space-1) 0 0;
+    position: static !important; inset: auto !important; width: auto !important; transform: none !important; opacity: 1 !important;
+    background: linear-gradient(90deg, currentColor 0 var(--size, 0%), color-mix(in srgb, currentColor 12%, transparent) var(--size, 0%) 100%) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col.po2__col--nosize::after {
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 22%, transparent) 0 6px, transparent 6px 12px) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined)::after { color: var(--color-primary); }
+  /* note + request row */
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__desc { grid-area: desc !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link {
+    grid-area: link !important; justify-self: stretch !important; display: flex !important; justify-content: space-between; align-items: center;
+    min-height: 52px; margin-top: var(--space-1) !important; padding-top: var(--space-2) !important;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent) !important; text-decoration: none; font-weight: 700;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg {
+    width: 36px !important; height: 36px !important; padding: 10px; box-sizing: border-box; border-radius: 50%;
+    background: var(--color-text); color: var(--color-surface); flex: none; transition: transform 300ms var(--lr-ease);
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__link svg { background: var(--color-accent); color: var(--color-on-accent); }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link:active svg { transform: translateX(3px); }
+}
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::after { height: 4px !important; min-height: 0 !important; max-height: 4px !important; aspect-ratio: auto !important; border-radius: 4px !important; clip-path: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg { display: block !important; opacity: 1 !important; visibility: visible !important; position: static !important; }
+}

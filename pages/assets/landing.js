@@ -2202,3 +2202,13 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el) => io2.observe(el));
 })();
+
+
+/* ---------- v315 Office cards: a size bar (this office's m² against the largest) — read from the cards' own figures ---------- */
+(() => {
+  const cols = [...document.querySelectorAll('.po2__col')];
+  const area = (c) => parseFloat(((c.querySelector('.po2__fig') || {}).textContent || '').replace(',', '.'));
+  const max = Math.max(0, ...cols.map(area).filter((n) => n > 0));
+  if (!max) return;
+  cols.forEach((c) => { const n = area(c); if (n > 0) c.style.setProperty('--size', `${(n / max * 100).toFixed(1)}%`); else c.classList.add('po2__col--nosize'); });
+})();
