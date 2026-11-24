@@ -1736,13 +1736,14 @@
     const H = un.clientHeight, fab = document.querySelector('.fab-wa');
     const bar = fab && fab.offsetHeight ? Math.round(fab.offsetHeight + (parseFloat(getComputedStyle(fab).bottom) || 16) + 12) : 16;
     const orbRow = un.querySelector('.un__orb') && innerWidth < 900 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 88 + 10 + 4 : 0;   /* v299: the desk drawing sits in this row, left */
-    const barRoom = Math.max(bar, orbRow);
+    const barRoom = orbRow ? orbRow + 24 : bar;   /* v313: phones — the drawing is the block's last row; the block (title → drawing) sits centred between header and screen bottom */
     const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
-    const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - barRoom - th - sh;
+    const air = orbRow ? 16 : 0;   /* v313: the same air above the title as below the drawing */
+    const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - air - barRoom - th - sh;
     const gap = Math.round(Math.min(40, Math.max(18, room * 0.1)));
     const fh = Math.round(Math.max(150, Math.min(H * (innerWidth < 900 ? 0.46 : 0.4), room - 2 * gap)));   /* v308: phones: a taller picture */
     const spare = Math.max(0, room - fh);
-    const top = Math.round(hdr + Math.max(0, (spare - 2 * gap) / 2));
+    const top = Math.round(hdr + air + Math.max(0, (spare - 2 * gap) / 2));
     const key = `${top}|${fh}|${gap}`;
     if (key === last) return;
     last = key;
@@ -2061,7 +2062,7 @@
     const short = under + D > un.clientHeight - 2 && !!price;
     orb.classList.toggle('un__orb--side', short);
     if (short) orb.style.top = `${Math.round(off(price) + price.offsetHeight - (orb.offsetHeight || 60))}px`;
-    else orb.style.top = `${Math.round(Math.max(under, un.clientHeight - D - 4))}px`;   /* v310: right on the section's bottom edge (left), clear of the buttons */
+    else orb.style.top = `${Math.round(under)}px`;   /* v313: right under the buttons — the last row of the centred block */
   };
   addEventListener('resize', placeOrb); addEventListener('load', placeOrb); setTimeout(placeOrb, 600);
   const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */
