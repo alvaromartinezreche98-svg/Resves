@@ -8020,3 +8020,17 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.has-trav:root:root:root:root .fxv__group:nth-child(3) li:nth-child(5n + 2) .wi__icon::before { background: var(--sun-500); }
   html.has-trav:root:root:root:root .fxv__group:nth-child(3) li:nth-child(5n + 4) .wi__icon::before { background: var(--sage-300); }
 }
+
+/* ==========================================================================
+   v277 TEXT LEAVES IN PLACE (ref warszawskiul.com: fromTo .line {translateY(0) skewY(0)} → {translateY(140%) skewY(10deg)},
+   0.55s, stagger -0.07, Power2.easeIn, with the block fading). landing.js v277 swaps .is-lr → .is-lr-out when the text
+   is almost out at the top (or pushed below the fold); the lines drop back under their own baseline, last line first,
+   and fade; once they are hidden the class goes and the next entrance rises again.
+   ========================================================================== */
+:root { --lr-out-dur: 550ms; --lr-out-step: 70ms; --lr-out-ease: cubic-bezier(0.55, 0.085, 0.68, 0.53); }
+html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body [data-lr].is-lr-out .lw__i {
+  transform: translate3d(0, 140%, 0) skewY(10deg); opacity: 0 !important;
+  transition: transform var(--lr-out-dur) var(--lr-out-ease), opacity var(--lr-out-dur) var(--lr-out-ease);
+  transition-delay: calc((var(--lines, 1) - 1 - var(--li, 0)) * var(--lr-out-step));
+}
+@media (prefers-reduced-motion: reduce) { html.has-lr [data-lr].is-lr-out .lw__i { transition: none !important; } }

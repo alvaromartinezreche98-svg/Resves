@@ -1862,16 +1862,33 @@
     if (!r.width || r.bottom < 0 || r.top > innerHeight * 0.9) return false;
     return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
   };
+  /* v277: like warszawskiul, text also LEAVES in place — its lines drop back below their baseline (skewY +10deg,
+     0.55s ease-in, last line first, 70ms apart) and fade; coming back, they rise again. Leaves when it is almost out
+     at the top (bottom < 28% of the screen) or pushed below the fold on the way up; re-enters inside the band. */
+  const out = new Map();
+  const leave = (el) => {
+    el.classList.remove('is-lr'); el.classList.add('is-lr-out');
+    clearTimeout(out.get(el)); out.set(el, setTimeout(() => { if (!el.classList.contains('is-lr')) el.classList.remove('is-lr-out'); }, 1100));
+  };
+  const gone = (el) => {
+    const r = el.getBoundingClientRect();
+    return !!r.width && (r.bottom < innerHeight * 0.28 || r.top > innerHeight * 0.96);
+  };
   let raf = 0;
   const check = () => {
     raf = 0;
-    pending.forEach((el) => { if (seen(el)) { lines(el); el.classList.add('is-lr'); pending.delete(el); } });
-    if (!pending.size) { removeEventListener('scroll', onScroll); clearInterval(tick); }
+    els.forEach((el) => {
+      const on = el.classList.contains('is-lr');
+      if (!on && seen(el) && el.getBoundingClientRect().bottom > innerHeight * 0.36) {
+        if (pending.has(el)) { lines(el); pending.delete(el); }
+        clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
+      } else if (on && gone(el)) leave(el);
+    });
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
   const tick = setInterval(() => { if (!document.hidden) check(); }, 500);
   addEventListener('scroll', onScroll, { passive: true });
-  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(relayout, 150); });
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => els.forEach(lines), 150); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { relayout(); check(); });
   addEventListener('pageshow', (e) => { if (e.persisted) els.forEach((el) => el.classList.add('is-lr')); });
   document.documentElement.classList.add('has-lr');
