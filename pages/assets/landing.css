@@ -8619,3 +8619,16 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
     width: min(88vw, 24rem); aspect-ratio: 5 / 6; border-radius: 999px 999px 0 0; top: auto; bottom: 0; translate: -50% 0; transform-origin: 50% 100%;
   }
 }
+/* v314 phones: the statement's arch is the block itself — a clear gap from section 02 above, and the copy kept well
+   inside it (sides 28px in from the arch, and it starts below the round top where the arch is wide enough) */
+@media (max-width: 899px) {
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro {
+    margin: var(--space-8) var(--page-gutter) 0 !important;
+    padding: calc((100vw - 2 * var(--page-gutter)) * 0.34) calc(var(--space-6) + 4px) var(--space-7) !important;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro > * { max-width: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro::before {
+    inset: 0 !important; width: auto !important; height: auto !important; aspect-ratio: auto !important; left: 0 !important; top: 0 !important; translate: none !important;
+    border-radius: 50vw 50vw 0 0 / 50vw 50vw 0 0 !important; transform-origin: 50% 100%;
+  }
+}
