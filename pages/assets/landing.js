@@ -327,6 +327,7 @@
   { const R0 = 630, R1 = 630, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
     SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + Math.max(E, 1) / R1; }
+  window.resvesSEG = SEG;   /* v262: the travelling circle reads the scene's scroll map */
   const steps = (t, n) => {                                             /* rests on each step */
     const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
     return Math.min(n, i + smooth(clamp((x - i - 0.15) / 0.7)));
@@ -1872,4 +1873,85 @@
   addEventListener('pageshow', (e) => { if (e.persisted) els.forEach((el) => el.classList.add('is-lr')); });
   document.documentElement.classList.add('has-lr');
   relayout(); check();
+})();
+
+
+/* ---------- v262 The travelling circle (offices, desktop): one cream circle links section 02 → 03 → the features ----------
+   02: the circle behind the desk drawing (.un__orb) lifts off as the hero leaves and glides to the middle column of
+   What's included, growing until the whole statement sits inside it (it is a multiply layer, so the copy reads through).
+   03 → features: it swells to cover the screen and becomes the ground of the features view — the 15 items, 3 groups of
+   5, in the warszawskiul manner (large line icons drawn stroke by stroke, a small cream circle behind each), one group
+   per scroll step. → pricing: the cover lifts and the circle draws back into the centre. The right-hand list box of
+   What's included is not shown on desktop any more (its lists feed the view). transform + opacity only. */
+(() => {
+  const wi = document.querySelector('.wi'), hero = document.querySelector('.sf-hero'), orb = document.querySelector('[data-un-orb]');
+  const intro = wi && wi.querySelector('.ox__intro'), stages = wi ? [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')] : [];
+  if (!wi || !hero || !orb || !intro || stages.length !== 3) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const desk = matchMedia('(min-width: 900px)');
+  /* the layer: circle (multiply) · full ground · features view */
+  const trav = document.createElement('div'); trav.className = 'trav'; trav.setAttribute('aria-hidden', 'true');
+  const circ = document.createElement('div'); circ.className = 'trav__c';
+  const fill = document.createElement('div'); fill.className = 'trav__fill';
+  const view = document.createElement('div'); view.className = 'fxv';
+  const head = document.createElement('div'); head.className = 'fxv__head';
+  const num = document.createElement('p'); num.className = 'fxv__num';
+  const titles = document.createElement('div'); titles.className = 'fxv__titles';
+  const groups = document.createElement('div'); groups.className = 'fxv__groups';
+  stages.forEach((st, g) => {
+    const t = document.createElement('h3'); t.className = 'fxv__title'; t.textContent = (st.querySelector('h3') || {}).textContent || ''; titles.append(t);
+    const ul = document.createElement('ul'); ul.className = 'fxv__group';
+    st.querySelectorAll('.wi__list li').forEach((li, k) => { const c = li.cloneNode(true); c.style.setProperty('--k', k); c.querySelectorAll('[data-lr]').forEach((x) => x.removeAttribute('data-lr')); ul.append(c); });
+    groups.append(ul);
+  });
+  num.innerHTML = '<b>01</b> / 03';
+  head.append(num, titles); view.append(head, groups); trav.append(fill, view);
+  circ.setAttribute('aria-hidden', 'true'); document.body.append(circ, trav);   /* the circle is its own layer so its multiply reaches the page */
+  document.documentElement.classList.add('has-trav');
+  const B = 200;                                     /* the circle's own box; it is placed and sized by transform */
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const ring = (el, grow) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: grow ? Math.hypot(r.width, r.height) * grow : r.width }; };
+  let raf = 0, lastG = -1;
+  const frame = () => {
+    raf = 0;
+    const S = window.resvesSEG;
+    const on = desk.matches && S && wi.classList.contains('is-pinned') && hero.classList.contains('is-pinned');
+    document.documentElement.classList.toggle('trav-ready', !!on);
+    if (!on) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; document.documentElement.classList.remove('trav-on'); return; }
+    const y = scrollY, vh = innerHeight, vw = innerWidth;
+    const heroEnd = hero.getBoundingClientRect().top + y + hero.offsetHeight - vh;
+    const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
+    const d = S.s1 - S.s0;
+    const Y1 = heroEnd - vh * 0.05, Y2 = wiTop + R * S.s0 * 0.5, G0 = wiTop + R * S.s0, G1 = wiTop + R * (S.s0 + d * 0.2),
+          G2 = wiTop + R * (S.s1 - d * 0.06), G3 = wiTop + R * S.a0;
+    const drawn = hero.querySelector('.un.is-drawn');
+    document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
+    const active = drawn && y >= Y1 && y < G3;
+    document.documentElement.classList.toggle('trav-on', !!active);
+    if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
+    trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
+    const O = ring(orb), T = ring(intro, 1.02), F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
+    let c, fo = 0, vo = 0;
+    if (y < Y2) { const k = ease(clamp((y - Y1) / (Y2 - Y1))); c = { x: lerp(O.x, T.x, k), y: lerp(O.y, T.y, k), d: lerp(O.d, T.d, k) }; }
+    else if (y < G0) c = T;
+    else if (y < G1) { const k = ease(clamp((y - G0) / (G1 - G0))); c = { x: lerp(T.x, F.x, k), y: lerp(T.y, F.y, k), d: lerp(T.d, F.d, k) }; fo = clamp((k - 0.6) / 0.35); vo = clamp((k - 0.85) / 0.15); }
+    else if (y < G2) { c = F; fo = 1; vo = 1; }
+    else { const k = ease(clamp((y - G2) / (G3 - G2))); c = { x: F.x, y: F.y, d: lerp(F.d, 0, k) }; fo = clamp(1 - k * 3); vo = clamp(1 - k * 4); }
+    circ.style.transform = `translate3d(${(c.x - B / 2).toFixed(1)}px, ${(c.y - B / 2).toFixed(1)}px, 0) scale(${(c.d / B).toFixed(4)})`;
+    fill.style.opacity = fo.toFixed(3);
+    view.style.opacity = vo.toFixed(3);
+    view.classList.toggle('is-on', vo > 0.5);
+    const g = y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (G2 - G1))));
+    if (g !== lastG) {
+      lastG = g;
+      num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;
+      [...titles.children].forEach((t, i) => t.classList.toggle('is-current', i === g));
+      [...groups.children].forEach((u, i) => u.classList.toggle('is-current', i === g));
+    }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  frame();
 })();

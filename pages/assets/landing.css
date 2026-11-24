@@ -7639,7 +7639,7 @@ body.nf--404 .nf__links a {
    beat after their heading (--lr-d). The element itself no longer fades or slides: only its lines move.
    ========================================================================== */
 :root { --lr-dur: 1000ms; --lr-step: 100ms; --lr-ease: cubic-bezier(0.33, 1, 0.68, 1); }
-html.has-lr [data-lr] { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important; }
+html.has-lr [data-lr]:not(.ox__intro *) { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important; }   /* v262: the What's included statement keeps its own travel + fade */
 html.has-lr [data-lr] :is(.mw__i, .hm__w, .hm__c) { animation: none !important; opacity: 1 !important; }
 html.has-lr [data-lr] .lw {
   display: inline-block; overflow: hidden; vertical-align: top;
@@ -7668,3 +7668,64 @@ html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:roo
   display: inline-block; transform: none;
   transition: transform var(--lr-dur) var(--lr-ease) calc(var(--lr-d, 0ms) + var(--li, 0) * var(--lr-step));
 }
+
+/* ==========================================================================
+   v262 THE TRAVELLING CIRCLE (offices, desktop) — landing.js v262
+   .trav__c: the circle (fixed, multiply, 200px box placed and sized by transform). .trav: the full ground (.trav__fill)
+   and the features view (.fxv) above it. The desk orb's own circle hands over while the travelling one is out.
+   ========================================================================== */
+:root { --trav-c: color-mix(in srgb, var(--linho-200) 60%, var(--color-raised)); }
+.trav__c, .trav { display: none; }
+@media (min-width: 900px) {
+  html.has-trav .trav__c {
+    display: block; position: fixed; left: 0; top: 0; z-index: 4; width: 200px; height: 200px; border-radius: 50%;
+    background: var(--trav-c); mix-blend-mode: multiply; pointer-events: none; transform-origin: 50% 50%; will-change: transform; visibility: hidden;
+  }
+  html.has-trav .trav { display: block; position: fixed; inset: 0; z-index: 5; pointer-events: none; visibility: hidden; }
+  html.has-trav .trav__fill { position: absolute; inset: 0; background: color-mix(in srgb, var(--linho-200) 80%, var(--color-bg)); opacity: 0; }
+  /* the orb's own circle steps aside while the travelling one is out */
+  html.trav-on body.lp .un__orb::before { opacity: 0 !important; transition: none !important; }
+  /* the right-hand list box is not used on desktop any more (its lists are the features view) */
+  html.trav-ready body.lp .wi.is-pinned .ox > .ox__stage:not(.ox__intro) { opacity: 0 !important; pointer-events: none !important; }
+  html.trav-ready body.lp .wi.is-pinned .ox::before, html.trav-ready body.lp .wi.is-pinned .ox::after { opacity: 0 !important; }
+
+  /* the features view */
+  html.has-trav .fxv {
+    position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: clamp(var(--space-6), 6svh, var(--space-9));
+    padding: calc(var(--header-h, 72px) + var(--space-4)) var(--page-gutter) var(--space-7); opacity: 0; color: var(--color-text);
+  }
+  html.has-trav .fxv.is-on { pointer-events: auto; }
+  .fxv__head { display: grid; gap: var(--space-2); width: 100%; max-width: 84rem; margin-inline: auto; }
+  .fxv__num { margin: 0; font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: 0.12em; }
+  .fxv__num b { color: var(--color-accent-text, var(--color-accent)); }
+  .fxv__titles { display: grid; }
+  .fxv__title { grid-area: 1 / 1; margin: 0; font-size: var(--fs-hm, 3.2rem); line-height: 1.04; letter-spacing: -0.02em;
+    opacity: 0; transform: translate3d(0, 40%, 0) skewY(-6deg); transition: opacity 500ms var(--lr-ease), transform 900ms var(--lr-ease); }
+  .fxv__title.is-current { opacity: 1; transform: none; transition-delay: 120ms; }
+  .fxv__groups { display: grid; width: 100%; max-width: 84rem; margin-inline: auto; }
+  .fxv__group {
+    grid-area: 1 / 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none;
+    opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 450ms var(--lr-ease), transform 700ms var(--lr-ease); pointer-events: none;
+  }
+  .fxv__group.is-current { opacity: 1; transform: none; pointer-events: auto; transition-delay: 150ms; }
+  .fxv__group li { display: grid; justify-items: start; gap: var(--space-4); align-content: start; }
+  .fxv .wi__icon { position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(4.5rem, 6vw, 6.5rem); height: clamp(4.5rem, 6vw, 6.5rem); color: var(--color-text); }
+  .fxv .wi__icon::before {
+    content: ""; position: absolute; z-index: -1; width: 82%; aspect-ratio: 1; right: -22%; bottom: -14%; border-radius: 50%;
+    background: var(--color-raised); transform: scale(0.3); opacity: 0;
+  }
+  .fxv .wi__icon svg { width: 100%; height: 100%; overflow: visible; transition: transform 400ms var(--btn-curve, ease); }
+  .fxv .wi__icon path { stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .fxv .wi__t { font-size: clamp(1rem, 0.85rem + 0.4vw, 1.25rem); line-height: 1.35; max-width: 14em; }
+  .fxv__group.is-current .wi__icon path {
+    stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(250ms + var(--k, 0) * 140ms + var(--pj, 0) * 110ms);
+  }
+  .fxv__group.is-current .wi__icon::before {
+    transform: scale(1); opacity: 1; transition: transform 900ms var(--m-ease), opacity 600ms var(--m-ease);
+    transition-delay: calc(250ms + var(--k, 0) * 140ms + 700ms);
+  }
+  .fxv__group li:hover .wi__icon::before { transform: translate3d(-4px, -3px, 0) scale(1.15); transition-delay: 0ms; transition-duration: 450ms; }
+  .fxv__group li:hover .wi__icon svg { transform: translate3d(0, -3px, 0); }
+}
+@media (min-width: 900px) { html.trav-past body.lp .wi.is-pinned .ox > .ox__intro { opacity: 0 !important; visibility: hidden; } }

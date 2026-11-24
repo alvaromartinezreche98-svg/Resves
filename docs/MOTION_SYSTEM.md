@@ -96,3 +96,15 @@ Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, alw
 - Kept as they were: the hero subline (word by word), section 02's scroll-lit paragraph, the desk/feature drawings.
 - Checked: every marked element revealed after a full scroll on home, about, features, memberships, offices EN/PT,
   offices on phones; no console errors.
+
+## v262 The travelling circle (24 Nov 2026, offices, desktop) — one circle links 02 → 03 → features → pricing
+- landing.js v262 builds `.trav__c` (a fixed 200px circle, multiply, placed and sized by transform) and `.trav`
+  (a full cream ground + the features view). Positions are read live each frame from the desk orb (`.un__orb`), the
+  What's included statement (`.ox__intro`) and the viewport; the scroll windows come from the scene map
+  (`window.resvesSEG`): hero end → s0·0.5 the orb's circle glides to the statement and grows round it; s0 → +20% of the
+  groups range it swells to cover the screen and the features view fades in; three equal steps show the groups
+  (01/02/03: large line icons drawn stroke by stroke, small circles behind, warszawskiul style); the last 6% → a0 the
+  cover lifts and the circle draws back to the centre, then the pricing flight runs as before.
+- The right-hand list box of What's included (and its white arch) is hidden on desktop; its lists feed the view
+  (cloned at run time — the source keeps them for phones and screen readers). The statement stays hidden once carried.
+- Phones, reduced motion, no script: unchanged (lists in the box).
