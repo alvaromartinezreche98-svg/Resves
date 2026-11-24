@@ -8739,3 +8739,9 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
    compact without the Explore column (desktop shows it again: this landing's own sections) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg { display: none !important; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { display: none !important; } }
+
+/* v320 smoother end of page: the page tone (--tone, set on body by the scroll tone) no longer inherits to all ~2,200
+   elements — only the header (and its veil) read it, explicitly. A tone change used to restyle the whole page
+   (60–100 ms hitches near the footer); now it restyles body and the header. */
+@property --tone { syntax: '*'; inherits: false; }
+.lp-header, .lp-header::before { --tone: inherit; }

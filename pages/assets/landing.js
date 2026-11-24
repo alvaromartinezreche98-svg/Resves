@@ -1006,7 +1006,11 @@
   let raf = 0;
   /* v286: it steps away once the footer's own WhatsApp link is on screen (no second WhatsApp button there) */
   const own = document.querySelector('footer .fe__wa');
-  const check = () => { raf = 0; const inFoot = own && own.getBoundingClientRect().top < innerHeight; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7 && !inFoot); };
+  /* v320: watched by an observer — reading its position on every scroll frame forced a whole-page restyle (60–90 ms
+     hitches near the end of the page) */
+  let inFoot = false;
+  if (own && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { inFoot = e.isIntersecting || e.boundingClientRect.top < 0; check(); }).observe(own);
+  const check = () => { raf = 0; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7 && !inFoot); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   addEventListener('resize', check); check();
 })();
