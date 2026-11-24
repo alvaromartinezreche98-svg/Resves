@@ -7676,7 +7676,7 @@ html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:roo
    ========================================================================== */
 :root { --trav-c: color-mix(in srgb, var(--linho-200) 60%, var(--color-raised)); }
 .trav__c, .trav { display: none; }
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav .trav__c {
     display: block; position: fixed; left: 0; top: 0; z-index: 4; width: 200px; height: 200px; border-radius: 50%;
     background: var(--trav-c); mix-blend-mode: multiply; pointer-events: none; transform-origin: 50% 50%; will-change: transform; visibility: hidden;
@@ -7871,7 +7871,7 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
    The lists (phones, a11y source) keep the site's own icons; the line drawings live only in the view.
    ========================================================================== */
 :root:root:root:root:root:root:root:root:root body.lp .wi .wi__icon .wi__line { display: none; }
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav:root:root:root .fxv .wi__icon .wi__ic { display: none !important; }
   html.has-trav .fxv .wi__icon { width: clamp(7rem, 10vw, 10.5rem); height: clamp(7rem, 10vw, 10.5rem); }
   html.has-trav .fxv .wi__icon .wi__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--color-text); }
@@ -7924,7 +7924,7 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
 @keyframes ic-feed  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 2.5px, 0); } }
 @media (prefers-reduced-motion: reduce) { html.has-trav .fxv .wi__line, html.has-trav .fxv .wi__line * { animation: none !important; } }
 /* v272b: the older list rules (font-size: inherit, 7 × :root) reach the clones in the view too — out-rank them */
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav:root:root:root:root:root:root:root body.lp .fxv li .wi__t { font-size: clamp(1.25rem, 0.95rem + 0.75vw, 1.75rem); line-height: 1.3; }
   /* the circle grows in once the drawing has begun */
   html.has-trav:root:root .fxv .wi__icon::before { transform: scale(0.4); opacity: 0; }
@@ -8000,14 +8000,14 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.has-trav:root:root:root .fxv .wi__icon::before { width: 92%; left: 4%; right: auto; top: 14%; bottom: auto; }
 }
 /* v275: round caps showed as dots before a line began to draw — each line stays hidden until its own draw starts */
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav .fxv .wi__line path { opacity: 0; }
   html.has-trav .fxv__group.is-current .wi__line path { opacity: 1; transition-property: stroke-dashoffset, opacity; transition-duration: 1100ms, 1ms; }
 }
 
 /* v276 features view: the circle goes back behind the icon's lower right (icon and label stay centred), and each
    circle takes a different brand colour: sun, brick, sage — light tints so the black line drawing reads on all. */
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav:root:root:root:root .fxv .wi__icon::before { width: 84%; left: 32%; right: auto; top: 26%; bottom: auto; background: var(--sun-300); }
   html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 2) .wi__icon::before { background: var(--clay-300); }
   html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 3) .wi__icon::before { background: var(--sage-300); }
@@ -8050,7 +8050,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 
 /* v279 the travelling circle: drawn at 1200px and scaled down (it was 200px scaled up ~4×, so its edge went soft);
    no will-change, so the browser re-rasterises it sharp when it rests. A touch smaller around the statement (JS 0.8). */
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav:root .trav__c { width: 1200px; height: 1200px; will-change: auto; }
 }
 
@@ -8071,7 +8071,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 
 /* v280 features-view titles move like every other title: words rise from under their baseline (140%, skewY -10deg,
    1s), and the outgoing title drops back (skewY +10deg, 0.55s ease-in) — no fade, no slide of the whole line. */
-@media (min-width: 900px) {
+@media all {   /* v288: phones too (the features view runs there since v288) */
   html.has-trav:root:root .fxv__title { opacity: 1; transform: none; transition: none; }
   html.has-trav .fxv__title .lw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0.05em 0.18em; margin: -0.1em -0.05em -0.18em; }
   html.has-trav .fxv__title .lw__i { display: inline-block; transform: translate3d(0, 140%, 0) skewY(-10deg); }
@@ -8191,3 +8191,59 @@ html:root:root:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 32px; he
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li > .og__t { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 500ms ease, transform 700ms var(--lr-ease); }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn li > .og__t { opacity: 1; transform: none; transition-delay: calc(450ms + var(--k, 0) * 300ms); }
 @media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li > .og__t { opacity: 1; transform: none; transition: none; } }
+
+/* ==========================================================================
+   v288 PHONES — section 02 → 03 and the features view, the same motion as desktop (landing.js v262/v288, .trav-phone)
+   · section 02: the desk drawing sits by the price (top set by JS), draws in, erases on the way out, its circle sets off
+   · the statement holds (sticky, one screen) while the spacer after it scrolls: circle arrives → swells to the ground →
+     the features view (title + five rows: drawn icon on a tint circle, label) one group per step → the ground fades
+   · the three list stages and their photos are kept for screen readers only (the view is aria-hidden)
+   ========================================================================== */
+.ox__phspace { display: none; }
+@media (max-width: 899px) {
+  /* section 02 drawing */
+  html.trav-phone:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb {
+    display: grid; place-items: center; position: absolute; z-index: 3; right: var(--page-gutter); left: auto; bottom: auto;
+    width: 76px; aspect-ratio: 1; border-radius: 50%; color: var(--color-text); text-decoration: none; pointer-events: none; opacity: var(--s3, 0);
+  }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un__orb::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--linho-200);
+    transform: scale(0.4); opacity: 0; transition: transform 1100ms var(--m-ease), opacity 700ms var(--m-ease);
+  }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un__orb svg { width: 66%; height: auto; overflow: visible; }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un__orb path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un.is-drawn .un__orb path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--orb-draw) var(--orb-curve); transition-delay: calc(var(--pi, 0) * var(--orb-step)); }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un.is-drawn .un__orb::before { transform: scale(1); opacity: 1; transition-delay: calc(7 * var(--orb-step) + var(--orb-draw) * 0.7); }
+  html.trav-phone:root:root:root:root:root:root:root body.lp .un.is-drawn.is-erased .un__orb path { stroke-dashoffset: 1; transition: stroke-dashoffset 520ms cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc((6 - var(--pi, 0)) * 60ms); }
+  html.trav-phone.trav-on:root:root:root:root:root:root:root body.lp .un__orb::before { opacity: 0 !important; transition: none !important; }
+
+  /* the statement holds while the scene plays */
+  html.trav-phone:root:root:root:root:root body.lp .wi .ox { overflow: visible; height: auto; }
+  html.trav-phone:root:root:root:root:root body.lp .wi .ox__intro {
+    position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; justify-items: center; text-align: center;
+    gap: var(--space-4); padding: calc(var(--header-h, 72px) + var(--space-4)) var(--page-gutter) var(--space-8); margin: 0; z-index: 1;
+  }
+  html.trav-phone:root:root:root:root:root body.lp .wi .ox__intro > * { margin-inline: auto; max-width: 20em; }
+  html.trav-phone body.lp .ox__phspace { display: block; height: 330svh; }
+  html.trav-phone.trav-past:root:root:root:root:root body.lp .wi .ox__intro { opacity: 0 !important; visibility: hidden; }
+  /* the list stages and their photos: for screen readers only while the view carries them */
+  html.trav-phone:root:root:root:root:root body.lp .wi .ox > .ox__stage:not(.ox__intro),
+  html.trav-phone:root:root:root:root:root body.lp .wi .ox > .ox__objs,
+  html.trav-phone:root:root:root:root:root body.lp .wi [data-wi-carry] {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap; margin: -1px !important; padding: 0 !important; border: 0 !important;
+  }
+
+  /* the features view on a phone: counter + title, then five rows */
+  html.trav-phone:root:root:root body.lp .fxv {
+    justify-items: start; text-align: left; align-content: center; gap: var(--space-6);
+    padding: calc(var(--header-h, 72px) + var(--space-4)) var(--page-gutter) calc(var(--quote-bar-actual, 0px) + var(--space-6));
+  }
+  html.trav-phone:root:root:root body.lp .fxv__head { justify-items: start; text-align: left; gap: var(--space-2); }
+  html.trav-phone:root:root:root body.lp .fxv__title { font-size: var(--fs-sec); justify-self: start; }
+  html.trav-phone:root:root:root body.lp .fxv__groups, html.trav-phone:root:root:root body.lp .fxv__head { max-width: none; width: 100%; }
+  html.trav-phone:root:root:root body.lp .fxv__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  html.trav-phone:root:root:root body.lp .fxv__group li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; gap: var(--space-5); }
+  html.trav-phone:root:root:root:root body.lp .fxv .wi__icon { width: 64px !important; height: 64px !important; }
+  html.trav-phone.has-trav:root:root:root:root:root:root:root:root body.lp .fxv li .wi__t { font-size: 1.125rem; line-height: 1.35; max-width: none; margin: 0; }
+  html.trav-phone:root:root:root:root:root body.lp .fxv .wi__line path { stroke-width: 1.7; }
+}

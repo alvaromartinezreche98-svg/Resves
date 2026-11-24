@@ -1784,6 +1784,7 @@
   let stages = base, split = [];   /* a stage with a second list (.ox__h2) becomes two steps on phones, so each fits one screen */
   const mq = matchMedia('(max-width: 899px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   let pin = null, cur = -1, raf = 0;
+  if (!rm.matches && document.querySelector('[data-un-orb]') && document.querySelector('.wi .ox__intro')) return;   /* v288: the offices page plays the travelling-circle scene on phones instead (v262) */
   const frame = () => {
     raf = 0;
     if (!pin) return;
@@ -2031,6 +2032,19 @@
   head.append(num, titles); view.append(head, groups); trav.append(fill, view);
   circ.setAttribute('aria-hidden', 'true'); document.body.append(circ, trav);   /* the circle is its own layer so its multiply reaches the page */
   document.documentElement.classList.add('has-trav');
+  /* v288 phones (stacked layout, < 900px): the same story without the pinned stage — the statement holds (sticky) while a
+     spacer after it gives the scroll for: circle arrives → swells into the ground → the three groups → the ground fades.
+     The section 02 drawing sits by the price, where the circle sets off. */
+  const phoneMQ = matchMedia('(max-width: 899px)');
+  const space = document.createElement('div'); space.className = 'ox__phspace'; space.setAttribute('aria-hidden', 'true'); intro.after(space);
+  const placeOrb = () => {
+    if (!phoneMQ.matches) { orb.style.removeProperty('top'); return; }
+    const un = hero.querySelector('.un'), price = un && un.querySelector('.lp-price');
+    if (!un || !price) return;
+    const ur = un.getBoundingClientRect(), pr = price.getBoundingClientRect(), d = orb.offsetHeight || 84;
+    orb.style.top = `${Math.round(pr.bottom - ur.top - d)}px`;   /* its foot on the price line, clear of the buttons */
+  };
+  addEventListener('resize', placeOrb); addEventListener('load', placeOrb); setTimeout(placeOrb, 600);
   const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -2039,15 +2053,25 @@
   const frame = () => {
     raf = 0;
     const S = window.resvesSEG;
-    const on = desk.matches && S && wi.classList.contains('is-pinned') && hero.classList.contains('is-pinned');
+    const phone = !desk.matches && phoneMQ.matches && hero.classList.contains('is-pinned') && !wi.classList.contains('is-pinned');
+    const on = phone || (desk.matches && S && wi.classList.contains('is-pinned') && hero.classList.contains('is-pinned'));
+    document.documentElement.classList.toggle('trav-phone', !!phone);
     document.documentElement.classList.toggle('trav-ready', !!on);
     if (!on) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; document.documentElement.classList.remove('trav-on'); const fl = document.querySelector('.ox-flyer'); if (fl) fl.style.opacity = ''; return; }
     const y = scrollY, vh = innerHeight, vw = innerWidth;
     const heroEnd = hero.getBoundingClientRect().top + y + hero.offsetHeight - vh;
-    const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
-    const d = S.s1 - S.s0;
-    const Y1 = heroEnd - vh * 0.05, Y2 = wiTop + R * S.s0 * 0.5, G0 = wiTop + R * S.s0, G1 = wiTop + R * (S.s0 + d * 0.2),
-          G2 = wiTop + R * (S.a0 - 0.012), G3 = wiTop + R * (S.a0 + (S.a1 - S.a0) * 0.4);   /* v270: the ground fades while the pricing rises */
+    let Y1, Y2, G0, G1, G2, G3, GE, PAST;
+    if (phone) {   /* v288: S0 = the statement has stuck at the top; the spacer below is the scene's length */
+      const S0 = space.getBoundingClientRect().top + y - vh, Hs = space.offsetHeight;
+      Y1 = heroEnd - vh * 0.05; Y2 = S0; G0 = S0 + vh * 0.3; G1 = G0 + vh * 0.5; G2 = S0 + Hs - vh * 0.35; G3 = S0 + Hs + vh * 0.15;
+      GE = G2; PAST = S0 + Hs + vh;
+    } else {
+      const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
+      const d = S.s1 - S.s0;
+      Y1 = heroEnd - vh * 0.05; Y2 = wiTop + R * S.s0 * 0.5; G0 = wiTop + R * S.s0; G1 = wiTop + R * (S.s0 + d * 0.2);
+      G2 = wiTop + R * (S.a0 - 0.012); G3 = wiTop + R * (S.a0 + (S.a1 - S.a0) * 0.4);   /* v270: the ground fades while the pricing rises */
+      GE = wiTop + R * (S.s1 - d * 0.06); PAST = wiTop + R + vh;
+    }
     /* v264: section 02's picture no longer has a left frame to land in: it fades as it leaves its arch */
     const flyer = document.querySelector('.ox-flyer');
     if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
@@ -2057,14 +2081,20 @@
     if (arrived) intro.querySelectorAll('[data-lr]:not(.is-lr)').forEach((el) => el.classList.add('is-lr'));   /* never left waiting on a fast scroll */
     /* v271: leaving section 02 the drawing erases (the same strokes, backwards) before its circle sets off */
     const unEl = hero.querySelector('.sf-next.un');
-    if (unEl) unEl.classList.toggle('is-erased', y >= heroEnd - vh * 0.16);
+    if (unEl) unEl.classList.toggle('is-erased', y >= heroEnd - vh * (phone ? 0.02 : 0.16));   /* phones: section 02 is on screen only briefly */
     const drawn = hero.querySelector('.un.is-drawn');
-    document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
+    document.documentElement.classList.toggle('trav-past', y >= G1 && y < PAST);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;
     document.documentElement.classList.toggle('trav-on', !!active);
     if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
     trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
-    const O = ring(orb), T = ring(intro, 0.8); T.d = Math.min(T.d, vh * 0.9);   /* v279: never taller than the screen */
+    let T;
+    if (phone) {   /* the statement's own copy (the sticky box is a whole screen): the circle around its lines */
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      [...intro.children].forEach((k) => { const q = k.getBoundingClientRect(); if (!q.width) return; l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
+      T = { x: (l + r) / 2, y: (t + b) / 2, d: Math.min(Math.hypot(r - l, b - t) * 0.92, vw * 1.08) };
+    } else { T = ring(intro, 0.8); T.d = Math.min(T.d, vh * 0.9); }   /* v279: never taller than the screen */
+    const O = ring(orb);   /* v279: never taller than the screen */
     const F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
     let c, fo = 0, vo = 0, co = 1;
     if (y < Y2) { const k = ease(clamp((y - Y1) / (Y2 - Y1))); c = { x: lerp(O.x, T.x, k), y: lerp(O.y, T.y, k), d: lerp(O.d, T.d, k) }; }
@@ -2078,7 +2108,7 @@
     view.style.opacity = vo.toFixed(3);
     view.classList.toggle('is-on', vo > 0.5);
     /* v275: no group is current until the view is actually visible, so group 01 plays its entrance too */
-    const g = vo <= 0.5 ? -1 : y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (wiTop + R * (S.s1 - d * 0.06) - G1))));
+    const g = vo <= 0.5 ? -1 : y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (GE - G1))));
     if (g !== lastG) {
       lastG = g;
       if (g >= 0) num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;

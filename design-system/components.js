@@ -75,10 +75,11 @@
   if (bar) {
     const start = document.querySelector('[data-bar-start]');
     const stop = document.querySelector('[data-bar-stop]');
-    let past = false, atForm = false;
+    const foot = document.querySelector('footer');   /* v288: and while the footer is on screen (it has its own calls) */
+    let past = false, atForm = false, atFoot = false;
     const measure = () => document.body.style.setProperty('--quote-bar-actual', `${bar.offsetHeight}px`);
     const sync = () => {
-      const show = past && !atForm;
+      const show = past && !atForm && !atFoot;
       if (show) measure();
       bar.classList.toggle('is-visible', show);
       document.body.classList.toggle('quote-bar-visible', show);
@@ -86,6 +87,7 @@
     addEventListener('resize', measure);
     if (start) new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(start);
     if (stop) new IntersectionObserver(([e]) => { atForm = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(stop);
+    if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; sync(); }).observe(foot);
   }
 
   /* ---------- Modal (Book a visit) ---------- */
