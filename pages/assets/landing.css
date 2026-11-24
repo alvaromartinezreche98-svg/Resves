@@ -8257,3 +8257,41 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root body.lp .og .og__card .og__addr { font-size: var(--text-caption); line-height: 1.4; margin-top: 2px; }
   html:root:root:root:root:root body.lp .og .og__card-go { width: 28px; height: 28px; }
 }
+
+/* ==========================================================================
+   v290 PHONES — one rhythm inside every section: the same distance (--ph-g) between all of a section's parts (label,
+   title, lead, text, badges, cards, lists, form…). Containers get that gap, the parts lose their own margins, and each
+   text block is trimmed to cap height / baseline (text-box) so equal gaps also read equal. Inner gaps of lists (FAQ
+   items, contact chips, the four points) stay as they are.
+   ========================================================================== */
+@media (max-width: 899px) {
+  :root { --ph-g: var(--space-5); }
+  /* offices / pricing */
+  html:root:root:root:root:root:root body.lp .po2 :is(.container, .po2__head, .po2__title, .po2__intro) { gap: var(--ph-g) !important; row-gap: var(--ph-g) !important; }
+  html:root:root:root:root:root:root body.lp .po2 :is(.po2__badge, .po2__foot, .po2__grid) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  /* location */
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og { row-gap: var(--ph-g) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__one, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__one .og__side { gap: var(--ph-g) !important; row-gap: var(--ph-g) !important; }
+  /* community */
+  html:root:root:root:root:root:root body.lp #community :is(.container, .tm__main, .tm__head, .tm__intro, .tm__aside) { gap: var(--ph-g) !important; row-gap: var(--ph-g) !important; }
+  html:root:root:root:root:root:root body.lp #community :is(.tm__nav, .tm__track, .tm__rating, .tm__card) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root body.lp #community .tm__card { padding-top: 0 !important; }
+  /* FAQ */
+  html:root:root:root:root:root:root body.lp :is(#faq, .fq) :is(.container, .fq__head) { gap: var(--ph-g) !important; row-gap: var(--ph-g) !important; }
+  html:root:root:root:root:root:root body.lp :is(#faq, .fq) :is(.fq__head, .faq) { margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  /* quote */
+  html:root:root:root:root:root:root body.lp .qm :is(.qm__grid, .qm__copy) { gap: var(--ph-g) !important; row-gap: var(--ph-g) !important; }
+  html:root:root:root:root:root:root body.lp .qm :is(.qm__alt, .qm__sign) { margin-top: 0 !important; margin-bottom: 0 !important; }
+}
+@supports (text-box: trim-both cap alphabetic) {
+  @media (max-width: 899px) {
+    html:root:root:root:root:root:root:root body.lp :is(.po2, .og, #community, #faq, .fq, .qm) :is(h2, p.label, p[class*="__lead"], p[class*="__intro"], p[class*="__text"], p[class*="__big"], p[class*="__sign"], .tm__intro > p, .tm__count) { text-box: trim-both cap alphabetic; }
+    html:root:root:root:root:root:root:root body.lp :is(.po2, .og, #community, #faq, .fq, .qm) h2 .lw { padding-block: 0; margin-block: 0; }
+  }
+}
+@media (max-width: 899px) {
+  /* v290b: the pricing head's own bottom margin, and its intro rows stretched to a fixed height; community's grid had an empty row */
+  html:root:root:root:root:root:root body.lp .po2 .po2__head { margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root body.lp .po2 .po2__intro { display: flex !important; flex-direction: column; align-items: center; height: auto !important; grid-template-rows: none !important; }
+  html:root:root:root:root:root:root body.lp #community .container { display: flex !important; flex-direction: column; align-items: stretch; }
+}

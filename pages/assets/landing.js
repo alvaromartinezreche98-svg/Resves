@@ -1971,7 +1971,7 @@
   const gone = (el) => {
     if (el.closest('.wi, .sf-hero')) return false;   /* pinned scenes hide their own text; a title near the top there must stay */
     const r = el.getBoundingClientRect();
-    return !!r.width && (r.bottom < innerHeight * 0.28 || r.top > innerHeight * 0.96);
+    return !!r.width && (r.bottom < innerHeight * (innerWidth < 900 ? 0.1 : 0.28) || r.top > innerHeight * 0.96);   /* phones: only once it is under the header */
   };
   let raf = 0;
   const check = () => {
@@ -1980,7 +1980,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one');   /* v287: Location's column follows its own switch */
       if (ogp) { const go = ogp.classList.contains('og-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * 0.36)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * (innerWidth < 900 ? 0.16 : 0.36))) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
