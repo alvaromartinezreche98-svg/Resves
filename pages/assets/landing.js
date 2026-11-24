@@ -2111,10 +2111,13 @@
     if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
     trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
     let T;
-    if (phone) {   /* the statement's own copy (the sticky box is a whole screen): the circle around its lines */
-      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
-      [...intro.children].forEach((k) => { const q = k.getBoundingClientRect(); if (!q.width) return; l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
-      T = { x: (l + r) / 2, y: (t + b) / 2, d: Math.min(Math.hypot(r - l, b - t) * 0.92, vw * 1.08) };
+    if (phone) {   /* the statement's own copy (the sticky box is a whole screen): the circle around its lines.
+                      v303: from layout offsets + the scroll position only — the copy's rise (transforms) no longer
+                      moves the circle, so it holds still instead of trembling */
+      let t = 1e9, b = -1e9, w = 0;
+      [...intro.children].forEach((k) => { if (!k.offsetHeight) return; t = Math.min(t, k.offsetTop); b = Math.max(b, k.offsetTop + k.offsetHeight); w = Math.max(w, k.offsetWidth); });
+      const introTop = Math.max(0, space.getBoundingClientRect().top - intro.offsetHeight);   /* where the statement sits: from the spacer under it (never transformed) */
+      T = { x: vw / 2, y: Math.round(introTop + (t + b) / 2), d: Math.round(Math.min(Math.hypot(w, b - t) * 0.92, vw * 1.08)) };
     } else { T = ring(intro, 0.8); T.d = Math.min(T.d, vh * 0.9); }   /* v279: never taller than the screen */
     const O = ring(orb);   /* v279: never taller than the screen */
     const F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };

@@ -8470,3 +8470,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
     transform: none !important; transition: opacity 650ms ease, transform 950ms var(--lr-ease) !important; transition-delay: calc(350ms + (var(--gi, 0) - 4) * 160ms) !important;
   }
 }
+/* v303 phones: the circle is a ready layer (only ever scaled down here, so it stays sharp) — the compositor moves it,
+   no repaint of a 1200px disc on every scroll frame */
+@media (max-width: 899px) { html.trav-phone:root:root .trav__c { will-change: transform, opacity; backface-visibility: hidden; } }
