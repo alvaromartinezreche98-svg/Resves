@@ -8047,3 +8047,24 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main :is([data-acf$="_subtitle"]:not([data-acf="hero_subtitle"]), p[data-acf$="_text"], [data-acf="community_text"] p, [data-acf="faq_intro"]) {
   font-size: var(--fs-sec-desc) !important; line-height: 1.45 !important;
 }
+
+/* v279 the travelling circle: drawn at 1200px and scaled down (it was 200px scaled up ~4×, so its edge went soft);
+   no will-change, so the browser re-rasterises it sharp when it rests. A touch smaller around the statement (JS 0.8). */
+@media (min-width: 900px) {
+  html.has-trav:root .trav__c { width: 1200px; height: 1200px; will-change: auto; }
+}
+
+/* v279 quote form fits one screen: tighter card inset and field rhythm */
+@media (min-width: 900px) {
+  :root:root:root:root:root body.lp .qm .qm__form { padding: clamp(var(--space-5), 2.4vw, var(--space-7)) clamp(var(--space-5), 2.8vw, var(--space-8)); }
+  :root:root:root:root:root body.lp .qm .qm__form .form { gap: var(--space-5); }
+  :root:root:root:root:root body.lp .qm .qm__form .form-grid { gap: var(--space-5) var(--space-7); }
+  :root:root:root:root:root body.lp .qm .qm__form :is(input:not([type="checkbox"]):not([type="radio"])) { min-height: 42px; padding: var(--space-1) 0; }
+  :root:root:root:root:root body.lp .qm .qm__form textarea { min-height: 64px; }
+  :root:root:root:root:root body.lp .qm .qm__form .field--pills legend { margin-bottom: var(--space-2); }
+  :root:root:root:root:root body.lp .qm .qm__form .pill span { min-height: 44px; }
+}
+/* v279: the statement title back on three lines ("Your office. / Ready when / you are.") so it sits well inside the circle */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main #included-title { max-width: 7.2em; margin-inline: auto; }
+}

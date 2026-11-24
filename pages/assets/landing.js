@@ -1929,7 +1929,7 @@
   head.append(num, titles); view.append(head, groups); trav.append(fill, view);
   circ.setAttribute('aria-hidden', 'true'); document.body.append(circ, trav);   /* the circle is its own layer so its multiply reaches the page */
   document.documentElement.classList.add('has-trav');
-  const B = 200;                                     /* the circle's own box; it is placed and sized by transform */
+  const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const ring = (el, grow) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: grow ? Math.hypot(r.width, r.height) * grow : r.width }; };
@@ -1962,7 +1962,8 @@
     document.documentElement.classList.toggle('trav-on', !!active);
     if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
     trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
-    const O = ring(orb), T = ring(intro, 0.9), F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
+    const O = ring(orb), T = ring(intro, 0.8); T.d = Math.min(T.d, vh * 0.9);   /* v279: never taller than the screen */
+    const F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
     let c, fo = 0, vo = 0, co = 1;
     if (y < Y2) { const k = ease(clamp((y - Y1) / (Y2 - Y1))); c = { x: lerp(O.x, T.x, k), y: lerp(O.y, T.y, k), d: lerp(O.d, T.d, k) }; }
     else if (y < G0) c = T;
