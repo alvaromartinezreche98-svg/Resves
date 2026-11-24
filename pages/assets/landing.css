@@ -8224,7 +8224,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
     gap: var(--space-4); padding: calc(var(--header-h, 72px) + var(--space-4)) var(--page-gutter) var(--space-8); margin: 0; z-index: 1;
   }
   html.trav-phone:root:root:root:root:root body.lp .wi .ox__intro > * { margin-inline: auto; max-width: 20em; }
-  html.trav-phone body.lp .ox__phspace { display: block; height: 330svh; }
+  html.trav-phone body.lp .ox__phspace { display: block; height: 430svh; margin-bottom: -100svh; }   /* v292: the pricing follows straight on */
   html.trav-phone.trav-past:root:root:root:root:root body.lp .wi .ox__intro { opacity: 0 !important; visibility: hidden; }
   /* the list stages and their photos: for screen readers only while the view carries them */
   html.trav-phone:root:root:root:root:root body.lp .wi .ox > .ox__stage:not(.ox__intro),

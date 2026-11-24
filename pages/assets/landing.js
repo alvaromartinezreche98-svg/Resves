@@ -2066,8 +2066,11 @@
     let Y1, Y2, G0, G1, G2, G3, GE, PAST;
     if (phone) {   /* v288: S0 = the statement has stuck at the top; the spacer below is the scene's length */
       const S0 = space.getBoundingClientRect().top + y - vh, Hs = space.offsetHeight;
-      Y1 = heroEnd - vh * 0.05; Y2 = S0; G0 = S0 + vh * 0.3; G1 = G0 + vh * 0.5; G2 = S0 + Hs - vh * 0.35; G3 = S0 + Hs + vh * 0.15;
-      GE = G2; PAST = S0 + Hs + vh;
+      /* v292: the spacer pulls the next section up by one screen (margin-bottom −100svh), so the pricing starts rising at
+         E while the ground fades — no empty screen after the features */
+      const E = S0 + Hs - vh;
+      Y1 = heroEnd - vh * 0.05; Y2 = S0; G0 = S0 + vh * 0.3; G1 = G0 + vh * 0.5; G2 = E - vh * 0.1; G3 = E + vh * 0.4;
+      GE = G2; PAST = S0 + Hs + vh;   /* the statement stays stuck (hidden) to the end of its box, under the pricing */
     } else {
       const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
       const d = S.s1 - S.s0;
