@@ -4,6 +4,14 @@
 """
 import re
 
+# v311: what can wait until the intro is done (it competes with the intro's scripts on a slow phone network):
+# the posters of the hero's later slides and the raster icons of the old sprite. A small script restores them once the
+# preloader is done, the page has loaded, or after 2.5 s — whichever comes first.
+LATER = ('<script>(function(){var done=false;function go(){if(done)return;done=true;'
+         'document.querySelectorAll("video[data-poster]").forEach(function(v){v.poster=v.dataset.poster;v.removeAttribute("data-poster")});'
+         'document.querySelectorAll("image[data-href]").forEach(function(i){i.setAttribute("href",i.getAttribute("data-href"));i.removeAttribute("data-href")});}'
+         'addEventListener("preloader:done",go);addEventListener("load",go);setTimeout(go,2500);})();</script>')
+
 
 def apply(html):
     def still(m):
@@ -14,4 +22,17 @@ def apply(html):
                 'if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.fetchPriority="high"}})'
                 '(document.currentScript.previousElementSibling)</script>')
         return tag + swap
-    return re.sub(r'<img class="preloader__still[^>]*>', still, html, count=1)
+    html = re.sub(r'<img class="preloader__still[^>]*>', still, html, count=1)
+    # the hero's later slides: their posters wait (the first slide keeps its own)
+    n = [0]
+    def poster(m):
+        n[0] += 1
+        return m.group(0) if n[0] == 1 else m.group(0).replace(' poster="', ' data-poster="', 1)
+    html = re.sub(r'<video\b[^>]*\bposter="[^"]*"[^>]*>', poster, html)
+    # the old sprite's raster icons wait (the page shows the line icons)
+    html = re.sub(r'(<symbol id="wi-[a-z]+" viewBox="0 0 192 192"><image) href="', r'\1 data-href="', html)
+    # the intro's engine first
+    html = html.replace("el.src = base + 'vendor/' + f; el.async = false;", "el.src = base + 'vendor/' + f; el.async = false; el.fetchPriority = 'high';")
+    if 'data-poster=' in html or 'data-href=' in html:
+        html = html.replace('</body>', LATER + '</body>', 1)
+    return html
