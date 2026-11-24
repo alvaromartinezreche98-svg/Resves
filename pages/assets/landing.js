@@ -2039,10 +2039,13 @@
   const space = document.createElement('div'); space.className = 'ox__phspace'; space.setAttribute('aria-hidden', 'true'); intro.after(space);
   const placeOrb = () => {
     if (!phoneMQ.matches) { orb.style.removeProperty('top'); return; }
-    const un = hero.querySelector('.un'), price = un && un.querySelector('.lp-price');
-    if (!un || !price) return;
-    const ur = un.getBoundingClientRect(), pr = price.getBoundingClientRect(), d = orb.offsetHeight || 84;
-    orb.style.top = `${Math.round(pr.bottom - ur.top - d)}px`;   /* its foot on the price line, clear of the buttons */
+    const un = hero.querySelector('.un'), side = un && un.querySelector('.un__side');
+    if (!un || !side) return;
+    const ur = un.getBoundingClientRect(), sr = side.getBoundingClientRect(), d = orb.offsetHeight || 68;
+    const short = innerHeight < 700, price = side.querySelector('.lp-price');   /* short screens: no room under the buttons */
+    orb.classList.toggle('un__orb--side', short);
+    if (short && price) { const pr = price.getBoundingClientRect(); orb.style.top = `${Math.round(pr.bottom - ur.top - d)}px`; }
+    else orb.style.top = `${Math.round(sr.bottom - ur.top - d)}px`;   /* v291: bottom centre, in the room kept under the buttons */
   };
   addEventListener('resize', placeOrb); addEventListener('load', placeOrb); setTimeout(placeOrb, 600);
   const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */

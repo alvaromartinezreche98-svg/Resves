@@ -8295,3 +8295,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root body.lp .po2 .po2__intro { display: flex !important; flex-direction: column; align-items: center; height: auto !important; grid-template-rows: none !important; }
   html:root:root:root:root:root:root body.lp #community .container { display: flex !important; flex-direction: column; align-items: stretch; }
 }
+
+/* v291 phones, section 02: the price on one line at full width; the drawing at the bottom centre, under the buttons
+   (the copy column keeps room for it, so the fit of the picture above accounts for it) */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root body.lp .sf-hero .un .lp-price { width: 100%; max-width: none; white-space: nowrap; }
+  @media (min-height: 700px) { html.trav-phone:root:root:root:root:root:root body.lp .sf-hero .un .un__side { padding-bottom: calc(68px + var(--space-3)); } }
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb.un__orb--side { left: auto; right: var(--page-gutter); width: 60px; }
+  html.trav-phone:root:root:root:root:root:root body.lp .sf-hero .un .lp-price:has(+ *) { padding-right: 0; }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { width: 68px; right: auto; left: calc(50% - 34px); }
+}
+@media (max-width: 359px) { html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb.un__orb--side { width: 50px; } }
