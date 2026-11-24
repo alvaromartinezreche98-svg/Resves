@@ -8590,3 +8590,32 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg { width: 86% !important; }
   html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .un__orb::before, html.trav-phone:root .trav__c { display: none !important; }
 }
+
+/* ==========================================================================
+   v312 TITLES · SPACING · THE STATEMENT'S ARCH (all devices unless noted)
+   ========================================================================== */
+/* titles no longer cut at the bottom: each word's mask keeps room for descenders and accents again (an older reset had
+   taken it to 0), and a little more air between title lines */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body [data-lr] :is(h1, h2, h3) .lw,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(h1, h2, h3)[data-lr] .lw,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .fxv__title .lw {
+  padding: 0.12em 0.06em 0.28em !important; margin: -0.12em -0.06em -0.28em !important;
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main :is(h2[data-acf$="_title"], h2[data-acf="intro_statement"], #included-title, .fxv__title) { line-height: 1.12 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp :is(.fe__title, .sf-hero .uh__title) .ln { padding-bottom: 0.26em !important; margin-bottom: -0.26em !important; }
+
+/* section 03 needs no group numbers (phones and the desktop view) */
+html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .wi .ox > .ox__stage .ox__num) { display: none !important; }
+
+@media (max-width: 899px) {
+  /* one standard gap between all sections on phones: 64px above and below each */
+  :root { --ph-sec: var(--space-8); }
+  html:root:root:root:root:root:root:root:root:root body.lp :is(.po2, .og, #community, #faq, .fq, #quote) { padding-top: var(--ph-sec) !important; padding-bottom: var(--ph-sec) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro { padding-top: var(--ph-sec) !important; padding-bottom: var(--space-6) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage:not(.ox__intro) { padding-top: var(--space-6) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage:not(.ox__intro):last-of-type { padding-bottom: var(--ph-sec) !important; }
+  /* the statement sits in the brand's arch (round top, flat foot), not a disc */
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro::before {
+    width: min(88vw, 24rem); aspect-ratio: 5 / 6; border-radius: 999px 999px 0 0; top: auto; bottom: 0; translate: -50% 0; transform-origin: 50% 100%;
+  }
+}
