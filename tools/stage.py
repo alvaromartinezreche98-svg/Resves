@@ -96,6 +96,10 @@ def main(out):
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
         pages[dest] = (PAGES / name, 0)   # these already use absolute paths   # Vercel serves /404.html for every missing URL, with status 404
+    import os, landing_only   # v304: landing-only publish unless LANDING_ONLY=0
+    only = os.environ.get('LANDING_ONLY', '1') != '0'
+    if only:   # the home pages still pass through chrome (they give every page its header/footer) but aren't written
+        pages = {d: v for d, v in pages.items() if d in landing_only.KEEP or d in ('index.html', 'pt/index.html')}
     used = set()
     css_href = build_css(out)
     for dest, (src, depth) in pages.items():
@@ -106,6 +110,8 @@ def main(out):
         html = motion.apply(html)                        # motion system: data-m entrance roles
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
         html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
+        if only and dest not in landing_only.KEEP:
+            continue
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
         html = features.apply(html, dest)                # v260: What's included = 3 × 5 features, line icons on cream circles
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
@@ -113,6 +119,8 @@ def main(out):
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
         html = speed.apply(html)                         # v283: the intro photo only loads when the intro plays
+        if only:
+            html = landing_only.apply(html)              # v304: no links to pages that aren't published
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
@@ -132,7 +140,7 @@ def main(out):
     (out / 'vercel.json').write_text(json.dumps({
         'trailingSlash': True,
         # old addresses → new pages (content map "نقشه‌ی ریدایرکت"; 301 = permanent)
-        'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in (
+        'redirects': [{'source': a, 'destination': b, 'permanent': False} for a, b in landing_only.REDIRECTS] if only else [{'source': a, 'destination': b, 'permanent': True} for a, b in (
             ('/homepage-pt/', '/pt/'), ('/membership/', '/memberships/'), ('/membership-google/', '/memberships/'),
             ('/promo-google-direct-discount/', '/memberships/'), ('/promo-google-3-for-2-test/', '/memberships/'),
             ('/promo-meta-direct-discount/', '/memberships/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
@@ -147,7 +155,7 @@ def main(out):
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
     def alt(en, pt):
         return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
-    pairs = [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/memberships/', '/pt/planos/'), ('/features/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/privacy-policy/', '/politica-de-privacidade/')]
+    pairs = [('/private-offices/', '/pt/escritorios-privados/')] if only else [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/memberships/', '/pt/planos/'), ('/features/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/privacy-policy/', '/politica-de-privacidade/')]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')
