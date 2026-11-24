@@ -8389,3 +8389,21 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > p, html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links { grid-column: 1 / -1 !important; order: 0; }
   html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-column: 1 / -1 !important; justify-self: start; margin-top: calc(var(--space-2) * -1) !important; }
 }
+
+/* v296 phones: the closing "Resvés" — clear, near-white, the full content width, sitting on the bottom edge */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body.lp .fe .fe__foot { padding-bottom: 0 !important; overflow: hidden; }
+  html:root:root:root:root:root:root:root body.lp .fe--clean .fe__word {
+    position: relative !important; grid-column: 1 / -1 !important; order: 9; left: auto !important; right: auto !important; bottom: auto !important; top: auto !important;
+    transform: none !important; translate: none !important; filter: none !important;
+    font-size: 30.5vw !important; line-height: 0.78 !important; letter-spacing: -0.03em; white-space: nowrap; text-align: center;
+    color: color-mix(in srgb, var(--color-text-on-dark) 92%, transparent) !important; opacity: 1 !important;
+    margin: var(--space-4) 0 -0.06em !important; z-index: 1;
+  }
+}
+@media (max-width: 767px) {
+  /* v296b: the price bar steps away at the footer (v288), so the page no longer keeps its 72px at the end;
+     the word sits on the edge: line-height 1 and its baseline on the bottom (it has no descenders) */
+  html:root:root:root:root:root:root body.lp { padding-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .fe--clean .fe__word { font-size: 34.5vw !important; line-height: 1 !important; margin: 0 0 -0.1em !important; }
+}
