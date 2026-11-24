@@ -1,0 +1,2 @@
+{ "private": true, "name": "resves-tools", "type": "module",
+  "devDependencies": { "esbuild": "0.24.0", "postcss": "8.4.47", "postcss-selector-parser": "6.1.2" } }

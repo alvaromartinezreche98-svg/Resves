@@ -67,7 +67,7 @@ EN = [
     ('A few things you might be wondering before making <mark class="mk">your move</mark>.', 'Quick answers before <mark class="mk">your move</mark>.'),
     ('We offer private offices in sizes from 17 m² to 70 m², suitable for teams with different space needs.', 'From 17 m² to 70 m², for teams of different sizes.'),
     ('Our offices are furnished and include high-speed internet, <span class="tbc" title="To confirm with the client: utilities and cleaning">utilities, daily cleaning</span> and 24/7 building access. You also benefit from access to shared spaces, meeting rooms, phone booths and our coworking community.',
-     'Furniture, high-speed internet, <span class="tbc" title="To confirm with the client: utilities and cleaning">utilities, daily cleaning</span> and 24/7 access, plus shared spaces, meeting rooms and phone booths.'),
+     'Furniture, high-speed internet, <span class="tbc" title="To confirm with the client: utilities and cleaning">utilities, daily cleaning</span> and 24/7 access, plus shared spaces, the meeting room and phone booths.'),
     ('Your team has 24/7 access to the building, so you can work whenever it suits you.', 'Your team has 24/7 access to the building.'),
     ("Availability depends on the office you're interested in. Get in touch and we'll let you know which spaces are ready for your team.",
      "It depends on the office. Get in touch and we'll tell you what's available."),
@@ -98,7 +98,7 @@ PT = [
     ('Layout personalizável — adapte a organização do espaço às necessidades da sua equipa.', 'Layout adaptável à sua equipa.'),
     ('Cozinha partilhada totalmente equipada, com café, chá, fruta e outros produtos de cortesia.', 'Cozinha partilhada com café, chá e fruta de cortesia.'),
     ('>Acesso às áreas comuns de coworking.<', '>Áreas comuns de coworking.<'),
-    ('>Utilização de salas de reunião e cabines telefónicas.<', '>Salas de reunião e cabines telefónicas.<'),
+    ('>Utilização de salas de reunião e cabines telefónicas.<', '>Sala de reunião e cabines telefónicas.<'),   # v283: one room (answers A/B, current site)
     ('>Créditos para utilização da impressora e do scanner.<', '>Créditos de impressão e digitalização.<'),
     ('Serviços de escritório virtual, incluindo morada profissional para sede e gestão de correspondência.', 'Morada para sede e gestão de correspondência.'),
     ('Convites para workshops, eventos e encontros da comunidade.', 'Workshops, eventos e encontros da comunidade.'),
@@ -124,7 +124,7 @@ PT = [
     ('Tem dúvidas antes de escolher o seu novo escritório? <mark class="mk">Estamos aqui para ajudar.</mark>', 'Respostas rápidas antes de <mark class="mk">escolher</mark>.'),
     ('Disponibilizamos escritórios privados com áreas entre 17 m² e 70 m², adequados a equipas de diferentes dimensões e necessidades.', 'Entre 17 m² e 70 m², para equipas de diferentes dimensões.'),
     ('Os nossos escritórios são mobilados e incluem internet de alta velocidade, <span class="tbc" title="To confirm with the client: water, electricity and daily cleaning">água, eletricidade, limpeza diária</span> e acesso ao edifício 24 horas por dia, 7 dias por semana. Beneficia ainda do acesso às áreas comuns, salas de reunião, cabines telefónicas e à comunidade Resvés.',
-     'Mobiliário, internet de alta velocidade, <span class="tbc" title="To confirm with the client: water, electricity and daily cleaning">água, eletricidade, limpeza diária</span> e acesso 24/7, além de áreas comuns, salas de reunião e cabines telefónicas.'),
+     'Mobiliário, internet de alta velocidade, <span class="tbc" title="To confirm with the client: water, electricity and daily cleaning">água, eletricidade, limpeza diária</span> e acesso 24/7, além de áreas comuns, sala de reunião e cabines telefónicas.'),
     ('A sua equipa tem acesso ao edifício 24 horas por dia, 7 dias por semana, para que possa trabalhar com total flexibilidade, sempre que precisar.', 'A sua equipa tem acesso ao edifício 24 horas por dia, 7 dias por semana.'),
     ('A disponibilidade depende do escritório pretendido. Entre em contacto connosco e teremos todo o gosto em apresentar-lhe as opções disponíveis e as respetivas datas de entrada.',
      'Depende do escritório. Contacte-nos e indicamos o que está disponível.'),
@@ -143,7 +143,7 @@ DROP_RE = [r'\s*<h3 id="wi-g04"[^>]*>.*?</h3>\s*<ul class="wi__list">.*?</ul>', 
 
 # v241 hero: one call, centred — "Book a visit" (client copy) as the primary; "Get your quote" stays in the header and
 # the phone quote bar
-REGEX = [(r'(<div class="uh__actions">)\s*<a class="btn btn--primary" href="#quote">.*?</a>\s*', r'\1\n                '),
+REGEX = [(r'(<div class="uh__actions">)\s*<a class="btn btn--primary"[^>]*href="#quote">.*?</a>\s*', r'\1\n                '),
          (r'(<div class="uh__actions">\s*<a class="btn) btn--on-dark(" href="[^"]*" data-open-dialog="visit")', r'\1 btn--primary\2'),
          (r'\s*<p class="uh__price" data-acf="hero_price">.*?</p>', '')]   # v244: the price is shown in the next section
 

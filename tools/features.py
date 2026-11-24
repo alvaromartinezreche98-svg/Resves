@@ -47,7 +47,7 @@ LABELS = {'en': [('Furnished office, ready to move in.', 'Furnished, ready to mo
           'pt': [('Escritório mobilado e pronto a utilizar.', 'Mobilado e pronto a usar.'), ('Layout adaptável à sua equipa.', 'Layout adaptável.'),
                  ('Água e eletricidade incluídas.', 'Água e eletricidade.'), ('Acesso ao edifício 24 horas por dia, 7 dias por semana.', 'Acesso ao edifício 24/7.'),
                  ('Cozinha partilhada com café, chá e fruta de cortesia.', 'Café, chá e fruta de cortesia.'), ('Áreas comuns de coworking.', 'Áreas de coworking.'),
-                 ('Salas de reunião e cabines telefónicas.', 'Salas de reunião e cabines.'), ('Créditos de impressão e digitalização.', 'Impressão e digitalização.'),
+                 ('Sala de reunião e cabines telefónicas.', 'Sala de reunião e cabines.'), ('Créditos de impressão e digitalização.', 'Créditos de impressão.'),
                  ('Apoio da nossa equipa no dia a dia.', 'Apoio da equipa no local.'), ('Morada para sede e gestão de correspondência.', 'Morada e correspondência.'),
                  ('Workshops, eventos e encontros da comunidade.', 'Workshops e eventos.'), ('Uma rede internacional de empreendedores e criativos.', 'Uma rede internacional.'),
                  ('Vantagens e descontos em parceiros locais.', 'Descontos em parceiros locais.')]}

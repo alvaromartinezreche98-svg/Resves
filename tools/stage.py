@@ -91,6 +91,7 @@ def main(out):
     import btn_label
     import rating_card
     import brand_icons
+    import speed
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -111,6 +112,7 @@ def main(out):
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
+        html = speed.apply(html)                         # v283: the intro photo only loads when the intro plays
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
@@ -139,7 +141,8 @@ def main(out):
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(private-offices|memberships|features|about|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}],
+                    {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
+                    {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=86400'}]}],
     }, indent=2) + '\n')
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
     def alt(en, pt):
@@ -148,6 +151,15 @@ def main(out):
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')
+    # v283 speed pass: dead CSS selectors out, CSS + JS minified, the variable router's table (tools/optimize.mjs)
+    opt = ROOT / 'tools' / 'optimize.mjs'
+    if (ROOT / 'tools' / 'node_modules' / 'esbuild').exists():
+        r = subprocess.run(['node', str(opt), str(out)], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit('optimize failed:\n' + r.stderr)
+        print(r.stdout.strip())
+    else:
+        print('optimize: skipped (run npm install in tools/)')
     print(f'staged {len(pages)} pages + {len(used)} assets in {out}')
 
 if __name__ == '__main__':

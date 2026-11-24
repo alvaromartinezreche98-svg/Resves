@@ -2,3 +2,4 @@
 *.zip
 media-from-site/
 screenshots/
+tools/node_modules/

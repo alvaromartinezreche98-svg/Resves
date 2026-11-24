@@ -1,3 +1,86 @@
+/* ---------- v283 CSS variable router (speed) ----------
+   The scroll scenes write their progress as CSS variables on big wrappers (the pinned stage, body…). In Chrome every
+   such write re-styles the whole subtree with its ~400 inherited design tokens: 25–70ms per write, several per frame.
+   This layer keeps the same API but writes a variable only on the elements whose rules read it (found once from the
+   stylesheet: the right-most part of each selector that uses var(--x), matched inside the wrapper), so a write costs
+   well under a millisecond. Small elements, unknown variables and over-broad matches fall back to the normal write.
+   Reads (getPropertyValue / removeProperty) see the routed value. */
+(() => {
+  const CSD = CSSStyleDeclaration.prototype, HE = HTMLElement.prototype;
+  const sd = Object.getOwnPropertyDescriptor(HE, 'style');
+  if (!sd || !sd.get || !window.WeakMap) return;
+  const owner = new WeakMap();
+  Object.defineProperty(HE, 'style', { configurable: true, enumerable: sd.enumerable, set: sd.set, get() { const s = sd.get.call(this); owner.set(s, this); return s; } });
+  let uses = null;   /* --var → [relaxed selector, …] */
+  const splitTop = (t) => { const out = []; let d = 0, q = '', cur = ''; for (const ch of t) { if (q) { if (ch === q) q = ''; } else if (ch === '"' || ch === "'") q = ch; else if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--; else if (ch === ',' && !d) { out.push(cur); cur = ''; continue; } cur += ch; } out.push(cur); return out; };
+  const PSEUDO = /::?[\w-]+(\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?/g;
+  const relax = (sel) => {
+    /* the right-most compound without pseudo-classes / pseudo-elements: a superset of the real consumers.
+       :is(…)/:where(…) as the whole compound → each of its items, relaxed; "x > *" → children of x */
+    const C = [], K = []; let d = 0, q = '', cur = '', comb = '';
+    for (const ch of sel.trim()) {
+      if (q) { cur += ch; if (ch === q) q = ''; continue; }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+      if (!d && (ch === ' ' || ch === '>' || ch === '+' || ch === '~')) { if (cur) { C.push(cur); cur = ''; comb = ''; } if (ch !== ' ') comb = ch; else if (!comb) comb = ' '; K[C.length - 1] = comb; continue; }
+      cur += ch;
+    }
+    if (cur) C.push(cur);
+    if (!C.length) return null;
+    const last = C[C.length - 1], clean = (c) => c.replace(PSEUDO, '').trim();
+    const lc = clean(last);
+    if (lc && lc !== '*') return lc;
+    const m = last.match(/^\*?:(?:is|where)\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)(?:::?[\w-]+)*$/);
+    if (m) { const items = splitTop(m[1]).map((x) => relax(x)); return items.every(Boolean) ? items.join(',') : null; }
+    if (C.length > 1 && (K[C.length - 2] === '>' || K[C.length - 2] === ' ')) { const pc = clean(C[C.length - 2]); if (pc && pc !== '*' && !pc.includes(',')) return `${pc} ${K[C.length - 2] === '>' ? '> ' : ''}*`; }
+    return null;
+  };;
+  const scan = () => {
+    if (window.RESVES_VR) { uses = new Map(Object.entries(window.RESVES_VR)); uses.partial = true; return; }   /* precomputed at build (tools/optimize.mjs) */
+    uses = new Map();
+    const walk = (rules) => { for (const r of rules) {
+      if (r.cssRules && !r.selectorText) { try { walk(r.cssRules); } catch (e) {} continue; }
+      if (!r.style || !r.selectorText) continue;
+      const txt = r.style.cssText; if (txt.indexOf('var(--') < 0) continue;
+      const names = new Set(); txt.replace(/var\(\s*(--[\w-]+)/g, (m, n) => names.add(n));
+      for (const sel of splitTop(r.selectorText)) { const rx = relax(sel); for (const n of names) { if (!uses.has(n)) uses.set(n, []); uses.get(n).push(rx); } }
+    } };
+    for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} }
+  };
+  const cache = new WeakMap();   /* element → { n: descendant count when built, map: var → targets | null } */
+  const targets = (el, name) => {
+    let c = cache.get(el); const n = el.getElementsByTagName('*').length;
+    if (!c || c.n !== n) { c = { n, map: new Map() }; cache.set(el, c); }
+    if (c.map.has(name)) return c.map.get(name);
+    if (!uses) scan();
+    const list = uses.get(name); let t = null;
+    if (list && !list.includes(null)) {
+      try { const sel = [...new Set(list)].join(','); t = [...el.querySelectorAll(sel)]; if (el.matches(sel)) t.unshift(el); } catch (e) { t = null; }
+      if (t && t.length > 60) t = null;
+    } else if (!list) t = uses.partial ? null : [];   /* not in the build table (a name made at run time) → normal write; scanned and unread → nowhere */
+    c.map.set(name, t); return t;
+  };
+  const shadow = new WeakMap();
+  const set0 = CSD.setProperty, get0 = CSD.getPropertyValue, rm0 = CSD.removeProperty;
+  const routed = (s, name) => { if (name.charCodeAt(0) !== 45 || name.charCodeAt(1) !== 45) return null; const el = owner.get(s); if (!el || el.getElementsByTagName('*').length < 40) return null; return el; };
+  CSD.setProperty = function (name, value, pr) {
+    const el = routed(this, name); if (!el) return set0.call(this, name, value, pr);
+    const t = targets(el, name); if (!t) return set0.call(this, name, value, pr);
+    let m = shadow.get(el); if (!m) shadow.set(el, (m = new Map()));
+    const v = value == null ? '' : String(value); if (m.get(name) === v) return; m.set(name, v);
+    if (get0.call(this, name)) rm0.call(this, name);
+    for (const x of t) { if (x === el) set0.call(this, name, v, pr); else sd.get.call(x).setProperty(name, v, pr); }
+  };
+  CSD.getPropertyValue = function (name) { const el = routed(this, name); const m = el && shadow.get(el); return m && m.has(name) ? m.get(name) : get0.call(this, name); };
+  CSD.removeProperty = function (name) {
+    const el = routed(this, name); const m = el && shadow.get(el);
+    if (!m || !m.has(name)) return rm0.call(this, name);
+    const old = m.get(name); m.delete(name); const t = targets(el, name) || [];
+    for (const x of t) { if (x === el) rm0.call(this, name); else { const xs = sd.get.call(x); if (get0.call(xs, name) === old) rm0.call(xs, name); } }
+    return old;
+  };
+})();
+
 /* Resvés Cowork — Private offices landing. Loads after design-system/components.js. */
 (() => {
   const root = document.documentElement;
