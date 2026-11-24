@@ -1981,10 +1981,14 @@
     el.classList.remove('is-lr'); el.classList.add('is-lr-out');
     clearTimeout(out.get(el)); out.set(el, setTimeout(() => { if (!el.classList.contains('is-lr')) el.classList.remove('is-lr-out'); }, 1100));
   };
+  const hdrEl = document.querySelector('[data-lp-header], .lp-header, .site-header');
+  let hdrB = 0, hdrT = 0;
+  const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
     if (el.closest('.wi, .sf-hero')) return false;   /* pinned scenes hide their own text; a title near the top there must stay */
     const r = el.getBoundingClientRect();
-    return !!r.width && (r.bottom < innerHeight * (innerWidth < 900 ? 0.1 : 0.28) || r.top > innerHeight * 0.96);   /* phones: only once it is under the header */
+    const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
+    return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
   };
   let raf = 0;
   const check = () => {
@@ -1993,7 +1997,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * (innerWidth < 900 ? 0.16 : 0.36))) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
