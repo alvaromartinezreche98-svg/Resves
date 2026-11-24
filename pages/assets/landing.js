@@ -150,6 +150,7 @@
   let heroDoneAt = -1;
   const hdDome = hero && hero.hasAttribute('data-hero-static') ? hero.querySelector('[data-hd]') : null;
   const hdBg = hdDome && hdDome.querySelector('.hd__dome');   /* v121: the dome is the page ground itself — same tone, no edge where it ends */
+  const unOrbHost = hero && hero.querySelector('[data-un-orb]') ? hero.querySelector('.sf-next.un') : null;
   const renderHero = () => {
     if (!hero.classList.contains('is-pinned')) return;
     if (!hTarget) measureHero();
@@ -173,6 +174,8 @@
     st.setProperty('--mrt', `${lerp(0, phone ? 25 : hTarget.w / 2, ease(m)).toFixed(1)}px`);   /* top rounds into an arch, like the preloader */
     st.setProperty('--shade-o', (1 - clamp((m - 0.5) / 0.4)).toFixed(3));
     [0.4, 0.5, 0.56, 0.62].forEach((s0, i) => st.setProperty(`--s${i + 1}`, ease(clamp((p - s0) / 0.2)).toFixed(3)));
+    /* v257 the desk-and-chair drawing starts once section 02's copy has settled (once) */
+    if (p > 0.8 && unOrbHost && !unOrbHost.classList.contains('is-drawn')) unOrbHost.classList.add('is-drawn');
     /* the intro plays its entrance (title word by word from the left, then the photo, then its line) once it arrives */
     if (p > 0.42 && !next.classList.contains('is-on')) next.classList.add('is-on');
     else if (p < 0.3 && next.classList.contains('is-on')) next.classList.remove('is-on');

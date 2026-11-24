@@ -26,9 +26,25 @@ def split_sub(m):
     return open_tag + ' '.join(out) + '</p>'
 
 
+# v257 section 02: a desk-and-chair line drawing (stroke-draw) on a cream circle, bottom-left; the circle is a real
+# link to the next section, ready to become a scroll trigger / transition element later
+ORB_PATHS = ['M58 22a13 13 0 0 1 26 0v30a13 13 0 0 1-26 0z', 'M71 65v24', 'M55 101l16-12 16 12',
+             'M16 72h128', 'M27 72v48', 'M133 72v48', 'M106 72V57h22v15', 'M109 57c-8-3-7-15 2-14c0-9 14-10 15-2c9-1 11 11 3 16']
+ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
+
+
+def orb(lang):
+    paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(ORB_PATHS))
+    return (f'\n        <a class="un__orb" href="#included" data-un-orb aria-label="{ORB_LABEL[lang]}">'
+            f'<svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg></a>')
+
+
 def apply(html, dest):
     if dest not in PAGES:
         return html
+    if 'data-un-orb' not in html:
+        html = re.sub(r'(<a class="un__caption"[^>]*>.*?</a>)', lambda m: m.group(1) + orb('pt' if dest.startswith('pt/') else 'en'), html, count=1, flags=re.S)
     html = re.sub(r'(<p class="uh__sub"[^>]*>)(.*?)</p>', split_sub, html, count=1, flags=re.S)
     def mark(m):
         tag = m.group(0)
