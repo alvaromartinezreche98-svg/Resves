@@ -90,6 +90,7 @@ def main(out):
     import features
     import btn_label
     import rating_card
+    import brand_icons
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -109,6 +110,7 @@ def main(out):
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
+        html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))

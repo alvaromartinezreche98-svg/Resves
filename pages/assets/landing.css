@@ -8154,3 +8154,16 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__lis
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__one .og__side { gap: calc(var(--og-rhythm) * 1.35) !important; row-gap: calc(var(--og-rhythm) * 1.35) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__one { row-gap: calc(var(--og-rhythm) * 1.35) !important; }
 }
+
+/* ==========================================================================
+   v282 CONTACT ICONS IN THE CLIENT'S FAMILY (tools/brand_icons.py): thick monoline + a brand-tint shape behind,
+   a little larger and clearer than the old 16–20px glyphs. Chips: 28px. Footer: 26px beside phone / email /
+   directions, 24px in the WhatsApp and Instagram pills.
+   ========================================================================== */
+.bi { display: inline-block; flex: none; overflow: visible; }
+html:root:root:root:root:root body.lp .qm__alt a .bi { width: 28px; height: 28px; padding: 0 !important; background: none !important; border-radius: 0 !important; color: var(--color-text) !important; }
+html:root:root:root:root:root body.lp .qm__alt a { gap: var(--space-2); }
+html:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 26px; height: 26px; fill: initial; stroke: none; color: var(--color-text-on-dark); }
+html:root:root:root:root:root body.lp .fe .fe__wa .bi { width: 24px; height: 24px; fill: initial; color: var(--color-text); }
+html:root:root:root:root:root body.lp .fe .fe__wa:hover .bi { color: var(--color-on-accent); }
+html:root:root:root:root:root body.lp .fe :is(.fe__big, .fe__dir) { display: inline-flex; align-items: center; gap: var(--space-3); }
