@@ -8310,3 +8310,40 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
 @media (max-width: 899px) {
   html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb:not(.un__orb--side) { left: var(--page-gutter); right: auto; }
 }
+
+/* ==========================================================================
+   v294 PHONES — the four offices as one column of rows (a price list, not tiles):
+     name ··················· desks
+     17 m² ·················· €1,100  / month + VAT
+     For a small team. ······ Request a quote →
+   One inset, hairline under the head row, the combined offer keeps its green; no decorative corner circle.
+   ========================================================================== */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--space-3) !important; width: 100%; transform: none !important; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__col {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name desks" "area price" "desc link";
+    align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-2);
+    width: 100% !important; min-height: 0 !important; height: auto !important; padding: var(--space-4) var(--space-5) !important;
+    border-radius: var(--radius-md) !important; text-align: left; transform: none !important;
+  }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::before, html:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::after { display: none !important; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > * { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__name { grid-area: name !important; padding-bottom: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__desks { grid-area: desks !important; justify-self: end; padding-bottom: var(--space-2) !important; }
+  /* a hairline under the head row, across the card */
+  html:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > :is(.po2__name, .po2__desks) { border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent) !important; align-self: stretch; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__area { grid-area: area !important; display: flex; align-items: baseline; gap: 4px; margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__fig { font-size: 2.25rem; line-height: 1; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__price { grid-area: price !important; justify-self: end; text-align: right; display: grid; justify-items: end; gap: 2px; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__price b { font-size: 1.375rem; line-height: 1.1; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__price span { font-size: var(--text-caption); opacity: 0.75; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__desc { grid-area: desc !important; display: block !important; font-size: var(--text-sm); opacity: 0.8; align-self: center; }
+  html:root:root:root:root:root:root:root:root body.lp .po2 .po2__link { grid-area: link !important; justify-self: end; align-self: center; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+}
+@media (max-width: 899px) {
+  /* v294b: three rows only (an older rule left six, three empty, each with its gap); the head line runs the full width */
+  html:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col { grid-template-rows: auto auto auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__name { grid-area: 1 / 1 / 2 / -1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__desks { grid-area: 1 / 2 / 2 / 3 !important; border-bottom: 0 !important; }
+}
+
