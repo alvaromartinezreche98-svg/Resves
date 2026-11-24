@@ -8583,3 +8583,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html.trav-phone body.lp .wi .ox__stage .ph-item { opacity: 1 !important; transform: none !important; }
   html.trav-phone body.lp .wi .ox__stage .wi__line path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
 }
+/* v310 phones, section 02: the desk drawing larger (88px) on the bottom edge; no disc behind it in any state */
+@media (max-width: 899px) {
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb:not(.un__orb--side) { width: 88px !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .un__orb { background: none !important; box-shadow: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg { width: 86% !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .un__orb::before, html.trav-phone:root .trav__c { display: none !important; }
+}

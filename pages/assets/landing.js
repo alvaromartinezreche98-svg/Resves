@@ -1732,7 +1732,7 @@
        height becomes air between title, picture and copy (16–44px), the block centred between header and button */
     const H = un.clientHeight, fab = document.querySelector('.fab-wa');
     const bar = fab && fab.offsetHeight ? Math.round(fab.offsetHeight + (parseFloat(getComputedStyle(fab).bottom) || 16) + 12) : 16;
-    const orbRow = un.querySelector('.un__orb') && innerWidth < 900 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 68 + 10 + 14 : 0;   /* v299: the desk drawing sits in this row, left */
+    const orbRow = un.querySelector('.un__orb') && innerWidth < 900 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 88 + 10 + 4 : 0;   /* v299: the desk drawing sits in this row, left */
     const barRoom = Math.max(bar, orbRow);
     const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
     const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - barRoom - th - sh;
@@ -2054,11 +2054,11 @@
     /* layout positions (offsetTop), not boxes: the copy may still be mid-entrance (translated) when this runs */
     const off = (el) => { let t = 0; for (let e = el; e && e !== un; e = e.offsetParent) t += e.offsetTop; return t; };
     const btns = [...side.querySelectorAll('.btn')], last = btns.length ? Math.max(...btns.map((b) => off(b) + b.offsetHeight)) : off(side) + side.offsetHeight;
-    const under = last + 10, price = side.querySelector('.lp-price'), D = 68;
-    const short = under + D > un.clientHeight - 6 && !!price;
+    const under = last + 10, price = side.querySelector('.lp-price'), D = 88;   /* v310: larger */
+    const short = under + D > un.clientHeight - 2 && !!price;
     orb.classList.toggle('un__orb--side', short);
     if (short) orb.style.top = `${Math.round(off(price) + price.offsetHeight - (orb.offsetHeight || 60))}px`;
-    else orb.style.top = `${Math.round(Math.max(under, un.clientHeight - D - 10))}px`;   /* v308: the section's lowest point (left), clear of the buttons */
+    else orb.style.top = `${Math.round(Math.max(under, un.clientHeight - D - 4))}px`;   /* v310: right on the section's bottom edge (left), clear of the buttons */
   };
   addEventListener('resize', placeOrb); addEventListener('load', placeOrb); setTimeout(placeOrb, 600);
   const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */
