@@ -34,9 +34,9 @@ ICONS = {
 
 
 def icon(key):
-    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
-    return (f'<span class="wi__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" '
-            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+    """v265: the site's own icon family again (the client's webp set + the drawn wi-* symbols), inside a span that carries
+    the cream circle; it is revealed by a wipe (the raster icons cannot be stroke-drawn). ICONS above is kept for reference."""
+    return f'<span class="wi__icon" aria-hidden="true"><svg class="wi__ic" aria-hidden="true" focusable="false"><use href="#{key}"/></svg></span>'
 
 
 def apply(html, dest):
