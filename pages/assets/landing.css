@@ -7795,3 +7795,19 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
 /* v266 footer: the line under the headline goes behind the calls as they close up (its fade is its own again) */
 :root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__actions { position: relative; z-index: 2; }
 :root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__desc { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   v267 SECTION 02 (desktop)
+   · the desk circle sits on the page edge (left of the title) and on the bottom line of the picture and the calls
+   · the title in three lines: "Private offices" / "in the heart of" / "Lisbon." — sized so each line fits the column
+     plus most of the gap to the arch (EN line 1 ≈ 7.6em, PT "Escritórios privados" ≈ 10em)
+   ========================================================================== */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { left: var(--un-g); bottom: var(--un-bot, clamp(var(--space-5), 7svh, var(--space-9))); }
+  :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title { white-space: nowrap; width: max-content; max-width: none; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title :is(.un__t1, .un__t2) { display: inline; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title .un__t3 { display: block; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title .un__t3 > .w:last-child { display: block; }
+  :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(5rem, calc((var(--un-cl) + var(--un-gap) * 0.7) / 6.25), 9.5svh) !important; }
+  :root:root:root:root:root:root:root:root:root:root body.lp:lang(pt) .sf-hero.is-pinned #intro-title { font-size: min(5rem, calc((var(--un-cl) + var(--un-gap) * 0.7) / 8.6), 9.5svh) !important; }
+}

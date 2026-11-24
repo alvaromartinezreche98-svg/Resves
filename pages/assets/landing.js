@@ -1329,7 +1329,8 @@
     const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const fly = () => {
       frameDone = 0;
-      const on = wide.matches && !rm.matches && wi.classList.contains('is-pinned');
+      /* v267: with the travelling circle there is no left frame to land in — the picture simply scrolls away */
+      const on = wide.matches && !rm.matches && wi.classList.contains('is-pinned') && !document.documentElement.classList.contains('trav-ready');
       const vh = innerHeight, t = Math.min(1, Math.max(0, (vh * 0.95 - wi.getBoundingClientRect().top) / (vh * 0.95)));
       thumb.style.visibility = on && t > 0 ? 'hidden' : '';
       const flying = on && t > 0 && t < 1;
