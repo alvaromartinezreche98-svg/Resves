@@ -7845,3 +7845,10 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
 @media (min-width: 900px) {
   html.trav-ready body.lp .wi.is-pinned .ox > .ox__intro { display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
 }
+
+/* v270 pricing title (desktop, travelling circle): the photo is the slot's own — it opens between "right" and "space"
+   once the title is there (--pg, scroll-driven), and only leaves for the Location flight */
+@media (min-width: 900px) {
+  html.trav-ready body.lp .wi.is-pinned:not(.is-og) .po2__slot { visibility: visible; }
+  html.trav-ready body.lp .wi.is-pinned .po2__slot img { transform: scale(calc(1.25 - var(--pg, 1) * 0.25)); transition: none; }
+}

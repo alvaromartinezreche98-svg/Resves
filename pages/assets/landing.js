@@ -556,7 +556,8 @@
     st.setProperty('--pg', mO.toFixed(3));
     const m = mB;                                                      /* Location's own entrance */
     st.setProperty('--dots-o', pos > 0.4 && mA === 0 ? '1' : '0');
-    if (mA > 0 && mB < 1) {
+    const travOn = document.documentElement.classList.contains('trav-ready');   /* v270: no photo flight into the pricing title — its slot opens by itself */
+    if ((mA > 0 && mB < 1 && !travOn) || (travOn && mB > 0 && mB < 1)) {
       const s = wiStage.getBoundingClientRect();
       const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
       /* v264: with the left photo gone (travelling circle), the photo grows out of the centre where the circle closed */
@@ -576,7 +577,7 @@
     st.setProperty('--last-o', (1 - clamp(mA * 2.5)).toFixed(3));
     st.setProperty('--track-o', (1 - clamp(mA * 1.5)).toFixed(3));
     /* pricing fades in around the frame, then gives way to Location */
-    const poO = clamp((mA - 0.35) / 0.65) * (1 - clamp(mB * 2.2));
+    const poO = (travOn ? clamp(mA / 0.45) : clamp((mA - 0.35) / 0.65)) * (1 - clamp(mB * 2.2));   /* v270: with no photo flight the pricing rises at once */
     st.setProperty('--po-o', poO.toFixed(3));
     wi.classList.toggle('is-po', poO > 0);
     /* v198 the office cards: one card per scroll step, the current one in front (like the reviews) */
@@ -1926,7 +1927,7 @@
     const wiTop = wi.getBoundingClientRect().top + y, R = wi.offsetHeight - wi.querySelector('.wi__stage').offsetHeight;
     const d = S.s1 - S.s0;
     const Y1 = heroEnd - vh * 0.05, Y2 = wiTop + R * S.s0 * 0.5, G0 = wiTop + R * S.s0, G1 = wiTop + R * (S.s0 + d * 0.2),
-          G2 = wiTop + R * (S.s1 - d * 0.06), G3 = wiTop + R * S.a0;
+          G2 = wiTop + R * (S.a0 - 0.012), G3 = wiTop + R * (S.a0 + (S.a1 - S.a0) * 0.4);   /* v270: the ground fades while the pricing rises */
     /* v264: section 02's picture no longer has a left frame to land in: it fades as it leaves its arch */
     const flyer = document.querySelector('.ox-flyer');
     if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
@@ -1941,17 +1942,18 @@
     if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
     trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
     const O = ring(orb), T = ring(intro, 0.9), F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
-    let c, fo = 0, vo = 0;
+    let c, fo = 0, vo = 0, co = 1;
     if (y < Y2) { const k = ease(clamp((y - Y1) / (Y2 - Y1))); c = { x: lerp(O.x, T.x, k), y: lerp(O.y, T.y, k), d: lerp(O.d, T.d, k) }; }
     else if (y < G0) c = T;
     else if (y < G1) { const k = ease(clamp((y - G0) / (G1 - G0))); c = { x: lerp(T.x, F.x, k), y: lerp(T.y, F.y, k), d: lerp(T.d, F.d, k) }; fo = clamp((k - 0.6) / 0.35); vo = clamp((k - 0.85) / 0.15); }
     else if (y < G2) { c = F; fo = 1; vo = 1; }
-    else { const k = ease(clamp((y - G2) / (G3 - G2))); c = { x: F.x, y: F.y, d: lerp(F.d, 0, k) }; fo = clamp(1 - k * 3); vo = clamp(1 - k * 4); }
+    else { const k = ease(clamp((y - G2) / (G3 - G2))); c = F; fo = clamp(1 - k); vo = clamp(1 - k * 2.5); co = clamp(1 - k); }   /* v270: the ground simply fades; the pricing rises right after */
     circ.style.transform = `translate3d(${(c.x - B / 2).toFixed(1)}px, ${(c.y - B / 2).toFixed(1)}px, 0) scale(${(c.d / B).toFixed(4)})`;
     fill.style.opacity = fo.toFixed(3);
+    circ.style.opacity = co.toFixed(3);
     view.style.opacity = vo.toFixed(3);
     view.classList.toggle('is-on', vo > 0.5);
-    const g = y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (G2 - G1))));
+    const g = y < G1 ? 0 : Math.min(2, Math.floor(3 * clamp((y - G1) / (wiTop + R * (S.s1 - d * 0.06) - G1))));
     if (g !== lastG) {
       lastG = g;
       num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;
