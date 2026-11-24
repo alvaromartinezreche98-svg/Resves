@@ -8445,3 +8445,20 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   }
 }
 @media (prefers-reduced-motion: reduce) { html.trav-phone body.lp .po2[data-lr-gate] :is(.po2__head p, .po2__col, .po2__foot) { opacity: 1 !important; transform: none !important; } }
+
+/* ==========================================================================
+   v301 PHONES — Location: no photo; the map takes its place as a landscape window. The map keeps its own 2:3 box (the
+   pins and the address card are placed in % of it) and is cut to the band from the address card to the market
+   (clip-path), the cut-off height given back with negative margins; its soft fade is re-centred on that band.
+   ========================================================================== */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__pics { display: none !important; }
+  html:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map {
+    grid-area: pics !important; order: 0; justify-self: stretch; width: 100% !important; max-width: none !important; aspect-ratio: 2 / 3;
+    clip-path: inset(11.5% 0 39% 0); margin: -17.25% 0 -58.5% !important; z-index: 0;
+  }
+  html:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map > img {
+    -webkit-mask-image: radial-gradient(ellipse 60% 27% at 52% 36%, var(--color-text) 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 60% 27% at 52% 36%, var(--color-text) 55%, transparent 100%);
+  }
+}
