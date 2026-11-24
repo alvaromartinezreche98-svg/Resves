@@ -1931,7 +1931,9 @@
     const flyer = document.querySelector('.ox-flyer');
     if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
     /* v269: the statement's copy waits for the circle and rises in once it has arrived (again on every arrival) */
-    intro.classList.toggle('trav-in', y >= Y2 - vh * 0.08);
+    const arrived = y >= Y2 - vh * 0.08;
+    intro.classList.toggle('trav-in', arrived);
+    if (arrived) intro.querySelectorAll('[data-lr]:not(.is-lr)').forEach((el) => el.classList.add('is-lr'));   /* never left waiting on a fast scroll */
     const drawn = hero.querySelector('.un.is-drawn');
     document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;
