@@ -8300,7 +8300,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
    (the copy column keeps room for it, so the fit of the picture above accounts for it) */
 @media (max-width: 899px) {
   html:root:root:root:root:root:root body.lp .sf-hero .un .lp-price { width: 100%; max-width: none; white-space: nowrap; }
-  @media (min-height: 700px) { html.trav-phone:root:root:root:root:root:root body.lp .sf-hero .un .un__side { padding-bottom: calc(68px + var(--space-3)); } }
   html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb.un__orb--side { left: auto; right: var(--page-gutter); width: 60px; }
   html.trav-phone:root:root:root:root:root:root body.lp .sf-hero .un .lp-price:has(+ *) { padding-right: 0; }
   html.trav-phone:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { width: 68px; right: auto; left: calc(50% - 34px); }
