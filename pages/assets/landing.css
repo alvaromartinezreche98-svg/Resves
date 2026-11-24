@@ -7811,3 +7811,14 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   :root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned #intro-title { font-size: min(5rem, calc((var(--un-cl) + var(--un-gap) * 0.7) / 6.25), 9.5svh) !important; }
   :root:root:root:root:root:root:root:root:root:root body.lp:lang(pt) .sf-hero.is-pinned #intro-title { font-size: min(5rem, calc((var(--un-cl) + var(--un-gap) * 0.7) / 8.6), 9.5svh) !important; }
 }
+
+/* v268 offices hero: one even rhythm (label · title · two lines · call), a little tighter, and the block on the exact
+   centre of the screen. The title's line boxes carry room above and below its capitals (line masks, leading), so its
+   margins subtract that room: the gaps the eye measures are all --hr. */
+:root { --hr: clamp(1.25rem, 2.9svh, 1.75rem); }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__inner { gap: 0; padding-top: var(--header-h, 72px); padding-bottom: var(--header-h, 72px); }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero :is(.uh__block, .uh__foot, .uh__glass, .uh__offer) { gap: 0; margin: 0; padding: 0; }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__kicker { margin: 0; }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title { margin: calc(var(--hr) - 0.15em) 0 calc(var(--hr) - 0.34em); }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sub { margin: 0; }
+:root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__actions { margin-top: calc(var(--hr) - 1.2rem); }
