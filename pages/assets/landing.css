@@ -8407,3 +8407,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root body.lp { padding-bottom: 0 !important; }
   html:root:root:root:root:root:root:root:root body.lp .fe--clean .fe__word { font-size: 34.5vw !important; line-height: 1 !important; margin: 0 0 -0.1em !important; }
 }
+
+/* v297 phones, footer legal block: centred, a hairline above it, and one smaller even gap (12px) between its three rows */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > p {
+    text-align: center; justify-self: stretch; width: 100%; max-width: none !important; border-top: 1px solid color-mix(in srgb, var(--color-text-on-dark) 22%, transparent);
+    padding-top: var(--space-5) !important; margin-top: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links { justify-content: center; text-align: center; margin-top: calc(var(--space-3) - var(--space-5)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { justify-self: center; min-height: 0; margin-top: calc(var(--space-3) - var(--space-5)) !important; }
+}
+@media (max-width: 767px) {
+  /* v297b: an older rule leaves two empty tracks in the footer grid; with a column gap they ate 32px of every full row.
+     No column gap; Explore keeps its distance to Visit with its own padding. */
+  html:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap { column-gap: 0 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { padding-right: var(--space-4) !important; }
+}
