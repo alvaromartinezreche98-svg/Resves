@@ -7639,7 +7639,7 @@ body.nf--404 .nf__links a {
    beat after their heading (--lr-d). The element itself no longer fades or slides: only its lines move.
    ========================================================================== */
 :root { --lr-dur: 1000ms; --lr-step: 100ms; --lr-ease: cubic-bezier(0.33, 1, 0.68, 1); }
-html.has-lr [data-lr]:not(.ox__intro *) { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important; }   /* v262: the What's included statement keeps its own travel + fade */
+html.has-lr [data-lr]:not(.ox__intro *):not(.fe__desc) { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important; }   /* v262: the What's included statement keeps its own travel + fade */
 html.has-lr [data-lr] :is(.mw__i, .hm__w, .hm__c) { animation: none !important; opacity: 1 !important; }
 html.has-lr [data-lr] .lw {
   display: inline-block; overflow: hidden; vertical-align: top;
@@ -7791,3 +7791,7 @@ html.has-trav .fxv .wi__icon .wi__ic { clip-path: inset(0 100% 0 0); }
 html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1; left: 40%; top: 36%; right: auto; bottom: auto; }
 :root:root:root:root:root:root:root:root:root:root body.lp :is(.wi, .fxv) .wi__icon .wi__ic, html.has-trav:root:root .fxv .wi__icon .wi__ic { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
 :root:root:root:root:root:root:root:root:root:root body.lp :is(.wi, .fxv) .wi__icon .wi__ic, html.has-trav:root:root .fxv .wi__icon .wi__ic { top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; margin: 0 !important; translate: none !important; transform: none !important; }
+
+/* v266 footer: the line under the headline goes behind the calls as they close up (its fade is its own again) */
+:root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__actions { position: relative; z-index: 2; }
+:root:root:root:root body.lp .fe--clean .fe__invite-inner .fe__desc { position: relative; z-index: 1; }
