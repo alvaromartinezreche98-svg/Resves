@@ -8034,3 +8034,16 @@ html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:roo
   transition-delay: calc((var(--lines, 1) - 1 - var(--li, 0)) * var(--lr-out-step));
 }
 @media (prefers-reduced-motion: reduce) { html.has-lr [data-lr].is-lr-out .lw__i { transition: none !important; } }
+
+/* ==========================================================================
+   v278 ONE SIZE FOR EVERY SECTION TITLE, ONE FOR EVERY SECTION DESCRIPTION (hero and footer keep their own).
+   The size is the one section 02 already had ("Private offices in the heart of Lisbon." ≈ 68px at 1440 × 900);
+   descriptions take section 02's text size (≈ 23px). Applied last so the older per-section sizes give way.
+   ========================================================================== */
+:root { --fs-sec: min(clamp(2.25rem, 1.2rem + 3.4vw, 4.6rem), 7.6vh); --fs-sec-desc: clamp(1.125rem, 0.9rem + 0.65vw, 1.5rem); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main :is(h2[data-acf$="_title"], h2[data-acf="intro_statement"], #included-title, .fxv__title) {
+  font-size: var(--fs-sec) !important; line-height: 1.04 !important;
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main :is([data-acf$="_subtitle"]:not([data-acf="hero_subtitle"]), p[data-acf$="_text"], [data-acf="community_text"] p, [data-acf="faq_intro"]) {
+  font-size: var(--fs-sec-desc) !important; line-height: 1.45 !important;
+}

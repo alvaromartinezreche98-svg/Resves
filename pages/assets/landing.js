@@ -1871,6 +1871,7 @@
     clearTimeout(out.get(el)); out.set(el, setTimeout(() => { if (!el.classList.contains('is-lr')) el.classList.remove('is-lr-out'); }, 1100));
   };
   const gone = (el) => {
+    if (el.closest('.wi, .sf-hero')) return false;   /* pinned scenes hide their own text; a title near the top there must stay */
     const r = el.getBoundingClientRect();
     return !!r.width && (r.bottom < innerHeight * 0.28 || r.top > innerHeight * 0.96);
   };
@@ -1879,7 +1880,7 @@
     raf = 0;
     els.forEach((el) => {
       const on = el.classList.contains('is-lr');
-      if (!on && seen(el) && el.getBoundingClientRect().bottom > innerHeight * 0.36) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * 0.36)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
