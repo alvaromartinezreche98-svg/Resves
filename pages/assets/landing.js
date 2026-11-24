@@ -1737,7 +1737,7 @@
     const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
     const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - barRoom - th - sh;
     const gap = Math.round(Math.min(40, Math.max(18, room * 0.1)));
-    const fh = Math.round(Math.max(150, Math.min(H * 0.4, room - 2 * gap)));
+    const fh = Math.round(Math.max(150, Math.min(H * (innerWidth < 900 ? 0.46 : 0.4), room - 2 * gap)));   /* v308: phones: a taller picture */
     const spare = Math.max(0, room - fh);
     const top = Math.round(hdr + Math.max(0, (spare - 2 * gap) / 2));
     const key = `${top}|${fh}|${gap}`;
@@ -2058,7 +2058,7 @@
     const short = under + D > un.clientHeight - 6 && !!price;
     orb.classList.toggle('un__orb--side', short);
     if (short) orb.style.top = `${Math.round(off(price) + price.offsetHeight - (orb.offsetHeight || 60))}px`;
-    else orb.style.top = `${Math.round(under)}px`;
+    else orb.style.top = `${Math.round(Math.max(under, un.clientHeight - D - 10))}px`;   /* v308: the section's lowest point (left), clear of the buttons */
   };
   addEventListener('resize', placeOrb); addEventListener('load', placeOrb); setTimeout(placeOrb, 600);
   const B = 1200;                                    /* the circle's own box; it is placed and sized by transform */

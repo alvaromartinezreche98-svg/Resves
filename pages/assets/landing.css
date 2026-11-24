@@ -8516,3 +8516,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned h2.hm .po2__slot img { transform: scale(1.3) !important; transition: transform 1200ms cubic-bezier(0.33, 1, 0.68, 1) !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned:not(.is-og) h2.hm.is-lr .po2__slot img { transform: none !important; transition-delay: 1000ms !important; }
 }
+
+/* v308 phones, section 02: "Private offices" on one line; the desk drawing alone (no disc behind it) at the section's
+   lowest point; the picture a little taller (landing.js fit: up to 46% of the screen) */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero #intro-title :is(.un__t1, .un__t2) { display: inline; padding-left: 0; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .un__orb::before { display: none !important; }
+}
