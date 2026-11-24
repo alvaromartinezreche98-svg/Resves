@@ -50,7 +50,7 @@ Two forms replace today's three (Book Your Membership, Request Your Proposal, Ni
 
 The plan field is prefilled from the page the visitor came from.
 
-**Quote form** (Private offices page; reused for team spaces and events with a hidden "service" field). Fields as in the client's offices copy: name, work email, company (optional), team size, move-in date, message (optional), plus privacy consent.
+**Quote form** (Private offices page; reused for team spaces and events with a hidden "service" field). Fields as in the client's offices copy: name, work email, company (optional), team size, move-in date, message (optional), plus privacy consent. **Team size is five pills with ranges (1–2, 3–5, 6–10, 11–20, 20+), not a number** — decided 2026-11-24 (form redesign v273); the team receives a range. Order on the form: name, email / company, move-in date / team size / message.
 
 Date inputs use the device date picker, not free text "DD/MM/YY" (audit issue 7).
 

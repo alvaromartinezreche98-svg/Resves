@@ -7930,3 +7930,62 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.has-trav:root:root .fxv .wi__icon::before { transform: scale(0.4); opacity: 0; }
   html.has-trav:root:root .fxv__group.is-current .wi__icon::before { transform: none; opacity: 1; transition: transform 900ms var(--lr-ease), opacity 500ms ease; transition-delay: calc(450ms + var(--k, 0) * 150ms); }
 }
+
+/* ==========================================================================
+   v273 QUOTE FORM — quiet, custom fields. No filled boxes: each field is a single hairline that a clay line draws
+   across on focus (left → right); labels sit small above and take the clay tone while their field is in use.
+   Team size is five pills (ranges, client decision 2026-11-24). The card breathes: more inset, softer shadow.
+   ========================================================================== */
+:root:root:root:root body.lp .qm .qm__form {
+  background: var(--color-surface); border-radius: var(--radius-panel);
+  padding: clamp(var(--space-6), 3.6vw, var(--space-10));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 4%, transparent), 0 40px 80px -48px color-mix(in srgb, var(--color-text) 28%, transparent);
+}
+:root:root:root:root body.lp .qm .qm__form .form { gap: var(--space-7); }
+:root:root:root:root body.lp .qm .qm__form .form-grid { gap: var(--space-7) var(--space-7); }
+:root:root:root:root body.lp .qm .qm__form .field { gap: var(--space-2); border: 0; margin: 0; padding: 0; min-width: 0; }
+:root:root:root:root body.lp .qm .qm__form .field__label {
+  font-size: var(--text-caption); font-weight: var(--weight-medium); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-text-muted); padding: 0; transition: color var(--dur-base) var(--ease-out);
+}
+:root:root:root:root body.lp .qm .qm__form .field__label .opt { text-transform: none; letter-spacing: 0; color: var(--color-text-muted); opacity: 0.8; }
+:root:root:root:root body.lp .qm .qm__form .field:focus-within .field__label { color: var(--color-accent-text); }
+:root:root:root:root body.lp .qm .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea) {
+  background: linear-gradient(var(--color-accent-text), var(--color-accent-text)) left bottom / 0% 2px no-repeat;
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent); border-radius: 0;
+  box-shadow: none; outline: none; min-height: 48px; padding: var(--space-2) 0; font-size: var(--text-base); color: var(--color-text);
+  transition: background-size 500ms var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+:root:root:root:root body.lp .qm .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea):hover { border-bottom-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+:root:root:root:root body.lp .qm .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea):focus { background-size: 100% 2px; outline: none; box-shadow: none; }
+:root:root:root:root body.lp .qm .qm__form textarea { min-height: 96px; resize: vertical; padding-top: var(--space-3); }
+:root:root:root:root body.lp .qm .qm__form ::placeholder { color: var(--color-text-muted); opacity: 0.55; }
+:root:root:root:root body.lp .qm .qm__form .field.is-invalid :is(input, textarea) { border-bottom-color: var(--color-error); background-image: linear-gradient(var(--color-error), var(--color-error)); }
+
+/* team size pills */
+:root:root:root:root body.lp .qm .qm__form .field--pills legend { margin-bottom: var(--space-3); float: left; width: 100%; }
+.qm__form .pills { clear: both; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.qm__form .pill { position: relative; cursor: pointer; }
+.qm__form .pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+:root:root:root:root body.lp .qm .qm__form .pill span {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 4.5rem; min-height: 44px; padding: 0 var(--space-5);
+  border-radius: var(--radius-pill); border: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent);
+  font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-text);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+:root:root:root:root body.lp .qm .qm__form .pill:hover span { border-color: var(--color-text); }
+:root:root:root:root body.lp .qm .qm__form .pill input:active + span { transform: scale(0.96); }
+:root:root:root:root body.lp .qm .qm__form .pill input:checked + span { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
+:root:root:root:root body.lp .qm .qm__form .pill input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:root:root:root:root body.lp .qm .qm__form .field--pills.is-invalid .pill span { border-color: var(--color-error); }
+
+/* consent + submit */
+:root:root:root:root body.lp .qm .qm__form .form > .check { color: var(--color-text-muted); }
+:root:root:root:root body.lp .qm .qm__form .form__foot .btn--primary { transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+:root:root:root:root body.lp .qm .qm__form .form__foot .btn--primary:hover { transform: translate3d(0, -2px, 0); }
+:root:root:root:root body.lp .qm .qm__form .form__foot .btn--primary:active { transform: scale(0.98); transition-duration: var(--dur-press); }
+@media (max-width: 767px) {
+  :root:root:root:root body.lp .qm .qm__form { padding: var(--space-6) var(--space-5); }
+  :root:root:root:root body.lp .qm .qm__form .form-grid { gap: var(--space-6); }
+}
+@media (prefers-reduced-motion: reduce) { .qm__form :is(input, textarea, .pill span, .btn) { transition: none !important; } }
