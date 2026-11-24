@@ -7822,3 +7822,26 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
 :root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__title { margin: calc(var(--hr) - 0.15em) 0 calc(var(--hr) - 0.34em); }
 :root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__sub { margin: 0; }
 :root:root:root:root:root:root:root:root:root body.lp.has-quote-bar .sf-hero .uh__actions { margin-top: calc(var(--hr) - 1.2rem); }
+
+/* ==========================================================================
+   v269 WHAT'S INCLUDED statement (desktop, travelling circle): a size up and wider, centred on the screen; its copy
+   rises in only when the circle has arrived behind it — label first (fade-up), then the title's lines, the lead and
+   the text line by line (the site's warszawskiul rise) — and replays on every arrival.
+   ========================================================================== */
+@media (min-width: 900px) {
+  html.trav-ready body.lp .wi.is-pinned .ox > .ox__intro { width: min(42rem, 48vw) !important; left: calc(50% - min(42rem, 48vw) / 2) !important; right: auto !important; }
+  html.trav-ready:root:root:root:root:root:root:root:root body.lp .wi .ox__intro .wi__title { font-size: clamp(3rem, 1.7rem + 3.2vw, 5.25rem) !important; max-inline-size: 13em; }
+  html.trav-ready:root:root:root:root:root:root:root:root body.lp .wi .ox__intro .wi__lead { font-size: clamp(1.4rem, 1.1rem + 0.8vw, 2rem); max-width: 26ch; margin-inline: auto; }
+  html.trav-ready:root:root:root:root:root:root:root:root body.lp .wi .ox__intro .wi__text { font-size: clamp(1.1rem, 0.95rem + 0.4vw, 1.35rem); max-width: 34ch; margin-inline: auto; }
+  html.trav-ready:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro .eyebrow__title { font-size: 0.92rem !important; letter-spacing: 0.14em; }
+  /* waiting for the circle */
+  html.trav-ready:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wi .ox__intro:not(.trav-in) [data-lr] .lw__i { transform: translate3d(0, 140%, 0) skewY(-10deg) !important; transition: none !important; }
+  html.trav-ready body.lp .wi .ox__intro:not(.trav-in) > :is(.label, .eyebrow) { opacity: 0 !important; transform: translate3d(0, 14px, 0) !important; transition: none !important; }
+  html.trav-ready body.lp .wi .ox__intro.trav-in > :is(.label, .eyebrow) { opacity: 1 !important; transform: none !important; transition: opacity 700ms var(--lr-ease), transform 900ms var(--lr-ease) !important; }
+  html.trav-ready body.lp .wi .ox__intro.trav-in .wi__title { --lr-d: 140ms !important; }
+  html.trav-ready body.lp .wi .ox__intro.trav-in .wi__lead { --lr-d: 420ms !important; }
+  html.trav-ready body.lp .wi .ox__intro.trav-in .wi__text { --lr-d: 600ms !important; }
+}
+@media (min-width: 900px) {
+  html.trav-ready body.lp .wi.is-pinned .ox > .ox__intro { display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
+}

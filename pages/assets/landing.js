@@ -1930,13 +1930,15 @@
     /* v264: section 02's picture no longer has a left frame to land in: it fades as it leaves its arch */
     const flyer = document.querySelector('.ox-flyer');
     if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
+    /* v269: the statement's copy waits for the circle and rises in once it has arrived (again on every arrival) */
+    intro.classList.toggle('trav-in', y >= Y2 - vh * 0.08);
     const drawn = hero.querySelector('.un.is-drawn');
     document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;
     document.documentElement.classList.toggle('trav-on', !!active);
     if (!active) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; return; }
     trav.style.visibility = 'visible'; circ.style.visibility = 'visible';
-    const O = ring(orb), T = ring(intro, 1.02), F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
+    const O = ring(orb), T = ring(intro, 0.9), F = { x: vw / 2, y: vh / 2, d: Math.hypot(vw, vh) * 1.04 };
     let c, fo = 0, vo = 0;
     if (y < Y2) { const k = ease(clamp((y - Y1) / (Y2 - Y1))); c = { x: lerp(O.x, T.x, k), y: lerp(O.y, T.y, k), d: lerp(O.d, T.d, k) }; }
     else if (y < G0) c = T;
