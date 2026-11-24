@@ -8306,3 +8306,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html.trav-phone:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { width: 68px; right: auto; left: calc(50% - 34px); }
 }
 @media (max-width: 359px) { html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb.un__orb--side { width: 50px; } }
+/* v293 phones, section 02: the drawing at the bottom left (on the copy's edge), not centred */
+@media (max-width: 899px) {
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb:not(.un__orb--side) { left: var(--page-gutter); right: auto; }
+}
