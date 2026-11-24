@@ -8462,3 +8462,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
             mask-image: radial-gradient(ellipse 60% 27% at 52% 36%, var(--color-text) 55%, transparent 100%);
   }
 }
+/* v302 phones: the four office cards come in one after another, alternating sides — left, right, left, right */
+@media (max-width: 899px) {
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2[data-lr-gate] .po2__col:nth-child(odd) { transform: translate3d(-56px, 0, 0) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2[data-lr-gate] .po2__col:nth-child(even) { transform: translate3d(56px, 0, 0) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2[data-lr-gate].gate-go .po2__col {
+    transform: none !important; transition: opacity 650ms ease, transform 950ms var(--lr-ease) !important; transition-delay: calc(350ms + (var(--gi, 0) - 4) * 160ms) !important;
+  }
+}
