@@ -7863,3 +7863,70 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
     transition-delay: calc((6 - var(--pi, 0)) * 60ms);
   }
 }
+
+/* ==========================================================================
+   v272 FEATURES VIEW (desktop) — warszawskiul manner: big monoline icons that draw themselves, a large circle behind
+   each one's lower right, then a small looping motion per icon (a hand turns, steam rises, waves pulse…) like a gif.
+   Everything enters: counter and title (already), then per item: icon draws → circle grows → label rises.
+   The lists (phones, a11y source) keep the site's own icons; the line drawings live only in the view.
+   ========================================================================== */
+:root:root:root:root:root:root:root:root:root body.lp .wi .wi__icon .wi__line { display: none; }
+@media (min-width: 900px) {
+  html.has-trav:root:root:root .fxv .wi__icon .wi__ic { display: none !important; }
+  html.has-trav .fxv .wi__icon { width: clamp(7rem, 10vw, 10.5rem); height: clamp(7rem, 10vw, 10.5rem); }
+  html.has-trav .fxv .wi__icon .wi__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--color-text); }
+  html.has-trav:root:root .fxv .wi__icon::before { width: 88%; left: 36%; top: 28%; background: var(--color-raised); }
+  html.has-trav .fxv .wi__line path { stroke-width: 1.35; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.has-trav .fxv__group.is-current .wi__line path {
+    stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(250ms + var(--k, 0) * 150ms + var(--pj, 0) * 160ms);
+  }
+  /* the label rises after its icon */
+  html.has-trav .fxv .wi__t { font-size: clamp(1.25rem, 0.95rem + 0.75vw, 1.75rem); line-height: 1.3; max-width: 12em; opacity: 0; transform: translate3d(0, 22px, 0); }
+  html.has-trav .fxv__group.is-current .wi__t { opacity: 1; transform: none; transition: opacity 700ms var(--lr-ease), transform 900ms var(--lr-ease); transition-delay: calc(700ms + var(--k, 0) * 150ms); }
+  html.has-trav .fxv__group li { gap: var(--space-6); }
+
+  /* the loops — they start once the icon has drawn */
+  html.has-trav .fxv__group.is-current .wi__line :is(path, *) { transform-box: fill-box; transform-origin: 50% 50%; }
+  html.has-trav .fxv__group.is-current [data-ic] .wi__line { --idle: calc(1900ms + var(--k, 0) * 150ms); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-clock"] .wi__line path:nth-child(2) { transform-box: view-box; transform-origin: 24px 24px; animation: ic-spin 7s linear var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-wifi"] .wi__line path:nth-child(-n+3) { animation: ic-pulse 2.2s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-wifi"] .wi__line path:nth-child(2) { animation-delay: calc(var(--idle) + 0.25s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-wifi"] .wi__line path:nth-child(1) { animation-delay: calc(var(--idle) + 0.5s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-coffee"] .wi__line path:nth-child(3) { animation: ic-steam 2.4s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-clean"] .wi__line path:nth-child(3) { animation: ic-pulse 1.4s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-bolt"] .wi__line path:nth-child(2) { animation: ic-flash 3s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-globe"] .wi__line path:nth-child(3) { animation: ic-turn 4s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-users"] .wi__line path:nth-child(-n+2) { animation: ic-bob 1.9s ease-in-out var(--idle) infinite alternate; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-users"] .wi__line path:nth-child(2) { animation-delay: calc(var(--idle) + 0.45s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-phone"] .wi__line { animation: ic-ring 2.8s ease-in-out var(--idle) infinite; transform-origin: 50% 50%; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-mail"] .wi__line path:nth-child(2) { animation: ic-bob 1.8s ease-in-out var(--idle) infinite alternate; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-calendar"] .wi__line path:nth-child(4) { animation: ic-pulse 1.6s steps(2, end) var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-tag"] .wi__line { animation: ic-swing 2.6s ease-in-out var(--idle) infinite; transform-origin: 18% 18%; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-desk"] .wi__line path:nth-child(3) { animation: ic-sway 2.6s ease-in-out var(--idle) infinite alternate; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-layout"] .wi__line path { animation: ic-pop 3.2s ease-in-out var(--idle) infinite; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-layout"] .wi__line path:nth-child(2) { animation-delay: calc(var(--idle) + 0.2s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-layout"] .wi__line path:nth-child(3) { animation-delay: calc(var(--idle) + 0.4s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-layout"] .wi__line path:nth-child(4) { animation-delay: calc(var(--idle) + 0.6s); }
+  html.has-trav .fxv__group.is-current [data-ic="wi-print"] .wi__line path:nth-child(3) { animation: ic-feed 2.4s ease-in-out var(--idle) infinite alternate; }
+  html.has-trav .fxv__group.is-current [data-ic="wi-support"] .wi__line { animation: ic-bob 2.2s ease-in-out var(--idle) infinite alternate; }
+}
+@keyframes ic-spin  { to { transform: rotate(360deg); } }
+@keyframes ic-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ic-steam { 0% { opacity: 0; transform: translate3d(0, 3px, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate3d(0, -4px, 0); } }
+@keyframes ic-flash { 0%, 70%, 100% { opacity: 1; } 78% { opacity: 0.15; } 86% { opacity: 1; } 92% { opacity: 0.3; } }
+@keyframes ic-turn  { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.45); } }
+@keyframes ic-bob   { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -2px, 0); } }
+@keyframes ic-ring  { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-9deg); } 72% { transform: rotate(8deg); } 78% { transform: rotate(-6deg); } 84% { transform: rotate(4deg); } }
+@keyframes ic-swing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes ic-sway  { from { transform: translate3d(-1.2px, 0, 0); } to { transform: translate3d(1.2px, 0, 0); } }
+@keyframes ic-pop   { 0%, 20%, 100% { transform: scale(1); } 10% { transform: scale(0.86); } }
+@keyframes ic-feed  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 2.5px, 0); } }
+@media (prefers-reduced-motion: reduce) { html.has-trav .fxv .wi__line, html.has-trav .fxv .wi__line * { animation: none !important; } }
+/* v272b: the older list rules (font-size: inherit, 7 × :root) reach the clones in the view too — out-rank them */
+@media (min-width: 900px) {
+  html.has-trav:root:root:root:root:root:root:root body.lp .fxv li .wi__t { font-size: clamp(1.25rem, 0.95rem + 0.75vw, 1.75rem); line-height: 1.3; }
+  /* the circle grows in once the drawing has begun */
+  html.has-trav:root:root .fxv .wi__icon::before { transform: scale(0.4); opacity: 0; }
+  html.has-trav:root:root .fxv__group.is-current .wi__icon::before { transform: none; opacity: 1; transition: transform 900ms var(--lr-ease), opacity 500ms ease; transition-delay: calc(450ms + var(--k, 0) * 150ms); }
+}

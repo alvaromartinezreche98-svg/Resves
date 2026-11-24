@@ -34,9 +34,13 @@ ICONS = {
 
 
 def icon(key):
-    """v265: the site's own icon family again (the client's webp set + the drawn wi-* symbols), inside a span that carries
-    the cream circle; it is revealed by a wipe (the raster icons cannot be stroke-drawn). ICONS above is kept for reference."""
-    return f'<span class="wi__icon" aria-hidden="true"><svg class="wi__ic" aria-hidden="true" focusable="false"><use href="#{key}"/></svg></span>'
+    """v272: both forms — the site's icon (<use>, shown in the lists) and a monoline drawing (.wi__line, shown in the
+    desktop features view, where it is drawn stroke by stroke and then keeps a small looping motion, like a gif)."""
+    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+    return (f'<span class="wi__icon" data-ic="{key}" aria-hidden="true">'
+            f'<svg class="wi__ic" aria-hidden="true" focusable="false"><use href="#{key}"/></svg>'
+            f'<svg class="wi__line" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+            f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
 
 
 def apply(html, dest):
