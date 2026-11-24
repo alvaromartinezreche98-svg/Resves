@@ -8734,3 +8734,8 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
   /* v317b: the size bar is the divider now — the price's own top rule goes */
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__price { border-top: 0 !important; padding-top: var(--space-2) !important; margin-top: var(--space-2) !important; }
 }
+
+/* v319 the office cards' request row without the arrow disc (v315/v317) — the words carry it; phones keep the footer
+   compact without the Explore column (desktop shows it again: this landing's own sections) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg { display: none !important; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { display: none !important; } }

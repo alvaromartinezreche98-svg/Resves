@@ -19,7 +19,21 @@ REDIRECTS = [('/', '/private-offices/'), ('/pt/', '/pt/escritorios-privados/')] 
     ('/pt/politica-de-privacidade/', '/politica-de-privacidade/')]
 
 
-def apply(html):
+EXPLORE = {'en': [('offices', 'Private offices'), ('included', "What's included"), ('location', 'Location'), ('quote', 'Get a quote')],
+           'pt': [('offices', 'Escritórios privados'), ('included', 'Serviços incluídos'), ('location', 'Localização'), ('quote', 'Peça uma proposta')]}
+
+
+def explore(html, dest):
+    """v319: the footer's Explore column stays (the desktop footer keeps its four columns) but points to this landing's
+    own sections, like the header — on the landing itself as #anchors, elsewhere through the landing's address."""
+    lang = 'pt' if dest.startswith('pt/') or dest.startswith('politica-de-privacidade') else 'en'
+    base = '' if dest in ('private-offices/index.html', 'pt/escritorios-privados/index.html') else ('/pt/escritorios-privados/' if lang == 'pt' else '/private-offices/')
+    arrow = '<svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>'
+    items = ''.join(f'\n            <li><a href="{base}#{a}"><span>{t}</span>{arrow}</a></li>' for a, t in EXPLORE[lang])
+    return re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', lambda m: m.group(1) + items + m.group(2), html, count=1, flags=re.S)
+
+
+def apply(html, dest=''):
     # the logo: a mark, not a link
     def unlink(m):
         tag = m.group(0)
@@ -27,16 +41,16 @@ def apply(html):
         return tag.replace('<a ', '<span ', 1)
     html = re.sub(r'<a class="(?:site-logo|fe__logo)"[^>]*>', unlink, html)
     html = re.sub(r'(<span class="(?:site-logo|fe__logo)"[^>]*>.*?)</a>', r'\1</span>', html, flags=re.S)
-    # the footer's Explore column
-    html = re.sub(r'\s*<nav class="fe__col"[^>]*>.*?</nav>', '', html, count=1, flags=re.S)
     # visit / quote fallbacks stay on the page
     html = re.sub(r'href="/(?:pt/)?#contact"', 'href="#quote"', html)
     html = html.replace('href="/private-offices/#quote"', 'href="#quote"').replace('href="/pt/escritorios-privados/#quote"', 'href="#quote"')
+    # the footer's Explore column: this landing's own sections (v319; it was removed in v304)
+    html = explore(html, dest)
     # any other link to a page that isn't published goes to the landing in its language
     pub = ('/private-offices/', '/pt/escritorios-privados/', '/privacy-policy/', '/politica-de-privacidade/')
     def remap(m):
         u = m.group(1)
-        if u.startswith(('/img/', '/assets/', '/fonts/', '/design-system/')) or u.split('#')[0] in pub:
+        if u.startswith(('/img/', '/assets/', '/fonts/', '/design-system/')) or u.split('#')[0] in pub or u.startswith('#'):
             return m.group(0)
         return 'href="' + ('/pt/escritorios-privados/' if u.startswith('/pt/') else '/private-offices/') + '"'
     html = re.sub(r'href="(/[^"]*)"', remap, html)

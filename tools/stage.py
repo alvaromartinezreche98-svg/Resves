@@ -120,7 +120,7 @@ def main(out):
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
         html = speed.apply(html)                         # v283: the intro photo only loads when the intro plays
         if only:
-            html = landing_only.apply(html)              # v304: no links to pages that aren't published
+            html = landing_only.apply(html, dest)        # v304: no links to pages that aren't published
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
             sys.exit(f'{dest}: relative path or video left')
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html))
