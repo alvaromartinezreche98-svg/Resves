@@ -8068,3 +8068,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 @media (min-width: 900px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main #included-title { max-width: 7.2em; margin-inline: auto; }
 }
+
+/* v280 features-view titles move like every other title: words rise from under their baseline (140%, skewY -10deg,
+   1s), and the outgoing title drops back (skewY +10deg, 0.55s ease-in) — no fade, no slide of the whole line. */
+@media (min-width: 900px) {
+  html.has-trav:root:root .fxv__title { opacity: 1; transform: none; transition: none; }
+  html.has-trav .fxv__title .lw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0.05em 0.18em; margin: -0.1em -0.05em -0.18em; }
+  html.has-trav .fxv__title .lw__i { display: inline-block; transform: translate3d(0, 140%, 0) skewY(-10deg); }
+  html.has-trav .fxv__title.is-current .lw__i { transform: none; transition: transform var(--lr-dur) var(--lr-ease) 420ms; }   /* waits for the outgoing title to drop */
+  html.has-trav .fxv__title.is-out .lw__i { transform: translate3d(0, 140%, 0) skewY(10deg); transition: transform var(--lr-out-dur) var(--lr-out-ease); }
+}
+@media (prefers-reduced-motion: reduce) { html.has-trav .fxv__title .lw__i { transition: none !important; } }

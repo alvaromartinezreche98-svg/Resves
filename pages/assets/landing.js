@@ -1920,7 +1920,10 @@
   const titles = document.createElement('div'); titles.className = 'fxv__titles';
   const groups = document.createElement('div'); groups.className = 'fxv__groups';
   stages.forEach((st, g) => {
-    const t = document.createElement('h3'); t.className = 'fxv__title'; t.textContent = (st.querySelector('h3') || {}).textContent || ''; titles.append(t);
+    const t = document.createElement('h3'); t.className = 'fxv__title'; t.setAttribute('aria-label', ((st.querySelector('h3') || {}).textContent || '').trim());
+    /* v280: the same word masks as every other title (v261/v277): rise in, drop out */
+    ((st.querySelector('h3') || {}).textContent || '').trim().split(/\s+/).forEach((w, k) => { if (k) t.append(' '); const m = document.createElement('span'); m.className = 'lw'; m.setAttribute('aria-hidden', 'true'); const i = document.createElement('span'); i.className = 'lw__i'; i.textContent = w; m.append(i); t.append(m); });
+    titles.append(t);
     const ul = document.createElement('ul'); ul.className = 'fxv__group';
     st.querySelectorAll('.wi__list li').forEach((li, k) => { const c = li.cloneNode(true); c.style.setProperty('--k', k); c.querySelectorAll('[data-lr]').forEach((x) => x.removeAttribute('data-lr')); ul.append(c); });
     groups.append(ul);
@@ -1980,7 +1983,11 @@
     if (g !== lastG) {
       lastG = g;
       if (g >= 0) num.innerHTML = `<b>${String(g + 1).padStart(2, '0')}</b> / 03`;
-      [...titles.children].forEach((t, i) => t.classList.toggle('is-current', i === g));
+      [...titles.children].forEach((t, i) => {
+        if (t.classList.contains('is-current') && i !== g) { t.classList.add('is-out'); clearTimeout(t._out); t._out = setTimeout(() => t.classList.remove('is-out'), 700); }
+        if (i === g) { clearTimeout(t._out); t.classList.remove('is-out'); }
+        t.classList.toggle('is-current', i === g);
+      });
       [...groups.children].forEach((u, i) => u.classList.toggle('is-current', i === g));
     }
   };
