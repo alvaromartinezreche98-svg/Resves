@@ -987,7 +987,9 @@
   const fab = document.querySelector('.fab-wa');
   if (!fab) return;
   let raf = 0;
-  const check = () => { raf = 0; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7); };
+  /* v286: it steps away once the footer's own WhatsApp link is on screen (no second WhatsApp button there) */
+  const own = document.querySelector('footer .fe__wa');
+  const check = () => { raf = 0; const inFoot = own && own.getBoundingClientRect().top < innerHeight; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7 && !inFoot); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   addEventListener('resize', check); check();
 })();
