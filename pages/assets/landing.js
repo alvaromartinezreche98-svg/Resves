@@ -544,7 +544,7 @@
     /* first 65%: the photo flies and narrows into a thin line between "own" and "space";
        then the line opens while the two words part (--tg on the slot: its width, 0 → 1) */
     const st0 = tmSlot.getBoundingClientRect().top;                    /* driven by the title itself: done while it is on screen */
-    const t = pinned ? clamp((vh * 1.0 - st0) / (vh * 0.42)) : 1;
+    const t = pinned ? clamp((vh * 1.2 - st0) / (vh * 1.0)) : 1;   /* v307: over a whole screen of scroll (was 0.42) — calm, not a jump */
     const g = pinned && !reduce ? inOut(clamp((t - 0.65) / 0.35)) : 1;
     tmSlot.style.setProperty('--tg', g.toFixed(3));
     const flying = pinned && t > 0 && t < 1 && !reduce;
@@ -557,7 +557,7 @@
     }
     const fi = flyer.firstChild;
     if (fi.getAttribute('src') !== img.getAttribute('src')) { fi.srcset = img.getAttribute('srcset') || ''; fi.src = img.getAttribute('src'); }
-    const A = pic.getBoundingClientRect(), B = tmSlot.getBoundingClientRect(), e = inOut(clamp(t / 0.65));
+    const A = pic.getBoundingClientRect(), B = tmSlot.getBoundingClientRect(), e0 = clamp(t / 0.65), e = e0 * e0 * (3 - 2 * e0);   /* smoothstep: a softer middle than the cubic */
     const Ln = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
     const q = t < 0.65
       ? { left: lerp(A.left, Ln.left, e), top: lerp(A.top, Ln.top, e), width: lerp(A.width, Ln.width, e), height: lerp(A.height, Ln.height, e), r: lerp(flyRadius(pic), 2, e) }

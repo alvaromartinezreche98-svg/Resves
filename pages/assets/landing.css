@@ -8502,3 +8502,17 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   /* v306b: inside a section that loads as a whole, the older per-element entrances (each waiting for itself) stand down */
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp [data-lr-gate] :is(.qm__in, .reveal, .sf-reveal, .wi__in):not(.ph-part) { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* v307 desktop: the pricing title's photo opens between "right" and "space" once the title has risen (not on further
+   scroll): the slot widens, the words part, the picture settles; it still steps aside for the Location flight (.is-og) */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned h2.hm .po2__slot {
+    width: 0 !important; margin-right: 0 !important; opacity: 0;
+    transition: width 1000ms cubic-bezier(0.65, 0, 0.35, 1), margin-right 1000ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms ease;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned:not(.is-og) h2.hm.is-lr .po2__slot {
+    width: 1.75em !important; margin-right: 0.22em !important; opacity: 1; transition-delay: 1000ms;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned h2.hm .po2__slot img { transform: scale(1.3) !important; transition: transform 1200ms cubic-bezier(0.33, 1, 0.68, 1) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi.is-pinned:not(.is-og) h2.hm.is-lr .po2__slot img { transform: none !important; transition-delay: 1000ms !important; }
+}
