@@ -8347,3 +8347,45 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__desks { grid-area: 1 / 2 / 2 / 3 !important; border-bottom: 0 !important; }
 }
 
+
+/* ==========================================================================
+   v295 PHONES — a compact footer: brand on one line (logo + tagline), Explore and Visit side by side, the two calls in
+   one row, the legal links and "back to top" on one line; one tighter rhythm (24px between groups, 16px across).
+   ========================================================================== */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root body.lp .fe .fe__foot { padding-top: var(--space-6) !important; padding-bottom: var(--space-4) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; row-gap: var(--space-5) !important; column-gap: var(--space-4) !important; grid-template-areas: none !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__wrap > *, html:root:root:root:root:root:root body.lp .fe :is(.fe__panel, .fe__legal) > * { grid-column: 1 / -1; grid-row: auto !important; margin: 0 !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__brand { flex-direction: row !important; align-items: flex-end; justify-content: space-between; gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__brand .fe__logo { height: 44px; width: auto; }
+  html:root:root:root:root:root:root body.lp .fe .fe__brand .fe__logo svg { height: 100%; width: auto; }
+  html:root:root:root:root:root:root body.lp .fe .fe__brand .fe__tag { margin: 0 !important; text-align: right; font-size: 1.375rem; line-height: 1; }
+  html:root:root:root:root:root:root body.lp .fe nav.fe__col { grid-column: 1 / 2 !important; }
+  html:root:root:root:root:root:root body.lp .fe div.fe__col:not(.fe__contact) { grid-column: 2 / 3 !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__col ul { gap: var(--space-1) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__h { margin-bottom: var(--space-2) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__contact { gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__pills { flex-direction: row !important; flex-wrap: wrap; gap: var(--space-2) !important; margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root body.lp .fe .fe__legal > p { grid-column: 1 / -1; font-size: var(--text-caption); }
+  html:root:root:root:root:root:root body.lp .fe .fe__links { grid-column: 1 / -1; flex-wrap: wrap; column-gap: var(--space-4) !important; row-gap: var(--space-1) !important; font-size: var(--text-caption); }
+  html:root:root:root:root:root:root body.lp .fe .fe__back { grid-column: 1 / -1; justify-self: start; min-height: 40px; }
+}
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body.lp .fe .fe__pills { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; }
+  html:root:root:root:root:root:root:root body.lp .fe .fe__pills .fe__wa { width: auto !important; flex: 0 0 auto; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body.lp .fe .fe__links { grid-column: 1 / 2 !important; }
+  html:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-column: 2 / 3 !important; justify-self: end; align-self: start; }
+  html:root:root:root:root:root:root:root body.lp .fe .fe__col a { justify-content: flex-start; gap: var(--space-2); }
+}
+@media (max-width: 767px) {
+  /* v295b: copyright · back to top on one row, the legal links on a full row under them */
+  html:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > p { grid-column: 1 / 2 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-column: 2 / 3 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .fe .fe__links { grid-column: 1 / -1 !important; order: 1; }
+  html:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a { display: inline-flex; width: auto; }
+}
+@media (max-width: 767px) {
+  /* v295c: legal block in reading order, each on a full row; "back to top" small, at the start */
+  html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > p, html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links { grid-column: 1 / -1 !important; order: 0; }
+  html:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-column: 1 / -1 !important; justify-self: start; margin-top: calc(var(--space-2) * -1) !important; }
+}
