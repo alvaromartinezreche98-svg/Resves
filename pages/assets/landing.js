@@ -1745,6 +1745,7 @@
 (() => {
   const hs = [...document.querySelectorAll('[data-hm]')];
   if (!hs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (true) return;   /* v261: the letter fill is retired — titles now rise line by line (v261 below) */
   const SKIP = 'svg, img, picture, .visually-hidden, [aria-hidden="true"]';
   const items = hs.map((h) => {
     h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
@@ -1799,4 +1800,76 @@
   addEventListener('scroll', kick, { passive: true });
   addEventListener('pageshow', (e) => { if (e.persisted) items.forEach((it) => { it.chars.forEach((c) => c.classList.add('is-f')); it.k = it.chars.length; }); });
   kick();
+})();
+
+
+/* ---------- v261 Text rises line by line (ref warszawskiul.com: GSAP fromTo .line {translateY(140%) skewY(-10deg)}
+   → {translateY(0) skewY(0)}, 1s, stagger 0.1, Power2.easeOut) ----------
+   Headings and paragraphs are split into words, each word in its own mask (.lw > .lw__i); the words of one drawn
+   line share a delay, so every line rises from below its own baseline, tilted, and straightens, one line after
+   another. Runs once per element when it is really on screen (pinned scenes included: re-checked every 500ms).
+   transform only. No script or reduced motion: nothing is hidden. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = [
+    'main [data-m="heading"]', 'main p[data-m="text"]', 'main [data-hm]',
+    'main [data-acf$="_subtitle"]:not([data-acf="hero_subtitle"])', 'main p[data-acf$="_text"]:not([data-acf="intro_text"])',
+    'main [data-acf="community_text"] p', 'main [data-acf="faq_intro"]', 'main .og__text', 'main .fe__title',
+    'footer .fe__title', 'footer .fe__desc',
+  ].join(',');
+  const SKIP = 'svg, img, picture, button, .visually-hidden, [aria-hidden="true"], .lw, .tbc';
+  const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader') && el.textContent.trim());
+  if (!els.length) return;
+  const split = (el) => {
+    /* build-time word masks (v228 .mw / .mw__i) are reused as they are */
+    if (el.querySelector('.mw')) { el.querySelectorAll('.mw').forEach((m) => m.classList.add('lw')); el.querySelectorAll('.mw__i').forEach((m) => m.classList.add('lw__i')); return; }
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const m = document.createElement('span'); m.className = 'lw';
+        const i = document.createElement('span'); i.className = 'lw__i'; i.textContent = w;
+        m.appendChild(i); frag.appendChild(m);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    /* a "to confirm" mark rises as one word */
+    el.querySelectorAll('.tbc').forEach((t) => { if (t.parentElement.classList.contains('lw__i')) return; const m = document.createElement('span'); m.className = 'lw'; const i = document.createElement('span'); i.className = 'lw__i'; t.replaceWith(m); i.appendChild(t); m.appendChild(i); });
+  };
+  const lines = (el) => {
+    let li = -1, top = null;
+    el.querySelectorAll('.lw').forEach((w) => {
+      const t = Math.round(w.getBoundingClientRect().top);
+      if (top === null || Math.abs(t - top) > w.offsetHeight * 0.5) { li += 1; top = t; }
+      w.firstElementChild && w.firstElementChild.style.setProperty('--li', li);
+    });
+    el.style.setProperty('--lines', li + 1);
+  };
+  /* a paragraph waits a beat for the heading of its own block */
+  const isText = (el) => !/^H[1-6]$/.test(el.tagName) && !el.hasAttribute('data-hm') && el.getAttribute('data-m') !== 'heading';
+  els.forEach((el) => { split(el); el.setAttribute('data-lr', ''); if (isText(el)) el.style.setProperty('--lr-d', '160ms'); });
+  const pending = new Set(els);
+  const relayout = () => pending.forEach(lines);
+  const seen = (el) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > innerHeight * 0.9) return false;
+    return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+  };
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    pending.forEach((el) => { if (seen(el)) { lines(el); el.classList.add('is-lr'); pending.delete(el); } });
+    if (!pending.size) { removeEventListener('scroll', onScroll); clearInterval(tick); }
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+  const tick = setInterval(() => { if (!document.hidden) check(); }, 500);
+  addEventListener('scroll', onScroll, { passive: true });
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(relayout, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { relayout(); check(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) els.forEach((el) => el.classList.add('is-lr')); });
+  document.documentElement.classList.add('has-lr');
+  relayout(); check();
 })();

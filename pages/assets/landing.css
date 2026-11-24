@@ -7631,3 +7631,40 @@ body.nf--404 .nf__links a {
 :root:root:root:root:root:root:root:root:root body.lp .wi .wi__list { width: 100%; max-width: none; }
 /* the circle a shade deeper so it reads on the white arch card and on the cream ground (phones) alike */
 :root:root:root:root:root:root:root:root:root body.lp .wi .wi__icon::before { background: color-mix(in srgb, var(--linho-200) 88%, var(--color-text) 12%); }
+
+/* ==========================================================================
+   v261 TEXT RISES LINE BY LINE (ref warszawskiul.com) — replaces the word / letter / fade entrances on the same text
+   landing.js v261 marks [data-lr], masks each word (.lw > .lw__i) and gives every word the index of its drawn line
+   (--li). From translateY(140%) skewY(-10deg) to rest, 1s, 0.1s between lines, Power2.easeOut; paragraphs start a
+   beat after their heading (--lr-d). The element itself no longer fades or slides: only its lines move.
+   ========================================================================== */
+:root { --lr-dur: 1000ms; --lr-step: 100ms; --lr-ease: cubic-bezier(0.33, 1, 0.68, 1); }
+html.has-lr [data-lr] { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important; }
+html.has-lr [data-lr] :is(.mw__i, .hm__w, .hm__c) { animation: none !important; opacity: 1 !important; }
+html.has-lr [data-lr] .lw {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding: 0.1em 0.05em 0.18em; margin: -0.1em -0.05em -0.18em;   /* room for accents and descenders, no layout change */
+}
+html.has-lr [data-lr] .lw__i { display: inline-block; will-change: transform; }
+html.has-lr [data-lr]:not(.is-lr) .lw__i { transform: translate3d(0, 140%, 0) skewY(-10deg); }
+html.has-lr [data-lr].is-lr .lw__i {
+  transform: none;
+  transition: transform var(--lr-dur) var(--lr-ease);
+  transition-delay: calc(var(--lr-d, 0ms) + var(--li, 0) * var(--lr-step));
+}
+html.has-lr [data-lr].is-lr .lw__i { will-change: auto; }
+/* the hero title: the same rise, its two lines 0.1s apart */
+.js .sf-hero .uh__title .ln { overflow: hidden; padding: 0.12em 0.06em 0.16em; margin: -0.12em -0.06em -0.16em; }
+.js .sf-hero:not(.is-ready) .uh__title .ln > * { transform: translate3d(0, 140%, 0) skewY(-10deg); }
+.js .sf-hero.is-ready .uh__title .ln > * { transform: none; transition: transform var(--lr-dur) var(--lr-ease); }
+.js .sf-hero.is-ready .uh__title .uh__l2 .ln > * { transition-delay: var(--lr-step); }
+@media (prefers-reduced-motion: reduce) {
+  .js .sf-hero .uh__title .ln > * { transform: none !important; transition: none !important; }
+}
+/* the line masks win over the older title resets (v229 flattened every span inside [data-hm]) */
+html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:root body [data-lr] .lw { display: inline-block; overflow: hidden; vertical-align: top; position: relative; }
+html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:root body [data-lr]:not(.is-lr) .lw__i { display: inline-block; transform: translate3d(0, 140%, 0) skewY(-10deg); }
+html.has-lr:root:root:root:root:root:root:root:root:root:root:root:root:root:root body [data-lr].is-lr .lw__i {
+  display: inline-block; transform: none;
+  transition: transform var(--lr-dur) var(--lr-ease) calc(var(--lr-d, 0ms) + var(--li, 0) * var(--lr-step));
+}

@@ -85,3 +85,14 @@ Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, alw
 - The rAF loop runs only while a waiting title is on screen; a 500ms look catches panels that fade in without a scroll.
 - `aria-label` on the title gives screen readers the whole sentence; the letter spans are `aria-hidden`.
 - Reduced motion or no script: solid titles.
+
+## v261 Text rises line by line (24 Nov 2026, ref warszawskiul.com) — replaces v228 word reveal, v230 letter fill and the fade-ups on the same text
+- Their code: GSAP `fromTo(.line, {transform:'translateY(140%) skewY(-10deg)'}, {transform:'translateY(0) skewY(0)', duration:1, stagger:0.1, ease:Power2.easeOut})`.
+- Ours (landing.js v261, landing.css v261): headings and paragraphs ([data-m] heading/text, offices [data-hm] titles,
+  section subtitles/texts, footer title + line) are split into word masks (.lw > .lw__i); words of one drawn line share
+  `--li`, so each line rises from below its baseline, tilted −10°, and straightens; 1s, 0.1s between lines,
+  cubic-bezier(0.33, 1, 0.68, 1); paragraphs +160ms after their heading. Once per element, when really on screen
+  (pinned scenes re-checked every 500ms). The hero title uses the same rise on its two lines.
+- Kept as they were: the hero subline (word by word), section 02's scroll-lit paragraph, the desk/feature drawings.
+- Checked: every marked element revealed after a full scroll on home, about, features, memberships, offices EN/PT,
+  offices on phones; no console errors.
