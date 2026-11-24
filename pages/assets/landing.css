@@ -8423,3 +8423,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap { column-gap: 0 !important; }
   html:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { padding-right: var(--space-4) !important; }
 }
+@media (max-width: 767px) {
+  /* v298 phones: Explore and Visit as two full rows, one under the other (not side by side) */
+  html:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col, html:root:root:root:root:root:root:root:root:root body.lp .fe div.fe__col:not(.fe__contact) { grid-column: 1 / -1 !important; padding-right: 0 !important; }
+}
