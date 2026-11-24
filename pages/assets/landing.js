@@ -2219,3 +2219,19 @@
   if (!max) return;
   cols.forEach((c) => { const n = area(c); if (n > 0) c.style.setProperty('--size', `${(n / max * 100).toFixed(1)}%`); else c.classList.add('po2__col--nosize'); });
 })();
+
+/* ---------- v323 Footer hours: "Team in now" while the team is on site (Mon–Fri 9:00–18:00, Lisbon time) ---------- */
+(() => {
+  const pills = [...document.querySelectorAll('[data-team-now]')];
+  if (!pills.length || !window.Intl) return;
+  const check = () => {
+    let on = false;
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const mins = (+p.hour % 24) * 60 + +p.minute;
+      on = !['Sat', 'Sun'].includes(p.weekday) && mins >= 9 * 60 && mins < 18 * 60;
+    } catch (e) {}
+    pills.forEach((el) => { el.hidden = !on; });
+  };
+  check(); setInterval(check, 60000);
+})();

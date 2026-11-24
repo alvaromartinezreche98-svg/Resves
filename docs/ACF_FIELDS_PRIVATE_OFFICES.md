@@ -72,3 +72,5 @@ Notes
 - `location_find`: repeater (icon key + text). Icon keys: wi-metro, wi-coffee, wi-pin, wi-parking (line drawings in tools/features.py).
 - What's included: 15 items in three groups of five; each group title is a field, each item = icon key + text.
 - `options.contact`: WhatsApp, phone, email (also used by the footer).
+
+- `hours` (footer): one text field ("Team on site Monday to Friday, 9:00–18:00"); the build splits it into the label ("Team on site" / "Equipa no local") and the days + hours, and adds a live "Team in now" pill (Mon–Fri 9:00–18:00 Lisbon time, landing.js v323). In WordPress: keep the field, render label + value with the same markup (.fe__hours).

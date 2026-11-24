@@ -18,6 +18,8 @@ SYMBOLS = {
                  ['M6 12h36v25H6z', 'M6 13l18 14 18-14']),
     'bi-pin':   ('sun',  'M24 34V9l12-5v20z',
                  ['M24 40S11 29 11 19a13 13 0 0 1 26 0c0 10-13 21-13 21z', 'M24 14a5 5 0 1 0 .01 0', 'M24 44h9M37 44h2']),
+    'bi-clock': ('sand', 'M27 41l9-31h8L35 41z',
+                 ['M24 6a18 18 0 1 0 .01 0', 'M24 14v10l7 5']),
     'bi-ig':    ('sage', 'M26 41l10-32h8L34 41z',
                  ['M14 7h20a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H14a7 7 0 0 1-7-7V14a7 7 0 0 1 7-7z', 'M24 16a8 8 0 1 0 .01 0', 'M34.5 13.5h.01']),
 }
@@ -56,6 +58,20 @@ def apply(html):
         f = re.sub(r'<svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.*?</svg>', bi('bi-pin').replace('class="bi"', 'class="bi fe__ic"'), f, count=1, flags=re.S)
         f = re.sub(r'(<a class="fe__wa"[^>]*>)<svg aria-hidden="true"><use href="#i-wa"/></svg>', lambda m: m.group(1) + bi('bi-wa'), f)
         f = re.sub(r'(<a class="fe__wa fe__ig"[^>]*>)<svg viewBox="0 0 24 24" aria-hidden="true">.*?</svg>', lambda m: m.group(1) + bi('bi-ig'), f, flags=re.S)
+        # v323 the team's hours: a clock, "Team on site" as a label, the days and hours under it, and a live
+        # "team in now" pill while it is Monday–Friday 9:00–18:00 in Lisbon (landing.js v323)
+        def hours(m):
+            txt = m.group(1)
+            k = re.match(r'(Team on site|Equipa no local)\s+(.*)$', txt)
+            if not k:
+                return m.group(0)
+            lab, val = k.group(1), k.group(2)
+            val = val[0].upper() + val[1:]
+            now = 'Team in now' if lab.startswith('Team') else 'Equipa presente agora'
+            return (f'<p class="fe__hours" data-acf="hours">{bi("bi-clock").replace(chr(34) + "bi" + chr(34), chr(34) + "bi fe__ic" + chr(34))}'
+                    f'<span class="fe__hours-t"><span class="fe__hours-l">{lab}</span><span class="fe__hours-v">{val}</span>'
+                    f'<span class="fe__now" hidden data-team-now>{now}</span></span></p>')
+        f = re.sub(r'<p data-acf="hours">([^<]*)</p>', hours, f, count=1)
         html = html[:i] + f
     if 'class="bi-sprite"' not in html:
         html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + sprite(), html, count=1)

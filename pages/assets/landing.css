@@ -8747,3 +8747,18 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.
 .lp-header, .lp-header::before { --tone: inherit; }
 /* v321 section 02: the caption under the title in the same size as the copy in the right column (section text size) */
 html:root:root:root:root:root:root:root:root:root:root body.lp .un .un__caption { font-size: var(--fs-sec-desc) !important; line-height: 1.45 !important; max-width: 24ch; text-wrap: balance; }
+
+/* v323 footer: the team's hours as a small block — clock, label, the days and hours, and a live "team in now" pill */
+html:root:root:root:root:root:root body.lp .fe .fe__hours { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--space-3); margin: var(--space-2) 0; }
+html:root:root:root:root:root:root:root body.lp .fe .fe__hours .bi.fe__ic { margin-top: 2px; }
+html:root:root:root:root:root:root body.lp .fe .fe__hours-t { display: grid; gap: 2px; justify-items: start; }
+html:root:root:root:root:root:root body.lp .fe .fe__hours-l { font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted-on-dark); }
+html:root:root:root:root:root:root body.lp .fe .fe__hours-v { color: var(--color-text-on-dark); font-weight: 700; }
+html:root:root:root:root:root:root body.lp .fe .fe__now {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-1); padding: 3px 10px 3px 8px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-on-dark) 14%, transparent); color: var(--color-text-on-dark); font-size: var(--text-caption); font-weight: 600;
+}
+html:root:root:root:root:root:root body.lp .fe .fe__now[hidden] { display: none; }
+html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sun-500); box-shadow: 0 0 0 0 color-mix(in srgb, var(--sun-500) 60%, transparent); animation: fe-now 1.8s ease-out infinite; }
+@keyframes fe-now { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sun-500) 60%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) { html body.lp .fe .fe__now::before { animation: none; } }
