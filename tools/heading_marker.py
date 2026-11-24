@@ -28,15 +28,21 @@ def split_sub(m):
 
 # v257 section 02: a desk-and-chair line drawing (stroke-draw) on a cream circle, bottom-left; the circle is a real
 # link to the next section, ready to become a scroll trigger / transition element later
-ORB_PATHS = ['M58 22a13 13 0 0 1 26 0v30a13 13 0 0 1-26 0z', 'M71 65v24', 'M55 101l16-12 16 12',
-             'M16 72h128', 'M27 72v48', 'M133 72v48', 'M106 72V57h22v15', 'M109 57c-8-3-7-15 2-14c0-9 14-10 15-2c9-1 11 11 3 16']
+ORB_PATHS = ['M47 46a16 16 0 0 1 32 0v28a16 16 0 0 1-32 0z',              # chair back (in front of the desk)
+             'M63 90v11M49 113l14-12 14 12',                               # stem and the two feet
+             'M12 57h35M79 57h71',                                          # desk top (broken by the chair)
+             'M12 67h35M79 67h71',                                          # its underside
+             'M15 57v57M147 57v57',                                         # legs
+             'M115 57V43h19v14',                                            # pot
+             'M117 43c-7-1-7-11 0-12c-2-8 8-11 11-5c5-4 12 1 8 7c6 2 4 11-3 10',   # leaves
+             'M151 5a3 3 0 1 0 .01 0']                                     # the dot
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 
 def orb(lang):
     paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(ORB_PATHS))
     return (f'\n        <a class="un__orb" href="#included" data-un-orb aria-label="{ORB_LABEL[lang]}">'
-            f'<svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" '
+            f'<svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="butt" '
             f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg></a>')
 
 
