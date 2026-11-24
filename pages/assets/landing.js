@@ -175,7 +175,7 @@
     st.setProperty('--shade-o', (1 - clamp((m - 0.5) / 0.4)).toFixed(3));
     [0.4, 0.5, 0.56, 0.62].forEach((s0, i) => st.setProperty(`--s${i + 1}`, ease(clamp((p - s0) / 0.2)).toFixed(3)));
     /* v257 the desk-and-chair drawing starts once section 02's copy has settled (once) */
-    if (p > 0.8 && unOrbHost && !unOrbHost.classList.contains('is-drawn')) unOrbHost.classList.add('is-drawn');
+    if (unOrbHost) unOrbHost.classList.toggle('is-drawn', p > 0.42);   /* v271: drawn as the section's copy arrives; undrawn if we go back up */
     /* the intro plays its entrance (title word by word from the left, then the photo, then its line) once it arrives */
     if (p > 0.42 && !next.classList.contains('is-on')) next.classList.add('is-on');
     else if (p < 0.3 && next.classList.contains('is-on')) next.classList.remove('is-on');
@@ -1935,6 +1935,9 @@
     const arrived = y >= Y2 - vh * 0.08;
     intro.classList.toggle('trav-in', arrived);
     if (arrived) intro.querySelectorAll('[data-lr]:not(.is-lr)').forEach((el) => el.classList.add('is-lr'));   /* never left waiting on a fast scroll */
+    /* v271: leaving section 02 the drawing erases (the same strokes, backwards) before its circle sets off */
+    const unEl = hero.querySelector('.sf-next.un');
+    if (unEl) unEl.classList.toggle('is-erased', y >= heroEnd - vh * 0.16);
     const drawn = hero.querySelector('.un.is-drawn');
     document.documentElement.classList.toggle('trav-past', y >= G1 && y < wiTop + R + vh);   /* the statement has been carried into the features: it stays gone */
     const active = drawn && y >= Y1 && y < G3;

@@ -7852,3 +7852,14 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.trav-ready body.lp .wi.is-pinned:not(.is-og) .po2__slot { visibility: visible; }
   html.trav-ready body.lp .wi.is-pinned .po2__slot img { transform: scale(calc(1.25 - var(--pg, 1) * 0.25)); transition: none; }
 }
+
+/* v271 section 02 desk drawing: it appears with the section's copy (the circle with the title, the strokes right
+   after), and on the way out the strokes erase in reverse (last stroke first) before the circle travels on */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { opacity: var(--s1, 0); }
+  :root { --orb-step: 130ms; --orb-draw: 950ms; }
+  :root:root:root:root:root:root:root body.lp .un.is-drawn.is-erased .un__orb path {
+    stroke-dashoffset: 1; transition: stroke-dashoffset 520ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc((6 - var(--pi, 0)) * 60ms);
+  }
+}
