@@ -8167,3 +8167,12 @@ html:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 26px; height: 26px
 html:root:root:root:root:root body.lp .fe .fe__wa .bi { width: 24px; height: 24px; fill: initial; color: var(--color-text); }
 html:root:root:root:root:root body.lp .fe .fe__wa:hover .bi { color: var(--color-on-accent); }
 html:root:root:root:root:root body.lp .fe :is(.fe__big, .fe__dir) { display: inline-flex; align-items: center; gap: var(--space-3); }
+
+/* v284 the pinned scene ends where Location lands (landing.js R1 = 520): 730svh → 620svh */
+html:root:root:root:root body.lp .wi.is-pinned { height: 620svh; }
+
+/* v284 footer contact icons sit on a white round chip (dark lines, the brand-tint shape inside) */
+html:root:root:root:root:root:root body.lp .fe .bi.fe__ic {
+  width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border-radius: 50%;
+  background: var(--color-raised); color: var(--color-text);
+}

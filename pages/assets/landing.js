@@ -407,7 +407,9 @@
   SEG.c0 = SEG.b1 + 0.02; SEG.c1 = 0.975;
   /* v198: the pricing hold gets 180svh more (stage 730 → 910svh), in which the four office cards slide one per
      step. Everything before keeps its scroll px; everything after moves down by the inserted length. */
-  { const R0 = 630, R1 = 630, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
+  /* v284: Location is the last screen of the scene — no hold after it lands (the four points no longer step), so the
+     stage is 620svh (range 520) and the next scroll leaves the scene; every earlier scene keeps its scroll px */
+  { const R0 = 630, R1 = 520, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
     SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + Math.max(E, 1) / R1; }
   window.resvesSEG = SEG;   /* v262: the travelling circle reads the scene's scroll map */
