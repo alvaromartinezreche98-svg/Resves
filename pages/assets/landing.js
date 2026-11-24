@@ -2072,6 +2072,13 @@
     const phone = !desk.matches && phoneMQ.matches && hero.classList.contains('is-pinned') && !wi.classList.contains('is-pinned');
     const on = phone || (desk.matches && S && wi.classList.contains('is-pinned') && hero.classList.contains('is-pinned'));
     document.documentElement.classList.toggle('trav-phone', !!phone);
+    if (phone) {   /* v309: phones read section 03 as ordinary scroll (no pinned scene): only the drawing's erase stays here */
+      trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden';
+      ['trav-on', 'trav-past', 'trav-fade'].forEach((c) => document.documentElement.classList.remove(c));
+      const unE = hero.querySelector('.sf-next.un');
+      if (unE) { const yy = scrollY, H = innerHeight; unE.classList.toggle('is-erased', yy >= hero.getBoundingClientRect().top + yy + hero.offsetHeight - H - H * 0.02); }
+      return;
+    }
     document.documentElement.classList.toggle('trav-ready', !!on);
     if (!on) { trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden'; document.documentElement.classList.remove('trav-on'); const fl = document.querySelector('.ox-flyer'); if (fl) fl.style.opacity = ''; return; }
     const y = scrollY, vh = innerHeight, vw = innerWidth;
@@ -2161,10 +2168,11 @@
    Location (v287) already work this way; this covers community, FAQ, the quote section and the footer. */
 (() => {
   if (innerWidth >= 900 || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const secs = [...new Set(document.querySelectorAll('main #community, main #faq, main .fq, main #quote, footer .fe__invite, footer .fe__foot'))];
+  const secs = [...new Set(document.querySelectorAll('main .wi .ox__intro, main .wi .po2, main #community, main #faq, main .fq, main #quote, footer .fe__invite, footer .fe__foot'))];   /* v309: + the statement and the pricing */
   const PARTS = ['.label', 'h2', 'p', '.btn', '.tm__rating', '.tm__track', '.tm__nav', '.faq__item', 'ul.qm__alt > li', '.qm__form',
                  '.fe__brand', '.fe__col', '.fe__contact > *', '.fe__pills', '.fe__legal > *', '.fe__actions > *'].join(',');
   secs.forEach((sec) => {
+    if (sec.hasAttribute('data-lr-gate')) return;   /* the pricing keeps its own parts and turns (v300/v302) */
     const all = [...sec.querySelectorAll(PARTS)].filter((el) => !el.closest('.fxv, .fe__word, [aria-hidden="true"], .visually-hidden, .fe__photo') && el.offsetParent !== null);
     const parts = all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
     if (!parts.length) return;
@@ -2180,4 +2188,13 @@
     else if (e.boundingClientRect.top > 0) e.target.classList.remove('gate-go');   /* back above it: ready to play again */
   }), { rootMargin: '0px 0px -12% 0px' });
   secs.forEach((sec) => sec.hasAttribute('data-lr-gate') && io.observe(sec));
+  /* v309: the fifteen features, one under another: each group title and each item comes in as it reaches the screen
+     (its icon draws, its circle grows, its line rises) — ordinary scroll, one by one */
+  const items = [...document.querySelectorAll('.wi .ox > .ox__stage:not(.ox__intro) :is(.ox__num, .wi__h, .wi__list > li)')];
+  items.forEach((el) => el.classList.add('ph-item'));
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('is-in');
+    else if (e.boundingClientRect.top > 0) e.target.classList.remove('is-in');
+  }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io2.observe(el));
 })();

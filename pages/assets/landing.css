@@ -8523,3 +8523,63 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og
   html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero #intro-title :is(.un__t1, .un__t2) { display: inline; padding-left: 0; }
   html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .un__orb::before { display: none !important; }
 }
+
+/* ==========================================================================
+   v309 PHONES — section 03 as ordinary scroll (the pinned features scene is desktop only now):
+   · the statement is a normal block; a cream disc grows in behind it and its lines enter top to bottom when it arrives
+   · then the three groups follow one under another: number, title and each feature come in as they reach the screen
+     (the line icon draws on its tint circle, the label rises) — one by one
+   · less space between the sections
+   ========================================================================== */
+@media (max-width: 899px) {
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .ox__phspace { display: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox__intro {
+    position: relative !important; top: auto; min-height: 0 !important; display: grid; justify-items: center; text-align: center;
+    padding: var(--space-8) var(--page-gutter) var(--space-7) !important; isolation: isolate; opacity: 1 !important; visibility: visible !important;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox__intro::before {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(96vw, 26rem); aspect-ratio: 1; border-radius: 50%;
+    background: var(--trav-c); translate: -50% -50%; scale: 0.55; opacity: 0; transition: scale 1100ms var(--lr-ease), opacity 600ms ease;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox__intro.gate-go::before { scale: 1; opacity: 1; }
+  /* the groups back in the flow, without their photos */
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage:not(.ox__intro) {
+    position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip: auto !important; clip-path: none !important;
+    white-space: normal !important; margin: 0 !important; padding: var(--space-6) var(--page-gutter) 0 !important; display: grid !important; gap: var(--space-3); opacity: 1 !important; transform: none !important; visibility: visible !important;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage :is(img, picture, figure, .ox__row) { display: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list { display: grid; gap: var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+  html.trav-phone:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__icon { position: relative; isolation: isolate; width: 56px !important; height: 56px !important; display: block; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__icon .wi__ic { display: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__icon .wi__line { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--color-text); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__icon::before {
+    content: ""; position: absolute; z-index: -1; width: 74% !important; height: auto !important; aspect-ratio: 1; left: 34% !important; top: 30% !important; right: auto !important; bottom: auto !important;
+    border-radius: 50%; background: var(--sun-300); transform: scale(0.4); opacity: 0; transition: transform 700ms var(--lr-ease) 350ms, opacity 400ms ease 350ms;
+  }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list li:nth-child(5n + 2) .wi__icon::before { background: var(--clay-300); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list li:nth-child(5n + 3) .wi__icon::before { background: var(--sage-300); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list li:nth-child(5n + 4) .wi__icon::before { background: var(--sun-500); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__list li:nth-child(5n + 5) .wi__icon::before { background: var(--sage-200); }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__line path { stroke-width: 1.7; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root body.lp .wi .ox > .ox__stage .wi__t { font-size: var(--text-base) !important; line-height: 1.35; }
+  /* one by one, as they reach the screen */
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ph-item { opacity: 0 !important; transform: translate3d(0, 22px, 0) !important; transition: none !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ph-item.is-in { opacity: 1 !important; transform: none !important; transition: opacity 600ms ease, transform 900ms var(--lr-ease) !important; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ph-item.is-in .wi__icon::before { transform: none; opacity: 1; }
+  html.trav-phone:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .ox__stage .ph-item.is-in .wi__line path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 900ms cubic-bezier(0.65, 0, 0.35, 1), opacity 1ms; transition-delay: calc(120ms + var(--pj, 0) * 130ms); }
+  /* the small loops once drawn (same as the desktop view) */
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in { --idle: 1500ms; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-clock"] .wi__line path:nth-child(2) { transform-box: view-box; transform-origin: 24px 24px; animation: ic-spin 7s linear var(--idle) infinite; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-wifi"] .wi__line path:nth-child(-n+3) { animation: ic-pulse 2.2s ease-in-out var(--idle) infinite; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-coffee"] .wi__line path:nth-child(3) { transform-box: fill-box; animation: ic-steam 2.4s ease-in-out var(--idle) infinite; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-bolt"] .wi__line path:nth-child(2) { animation: ic-flash 3s ease-in-out var(--idle) infinite; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-phone"] .wi__line { animation: ic-ring 2.8s ease-in-out var(--idle) infinite; }
+  html.trav-phone body.lp .wi .ox__stage .ph-item.is-in [data-ic="wi-tag"] .wi__line { transform-origin: 18% 18%; animation: ic-swing 2.6s ease-in-out var(--idle) infinite; }
+  /* less space between sections */
+  html:root:root:root:root:root:root:root:root body.lp :is(.po2, .og, #community, #faq, .fq, #quote) { padding-top: var(--space-7) !important; padding-bottom: var(--space-7) !important; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  html.trav-phone body.lp .wi .ox__stage .ph-item { opacity: 1 !important; transform: none !important; }
+  html.trav-phone body.lp .wi .ox__stage .wi__line path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
