@@ -8694,3 +8694,43 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon { width: 44px !important; height: 44px !important; min-width: 44px; }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li { grid-template-columns: 44px minmax(0, 1fr) !important; gap: var(--space-4) !important; }
 }
+
+/* ==========================================================================
+   v317 DESKTOP — the office cards in the same language as the phone ones: desks as a tag in the top corner, the area
+   with its size bar under it (m² against the largest office), price and note, and a request row across the foot with
+   its arrow in a disc (over the corner circle, which still grows on hover).
+   ========================================================================== */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col { position: relative; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__desks {
+    position: absolute; top: var(--space-5); right: var(--space-5); margin: 0 !important; padding: 4px 10px !important;
+    border-radius: var(--radius-pill); background: color-mix(in srgb, currentColor 8%, transparent); letter-spacing: 0.08em; line-height: 1.4;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__area {
+    align-self: stretch; padding-bottom: var(--space-4) !important; margin-bottom: var(--space-2) !important;
+    background: linear-gradient(90deg, var(--color-primary) 0 var(--size, 0%), color-mix(in srgb, currentColor 12%, transparent) var(--size, 0%) 100%) left bottom / 100% 4px no-repeat;
+    border-radius: 0;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined > .po2__area { background-image: linear-gradient(90deg, currentColor 0 var(--size, 0%), color-mix(in srgb, currentColor 18%, transparent) var(--size, 0%) 100%); }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--nosize > .po2__area { background: repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 25%, transparent) 0 6px, transparent 6px 12px) left bottom / 100% 4px no-repeat; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__price b { font-size: 1.75rem; letter-spacing: -0.02em; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link {
+    position: relative; z-index: 2; align-self: stretch; display: flex !important; justify-content: space-between; align-items: center;
+    margin-top: auto !important; padding-top: var(--space-3) !important; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    text-decoration: none; font-weight: 700;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg {
+    display: block !important; width: 36px !important; height: 36px !important; padding: 10px; box-sizing: border-box; border-radius: 50%;
+    background: var(--color-text); color: var(--color-surface); opacity: 1 !important; transform: none; transition: transform 300ms var(--lr-ease);
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined .po2__link svg { background: var(--color-accent); color: var(--color-on-accent); }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:hover .po2__link svg { transform: translateX(4px); }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__desks { position: absolute !important; top: var(--space-5) !important; right: var(--space-5) !important; left: auto !important; width: auto !important; max-width: none !important; display: inline-block !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__link { width: 100% !important; align-self: stretch !important; justify-content: space-between !important; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent) !important; padding-top: var(--space-3) !important; }
+}
+@media (min-width: 900px) {
+  /* v317b: the size bar is the divider now — the price's own top rule goes */
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__price { border-top: 0 !important; padding-top: var(--space-2) !important; margin-top: var(--space-2) !important; }
+}
