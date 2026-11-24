@@ -431,6 +431,19 @@
   const ogMap = og && og.querySelector('[data-og-map]');
   const ogCards = og ? [...og.querySelectorAll('[data-og-card]')] : [];
   let ogIO = null;   /* v281: stacked layout (phones): draw the Location icons when the list is on screen */
+  /* v287: the Location text column enters in order — label, title, lead, label, text, small text, then the list (its
+     icons draw one by one). One switch (.og-go on the panel) drives it, from the scene (desktop) or on sight (phones);
+     the line-rise titles/texts take their turn through --lr-d (v261 follows .og-go for them). */
+  const ogOne = og && og.querySelector('.og__one');
+  const ogKids = ogOne ? [...ogOne.querySelectorAll('.og__side > *')] : [];
+  ogKids.forEach((el, i) => { el.style.setProperty('--og-i', i); if (el.hasAttribute('data-lr') || el.matches('h2, p')) el.style.setProperty('--lr-d', `${i * 110}ms`); });
+  let ogGo = null, ogT = 0;
+  const ogSet = (go) => {
+    if (!ogOne || go === ogGo) return; ogGo = go;
+    ogOne.classList.toggle('og-go', go);
+    const list = ogCards.length ? ogCards[0].parentElement : null; clearTimeout(ogT);
+    if (list) { if (go) ogT = setTimeout(() => list.classList.add('is-drawn'), Math.max(0, ogKids.indexOf(list)) * 110); else list.classList.remove('is-drawn'); }
+  };
   const ogWhere = og && og.querySelector('[data-og-where]');
   let ogMapRect = null;
   let stairT = 0, stairFrom = 0, stairTo = 0, stairStart = 0, stairM = 0, stairRaf = 0;
@@ -701,7 +714,7 @@
     renderStair();
     /* v281: the four Location points sit stacked (no carousel); their line icons draw one after another once the
        Location panel is on screen, and rewind when it leaves */
-    if (ogCards.length) ogCards[0].parentElement.classList.toggle('is-drawn', m > 0.6);
+    if (wi.classList.contains("is-pinned")) ogSet(mB > 0.96);   /* v287: once Location has landed (phones: the observer) */
     /* header link: the offices part of the stage belongs to "Private offices" */
     { /* header link: which part of the stage is on screen, nothing once it has gone */
       const r = wi.getBoundingClientRect();
@@ -724,7 +737,11 @@
       /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
       [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
       ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; });
-      if (ogCards.length && !ogIO) { ogIO = new IntersectionObserver(([e]) => { if (!wi.classList.contains('is-pinned')) e.target.classList.toggle('is-drawn', e.isIntersecting); }, { threshold: 0.4 }); ogIO.observe(ogCards[0].parentElement); }
+      if (ogKids.length && !ogIO) {   /* phones: the panel and its sides are display: contents — watch the parts themselves */
+        const seen = new Set();
+        ogIO = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); if (!wi.classList.contains('is-pinned')) ogSet(seen.size > 0); }, { threshold: 0 });
+        ogKids.forEach((k) => ogIO.observe(k));
+      }
       ogPics.forEach((el) => el.removeAttribute('style'));
       wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
       if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
@@ -1960,6 +1977,8 @@
     raf = 0;
     els.forEach((el) => {
       const on = el.classList.contains('is-lr');
+      const ogp = el.closest('.og__one');   /* v287: Location's column follows its own switch */
+      if (ogp) { const go = ogp.classList.contains('og-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
       if (!on && seen(el) && (el.closest('.wi, .sf-hero') || el.getBoundingClientRect().bottom > innerHeight * 0.36)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');

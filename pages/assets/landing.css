@@ -8178,3 +8178,16 @@ html:root:root:root:root:root:root body.lp .fe .bi.fe__ic {
 }
 /* v285 footer contact chips a size smaller (40 → 32px) */
 html:root:root:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 32px; height: 32px; padding: 6px; }
+
+/* v287 Location's text column enters in order (landing.js .og-go): the plain parts (labels, lead) fade up one after
+   another 110ms apart; titles and texts rise line by line on the same beat (--lr-d); the list follows and draws. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:root:root:root:root:root body.lp .og .og__one .og__side > :not([data-lr]):not(.og__list) { opacity: 0; transform: translate3d(0, 22px, 0); }
+  html.js:root:root:root:root:root body.lp .og .og__one.og-go .og__side > :not([data-lr]):not(.og__list) {
+    opacity: 1; transform: none; transition: opacity 600ms ease, transform 900ms var(--lr-ease); transition-delay: calc(var(--og-i, 0) * 110ms);
+  }
+}
+/* v287b: the list texts wait for their icon (an older v281 line kept them at opacity 1) */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li > .og__t { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 500ms ease, transform 700ms var(--lr-ease); }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn li > .og__t { opacity: 1; transform: none; transition-delay: calc(450ms + var(--k, 0) * 300ms); }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li > .og__t { opacity: 1; transform: none; transition: none; } }
