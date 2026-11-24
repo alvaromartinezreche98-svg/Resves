@@ -8689,3 +8689,8 @@ html:root:root:root:root:root:root:root:root:root:root body.lp :is(.fxv__num, .w
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::after { height: 4px !important; min-height: 0 !important; max-height: 4px !important; aspect-ratio: auto !important; border-radius: 4px !important; clip-path: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg { display: block !important; opacity: 1 !important; visibility: visible !important; position: static !important; }
 }
+/* v316 phones: the Location points' icons a size smaller (56 → 44px) */
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon { width: 44px !important; height: 44px !important; min-width: 44px; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li { grid-template-columns: 44px minmax(0, 1fr) !important; gap: var(--space-4) !important; }
+}
