@@ -7586,3 +7586,48 @@ body.nf--404 .nf__links a {
 @media (min-width: 900px) {
   :root:root:root:root:root:root body.lp .un__orb svg { width: 70%; }
 }
+
+/* ==========================================================================
+   v260 WHAT'S INCLUDED — 3 groups × 5 features, line icons drawn on cream circles (ref warszawskiul.com)
+   tools/features.py deals the items 5/5/5 and inlines a monoline icon per item (paths with pathLength 1).
+   When a group becomes the current stage its icons draw item by item, stroke by stroke, then a cream circle
+   grows in behind each (offset to the lower right, as in the reference). Leaving a stage resets it instantly
+   (it is hidden then), so coming back redraws. Hover: the circle swells and slides, the icon lifts.
+   stroke-dashoffset / transform / opacity only.
+   ========================================================================== */
+:root { --fx-draw: 900ms; --fx-item: 150ms; --fx-stroke: 110ms; --fx-curve: cubic-bezier(0.65, 0, 0.35, 1); }
+:root:root:root:root:root:root:root:root body.lp .wi .wi__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-4); }
+:root:root:root:root:root:root:root:root body.lp .wi .wi__icon {
+  position: relative; isolation: isolate; display: grid; place-items: center; flex: none;
+  width: 2.9rem; height: 2.9rem; color: var(--color-text);
+}
+:root:root:root:root:root:root:root:root body.lp .wi .wi__icon::before {
+  content: ""; position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; right: -16%; bottom: -10%;
+  border-radius: 50%; background: var(--linho-200);
+  transform: scale(0.3); opacity: 0;
+}
+:root:root:root:root:root:root:root:root body.lp .wi .wi__icon svg { width: 100%; height: 100%; overflow: visible; transition: transform var(--btn-time, 0.4s) var(--btn-curve, ease); }
+:root:root:root:root:root:root:root:root body.lp .wi .wi__icon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+/* draw when the group is on stage (pinned: .is-current; unpinned phones/tablets: the list has scrolled in) */
+:root:root:root:root:root:root:root:root body.lp .wi :is(.ox__stage.is-current, .ox__stage.is-in:not(.is-pinned *)) .wi__icon path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--fx-draw) var(--fx-curve);
+  transition-delay: calc(var(--k, 0) * var(--fx-item) + var(--pj, 0) * var(--fx-stroke) + 120ms);
+}
+:root:root:root:root:root:root:root:root body.lp .wi :is(.ox__stage.is-current, .ox__stage.is-in:not(.is-pinned *)) .wi__icon::before {
+  transform: scale(1); opacity: 1;
+  transition: transform 900ms var(--m-ease), opacity 600ms var(--m-ease);
+  transition-delay: calc(var(--k, 0) * var(--fx-item) + var(--fx-draw) * 0.75 + 120ms);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root body.lp .wi .wi__list li:hover .wi__icon::before { transform: translate3d(-3px, -2px, 0) scale(1.18); transition-delay: 0ms; transition-duration: 450ms; }
+  :root:root:root:root:root:root:root:root body.lp .wi .wi__list li:hover .wi__icon svg { transform: translate3d(0, -2px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root:root body.lp .wi .wi__icon path { stroke-dashoffset: 0; transition: none; }
+  :root:root:root:root:root:root:root:root body.lp .wi .wi__icon::before { transform: none; opacity: 1; transition: none; }
+}
+:root:root:root:root:root:root:root:root:root body.lp .wi .wi__list li { padding-left: 0; padding-inline-start: 0; }
+:root:root:root:root:root:root:root:root:root body.lp .wi .wi__list { width: 100%; max-width: none; }
+/* the circle a shade deeper so it reads on the white arch card and on the cream ground (phones) alike */
+:root:root:root:root:root:root:root:root:root body.lp .wi .wi__icon::before { background: color-mix(in srgb, var(--linho-200) 88%, var(--color-text) 12%); }

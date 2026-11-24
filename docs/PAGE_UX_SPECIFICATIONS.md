@@ -220,3 +220,12 @@ The four offices side by side on one screen again (v237's soft floating cards), 
 (Offices 3 + 4) in Musgo with the price in sun. Title keeps its photo. Phones: 2 × 2.
 - v256 (on request): the photo cards (v252, v255) are reverted — back to v242: four floating cards without photos,
   side by side on one screen, the last one Musgo; the pricing scene back to 730svh.
+
+### What's included v260 (24 Nov 2026)
+The 15 features in three groups of five (tools/features.py, after short_copy): 01 Your office (furnished, layout,
+internet, water + electricity*, daily cleaning*), 02 Beyond your office (24/7, kitchen*, coworking areas, meeting room +
+phone booths, print credits), 03 Support & community (on-site support, business address + mail, workshops + events,
+network, partner perks). * = still "to confirm". Each item has a monoline icon (inline SVG, replacing the client's
+raster icon family in this section) drawn stroke by stroke when its group is on stage, then a cream circle grows in
+behind it (ref warszawskiul.com); hover swells the circle and lifts the icon. Groups change with the existing
+pinned-stage wipe.

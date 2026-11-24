@@ -87,6 +87,7 @@ def main(out):
     import make_site
     import short_copy
     import heading_marker
+    import features
     import btn_label
     import rating_card
     for dest, name in make_site.ROUTES.items():
@@ -104,6 +105,7 @@ def main(out):
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
         html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
+        html = features.apply(html, dest)                # v260: What's included = 3 × 5 features, line icons on cream circles
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark

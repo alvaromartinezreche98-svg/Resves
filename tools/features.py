@@ -1,0 +1,69 @@
+"""v260 What's included (offices EN + PT): the 15 features in three groups of five, each with a monoline icon drawn
+on a cream circle (ref warszawskiul.com, same hand as the section 02 desk drawing).
+
+Build side (run by tools/stage.py after short_copy): the 15 list items are taken in their order, re-dealt 5 / 5 / 5
+into the three stages, and each raster icon (<svg><use href="#wi-…">, the client's webp family) is replaced by an
+inline line icon whose paths carry pathLength="1", so landing.css can draw them stroke by stroke when their stage
+becomes current. The text of every item is untouched (short copy, "to confirm" marks kept).
+"""
+import re
+
+PAGES = {'private-offices/index.html': 'en', 'pt/escritorios-privados/index.html': 'pt'}
+
+TITLES = {'en': ['Your office', 'Beyond your office', 'Support &amp; community'],
+          'pt': ['O seu escritório', 'Além do escritório', 'Apoio e comunidade']}
+
+# 48 × 48, drawn at stroke 2 in the CSS; one path per stroke (they draw one after another)
+ICONS = {
+    'wi-desk':     ['M5 27h38', 'M8 27v14M40 27v14', 'M15 12a5 5 0 0 1 10 0v9a5 5 0 0 1-10 0z', 'M20 26v6M14 38l6-6 6 6'],
+    'wi-layout':   ['M8 8h13v13H8z', 'M27 8h13v13H27z', 'M8 27h13v13H8z', 'M27 27h13v13H27z'],
+    'wi-wifi':     ['M7 18a24 24 0 0 1 34 0', 'M13 25a15 15 0 0 1 22 0', 'M19 32a7 7 0 0 1 10 0', 'M24 38v.5'],
+    'wi-bolt':     ['M16 9C11 17 8 21 8 26a8 8 0 0 0 16 0c0-5-3-9-8-17z', 'M34 7l-7 15h9l-6 17'],
+    'wi-clean':    ['M16 21h13l2 19H14z', 'M19 21v-6h8l5 5', 'M35 11h4M35 16h5M35 21h4'],
+    'wi-clock':    ['M24 7a17 17 0 1 0 .01 0', 'M24 13v11l7 5'],
+    'wi-coffee':   ['M9 20h23v10a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z', 'M32 23h3a4 4 0 0 1 0 8h-3', 'M16 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8'],
+    'wi-users':    ['M17 13a5 5 0 1 0 .01 0', 'M31 13a5 5 0 1 0 .01 0', 'M7 38c0-6 4-11 10-11s10 5 10 11', 'M24 30c2-2 4-3 7-3 6 0 10 5 10 11'],
+    'wi-phone':    ['M14 8h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3A30 30 0 0 1 11 11a3 3 0 0 1 3-3z'],
+    'wi-print':    ['M14 18V8h20v10', 'M14 32H8a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6', 'M14 27h20v13H14z'],
+    'wi-support':  ['M9 28v-4a15 15 0 0 1 30 0v4', 'M7 27h6v10H7zM35 27h6v10h-6z', 'M38 37c0 4-4 6-9 6h-3'],
+    'wi-mail':     ['M6 13h36v23H6z', 'M6 14l18 14 18-14'],
+    'wi-calendar': ['M7 12h34v29H7z', 'M7 20h34', 'M16 7v9M32 7v9', 'M14 28h5M22 28h5M30 28h4M14 34h5M22 34h5'],
+    'wi-globe':    ['M24 7a17 17 0 1 0 .01 0', 'M7 24h34', 'M24 7c-6 5-6 29 0 34M24 7c6 5 6 29 0 34'],
+    'wi-tag':      ['M7 7h16l18 18-16 16L7 23z', 'M15 15a2.5 2.5 0 1 0 .01 0'],
+}
+
+
+def icon(key):
+    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+    return (f'<span class="wi__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+
+
+def apply(html, dest):
+    lang = PAGES.get(dest)
+    if not lang:
+        return html
+    i = html.find('id="included"')
+    j = html.find('class="po2"', i)
+    if i < 0 or j < 0:
+        return html
+    block = html[i:j]
+    items = re.findall(r'<li style="--k:\d+">.*?</li>', block, re.S)
+    if len(items) != 15:
+        raise SystemExit(f'features: expected 15 items on {dest}, found {len(items)}')
+    fresh = []
+    for it in items:
+        key = re.search(r'href="#(wi-[a-z]+)"', it).group(1)
+        body = re.sub(r'<svg class="wi__ic"[^>]*>.*?</svg>', icon(key), it, count=1, flags=re.S)
+        fresh.append(body)
+    groups = [fresh[0:5], fresh[5:10], fresh[10:15]]
+    n = [0]
+
+    def deal(m):
+        g = groups[n[0]]; n[0] += 1
+        lis = [re.sub(r'style="--k:\d+"', f'style="--k:{k}"', li, count=1) for k, li in enumerate(g)]
+        return m.group(1) + ''.join(lis) + '</ul>'
+    block = re.sub(r'(<ul class="wi__list">).*?</ul>', deal, block, flags=re.S)
+    for k, t in enumerate(TITLES[lang]):
+        block = re.sub(rf'(<h3 id="wi-g0{k + 1}"[^>]*>).*?(</h3>)', lambda m: m.group(1) + t + m.group(2), block, count=1, flags=re.S)
+    return html[:i] + block + html[j:]
