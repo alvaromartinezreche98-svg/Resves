@@ -34,8 +34,7 @@ ORB_PATHS = ['M47 46a16 16 0 0 1 32 0v28a16 16 0 0 1-32 0z',              # chai
              'M12 67h35M79 67h71',                                          # its underside
              'M15 57v57M147 57v57',                                         # legs
              'M115 57V43h19v14',                                            # pot
-             'M117 43c-7-1-7-11 0-12c-2-8 8-11 11-5c5-4 12 1 8 7c6 2 4 11-3 10',   # leaves
-             'M151 5a3 3 0 1 0 .01 0']                                     # the dot
+             'M117 43c-7-1-7-11 0-12c-2-8 8-11 11-5c5-4 12 1 8 7c6 2 4 11-3 10']  # leaves (v259: the dot removed)
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 

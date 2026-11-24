@@ -7585,5 +7585,4 @@ body.nf--404 .nf__links a {
 /* v258 the drawing closer to the reference: heavier flat strokes, the last stroke (the dot) a filled point */
 @media (min-width: 900px) {
   :root:root:root:root:root:root body.lp .un__orb svg { width: 70%; }
-  :root:root:root:root:root:root body.lp .un__orb path:last-child { stroke-width: 7; stroke-linecap: round; }
 }
