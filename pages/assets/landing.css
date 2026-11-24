@@ -8004,3 +8004,19 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   html.has-trav .fxv .wi__line path { opacity: 0; }
   html.has-trav .fxv__group.is-current .wi__line path { opacity: 1; transition-property: stroke-dashoffset, opacity; transition-duration: 1100ms, 1ms; }
 }
+
+/* v276 features view: the circle goes back behind the icon's lower right (icon and label stay centred), and each
+   circle takes a different brand colour: sun, brick, sage — light tints so the black line drawing reads on all. */
+@media (min-width: 900px) {
+  html.has-trav:root:root:root:root .fxv .wi__icon::before { width: 84%; left: 32%; right: auto; top: 26%; bottom: auto; background: var(--sun-300); }
+  html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 2) .wi__icon::before { background: var(--clay-300); }
+  html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 3) .wi__icon::before { background: var(--sage-300); }
+  html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 4) .wi__icon::before { background: var(--sun-500); }
+  html.has-trav:root:root:root:root .fxv__group li:nth-child(5n + 5) .wi__icon::before { background: var(--sage-200); }
+  /* each group starts on a different colour so the three screens don't repeat */
+  html.has-trav:root:root:root:root .fxv__group:nth-child(2) li:nth-child(5n + 1) .wi__icon::before { background: var(--sage-300); }
+  html.has-trav:root:root:root:root .fxv__group:nth-child(2) li:nth-child(5n + 3) .wi__icon::before { background: var(--sun-300); }
+  html.has-trav:root:root:root:root .fxv__group:nth-child(3) li:nth-child(5n + 1) .wi__icon::before { background: var(--clay-300); }
+  html.has-trav:root:root:root:root .fxv__group:nth-child(3) li:nth-child(5n + 2) .wi__icon::before { background: var(--sun-500); }
+  html.has-trav:root:root:root:root .fxv__group:nth-child(3) li:nth-child(5n + 4) .wi__icon::before { background: var(--sage-300); }
+}
