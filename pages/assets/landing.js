@@ -1924,6 +1924,7 @@
     'main [data-acf$="_subtitle"]:not([data-acf="hero_subtitle"])', 'main p[data-acf$="_text"]:not([data-acf="intro_text"])',
     'main [data-acf="community_text"] p', 'main [data-acf="faq_intro"]', 'main .og__text', 'main .fe__title',
     'footer .fe__title', 'footer .fe__desc',
+    'main p.label', 'main .eyebrow', 'footer .fe__label',   /* v318: the small top titles rise too — first in their block */
   ].join(',');
   const SKIP = 'svg, img, picture, button, .visually-hidden, [aria-hidden="true"], .lw, .tbc';
   const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader') && el.textContent.trim());
@@ -1958,7 +1959,9 @@
   };
   /* a paragraph waits a beat for the heading of its own block */
   const isText = (el) => !/^H[1-6]$/.test(el.tagName) && !el.hasAttribute('data-hm') && el.getAttribute('data-m') !== 'heading';
-  els.forEach((el) => { split(el); el.setAttribute('data-lr', ''); if (isText(el)) el.style.setProperty('--lr-d', '160ms'); });
+  const isLabel = (el) => el.matches('.label, .eyebrow, .fe__label');
+  /* v318 order inside a block: the label first, the title a beat later, then the text */
+  els.forEach((el) => { split(el); el.setAttribute('data-lr', ''); el.style.setProperty('--lr-d', isLabel(el) ? '0ms' : isText(el) ? '240ms' : '110ms'); });
   const pending = new Set(els);
   const relayout = () => pending.forEach(lines);
   const seen = (el) => {
