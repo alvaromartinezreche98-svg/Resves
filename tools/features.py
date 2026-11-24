@@ -30,6 +30,10 @@ ICONS = {
     'wi-calendar': ['M7 12h34v29H7z', 'M7 20h34', 'M16 7v9M32 7v9', 'M14 28h5M22 28h5M30 28h4M14 34h5M22 34h5'],
     'wi-globe':    ['M24 7a17 17 0 1 0 .01 0', 'M7 24h34', 'M24 7c-6 5-6 29 0 34M24 7c6 5 6 29 0 34'],
     'wi-tag':      ['M7 7h16l18 18-16 16L7 23z', 'M15 15a2.5 2.5 0 1 0 .01 0'],
+    # v281 the Location list
+    'wi-metro':    ['M15 7h18a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z', 'M10 21h28', 'M17 28h.01M31 28h.01', 'M17 35l-5 7M31 35l5 7'],
+    'wi-pin':      ['M24 43S11 31 11 20a13 13 0 0 1 26 0c0 11-13 23-13 23z', 'M24 15a5 5 0 1 0 .01 0'],
+    'wi-parking':  ['M13 7h22a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V13a6 6 0 0 1 6-6z', 'M19 34V14h7a6 6 0 0 1 0 12h-7'],
 }
 
 # v274: shorter labels (one idea each, two short lines at most). "To confirm" marks stay around them.
@@ -59,10 +63,26 @@ def icon(key):
             f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
 
 
+def location(html):
+    """v281: the four Location points get the same drawn line icons as the features (stacked list, no carousel)."""
+    m = re.search(r'<ul class="og__list"[^>]*>.*?</ul>', html, re.S)
+    if not m:
+        return html
+    n = [0]
+
+    def li(mm):
+        k = n[0]; n[0] += 1
+        return f'<li data-og-card style="--k:{k}">'
+    ul = re.sub(r'<li data-og-card>', li, m.group(0))
+    ul = re.sub(r'<svg class="og__ic" aria-hidden="true"><use href="#(wi-[a-z]+)"/></svg>', lambda mm: icon(mm.group(1)), ul)
+    return html[:m.start()] + ul + html[m.end():]
+
+
 def apply(html, dest):
     lang = PAGES.get(dest)
     if not lang:
         return html
+    html = location(html)
     i = html.find('id="included"')
     j = html.find('class="po2"', i)
     if i < 0 or j < 0:

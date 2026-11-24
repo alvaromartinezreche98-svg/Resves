@@ -345,6 +345,7 @@
   const ogPics = og ? [...og.querySelectorAll('[data-og-pic]')] : [];
   const ogMap = og && og.querySelector('[data-og-map]');
   const ogCards = og ? [...og.querySelectorAll('[data-og-card]')] : [];
+  let ogIO = null;   /* v281: stacked layout (phones): draw the Location icons when the list is on screen */
   const ogWhere = og && og.querySelector('[data-og-where]');
   let ogMapRect = null;
   let stairT = 0, stairFrom = 0, stairTo = 0, stairStart = 0, stairM = 0, stairRaf = 0;
@@ -613,18 +614,9 @@
     st.setProperty('--og-o', clamp((m - 0.4) / 0.6).toFixed(3));
     stairM = m;
     renderStair();
-    /* Location 'find us' cards: one per step, each new card rises over the last; the ones below
-       step back (smaller, higher, fainter) so the pile reads as a stack */
-    if (ogCards.length) {
-      const cp = steps((p - SEG.c0) / (SEG.c1 - SEG.c0), ogCards.length - 1);
-      ogCards.forEach((el, k) => {
-        const d = cp - k;
-        if (d < 0) { const e = clamp(-d); el.style.transform = `translate3d(0, ${(e * 48).toFixed(1)}px, 0)`; el.style.opacity = clamp(1 - e * 1.6).toFixed(3); }
-        else { const s = Math.min(d, 3); el.style.transform = `translate3d(0, ${(-s * 12).toFixed(1)}px, 0) scale(${(1 - s * 0.05).toFixed(3)})`; el.style.opacity = d > 2.6 ? '0' : '1'; }
-        el.style.setProperty('--back', clamp(d).toFixed(3));
-        el.classList.toggle('is-current', Math.round(cp) === k);
-      });
-    }
+    /* v281: the four Location points sit stacked (no carousel); their line icons draw one after another once the
+       Location panel is on screen, and rewind when it leaves */
+    if (ogCards.length) ogCards[0].parentElement.classList.toggle('is-drawn', m > 0.6);
     /* header link: the offices part of the stage belongs to "Private offices" */
     { /* header link: which part of the stage is on screen, nothing once it has gone */
       const r = wi.getBoundingClientRect();
@@ -647,6 +639,7 @@
       /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
       [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
       ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; });
+      if (ogCards.length && !ogIO) { ogIO = new IntersectionObserver(([e]) => { if (!wi.classList.contains('is-pinned')) e.target.classList.toggle('is-drawn', e.isIntersecting); }, { threshold: 0.4 }); ogIO.observe(ogCards[0].parentElement); }
       ogPics.forEach((el) => el.removeAttribute('style'));
       wiMove.forEach(([a, b]) => { a.style.translate = b.style.translate = ''; a.style.removeProperty('--mo'); });
       if (wiText) { wiText.style.translate = ''; wiText.style.removeProperty('--mo'); }
