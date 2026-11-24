@@ -7989,3 +7989,13 @@ html.has-trav .fxv .wi__icon::before { width: 62%; height: auto; aspect-ratio: 1
   :root:root:root:root body.lp .qm .qm__form .form-grid { gap: var(--space-6); }
 }
 @media (prefers-reduced-motion: reduce) { .qm__form :is(input, textarea, .pill span, .btn) { transition: none !important; } }
+
+/* v274 features view: the five columns span the full content width (same edges as the header), wider gaps;
+   icon, circle and label share one centre line (circle sits under the icon, not off to the side). */
+@media (min-width: 900px) {
+  html.has-trav:root:root .fxv__head, html.has-trav:root:root .fxv__groups { max-width: none; }
+  html.has-trav:root:root .fxv__group { gap: clamp(var(--space-7), 4vw, var(--space-10)); }
+  html.has-trav:root:root .fxv__group li { justify-items: center; text-align: center; }
+  html.has-trav:root:root .fxv .wi__t { max-width: 11em; margin-inline: auto; text-wrap: balance; }
+  html.has-trav:root:root:root .fxv .wi__icon::before { width: 92%; left: 4%; right: auto; top: 14%; bottom: auto; }
+}

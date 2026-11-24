@@ -32,6 +32,22 @@ ICONS = {
     'wi-tag':      ['M7 7h16l18 18-16 16L7 23z', 'M15 15a2.5 2.5 0 1 0 .01 0'],
 }
 
+# v274: shorter labels (one idea each, two short lines at most). "To confirm" marks stay around them.
+LABELS = {'en': [('Furnished office, ready to move in.', 'Furnished, ready to move in.'), ('Flexible layout for your team.', 'Flexible layout.'),
+                 ('Water and electricity included.', 'Water and electricity.'), ('Shared kitchen with free coffee, tea and fruit.', 'Free coffee, tea and fruit.'),
+                 ('Shared coworking areas.', 'Coworking areas.'), ('Meeting room and phone booths.', 'Meeting room and booths.'),
+                 ('Printer and scanner credits.', 'Print and scan credits.'), ('Business address and mail handling.', 'Business address and mail.'),
+                 ('Workshops, events and community gatherings.', 'Workshops and events.'),
+                 ('An international network of entrepreneurs and creatives.', 'An international network.'),
+                 ('Perks and discounts from local partners.', 'Local partner perks.')],
+          'pt': [('Escritório mobilado e pronto a utilizar.', 'Mobilado e pronto a usar.'), ('Layout adaptável à sua equipa.', 'Layout adaptável.'),
+                 ('Água e eletricidade incluídas.', 'Água e eletricidade.'), ('Acesso ao edifício 24 horas por dia, 7 dias por semana.', 'Acesso ao edifício 24/7.'),
+                 ('Cozinha partilhada com café, chá e fruta de cortesia.', 'Café, chá e fruta de cortesia.'), ('Áreas comuns de coworking.', 'Áreas de coworking.'),
+                 ('Salas de reunião e cabines telefónicas.', 'Salas de reunião e cabines.'), ('Créditos de impressão e digitalização.', 'Impressão e digitalização.'),
+                 ('Apoio da nossa equipa no dia a dia.', 'Apoio da equipa no local.'), ('Morada para sede e gestão de correspondência.', 'Morada e correspondência.'),
+                 ('Workshops, eventos e encontros da comunidade.', 'Workshops e eventos.'), ('Uma rede internacional de empreendedores e criativos.', 'Uma rede internacional.'),
+                 ('Vantagens e descontos em parceiros locais.', 'Descontos em parceiros locais.')]}
+
 
 def icon(key):
     """v272: both forms — the site's icon (<use>, shown in the lists) and a monoline drawing (.wi__line, shown in the
@@ -70,4 +86,8 @@ def apply(html, dest):
     block = re.sub(r'(<ul class="wi__list">).*?</ul>', deal, block, flags=re.S)
     for k, t in enumerate(TITLES[lang]):
         block = re.sub(rf'(<h3 id="wi-g0{k + 1}"[^>]*>).*?(</h3>)', lambda m: m.group(1) + t + m.group(2), block, count=1, flags=re.S)
+    for a, b in LABELS[lang]:
+        if f'>{a}<' not in block:
+            raise SystemExit(f'features: label not found on {dest}: {a}')
+        block = block.replace(f'>{a}<', f'>{b}<')
     return html[:i] + block + html[j:]
