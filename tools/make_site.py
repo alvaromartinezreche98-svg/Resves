@@ -366,18 +366,18 @@ def features(lang, c):
     statement = f'''
   <!-- ============================================ v327 statement (scroll fill + stickers) -->
   <section class="section fs" id="space" data-tone="paper" aria-labelledby="fs-label" data-acf="space_statement">
-    <div class="container fs__wrap">
+    <div class="fs__pin"><div class="container fs__wrap">
       <p class="label fs__label" id="fs-label">{t["st_label"]}</p>
       <p class="fs__text" data-fs>{st}</p>
       <div class="fs__stks">{stick}</div>
       <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
-    </div>
+    </div></div>
   </section>'''
     # 2 · ribbon (decorative: the tagline already reads in the footer)
     rib = (' <tspan class="rb__dot">•</tspan> '.join([t['ribbon']] * 6))   # tspan: an HTML span inside SVG text breaks out of the SVG
     ribbon = f'''
   <div class="rb" aria-hidden="true">
-    <svg class="rb__svg" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><path id="rb-path-{lang}" class="rb__band" d="M-300 230 C 300 20, 1000 30, 1900 170"/>
+    <svg class="rb__svg" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><path id="rb-path-{lang}" class="rb__band" d="M-200 250 A2868 2868 0 0 1 1800 250"/>
       <text class="rb__txt"><textPath href="#rb-path-{lang}" startOffset="0" data-rb>{rib} <tspan class="rb__dot">•</tspan> {rib}</textPath></text></svg>
   </div>'''
     # 3 · two floors as work cards (two26 "Selected works")

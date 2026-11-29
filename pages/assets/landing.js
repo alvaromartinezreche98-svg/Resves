@@ -2287,8 +2287,8 @@
   const tick = () => {
     queued = false; const vh = innerHeight;
     if (fs) {
-      const r = fs.querySelector('.fs__text').getBoundingClientRect();
-      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      const r = fs.getBoundingClientRect();   /* v341: progress through the pinned run (section height − one screen) */
+      const p = clamp(-r.top / Math.max(1, r.height - vh) * 1.12);
       const on = Math.round(p * words.length);
       if (on !== lastOn) { words.forEach((w, i) => w.classList.toggle('is-on', i < on)); lastOn = on; }
       stks.forEach((s, i) => s.classList.toggle('is-on', p > 0.18 + i * 0.22));

@@ -9145,3 +9145,17 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 
 /* v338 Features path: the feature names in the section titles' size and case (--fs-hm, as .hm) */
 :root:root:root:root:root:root:root:root body.lp .fp .fp__title { font-size: var(--fs-sec); line-height: 1.04; letter-spacing: -0.02em; text-transform: none; }
+
+/* v341 statement pinned like two26 "A bit about us": the section is tall, its content sticks for one screen and the
+   words fill with the scroll; without JS / reduced motion it is a normal section (no .is-armed). Ribbon = a true arc. */
+:root body.lp .fs.is-armed { height: 230svh; padding-block: 0; }
+:root body.lp .fs.is-armed .fs__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: center;
+  padding-top: var(--header-h, 80px); padding-bottom: var(--space-6); box-sizing: border-box; }
+:root body.lp .fs.is-armed .fs__text { font-size: min(clamp(2rem, 1rem + 3.6vw, 4.4rem), 7.4svh); }
+:root body.lp .fs.is-armed .fs__w { transition: color 0.25s linear; }
+@media (max-width: 899px) {
+  :root body.lp .fs.is-armed { height: 200svh; }
+  :root body.lp .fs.is-armed .fs__text { font-size: min(clamp(2rem, 1rem + 3.6vw, 4.4rem), 5.2svh); }
+}
+/* the 110% width was capped by svg max-width: 100%, so the −5% margin pushed the arc 72px left — centre it */
+:root body.lp .rb__svg { width: 100%; max-width: none; margin-left: 0; }
