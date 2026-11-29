@@ -9661,3 +9661,76 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .wk__card.is-playing .wk__vid { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { :root body.lp .wk__vid { display: none; } }
 :root body.lp .ah2__kicker { margin: 0; }
+
+/* ==========================================================================
+   v369 Contact · Book a visit: on the page's light ground; the copy is a tidy column (title, lead, the three ways to
+   reach us as rows), the form a white ink-edged card, compact so the whole block fits one screen.
+   ========================================================================== */
+:root:root:root:root body.lp main > .section.ct-book:not([hidden]) { min-height: 100svh; display: grid; align-items: center; color: var(--color-text);
+  padding-block: calc(var(--header-h) + var(--space-5)) var(--space-6); }
+:root:root:root:root body.lp .ct-book .qm__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-9); align-items: center; }
+:root:root:root:root body.lp .ct-book .qm__copy { gap: var(--space-4); }
+:root:root:root:root body.lp .ct-book :is(.qm__label, .qm__title, .qm__lead) { color: var(--color-text); }
+:root:root:root:root body.lp .ct-book .qm__text { max-width: 40ch; font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-body); }
+:root:root:root:root body.lp .ct-book .qm__lead { max-width: 26ch; }
+/* the ways to reach us: rows, not pills */
+:root:root:root:root body.lp .ct-book .qm__alt { display: grid; gap: 0; margin-top: var(--space-3); padding: 0; border-top: 1.5px solid var(--color-text); }
+:root:root:root:root body.lp .ct-book .qm__alt li { border-bottom: 1px solid var(--color-border); }
+:root:root:root:root body.lp .ct-book .qm__alt a { display: flex; align-items: center; gap: var(--space-4); min-height: 56px; padding: var(--space-2) 0; border-radius: 0;
+  background: none; box-shadow: none; color: var(--color-text); font-size: var(--fs-body); font-weight: 700; transform: none; }
+:root:root:root:root body.lp .ct-book .qm__alt a::after { content: "→"; margin-left: auto; color: var(--color-clay); transition: transform 0.25s var(--ease-out); }
+:root:root:root:root body.lp .ct-book .qm__alt a:hover::after { transform: translateX(4px); }
+:root:root:root:root body.lp .ct-book .qm__alt svg { width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: var(--color-bg-alt); flex: none; }
+:root:root:root:root body.lp .ct-book .qm__sign { color: var(--color-text-muted); }
+/* the form card, compact */
+:root:root:root:root body.lp .ct-book .qm__form { background: var(--color-surface); border-radius: var(--radius-panel); box-shadow: 0 0 0 1.5px var(--color-text), 0 24px 48px -34px var(--color-shadow);
+  padding: var(--space-6) var(--space-7); color: var(--color-text); }
+:root:root:root:root body.lp .ct-book .form { gap: var(--space-4); }
+:root:root:root:root body.lp .ct-book .form-grid { gap: var(--space-4) var(--space-6); }
+:root:root:root:root body.lp .ct-book .field { gap: var(--space-2); }
+:root:root:root:root body.lp .ct-book .field__label { font-size: var(--fs-eyebrow); }
+:root:root:root:root body.lp .ct-book .field__input { min-height: 40px; }
+:root:root:root:root body.lp .ct-book textarea.field__input { min-height: 44px; height: 44px; }
+:root:root:root:root body.lp .ct-book .pills { gap: var(--space-2); }
+:root:root:root:root body.lp .ct-book .pill span { min-height: 38px; padding: 0.35em 0.95em; font-size: var(--fs-small); }
+:root:root:root:root body.lp .ct-book .field__hint { font-size: var(--fs-eyebrow); }
+@media (max-width: 899px) {
+  :root:root:root:root body.lp .ct-book .qm__grid { grid-template-columns: 1fr; gap: var(--space-7); }
+  :root:root:root:root body.lp .ct-book .qm__form { padding: var(--space-5); }
+  :root:root:root:root body.lp main > .section.ct-book:not([hidden]) { min-height: 0; }
+}
+:root:root:root:root body.lp .ct-book .qm__form { padding: var(--space-5) var(--space-6); }
+:root:root:root:root body.lp .ct-book .form { gap: var(--space-3); }
+:root:root:root:root body.lp .ct-book .form-grid { gap: var(--space-3) var(--space-5); }
+:root:root:root:root body.lp .ct-book .pill span { min-height: 34px; padding: 0.3em 0.85em; }
+:root:root:root:root body.lp .ct-book .field--pills:has([name="time"]) .pills { flex-wrap: wrap; }
+:root:root:root:root body.lp .ct-book textarea.field__input { min-height: 40px; height: 40px; }
+:root:root:root:root body.lp .ct-book .form > .check { margin: 0; }
+:root:root:root:root body.lp .ct-book .form__foot .btn { min-height: 48px; }
+:root:root:root:root:root body.lp .ct-book .pill span { white-space: nowrap; }
+:root:root:root:root body.lp .ct-book .field--pills:has([name="time"]) .pill span { padding-inline: 0.7em; font-size: var(--fs-eyebrow); letter-spacing: 0.02em; }
+@media (min-width: 900px) and (max-height: 820px) {
+  :root:root:root:root body.lp main > .section.ct-book:not([hidden]) { padding-block: calc(var(--header-h) + var(--space-3)) var(--space-4); }
+  :root:root:root:root body.lp .ct-book .qm__form { padding: var(--space-4) var(--space-5); }
+  :root:root:root:root body.lp .ct-book .form-grid { gap: var(--space-2) var(--space-5); }
+  :root:root:root:root body.lp .ct-book .form { gap: var(--space-2); }
+  :root:root:root:root body.lp .ct-book .field { gap: var(--space-1); }
+  :root:root:root:root body.lp .ct-book .field__input { min-height: 34px; }
+  :root:root:root:root body.lp .ct-book .pill span { min-height: 30px; }
+  :root:root:root:root body.lp .ct-book .field__hint { display: none; }
+  :root:root:root:root body.lp .ct-book .form__foot .btn { min-height: 44px; }
+  :root:root:root:root body.lp .ct-book .qm__alt a { min-height: 48px; }
+}
+/* v369: beat the offices quote form's compact rules (5×:root) on the Contact form */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .form { gap: var(--space-3); }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .form-grid { gap: var(--space-3) var(--space-5); }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form :is(input:not([type="checkbox"]):not([type="radio"])) { min-height: 36px; }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form textarea { min-height: 40px; height: 40px; }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .field--pills legend { margin-bottom: var(--space-1); }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .pill span { min-height: 34px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .form-grid { gap: var(--space-2) var(--space-5); }
+  :root:root:root:root:root:root body.lp .ct-book .qm__form .pill span { min-height: 30px; }
+}

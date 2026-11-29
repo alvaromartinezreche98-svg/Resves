@@ -2324,7 +2324,7 @@
   const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim', deep: '--color-surface-darkest' };
   const TONES = [...document.querySelectorAll('main > [data-tone], footer[data-tone]')]
     .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
-    .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);
+    .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm:not(.ct-book)') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);
   if (!TONES.length) return;
   const toned = TONES.map(([el]) => el), fpEl = document.querySelector('.fp');
   const top = (el) => el.getBoundingClientRect().top + scrollY;
