@@ -9929,3 +9929,14 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .cmx__col { grid-row: span 4; grid-template-rows: subgrid; }
 }
 :root:root:root body.lp .cmp .cmp__vat { display: block; width: 100%; max-width: none; margin-inline: 0; text-align: center; }
+
+/* v377 Contact scene: whole objects pop in (no stroke draw-in), the plane's trail stays dashed, the dots wait for the bubble */
+:root body.lp.ip--contact .fh__scene > :is(g, .sc-floor, .sc-pot) { animation-duration: 0.75s; }
+:root body.lp.ip--contact .fh__scene .sc-trail { stroke-dasharray: 6 7; stroke-linecap: round; }
+:root body.lp.ip--contact .fh__scene > .sc-floor { --sd: 0.1s; }
+:root body.lp.ip--contact .fh__scene > .sc-shop { --sd: 0.2s; }
+:root body.lp.ip--contact .fh__scene > .sc-board { --sd: 0.45s; }
+:root body.lp.ip--contact .fh__scene > .sc-pot { --sd: 0.55s; }
+:root body.lp.ip--contact .fh__scene > .sc-plant { --sd: 0.6s; }
+:root body.lp.ip--contact .fh__scene > .sc-bubble { --sd: 0.8s; }
+:root body.lp.ip--contact .fh__scene > .sc-plane { --sd: 0.95s; }

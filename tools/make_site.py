@@ -509,7 +509,7 @@ def _drawn(sc):
     return re.sub(r'<(?:rect|circle|line|path)\b[^>]*class="[^"]*sc-ink[^"]*"[^>]*/>', add, sc)
 
 
-SCENE_CT = _drawn(_SCENE_CT)
+SCENE_CT = _SCENE_CT   # v377: objects pop in whole — the stroke draw-in left stray caps and dashes mid-way
 
 
 def statement_ribbon(t, lang, acf):
