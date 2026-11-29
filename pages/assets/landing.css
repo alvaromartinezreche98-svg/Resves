@@ -9560,3 +9560,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root body.lp .wk__card:nth-child(2) .wk__link { margin-top: 0; }
 }
 @media (max-width: 899px) { :root:root:root:root:root:root body.lp .wk .wk__pic { border-radius: var(--arch-45); aspect-ratio: 4 / 5; height: auto; width: min(100%, 20rem); justify-self: center; } }
+
+/* v359 About: the values line sits after the stacked panels (inside the stack the last sticky card covered it) */
+:root body.lp .apn__close { position: relative; z-index: 2; margin-top: var(--space-10); font-size: var(--fs-sec-desc); }
+:root:root:root:root:root body.lp.ip--about #community-title.tm__title { text-align: inherit; justify-items: normal; margin-inline: initial; }

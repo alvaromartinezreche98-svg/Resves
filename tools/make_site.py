@@ -690,12 +690,13 @@ def about(lang, c, community):
   <!-- ============================================ v345 stacked panels -->
   <section class="section apn" id="values" data-tone="paper" aria-label="{t["pn_label"]}" data-acf="about_panels">
     <div class="container apn__stack">{"".join(cards)}
-      <p class="apn__close" data-acf="values_close">{v[2]}</p>
     </div>
+    <div class="container"><p class="apn__close" data-acf="values_close">{v[2]}</p></div>
   </section>'''
     # 3 · community: the reviews carousel, with its own title (offices treatment)
     cm = community
-    cm = cm.replace(' tm--light', '').replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"').replace(' tm--dark', '').replace(' tm--panel', '')
+    cm = re.sub(r'class="section tm[^"]*"', 'class="section tm tm--dark tm--light"', cm, count=1)   # v359: the offices page's reviews layout
+    cm = re.sub(r'id="community" data-tone="[a-z]+"', 'id="community" data-tone="sage"', cm, count=1)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title" data-acf="community_title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
