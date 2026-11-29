@@ -9098,3 +9098,16 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 }
 /* v335b the map takes its whole column here (no photo beside it): larger, centred in the column */
 @media (min-width: 1024px) { :root:root:root body.lp .ct--walk .nm { width: min(100%, 46rem); justify-self: center; margin-inline: auto; } }
+
+/* v336 Features "Two floors" in one screen: the photos take the height the screen leaves (no tall 4:5 frames), the
+   second card no longer drops lower; head and cards sit inside one view */
+@media (min-width: 900px) {
+  :root:root body.lp .wk { padding-block: clamp(var(--space-7), 6svh, var(--space-9)); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  :root:root body.lp .wk__head { margin-bottom: clamp(var(--space-5), 4svh, var(--space-7)); }
+  :root:root body.lp .wk__card:nth-child(2) { margin-top: 0; }
+  :root:root body.lp .wk__pic { aspect-ratio: auto; height: clamp(200px, calc(100svh - 34rem), 560px); }
+  :root:root body.lp .wk__link { gap: var(--space-3); }
+}
+@media (max-width: 899px) {
+  :root:root body.lp .wk__pic { aspect-ratio: 4 / 3; }
+}
