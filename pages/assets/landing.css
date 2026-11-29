@@ -9142,3 +9142,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root body.lp .ct--walk .wl { margin-block: var(--space-4) var(--space-3); }
   :root:root:root body.lp .ct--walk .wl__row { min-height: 50px; }
 }
+
+/* v338 Features path: the feature names in the section titles' size and case (--fs-hm, as .hm) */
+:root:root:root:root:root:root:root:root body.lp .fp .fp__title { font-size: var(--fs-sec); line-height: 1.04; letter-spacing: -0.02em; text-transform: none; }
