@@ -9989,3 +9989,36 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root body.lp.ip--contact .fs__stk--3 { top: auto; bottom: 30%; left: -3%; }
   :root:root body.lp.ip--contact .fs__stk--4 { bottom: 8%; right: -4%; }
 }
+
+/* ==========================================================================
+   v384 About panels, restyled: white ink-edged cards (the site's box), the title in ink with a clay accent rule,
+   each panel led by the offices' drawn icon for its subject — window (light), desk + chair (work), people —
+   in an offset brand circle; the strokes draw as the card comes in, then a small loop. The values line closes People.
+   ========================================================================== */
+:root body.lp .apn__card, :root body.lp .apn__card--1, :root body.lp .apn__card--2 { background: var(--color-surface); color: var(--color-text);
+  box-shadow: 0 0 0 1.5px var(--color-text), 0 -18px 40px -28px var(--color-shadow); }
+:root body.lp .apn__head { display: flex; align-items: center; gap: var(--space-5); }
+:root body.lp .apn__ic { position: relative; isolation: isolate; flex: none; display: grid; place-items: center; width: clamp(88px, 7vw, 112px); aspect-ratio: 1; color: var(--color-text); }
+:root body.lp .apn__ic::before { content: ""; position: absolute; z-index: -1; width: 74%; aspect-ratio: 1; left: 32%; top: 28%; border-radius: 50%; background: var(--sun-300); }
+:root body.lp .apn__card--1 .apn__ic::before { background: var(--sage-300); }
+:root body.lp .apn__card--2 .apn__ic::before { background: var(--clay-300); }
+:root body.lp .apn__ic svg { width: 100%; height: 100%; overflow: visible; }
+:root:root body.lp .apn__card .apn__count, :root:root body.lp .apn__card .apn__count span { color: var(--color-text-muted); }
+:root:root body.lp .apn__card .apn__title, :root:root body.lp .apn__card--2 .apn__title { color: var(--color-text); }
+:root:root body.lp .apn__card .apn__title::after { content: ""; display: block; width: 64px; height: 4px; margin-top: var(--space-4); border-radius: var(--radius-pill); background: var(--color-clay); }
+:root:root body.lp .apn__card .apn__tag { color: var(--color-text-body); }
+:root:root body.lp .apn__card .apn__list li { color: var(--color-text); border-color: var(--color-text); background: transparent; }
+:root body.lp .apn__note { margin: var(--space-2) 0 0; padding: var(--space-4) var(--space-5); border-left: 4px solid var(--color-clay); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-bg-alt); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lead); line-height: 1.35; color: var(--color-text); max-width: 40ch; }
+/* drawing + loops */
+:root body.lp .apn.is-armed .apn__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+:root body.lp .apn.is-armed .apn__card:not(.is-in) .apn__ic svg { opacity: 0; }
+:root body.lp .apn.is-armed .apn__card.is-in .apn__ic path { stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1) calc(0.2s + var(--pj) * 0.16s); }
+:root body.lp .apn.is-armed .apn__ic::before { transform: scale(0.4); opacity: 0; transition: transform 0.6s var(--ease-out), opacity 0.4s ease; }
+:root body.lp .apn.is-armed .apn__card.is-in .apn__ic::before { transform: none; opacity: 1; transition-delay: 0.35s; }
+:root body.lp .apn__card.is-in [data-ic="wi-window"] path:nth-child(n+4) { animation: ic-pulse 2.6s ease-in-out 1.8s infinite; }
+:root body.lp .apn__card.is-in [data-ic="wi-desk"] path:nth-child(3) { transform-box: fill-box; transform-origin: 50% 100%; animation: ic-sway 2.4s ease-in-out 1.8s infinite alternate; }
+:root body.lp .apn__card.is-in [data-ic="wi-users"] path:nth-child(-n+2) { animation: ic-bob 1.9s ease-in-out 1.8s infinite alternate; }
+:root body.lp .apn__card.is-in [data-ic="wi-users"] path:nth-child(2) { animation-delay: 2.25s; }
+@media (prefers-reduced-motion: reduce) { :root body.lp .apn__ic path { animation: none !important; } }
+@media (max-width: 899px) { :root body.lp .apn__ic { width: 72px; } :root body.lp .apn__head { gap: var(--space-3); } }

@@ -722,16 +722,24 @@ def about(lang, c, community):
     # 2 · three stacked panels (bulletproof's "What we deliver"): each sticks, the next slides over it
     tag = {0: ab[0], 1: ab[1], 2: v[1]}
     n = len(t['panels']); cards = []
+    # v384: each panel carries the offices' drawn icon for its subject (strokes draw in, then a small loop)
+    from features import ICONS
+    keys = ['wi-window', 'wi-desk', 'wi-users']
+    def ic(k):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[keys[k]]))
+        return (f'<span class="apn__ic" data-ic="{keys[k]}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" '
+                f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>')
+    close = f'<p class="apn__note" data-acf="values_close">{v[2]}</p>'   # v384: the values line closes the People panel
     for k, (name, pic, ti, items) in enumerate(t['panels']):
         h, _ = _letters(name.upper())
         lis = ''.join(f'<li>{x}</li>' for x in items)
         cards.append(f'''
       <article class="apn__card apn__card--{k}" style="--k:{k}" aria-labelledby="apn-{k}">
         <div class="apn__copy">
-          <p class="label apn__count"><span>{k + 1:02d}</span> / {n:02d} · {t["pn_label"]}</p>
+          <div class="apn__head">{ic(k)}<p class="label apn__count"><span>{k + 1:02d}</span> / {n:02d} · {t["pn_label"]}</p></div>
           <h3 id="apn-{k}" class="apn__title" aria-label="{name}"><span aria-hidden="true">{h}</span></h3>
           <p class="apn__tag">{tag[ti]}</p>
-          <ul class="apn__list">{lis}</ul>
+          <ul class="apn__list">{lis}</ul>{close if k == n - 1 else ""}
         </div>
         <figure class="apn__pic">{img(pic, lang, "(min-width: 900px) 45vw, 100vw")}<span class="apn__big" aria-hidden="true">{k + 1:02d}</span></figure>
       </article>''')
@@ -740,7 +748,6 @@ def about(lang, c, community):
   <section class="section apn" id="values" data-tone="paper" aria-label="{t["pn_label"]}" data-acf="about_panels">
     <div class="container apn__stack">{"".join(cards)}
     </div>
-    <div class="container"><p class="apn__close" data-acf="values_close">{v[2]}</p></div>
   </section>'''
     # 3 · community: the reviews carousel, with its own title (offices treatment)
     cm = community
