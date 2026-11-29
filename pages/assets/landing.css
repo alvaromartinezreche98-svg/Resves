@@ -9981,3 +9981,11 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 @keyframes mj-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mj-film { from { clip-path: inset(50% 50% 50% 50% round 6px); transform: scale(1.25) rotate(8deg); } to { clip-path: inset(0 0 0 0 round 6px); transform: none; } }
 :root:root body.lp .mj--c .mj__film { background: transparent; }
+
+/* v383 Contact statement: the four stickers sit in the margins, never on the words */
+@media (min-width: 900px) {
+  :root:root body.lp.ip--contact .fs__stk--1 { top: 14%; left: -2%; }
+  :root:root body.lp.ip--contact .fs__stk--2 { top: 36%; right: -3%; }
+  :root:root body.lp.ip--contact .fs__stk--3 { top: auto; bottom: 30%; left: -3%; }
+  :root:root body.lp.ip--contact .fs__stk--4 { bottom: 8%; right: -4%; }
+}
