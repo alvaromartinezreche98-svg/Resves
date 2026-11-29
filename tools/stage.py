@@ -110,6 +110,8 @@ def main(out):
         html = motion.apply(html)                        # motion system: data-m entrance roles
         html = objects.apply(html, dest)                 # v98 object system: the workspace objects in their arches
         html = chrome.apply(html, dest)                  # v117: one header and one footer on every page
+        if dest in ('contact/index.html', 'pt/contacto/index.html'):   # v325: the header/footer "Book a visit" scroll to the page's own form
+            html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
         if only and dest not in landing_only.KEEP:
             continue
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
@@ -145,7 +147,7 @@ def main(out):
             ('/promo-google-direct-discount/', '/memberships/'), ('/promo-google-3-for-2-test/', '/memberships/'),
             ('/promo-meta-direct-discount/', '/memberships/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
             ('/you-are-scheduled/', '/thank-you/visit/'), ('/wordpress-resources-at-siteground/', '/'), ('/category/uncategorized/', '/'),
-            ('/pt/politica-de-privacidade/', '/politica-de-privacidade/'), ('/pt/contacto/', '/pt/#contact'), ('/contact/', '/#contact'))],
+            ('/pt/politica-de-privacidade/', '/politica-de-privacidade/'))],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(private-offices|memberships|features|about|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},

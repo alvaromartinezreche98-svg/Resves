@@ -31,9 +31,38 @@ ALT = {
         'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas'},
 }
 
-URLS = {'memberships': ('/memberships/', '/pt/planos/'), 'features': ('/features/', '/pt/o-espaco/'), 'about': ('/about/', '/pt/sobre-nos/')}
+URLS = {'memberships': ('/memberships/', '/pt/planos/'), 'features': ('/features/', '/pt/o-espaco/'), 'about': ('/about/', '/pt/sobre-nos/'),
+        'contact': ('/contact/', '/pt/contacto/')}   # v325: Contact (PAGE_UX_SPECIFICATIONS §6, BOOKING_ARCHITECTURE §3)
 
 PAGE = {
+ # v325 Contact — main message from the spec ("Come by for a coffee and we'll show you around"); visits Mon–Fri
+ # 10:00–17:00 and the team on site 9:00–18:00 as the homepage's contact block already says; no reply time (MISSING)
+ ('contact', 'en'): dict(
+  title='Contact Us and Book a Visit | Resvés Cowork',
+  desc='Book a visit to Resvés Cowork in Campo de Ourique, Lisbon: Rua Saraiva de Carvalho 1C, 5 minutes from Rato metro. Or write on WhatsApp, call +351 932 034 939 or email us.',
+  crumb='Contact', photos=['lounge-window-plants', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room'],
+  kicker='Contact · Campo de Ourique, Lisbon',
+  h1_a='Come by <small class="heading-aside">for</small>', h1_b='<span class="uh__hl">a coffee.</span>',
+  sub='We’ll show you around.<br><mark class="uh__mark">Visits Monday to Friday, 10:00–17:00.</mark>',
+  facts=['<b>5 min</b> from Rato metro', 'Team on site <b>9:00–18:00</b>', '<b>WhatsApp</b>, phone or email', 'Campo de Ourique'],
+  b2=('WhatsApp', 'https://wa.me/351932034939'),
+  intro=['Book', 'a', 'visit,', 'ask', 'a question', 'or find', 'your way here.'],
+  intro_text='Tell us which day suits you and what you’re looking for. We will confirm your visit by email.',
+  thumb='kitchen-coffee-corner', caption=('Book a visit', '#book'),
+ ),
+ ('contact', 'pt'): dict(
+  title='Contactos e Marcação de Visitas | Resvés Cowork',
+  desc='Marca uma visita ao Resvés Cowork em Campo de Ourique, Lisboa: Rua Saraiva de Carvalho 1C, a 5 minutos do metro do Rato. Ou fala connosco por WhatsApp, telefone +351 932 034 939 ou email.',
+  crumb='Contacto', photos=['lounge-window-plants', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room'],
+  kicker='Contacto · Campo de Ourique, Lisboa',
+  h1_a='Passa <small class="heading-aside">por cá para</small>', h1_b='<small class="heading-aside">um</small> <span class="uh__hl">café.</span>',
+  sub='Mostramos-te o espaço.<br><mark class="uh__mark">Visitas de segunda a sexta, das 10h00 às 17h00.</mark>',
+  facts=['<b>5 min</b> do metro do Rato', 'Equipa no local <b>9h00–18h00</b>', '<b>WhatsApp</b>, telefone ou email', 'Campo de Ourique'],
+  b2=('WhatsApp', 'https://wa.me/351932034939'),
+  intro=['Marca', 'uma', 'visita,', 'faz', 'uma pergunta', 'ou descobre', 'como chegar.'],
+  intro_text='Diz-nos que dia te dá jeito e o que procuras. Confirmamos a tua visita por email.',
+  thumb='kitchen-coffee-corner', caption=('Marcar visita', '#book'),
+ ),
  ('memberships', 'en'): dict(
   title='Coworking Memberships and Prices in Lisbon | Resvés Cowork',
   desc='Hot desk from 25€ a day or 205€ a month, dedicated desks from 255€ and a virtual office at 540€ a year in Campo de Ourique, Lisbon. Prices without VAT.',
@@ -296,6 +325,91 @@ def about(lang, c, community):
     return values + '\n  ' + cm
 
 
+# ---------------------------------------------------------------- contact (v325)
+CT = {
+ 'en': dict(label='Book a visit', title='Pick <small class="heading-aside">a</small> <span class="tw-hl">day</span>',
+   lead='Tell us when suits you and what you’re looking for.', text='We will confirm your visit by email. For anything quick, WhatsApp, a call or an email works too.',
+   sign='See you soon in Campo de Ourique.', alt_label='Other ways to reach us',
+   f=dict(name='Name', name_e='Please add your name.', email='Email', email_e='Please add an email we can reply to.',
+          need='What are you looking for?', need_e='Please choose one.', size='How many people?', size_opt='(optional)',
+          day='Preferred day', day_e='Please pick a day.', time='Preferred time', time_e='Please choose morning or afternoon.',
+          am='Morning · 10:00–13:00', pm='Afternoon · 14:00–17:00', msg='Anything we should know?', opt='(optional)',
+          ph_email='name@company.com', ph_msg='Questions, dates, what you have in mind…',
+          agree='I agree to the <a href="/privacy-policy/">privacy policy</a>.', agree_e='Please accept to send.', send='Book my visit',
+          done='Thank you. We will confirm your visit by email.', weekday='Visits Monday to Friday.'),
+   needs=[('private-office', 'Private office'), ('dedicated-desk', 'Dedicated desk'), ('hot-desk', 'Monthly hot desk'), ('day-pass', 'Day pass'),
+          ('team-space', 'Team space'), ('virtual-office', 'Virtual office'), ('meeting-room', 'Meeting room or event'), ('not-sure', 'Not sure yet')],
+   find_title='Find <small class="heading-aside">us</small> <span class="tw-hl">here</span>',
+   find_lead='A 5-minute walk from Rato metro, with Jardim da Estrela round the corner. Parking options nearby.',
+   directions='Get directions'),
+ 'pt': dict(label='Marcar visita', title='Escolhe <small class="heading-aside">um</small> <span class="tw-hl">dia</span>',
+   lead='Diz-nos quando te dá jeito e o que procuras.', text='Confirmamos a tua visita por email. Para algo rápido, também podes falar connosco por WhatsApp, telefone ou email.',
+   sign='Até breve em Campo de Ourique.', alt_label='Outras formas de nos contactar',
+   f=dict(name='Nome', name_e='Indica o teu nome.', email='Email', email_e='Indica um email para te respondermos.',
+          need='O que procuras?', need_e='Escolhe uma opção.', size='Quantas pessoas?', size_opt='(opcional)',
+          day='Dia preferido', day_e='Escolhe um dia.', time='Hora preferida', time_e='Escolhe manhã ou tarde.',
+          am='Manhã · 10h00–13h00', pm='Tarde · 14h00–17h00', msg='Algo que devamos saber?', opt='(opcional)',
+          ph_email='nome@empresa.pt', ph_msg='Perguntas, datas, o que tens em mente…',
+          agree='Aceito a <a href="/politica-de-privacidade/">política de privacidade</a>.', agree_e='Aceita para enviar.', send='Marcar a minha visita',
+          done='Obrigado. Confirmamos a tua visita por email.', weekday='Visitas de segunda a sexta.'),
+   needs=[('private-office', 'Escritório privado'), ('dedicated-desk', 'Secretária dedicada'), ('hot-desk', 'Hot desk mensal'), ('day-pass', 'Passe diário'),
+          ('team-space', 'Espaço para equipas'), ('virtual-office', 'Escritório virtual'), ('meeting-room', 'Sala de reunião ou evento'), ('not-sure', 'Ainda não sei')],
+   find_title='Onde <small class="heading-aside">nos</small> <span class="tw-hl">encontrar</span>',
+   find_lead='A 5 minutos a pé do metro do Rato, com o Jardim da Estrela ao virar da esquina. Opções de estacionamento nas imediações.',
+   directions='Como chegar'),
+}
+
+
+def contact(lang, c):
+    """The visit form as the page's own section, in the offices quote form's design (.qm): copy + the ways to reach
+    us on the left, the form on the right. Fields per BOOKING_ARCHITECTURE §3 (visit form); the plan is prefilled
+    from ?plan= (landing.js v325)."""
+    t = CT[lang]; f = t['f']
+    pill = lambda name, v, label, req, k: (f'<label class="pill"><input type="radio" name="{name}" value="{v}"{" required" if req and k == 0 else ""}'
+                                          f' aria-describedby="b-{name}-e"><span>{label}</span></label>')
+    needs = ''.join(pill('need', v, l, True, k) for k, (v, l) in enumerate(t['needs']))
+    sizes = ''.join(pill('team_size', v, v, False, k) for k, v in enumerate(['1', '2–5', '6–10', '11–20', '20+']))
+    times = ''.join(pill('time', v, l, True, k) for k, (v, l) in enumerate([('morning', f['am']), ('afternoon', f['pm'])]))
+    wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
+    return f'''
+  <!-- ============================================ Book a visit (v325: the page's form, in the offices quote form's design) -->
+  <section class="section qm ct-book" id="book" data-tone="paper" aria-labelledby="book-title" data-acf="contact_book">
+    <div class="container">
+      <div class="qm__grid">
+        <div class="qm__copy">
+          <p class="label qm__label" data-acf="book_label">{t["label"]}</p>
+          <h2 id="book-title" class="qm__title" data-acf="book_title">{t["title"]}</h2>
+          <p class="qm__lead" data-acf="book_subtitle">{t["lead"]}</p>
+          <p class="qm__text" data-acf="book_text">{t["text"]}</p>
+          <ul class="qm__alt" aria-label="{t["alt_label"]}" data-acf="options.contact">
+            <li><a href="https://wa.me/351932034939" rel="noopener">{wa}<span>WhatsApp</span></a></li>
+            <li><a href="tel:+351932034939"><svg aria-hidden="true"><use href="#wi-phone"/></svg><span>+351 932 034 939</span></a></li>
+            <li><a href="mailto:hello@resvescowork.pt"><svg aria-hidden="true"><use href="#wi-mail"/></svg><span>hello@resvescowork.pt</span></a></li>
+          </ul>
+          <p class="qm__sign" data-acf="book_sign">{t["sign"]}</p>
+        </div>
+        <div class="qm__form">
+          <form class="form" data-validate novalidate action="{"/thank-you/visit/" if lang == "en" else "/pt/obrigado/visita/"}" data-acf="visit_form" data-visit-form>
+            <input type="hidden" name="service" value="visit">
+            <div class="form-grid">
+              <div class="field"><label class="field__label" for="b-name">{f["name"]}</label><input class="field__input" id="b-name" name="name" autocomplete="name" required aria-describedby="b-name-e"><span class="field__error" id="b-name-e">{f["name_e"]}</span></div>
+              <div class="field"><label class="field__label" for="b-email">{f["email"]}</label><input class="field__input" id="b-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="{f["ph_email"]}" required aria-describedby="b-email-e"><span class="field__error" id="b-email-e">{f["email_e"]}</span></div>
+              <fieldset class="field field--pills span-2"><legend class="field__label">{f["need"]}</legend><div class="pills" role="presentation" data-acf="visit_form.needs">{needs}</div><span class="field__error" id="b-need-e">{f["need_e"]}</span></fieldset>
+              <fieldset class="field field--pills span-2"><legend class="field__label">{f["size"]} <span class="opt">{f["size_opt"]}</span></legend><div class="pills" role="presentation" data-acf="visit_form.team_sizes">{sizes}</div><span class="field__error" id="b-team_size-e" hidden></span></fieldset>
+              <div class="field"><label class="field__label" for="b-date">{f["day"]}</label><input class="field__input" id="b-date" name="date" type="date" data-min-today data-weekdays required aria-describedby="b-date-e b-date-h"><span class="field__hint" id="b-date-h">{f["weekday"]}</span><span class="field__error" id="b-date-e">{f["day_e"]}</span></div>
+              <fieldset class="field field--pills"><legend class="field__label">{f["time"]}</legend><div class="pills" role="presentation">{times}</div><span class="field__error" id="b-time-e">{f["time_e"]}</span></fieldset>
+              <div class="field span-2"><label class="field__label" for="b-msg">{f["msg"]} <span class="opt">{f["opt"]}</span></label><textarea class="field__input" id="b-msg" name="message" rows="2" placeholder="{f["ph_msg"]}"></textarea></div>
+            </div>
+            <label class="check"><input type="checkbox" name="privacy" required aria-describedby="b-pr-e"><span>{f["agree"]}</span><span class="field__error" id="b-pr-e">{f["agree_e"]}</span></label>
+            <div class="form__foot"><button class="btn btn--primary" type="submit">{f["send"]}{ARROW}</button></div>
+            <p class="form__status" role="status" tabindex="-1" hidden>{f["done"]}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>'''
+
+
 # ---------------------------------------------------------------- shell
 def build(key, lang):
     c = HOME[lang]; p = PAGE[(key, lang)]; en = lang == 'en'
@@ -369,9 +483,19 @@ def build(key, lang):
     ct_i = after.index('<!-- ============================================ 07 · Contact')
     cm_i = after.index('<section class="section tm'); cm_j = after.index('</section>', cm_i) + len('</section>')
     community = after[cm_i:cm_j]
-    body = {'memberships': lambda: memberships(lang, c), 'features': lambda: features(lang, c), 'about': lambda: about(lang, c, community)}[key]()
+    body = {'memberships': lambda: memberships(lang, c), 'features': lambda: features(lang, c), 'about': lambda: about(lang, c, community),
+            'contact': lambda: contact(lang, c)}[key]()
+    if key == 'contact':   # v325: the shared contact block becomes "Find us here": no second form button — directions instead
+        t = CT[lang]; ct = after[ct_i:]
+        ct = re.sub(r'(<h2 id="ct-title" class="ct__title">).*?(</h2>)', lambda m: m.group(1) + t['find_title'] + m.group(2), ct, count=1, flags=re.S)
+        ct = re.sub(r'(<p class="ct__lead">).*?(</p>)', lambda m: m.group(1) + t['find_lead'] + m.group(2), ct, count=1, flags=re.S)
+        ct = re.sub(r'<div class="ct__actions">.*?</div>', lambda m: f'<div class="ct__actions"><a class="btn btn--primary" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener">{t["directions"]}{ARROW}</a></div>', ct, count=1, flags=re.S)
+        ct = re.sub(r'\s*<ul class="qm__alt">.*?</ul>', '', ct, count=1, flags=re.S)   # the ways to reach us already sit by the form
+        after = after[:ct_i] + ct
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
+    if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
+        html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
     out = PAGES / (f'{key}.html' if en else f'pt/{key}.html')
     out.write_text(html)
     return out

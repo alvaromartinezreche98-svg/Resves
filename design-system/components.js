@@ -120,6 +120,14 @@
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   document.querySelectorAll('input[type="date"][data-min-today]').forEach((i) => { i.min = today; });
 
+  /* v325: the Contact page's visit form takes the plan from ?plan= (the plan buttons elsewhere pass coworking,
+     dedicated-desk, private-office, meeting-event) and ticks the matching "What are you looking for?" pill. */
+  const planQ = new URLSearchParams(location.search).get('plan');
+  if (planQ) {
+    const alias = { coworking: 'hot-desk', 'meeting-event': 'meeting-room' };
+    document.querySelectorAll('[data-visit-form] input[name="need"]').forEach((r) => { if (r.value === (alias[planQ] || planQ)) r.checked = true; });
+  }
+
   /* ---------- Date picker: replaces the native calendar (unstyleable) on input[type=date].
      The visible field becomes a text box (typing blocked) showing the date in words; a hidden input carries the
      ISO value under the original name; the visible box keeps "required", so the form's check works as before.
@@ -137,6 +145,8 @@
     const fmtDay = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const wd = [...Array(7)].map((_, i) => new Intl.DateTimeFormat(lang, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i)));   /* 1 Jan 2024 = Monday */
     const min = input.dataset.minToday !== undefined ? parse(today) : null;
+    const wk = input.dataset.weekdays !== undefined;   /* v325: visits run Monday to Friday — weekends disabled */
+    const shut = (d) => (min && d < min) || (wk && d.getDay() % 6 === 0);
     const hidden = document.createElement('input');
     hidden.type = 'hidden'; hidden.name = input.name; input.removeAttribute('name');
     input.type = 'text'; input.inputMode = 'none'; input.autocomplete = 'off'; input.classList.add('dp__field');   /* not readOnly: read-only fields skip the required check */
@@ -170,7 +180,7 @@
       let html = '';
       for (let i = 0; i < lead; i++) html += '<span class="dp__pad"></span>';
       for (let d = 1; d <= days; d++) {
-        const date = new Date(y, m, d), k = iso(date), off = min && date < min;
+        const date = new Date(y, m, d), k = iso(date), off = shut(date);
         const cls = ['dp__day', sel && k === iso(sel) ? 'is-sel' : '', tdy && k === iso(tdy) ? 'is-today' : ''].join(' ').trim();
         html += `<button type="button" class="${cls}" data-d="${k}" tabindex="-1" aria-label="${fmtDay.format(date)}"${sel && k === iso(sel) ? ' aria-pressed="true"' : ''}${off ? ' disabled' : ''}>${d}</button>`;
       }
@@ -180,6 +190,10 @@
     };
     const focusDay = (d) => {
       if (min && d < min) d = new Date(min);
+      if (wk) {   /* step over weekends in the direction of travel; at the min edge, go forward instead */
+        const walk = (from, st) => { let x = from; for (let n = 0; n < 7 && shut(x); n++) x = new Date(x.getFullYear(), x.getMonth(), x.getDate() + st); return x; };
+        const t = walk(d, focusD && d < focusD ? -1 : 1); d = shut(t) ? walk(d, 1) : t;
+      }
       if (d.getMonth() !== view.getMonth() || d.getFullYear() !== view.getFullYear()) { view = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
       focusD = d;
       grid.querySelectorAll('.dp__day').forEach((b) => { b.tabIndex = b.dataset.d === iso(d) ? 0 : -1; });
