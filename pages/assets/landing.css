@@ -9490,4 +9490,4 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root body.lp .ct__close .ct__lead.hm-lead { max-width: 36ch; }
 
 /* v351 feature titles on the path: ink, a step smaller than the section titles */
-:root body.lp .fp .fp__title { font-size: calc(var(--fs-sec) * 0.78); color: var(--color-text); }
+:root:root:root:root:root:root:root:root body.lp .fp .fp__title { font-size: max(1.75rem, calc(var(--fs-sec) * 0.6)); color: var(--color-text); }   /* same weight as v338, so it wins */
