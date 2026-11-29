@@ -152,7 +152,7 @@
       );
     });
   };
-  const lightHero = document.body.classList.contains('ip--features');   /* v328: a paper hero — the header is the paper bar from the start */
+  const lightHero = document.body.matches('.ip--features, .ip--contact');   /* v328: a paper hero — the header is the paper bar from the start */
   const onScroll = () => setStuck(lightHero || scrollY > 80);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 

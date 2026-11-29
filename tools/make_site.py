@@ -323,22 +323,92 @@ SCENE = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelled
 </svg>"""
 
 
-def features_hero(lang, p, visit):
-    """v328: the page's own hero — not the photo hero the other pages share."""
-    t = FH[lang]; en = lang == 'en'
+def features_hero(lang, p, visit, t=None, scene=None):
+    """v328: the page's own hero — not the photo hero the other pages share. v344: Contact reuses it (own text + scene)."""
+    t = t or FH[lang]; scene = scene or SCENE; en = lang == 'en'
     stk = ''.join(f'<span class="fh__stk fh__stk--{n}" aria-hidden="true">{x}</span>' for n, x in zip((1, 3), t['stickers']))   # v331: no "84 desks" (it sat on the kicker)
     return f"""<section class="fh" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
     <div class="container fh__wrap">
       <p class="label fh__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
       <h1 id="hero-title" class="fh__title" data-acf="hero_title"><span class="fh__l1">{t["l1"]}</span> <span class="fh__l2">{t["l2"]}</span>{stk}</h1>
       <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
-      <div class="fh__art">{SCENE.replace("{lang}", lang).replace("{art}", t["art"])}</div>
+      <div class="fh__art">{scene.replace("{lang}", lang).replace("{art}", t["art"])}</div>
       <div class="fh__foot">
         <p class="fh__sub" data-acf="hero_subtitle">{p["sub"]}</p>
         <div class="fh__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
       </div>
     </div>
   </section>"""
+
+
+# ---------------------------------------------------------------- v344 Contact in the Features page's design
+CH = {   # hero: the spec's main message ("Come by for a coffee and we'll show you around"), facts from PAGE contact
+ 'en': dict(l1='Come by', l2='for a coffee.', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
+            art='A drawn shopfront at number 1C: an open door, a coffee board with steam, a plant, a chat bubble and a paper plane.'),
+ 'pt': dict(l1='Passa por cá', l2='para um café.', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
+            art='Uma fachada desenhada no número 1C: porta aberta, um quadro com café a fumegar, uma planta, um balão de conversa e um avião de papel.'),
+}
+CS = {   # statement: only facts the page already gives (visits, team hours, the ways to reach us, the walk)
+ 'en': dict(st_label='Visits', st=['Come by for a coffee and we’ll show you around.', 'Visits run Monday to Friday, 10:00–17:00,',
+            'and the team is on site from 9:00 to 18:00.', 'Pick a day below, or write to us on WhatsApp.'],
+            stickers=['5 min from Rato', 'WhatsApp', 'Mon–Fri', 'Free coffee &amp; tea'], ribbon='Come by for a coffee'),
+ 'pt': dict(st_label='Visitas', st=['Passa por cá para um café e mostramos-te o espaço.', 'Visitas de segunda a sexta, das 10h00 às 17h00,',
+            'e a equipa está no local das 9h00 às 18h00.', 'Escolhe um dia abaixo, ou fala connosco por WhatsApp.'],
+            stickers=['5 min do Rato', 'WhatsApp', 'Seg–Sex', 'Café e chá grátis'], ribbon='Passa por cá para um café'),
+}
+
+_SCENE_CT = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
+  <g class="sc-plane"><path class="sc-ink sc-trail" fill="none" d="M40 150 C 80 110, 60 70, 110 64"/>
+    <path class="sc-fill-paper sc-ink" d="M110 64 L170 36 L146 92 L134 72 Z"/><path class="sc-ink" fill="none" d="M170 36 L134 72"/></g>
+  <g class="sc-bubble"><path class="sc-fill-sage sc-ink" d="M488 40 H600 a14 14 0 0 1 14 14 V96 a14 14 0 0 1 -14 14 H520 L500 128 L504 110 H488 a14 14 0 0 1 -14 -14 V54 a14 14 0 0 1 14 -14 Z"/>
+    <circle class="sc-dot sc-dot--1 sc-fill-ink" cx="516" cy="75" r="6"/><circle class="sc-dot sc-dot--2 sc-fill-ink" cx="544" cy="75" r="6"/><circle class="sc-dot sc-dot--3 sc-fill-ink" cx="572" cy="75" r="6"/></g>
+  <line class="sc-ink sc-floor" x1="24" y1="420" x2="616" y2="420"/>
+  <g class="sc-shop"><rect class="sc-fill-paper sc-ink" x="170" y="150" width="300" height="270" rx="4"/>
+    <path class="sc-fill-clay sc-ink" d="M156 132 H484 V162 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 q-16.4 18 -32.8 0 Z"/>
+    <rect class="sc-fill-sage sc-ink" x="196" y="212" width="86" height="104" rx="4"/><line class="sc-ink" x1="239" y1="212" x2="239" y2="316"/><line class="sc-ink" x1="196" y1="264" x2="282" y2="264"/>
+    <rect class="sc-fill-sun sc-ink" x="320" y="250" width="84" height="170" rx="4"/><circle class="sc-fill-ink" cx="390" cy="338" r="5"/>
+    <rect class="sc-fill-ink" x="340" y="214" width="44" height="24" rx="4"/><text class="sc-label sc-num" x="362" y="231" text-anchor="middle">1C</text></g>
+  <g class="sc-board"><path class="sc-fill-ink sc-ink" d="M70 420 L92 314 H148 L170 420"/>
+    <path class="sc-fill-paper sc-ink" d="M100 352 H134 V376 a8 8 0 0 1 -8 8 H108 a8 8 0 0 1 -8 -8 Z"/><path class="sc-ink sc-chalk" fill="none" d="M134 358 h5 a7 7 0 0 1 0 14 h-5"/>
+    <path class="sc-steam sc-steam--1 sc-ink sc-chalk" fill="none" d="M110 344 c-5 -6 5 -10 0 -16"/><path class="sc-steam sc-steam--2 sc-ink sc-chalk" fill="none" d="M124 344 c-5 -6 5 -10 0 -16"/></g>
+  <g class="sc-plant"><path class="sc-fill-sage sc-ink sc-leaf sc-leaf--1" d="M530 376 C 500 356, 500 326, 512 308 C 528 326, 534 352, 530 376 Z"/>
+    <path class="sc-fill-sage sc-ink sc-leaf sc-leaf--2" d="M530 376 C 530 344, 546 316, 566 308 C 570 336, 554 362, 530 376 Z"/>
+    <path class="sc-fill-sage sc-ink sc-leaf sc-leaf--3" d="M530 376 C 520 350, 526 316, 536 294 C 550 316, 544 352, 530 376 Z"/></g>
+  <path class="sc-fill-clay sc-ink sc-pot" d="M508 376 L552 376 L546 420 L514 420 Z"/>
+</svg>"""
+
+
+def _drawn(sc):
+    """every ink outline draws in (landing.css v343) except the ones that already loop (hands, leaves, steam)"""
+    def add(m):
+        t = m.group(0)
+        if any(k in t for k in ('sc-hand', 'sc-leaf', 'sc-steam')): return t
+        return t.replace('class="', 'pathLength="1" class="sc-dr ', 1)
+    return re.sub(r'<(?:rect|circle|line|path)\b[^>]*class="[^"]*sc-ink[^"]*"[^>]*/>', add, sc)
+
+
+SCENE_CT = _drawn(_SCENE_CT)
+
+
+def statement_ribbon(t, lang, acf):
+    """v344: the Features statement (pinned, words fill on scroll, stickers) + the curved ribbon, for any page."""
+    words = ' '.join(t['st']).split(' ')
+    st = ' '.join(f'<span class="fs__w">{w}</span>' for w in words)
+    stick = ''.join(f'<span class="fs__stk fs__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
+    rib = (' <tspan class="rb__dot">•</tspan> '.join([t['ribbon']] * 6))
+    return f'''
+  <section class="section fs" id="space" data-tone="paper" aria-labelledby="fs-label" data-acf="{acf}">
+    <div class="fs__pin"><div class="container fs__wrap">
+      <p class="label fs__label" id="fs-label">{t["st_label"]}</p>
+      <p class="fs__text" data-fs>{st}</p>
+      <div class="fs__stks">{stick}</div>
+      <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
+    </div></div>
+  </section>
+  <div class="rb" aria-hidden="true">
+    <svg class="rb__svg" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><path id="rb-path-{lang}" class="rb__band" d="M-200 250 A2868 2868 0 0 1 1800 250"/>
+      <text class="rb__txt"><textPath href="#rb-path-{lang}" startOffset="0" data-rb>{rib} <tspan class="rb__dot">•</tspan> {rib}</textPath></text></svg>
+  </div>'''
 
 
 FP_IC = {'internet': 'wi-wifi', 'table-chair': 'wi-desk', 'meeting-room': 'wi-meet', 'print': 'wi-print', 'locker': 'wi-locker',
@@ -487,7 +557,7 @@ WALK = {'en': dict(label='How to get here', lead='Come by for a coffee and we’
 WALK_IC = {'rato': 'wi-metro', 'estrela': 'wi-leaf', 'market': 'wi-pin'}
 
 
-def walk_contact(after, lang):
+def walk_contact(after, lang, lead=None):
     """v335 Features: the contact + map block, after the offices' Location section but its own — no photo; the three
     walks (Rato, Estrela, the market) are a list with the drawn icons, and each draws its route on the map."""
     from features import ICONS
@@ -508,7 +578,7 @@ def walk_contact(after, lang):
     ct = ct.replace('<section class="section ct"', '<section class="section ct ct--walk"', 1)
     ct = re.sub(r'\s*<address class="ct__addr">.*?</address>', '', ct, count=1, flags=re.S)   # v337: the map's card already gives the address
     ct = re.sub(r'(<div class="ct__copy">\s*<p class="label">)[^<]*', lambda m: m.group(1) + t['label'], ct, count=1)
-    ct = re.sub(r'<p class="ct__lead">.*?</p>', f'<p class="ct__lead hm-lead" data-acf="contact_subtitle">{t["lead"]}</p>' + walk, ct, count=1, flags=re.S)
+    ct = re.sub(r'<p class="ct__lead">.*?</p>', f'<p class="ct__lead hm-lead" data-acf="contact_subtitle">{lead or t["lead"]}</p>' + walk, ct, count=1, flags=re.S)
     return after[:i] + ct + after[j:]
 
 
@@ -558,7 +628,7 @@ def contact(lang, c):
     sizes = ''.join(pill('team_size', v, v, False, k) for k, v in enumerate(['1', '2–5', '6–10', '11–20', '20+']))
     times = ''.join(pill('time', v, l, True, k) for k, (v, l) in enumerate([('morning', f['am']), ('afternoon', f['pm'])]))
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
-    return f'''
+    return statement_ribbon(CS[lang], lang, 'contact_statement') + f'''
   <!-- ============================================ Book a visit (v325: the page's form, in the offices quote form's design) -->
   <section class="section qm ct-book" id="book" data-tone="paper" aria-labelledby="book-title" data-acf="contact_book">
     <div class="container">
@@ -679,9 +749,11 @@ def build(key, lang):
         ct = re.sub(r'<div class="ct__actions">.*?</div>', lambda m: f'<div class="ct__actions"><a class="btn btn--primary" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener">{t["directions"]}{ARROW}</a></div>', ct, count=1, flags=re.S)
         ct = re.sub(r'\s*<ul class="qm__alt">.*?</ul>', '', ct, count=1, flags=re.S)   # the ways to reach us already sit by the form
         after = after[:ct_i] + ct
+        after = walk_contact(after, lang, lead=t['find_lead'])   # v344: the Features map section (walk list drives the map)
+        after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
-    if key == 'features':   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
-        head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features page */", 1)
+    if key in ('features', 'contact'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
+        head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features / Contact pages */", 1)
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
@@ -691,6 +763,9 @@ def build(key, lang):
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
+    if key == 'contact':   # v344: Contact in the Features design — its own drawn scene (the shopfront at 1C)
+        cp = dict(p, sub=re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' '))
+        hero = features_hero(lang, cp, '<a class="btn btn--primary" href="#book">' + CT[lang]['label'] + ARROW + '</a>', CH[lang], SCENE_CT)
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
         html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
