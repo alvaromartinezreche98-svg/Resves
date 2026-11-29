@@ -772,6 +772,29 @@ def visit_close(after, lang):
     return after[:i] + block + after[j:]
 
 
+
+def merge_close(after, lang):
+    """v354: inner pages (Features, About, Memberships) end with ONE closing block — the footer's final CTA. The separate
+    "Get in touch" section is folded into it: the visit line, WhatsApp / phone / email, team hours and Book a visit
+    (docs: the shared visit block = Book a visit + WhatsApp + phone/email). #contact now points at the final CTA."""
+    t = WALK[lang]; en = lang == 'en'
+    i = after.index('<section class="section ct"'); j = after.index('</section>', i) + len('</section>')
+    ct = after[i:j]
+    alt = re.search(r'<ul class="qm__alt">.*?</ul>', ct, flags=re.S)
+    hours = re.search(r'<p class="ct__hours">(.*?)</p>', ct, flags=re.S)
+    after = after[:i] + after[j:]
+    after = after.replace('<div class="fe__invite">', '<div class="fe__invite" id="contact">', 1)
+    lead = t['lead']
+    extra = (f'\n      <p class="fe__desc fe__desc--visit" data-acf="contact_subtitle">{lead}</p>'
+             + (f'\n      <ul class="qm__alt fe__alt" aria-label="{"Other ways to reach us" if en else "Outras formas de nos contactar"}">' + alt.group(0)[len('<ul class="qm__alt">'):] if alt else '')
+             + (f'\n      <p class="fe__hours-line">{hours.group(1)}</p>' if hours else ''))
+    after = re.sub(r'<p class="fe__desc">.*?</p>', lambda m: extra.lstrip('\n'), after, count=1, flags=re.S)
+    # Book a visit leads here (the visit is the page's goal), the quote is the second button
+    after = re.sub(r'(<div class="fe__actions">\s*)(<a class="btn btn--primary" href="[^"]*#quote">.*?</a>)(\s*)<a class="btn btn--on-dark"( href="[^"]*" data-open-dialog="visit"[^>]*>.*?</a>)',
+                   lambda m: m.group(1) + '<a class="btn btn--primary"' + m.group(4) + m.group(3) + m.group(2).replace('btn btn--primary', 'btn btn--on-dark', 1), after, count=1, flags=re.S)
+    return after
+
+
 # ---------------------------------------------------------------- contact (v325)
 CT = {
  'en': dict(label='Book a visit', title='Pick <small class="heading-aside">a</small> <span class="tw-hl">day</span>',
@@ -947,8 +970,8 @@ def build(key, lang):
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
-    if key in ('features', 'about', 'memberships'):   # v349: the closing visit block only (map + walks stay on Contact)
-        after = visit_close(after, lang)
+    if key in ('features', 'about', 'memberships'):   # v354: the visit block folded into the footer's final CTA
+        after = merge_close(after, lang)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')

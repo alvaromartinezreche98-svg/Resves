@@ -313,20 +313,7 @@
   </section>
 
   <!-- ============================================ 07 · Contact: visit block + the drawn map of Campo de Ourique -->
-  <section class="section ct ct--close" id="contact" data-tone="linen" aria-labelledby="ct-title">
-    <div class="container ct__close">
-      <p class="label">Book a visit</p>
-      <h2 id="ct-title" class="ct__title" data-acf="contact_title">Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span></h2>
-      <p class="ct__lead hm-lead" data-acf="contact_subtitle">Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.</p>
-      <ul class="qm__alt">
-          <li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>
-          <li><a href="tel:+351932034939"><svg aria-hidden="true"><use href="#wi-phone"/></svg><span>+351 932 034 939</span></a></li>
-          <li><a href="mailto:hello@resvescowork.pt"><svg aria-hidden="true"><use href="#wi-mail"/></svg><span>hello@resvescowork.pt</span></a></li>
-        </ul>
-      <p class="ct__hours">Team on site Monday to Friday, 9:00–18:00</p>
-      <div class="ct__actions"><a class="btn btn--primary" href="/#contact" data-open-dialog="visit" data-plan="coworking">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </section>
+  
 </main>
 
 <!-- ============================================ Footer (style of /site/: pattern from deltacafes.com)
@@ -335,15 +322,21 @@
      "Resvés" blurred behind it; the legal line underneath. -->
 <footer class="fe on-dark" data-tone="dark" aria-labelledby="ft-title">
   <div class="fe__bg" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="/img/hero/hero-office-desks.webp" data-src="/img/hero/hero-office-desks.mp4" data-src-sm="/img/hero/hero-office-desks-640.mp4" data-fe-video></video></div>
-  <div class="fe__invite">
+  <div class="fe__invite" id="contact">
     <div class="fe__photo" aria-hidden="true"><img src="/img/lounge-window-plants-1600.webp" srcset="/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w, /img/lounge-window-plants-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
     <div class="container fe__invite-inner">
       <p class="label fe__label">Resvés Cowork · Campo de Ourique, Lisbon</p>
       <h2 class="fe__title" id="ft-title">Your <small class="heading-aside">next</small> <span class="tw-hl">chapter</span> <small class="heading-aside">starts</small> here.</h2>
-      <p class="fe__desc">We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato, the beautiful Estrela Park and various great restaurants.</p>
+            <p class="fe__desc fe__desc--visit" data-acf="contact_subtitle">Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.</p>
+      <ul class="qm__alt fe__alt" aria-label="Other ways to reach us">
+          <li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>
+          <li><a href="tel:+351932034939"><svg aria-hidden="true"><use href="#wi-phone"/></svg><span>+351 932 034 939</span></a></li>
+          <li><a href="mailto:hello@resvescowork.pt"><svg aria-hidden="true"><use href="#wi-mail"/></svg><span>hello@resvescowork.pt</span></a></li>
+        </ul>
+      <p class="fe__hours-line">Team on site Monday to Friday, 9:00–18:00</p>
       <div class="fe__actions">
-        <a class="btn btn--primary" href="/private-offices/#quote">Request a quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--on-dark" href="/#contact" data-open-dialog="visit" data-plan="coworking">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary" href="/#contact" data-open-dialog="visit" data-plan="coworking">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--on-dark" href="/private-offices/#quote">Request a quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>

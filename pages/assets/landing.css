@@ -9497,3 +9497,18 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .msc:nth-child(even) { margin-top: var(--space-9); }
 :root body.lp .msc__num { font-size: clamp(2.8rem, 1.6rem + 3vw, 4.6rem); }
 @media (max-width: 899px) { :root body.lp .msc__pic { height: auto; aspect-ratio: 16 / 10; } :root body.lp .msc:nth-child(even) { margin-top: 0; } }
+
+/* v354 inner pages: the visit block lives in the final CTA (one closing block, not two) */
+:root:root body.lp .fe--clean .fe__desc.fe__desc--visit { display: block; margin: 0; max-width: 40ch; text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--color-text-on-dark); }
+:root body.lp .fe__alt { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+:root body.lp .fe__alt a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0.45em 1.05em; border-radius: var(--radius-pill);
+  border: 1.5px solid color-mix(in srgb, var(--color-text-on-dark) 55%, transparent); color: var(--color-text-on-dark); font-size: var(--fs-small); text-decoration: none;
+  backdrop-filter: blur(6px); transition: background-color 0.2s ease, color 0.2s ease; }
+:root body.lp .fe__alt a:hover { background: var(--color-text-on-dark); color: var(--color-text); }
+:root body.lp .fe__alt svg { width: 20px; height: 20px; flex: none; }
+:root body.lp .fe__hours-line { margin: 0; font-size: var(--fs-small); color: color-mix(in srgb, var(--color-text-on-dark) 82%, transparent); }
+:root:root:root:root:root:root body.lp .fe__invite .fe__alt a { background: color-mix(in srgb, var(--color-scrim) 28%, transparent); color: var(--color-text-on-dark); box-shadow: none; }
+:root:root:root:root:root:root body.lp .fe__invite .fe__alt a span { color: inherit; }
+:root:root:root:root:root:root body.lp .fe__invite .fe__alt a:hover { background: var(--color-text-on-dark); color: var(--color-text); }
+@media (max-width: 767px) { :root body.lp .fe__alt { gap: var(--space-2); } :root:root:root:root:root:root body.lp .fe__invite .fe__alt a { min-height: 44px; padding: 0.4em 0.9em; } }
+:root:root:root:root:root:root body.lp .fe__invite .fe__alt svg { color: var(--color-text-on-dark); }

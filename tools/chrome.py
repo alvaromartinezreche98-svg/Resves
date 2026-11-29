@@ -84,6 +84,9 @@ def apply(html, dest):
             footer = footer.replace('>O teu <', '>O seu <', 1).replace('>Marca uma visita<', '>Marque uma visita<')
         if dest in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v225: Book a visit from the offices page asks about an office
             footer = footer.replace('data-plan="coworking"', 'data-plan="private-office"')
+        own = re.search(r'<div class="fe__invite" id="contact">.*?(?=<div class="fe__foot">)', html, re.S)   # v354: an inner page's final CTA carries its visit block
+        if own:
+            footer = re.sub(r'<div class="fe__invite">.*?(?=<div class="fe__foot">)', lambda m: own.group(0), footer, count=1, flags=re.S)
         html = FOOTER.sub(lambda m: footer, html, count=1)
     else:   # the small pages: settled header, same footer, the sprite they need
         html = re.sub(r'<header class="nf__bar">.*?</header>', lambda m: header.replace('class="lp-header"', 'class="lp-header is-stuck is-veiled lp-header--static"', 1), html, count=1, flags=re.S)
