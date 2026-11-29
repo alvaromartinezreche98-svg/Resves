@@ -9833,3 +9833,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .mj__star--1 { left: 2%; }
 }
 @media (max-width: 767px) { :root body.lp .mj--c .mj__wrap { grid-template-columns: minmax(0, 1fr); } :root body.lp .mj--c .mj__wrap > * { min-width: 0; max-width: 100%; } :root body.lp .mj__big, :root body.lp .mj--c .mj__w { white-space: normal; } }
+/* v373 the hero film a little shorter */
+:root:root:root body.lp .mj--c .mj__slot { height: clamp(80px, 8.6vw, 150px); }
+@media (max-width: 767px) { :root:root:root body.lp .mj--c .mj__slot { height: 24vw; } }
