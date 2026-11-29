@@ -286,7 +286,7 @@ def memberships(lang, c):
   <!-- ============================================ Comparison: for anyone choosing between two plans -->
   <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">
     <div class="container">
-      <header class="cmp__head"><p class="label">{"Side by side" if en else "Lado a lado"}</p><h2 id="cmp-title" class="cmp__title">{cmp_title}</h2></header>
+      <header class="cmp__head"><p class="label">{"Side by side" if en else "Lado a lado"}</p><h2 id="cmp-title" class="cmp__title" data-acf="compare_title">{cmp_title}</h2></header>
       <div class="cmp__wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
         <table class="cmp__table">
           <thead><tr>{"".join(f'<th scope="col">{t}</th>' for t in T)}</tr></thead>
@@ -697,7 +697,7 @@ def about(lang, c, community):
     cm = community
     cm = cm.replace(' tm--light', '').replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"').replace(' tm--dark', '').replace(' tm--panel', '')
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
-        '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
+        '<h2 id="community-title" class="tm__title" data-acf="community_title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
         ('words' if en else 'palavras') + '</span></span></span></h2>'), cm, flags=re.S)
     cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + (
@@ -962,7 +962,7 @@ def build(key, lang):
         after = after[:ct_i] + ct
         after = walk_contact(after, lang, lead=t['find_lead'])   # v344: the Features map section (walk list drives the map)
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
-    if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
+    if key == 'about': body += '\n' + partners_html(c, 'paper').replace('id="lgs-title"', 'id="lgs-title" data-acf="partners_title"', 1)   # v357: offices title style   # v162: the logos on About too
     if key in ('features', 'contact', 'about', 'memberships'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
         head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features / Contact pages */", 1)
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'

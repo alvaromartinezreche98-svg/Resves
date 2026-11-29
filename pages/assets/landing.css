@@ -9535,3 +9535,9 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* Features floors: the photo height is fixed (one screen), so the arch is drawn from the width — a true half circle */
 :root body.lp .wk__link { container-type: inline-size; }
 :root body.lp .wk__pic { border-radius: 50cqw 50cqw var(--radius-lg) var(--radius-lg) / 50cqw 50cqw var(--radius-lg) var(--radius-lg); }
+
+/* v357 one title style on inner pages: the About intro's line reads as a section title (the big word stays the display) */
+:root:root:root:root body.lp .ai .ai__title { text-transform: none; font-size: inherit; }
+:root:root:root:root body.lp .ai .ai__pre { font-size: var(--fs-sec); line-height: 1.04; letter-spacing: -0.02em; color: var(--color-text); text-transform: none; max-width: 18ch; }
+:root:root:root:root body.lp .ai .ai__word { text-transform: uppercase; }
+:root:root:root:root:root body.lp.ip--about #community-title.tm__title { text-align: left; justify-items: start; margin-inline: 0; }
