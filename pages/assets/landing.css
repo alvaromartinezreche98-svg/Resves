@@ -9734,3 +9734,42 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root:root:root body.lp .ct-book .qm__form .form-grid { gap: var(--space-2) var(--space-5); }
   :root:root:root:root:root:root body.lp .ct-book .qm__form .pill span { min-height: 30px; }
 }
+
+/* ==========================================================================
+   v370 Memberships hero after mojostudio.co: a big stacked statement, the last word turns; a short film sits in the
+   first line like a word and opens to the full screen while the hero is pinned; a ticker of prices runs under it.
+   ========================================================================== */
+:root body.lp .mj { position: relative; height: 100svh; }
+:root body.lp .mj.is-armed { height: 190svh; }
+:root body.lp .mj__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+:root body.lp .mj__wrap { position: relative; z-index: 1; align-self: center; display: grid; gap: var(--space-5); padding-top: calc(var(--header-h) + var(--space-3)); }
+:root body.lp .mj__kicker { margin: 0; }
+:root:root:root:root:root body.lp .mj #hero-title.mj__title { margin: 0; display: grid; font-family: var(--font-display); font-weight: 700; text-transform: none;
+  font-size: clamp(3rem, min(1rem + 7.6vw, 13.5svh), 10.5rem); line-height: 0.92; letter-spacing: -0.045em; color: var(--color-text); }
+:root body.lp .mj__l { display: flex; align-items: center; gap: 0.18em; white-space: nowrap; }
+:root body.lp .mj__l--2 { padding-left: 1.1em; }
+:root body.lp .mj__slot { display: inline-block; width: 2.3em; height: 0.78em; border-radius: var(--radius-pill); }
+:root body.lp .mj__rot { position: relative; display: inline-grid; color: var(--color-clay); }
+:root body.lp .mj__w { grid-area: 1 / 1; transform: translateY(105%); opacity: 0; clip-path: inset(0 0 -0.15em 0); transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease; }
+:root body.lp .mj__w.is-on { transform: none; opacity: 1; }
+:root body.lp .mj__w.is-out { transform: translateY(-105%); opacity: 0; }
+:root body.lp .mj__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-3); }
+:root body.lp .mj__sub { margin: 0; max-width: 42ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--color-text-body); }
+:root body.lp .mj__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* the film: placed over the slot by landing.js, then opened to the screen */
+:root body.lp .mj__film { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; margin: 0; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-bg-alt); pointer-events: none; }
+:root body.lp .mj__film video { width: 100%; height: 100%; object-fit: cover; }
+:root body.lp .mj:not(.is-armed) .mj__film { display: none; }
+/* ticker */
+:root body.lp .mj__tick { position: relative; z-index: 1; display: flex; overflow: hidden; padding-block: var(--space-4); border-top: 1.5px solid var(--color-text); }
+:root body.lp .mj__run { flex: none; display: flex; align-items: center; gap: var(--space-5); padding-right: var(--space-5); animation: amq-run 34s linear infinite; }
+:root body.lp .mj__run span { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem); white-space: nowrap; color: var(--color-text); }
+:root body.lp .mj__run i { font-style: normal; color: var(--color-clay); }
+@keyframes amq-run { to { transform: translateX(-100%); } }
+@media (max-width: 767px) {
+  :root:root:root:root:root body.lp .mj #hero-title.mj__title { font-size: min(14vw, 9svh); }
+  :root body.lp .mj__l--2 { padding-left: 0.4em; }
+  :root body.lp .mj__slot { width: 1.7em; }
+  :root body.lp .mj__actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { :root body.lp .mj__run { animation: none; } :root body.lp .mj__w { transition: none; } }

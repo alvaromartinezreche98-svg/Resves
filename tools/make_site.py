@@ -185,21 +185,33 @@ def _pic(n, cls, sizes, lazy=True):
 
 
 def memberships_hero(lang, p, visit):
-    t = MS[lang]
-    facts = ''.join(f'<li>{f}</li>' for f in p['facts'])
-    return f"""<section class="mh" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
-    <div class="container mh__grid">
-      <div class="mh__copy">
-        <p class="label mh__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
-        <h1 id="hero-title" class="mh__title" data-acf="hero_title">{t["h1"]}</h1>
-        <p class="mh__sub" data-acf="hero_subtitle">{p["sub"]}</p>
-        <div class="mh__actions">{visit}<a class="btn btn--outline" href="{t["cmp"][1]}">{t["cmp"][0]}{ARROW}</a></div>
-        <ul class="mh__facts" data-acf="hero_facts">{facts}</ul>
+    """v370 after mojostudio.co: a big stacked statement whose last word turns (flexibility → day passes → your own
+    desk → your team), a short film set into the first line like a word; on scroll the film opens to the full screen.
+    A ticker of the prices runs under it. Copy = the page's own facts."""
+    en = lang == 'en'
+    words = (['flexibility.', 'day passes.', 'your own desk.', 'your team.'] if en else
+             ['flexibilidade.', 'passes diários.', 'a tua secretária.', 'a tua equipa.'])
+    rot = ''.join(f'<span class="mj__w{" is-on" if k == 0 else ""}">{w}</span>' for k, w in enumerate(words))
+    l1, l2 = (('Coworking', 'is all about') if en else ('Coworking', 'é tudo sobre'))
+    label = ('Coworking is all about flexibility.' if en else 'Coworking é tudo sobre flexibilidade.')
+    run = ''.join(f'<span>{re.sub(r"</?b>", "", f)}</span><i aria-hidden="true">•</i>' for f in p['facts'])
+    return f"""<section class="mj" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
+    <div class="mj__pin">
+      <div class="container mj__wrap">
+        <p class="label mj__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
+        <h1 id="hero-title" class="mj__title" aria-label="{label}" data-acf="hero_title">
+          <span class="mj__l mj__l--1" aria-hidden="true">{l1}<span class="mj__slot" data-mj-slot></span></span>
+          <span class="mj__l mj__l--2" aria-hidden="true">{l2}</span>
+          <span class="mj__l mj__l--3" aria-hidden="true"><span class="mj__rot" data-mj-rot>{rot}</span></span>
+        </h1>
+        <div class="mj__foot">
+          <p class="mj__sub" data-acf="hero_subtitle">{p["sub"]}</p>
+          <div class="mj__actions">{visit}<a class="btn btn--outline" href="#compare">{MS[lang]["cmp"][0]}{ARROW}</a></div>
+        </div>
       </div>
-      <div class="mh__art" aria-hidden="true" data-acf="hero_media">
-        <figure class="mh__img mh__img--1" data-mh-par="-0.06">{_pic("kitchen-coffee-corner", "", "(min-width: 900px) 30vw, 70vw", False)}</figure>
-        <figure class="mh__img mh__img--2" data-mh-par="0.08">{_pic("lounge-window-plants", "", "(min-width: 900px) 22vw, 50vw", False)}</figure>
-      </div>
+      <figure class="mj__film" aria-hidden="true" data-mj-film><video muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-office-desks.webp"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video></figure>
+      <div class="mj__tick" aria-hidden="true"><div class="mj__run">{run * 3}</div><div class="mj__run">{run * 3}</div></div>
+      <ul class="visually-hidden">{"".join(f"<li>{f}</li>" for f in p["facts"])}</ul>
     </div>
   </section>"""
 

@@ -2564,3 +2564,28 @@
     card.addEventListener('focusin', on); card.addEventListener('focusout', off);
   });
 })();
+
+/* v370 Memberships hero: the last word turns every 2.4 s; the film sits on its slot in the first line and opens to the
+   full screen as the pinned hero scrolls (the copy fades back); reduced motion: no film, the first word only. */
+(() => {
+  const hero = document.querySelector('[data-mj]'); if (!hero) return;
+  const ws = [...hero.querySelectorAll('.mj__w')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let k = 0;
+  setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
+    k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);
+  hero.classList.add('is-armed');
+  const pin = hero.querySelector('.mj__pin'), slot = hero.querySelector('[data-mj-slot]'), film = hero.querySelector('[data-mj-film]'), wrap = hero.querySelector('.mj__wrap');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  let q = false;
+  const tick = () => {
+    q = false;
+    const pr = pin.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+    const p = ease(clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight) * 1.15));
+    const x = lerp(sr.left - pr.left, 0, p), y = lerp(sr.top - pr.top, 0, p), w = lerp(sr.width, pr.width, p), h = lerp(sr.height, pr.height, p);
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${lerp(sr.height / 2, 0, p).toFixed(1)}px`;
+    wrap.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); addEventListener('load', tick); tick();
+})();
