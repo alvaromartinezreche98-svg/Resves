@@ -2352,3 +2352,32 @@
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('load', queue);
   render();
 })();
+
+/* v335 Features map: the walks list drives the map — the chosen walk's landmark gets .is-on (its dashed route walks
+   on the map). As the section arrives the icons draw in order and the walks play in turn, until the visitor picks one. */
+(() => {
+  const ct = document.querySelector('.ct--walk'); if (!ct) return;
+  const rows = [...ct.querySelectorAll('[data-walk]')]; if (!rows.length) return;
+  const lms = [...ct.querySelectorAll('.nm__lm[data-lm]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = 0, user = false;
+  const pick = (k) => {
+    i = k; const id = rows[k].dataset.walk;
+    rows.forEach((r, n) => r.setAttribute('aria-pressed', n === k ? 'true' : 'false'));
+    lms.forEach((l) => l.classList.toggle('is-on', l.dataset.lm === id));
+  };
+  const stop = () => { user = true; clearInterval(timer); };
+  rows.forEach((r, k) => {
+    r.addEventListener('click', (e) => { e.stopPropagation(); stop(); pick(k); });   /* the map clears its landmarks on clicks outside it (v135) */
+    r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { stop(); pick(k); } });
+    r.addEventListener('focus', () => { stop(); pick(k); });
+  });
+  lms.forEach((l) => l.addEventListener('click', () => { const k = rows.findIndex((r) => r.dataset.walk === l.dataset.lm); if (k >= 0) { stop(); pick(k); } }));
+  if (reduce) { pick(0); return; }
+  ct.classList.add('is-armed');
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect(); ct.classList.add('is-in');
+    setTimeout(() => { if (user) return; pick(0); timer = setInterval(() => { if (!user) pick((i + 1) % rows.length); }, 3200); }, 1100);
+  }, { threshold: 0.35 }).observe(ct);
+})();

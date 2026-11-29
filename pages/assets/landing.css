@@ -9048,3 +9048,53 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .qa__head .hm-lead { max-width: 22ch; }
 :root body.lp .fp__note { font-size: var(--fs-body); }
 :root body.lp .qa__bubble, :root body.lp .qa__btn { font-size: var(--fs-body); }
+
+/* v335 Features: the map section after the offices' Location (no photo): the copy with the three walks as a list of
+   drawn icons (drawn in order as the section arrives); each walk draws its route on the map (the map's own
+   .nm__route, shown by .is-on on its landmark). landing.js v335 plays them in turn until the visitor picks one. */
+@media (min-width: 900px) { :root:root:root body.lp .ct--walk .ct__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(var(--space-7), 5vw, var(--space-10)); align-items: center; } }
+:root body.lp .ct--walk .ct__lead { margin-top: var(--space-4); max-width: 30ch; }
+:root body.lp .wl { margin-block: var(--space-6) var(--space-5); }
+:root body.lp .wl__label { margin-bottom: var(--space-3); }
+:root body.lp .wl__hint { color: var(--color-text-muted); letter-spacing: 0.04em; text-transform: none; font-weight: 400; }
+:root body.lp .wl__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+:root body.lp .wl__list li { border-bottom: 1px solid var(--color-line); }
+:root body.lp .wl__row { width: 100%; min-height: 72px; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0; border: 0; background: none; color: var(--color-text); text-align: left; cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out), padding var(--dur-base) var(--ease-out); }
+:root body.lp .wl__row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+:root body.lp .wl__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.15; transition: color var(--dur-base) var(--ease-out); }
+:root body.lp .wl__time { font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); white-space: nowrap; }
+:root body.lp .wl__row[aria-pressed="true"] { padding-left: var(--space-3); background: var(--color-surface); }
+:root body.lp .wl__row[aria-pressed="true"] .wl__name { color: var(--color-clay); }
+:root body.lp .wl__row[aria-pressed="true"] .wl__time { color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) { :root body.lp .wl__row:hover .wl__name { color: var(--color-clay); } }
+/* the drawn icon: strokes in order, an offset brand circle behind, then a small loop on the chosen walk */
+:root body.lp .wl__icon { position: relative; isolation: isolate; display: grid; place-items: center; width: 56px; height: 56px; color: var(--color-text); }
+:root body.lp .wl__icon::before { content: ""; position: absolute; z-index: -1; width: 62%; aspect-ratio: 1; left: 38%; top: 34%; border-radius: 50%; background: var(--sage-300); }
+:root body.lp .wl__list li:nth-child(2) .wl__icon::before { background: var(--sun-500); }
+:root body.lp .wl__list li:nth-child(3) .wl__icon::before { background: var(--clay-300); }
+:root body.lp .wl__icon svg { width: 100%; height: 100%; overflow: visible; }
+:root body.lp .wl__icon path { stroke-width: 1.6; }
+:root body.lp .ct--walk.is-armed .wl__icon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+:root body.lp .ct--walk.is-armed:not(.is-in) .wl__icon svg { opacity: 0; }
+:root body.lp .ct--walk.is-armed.is-in .wl__icon path { stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(200ms + var(--k, 0) * 220ms + var(--pj, 0) * 150ms); }
+:root body.lp .ct--walk.is-armed .wl__icon::before { transform: scale(0.4); opacity: 0; }
+:root body.lp .ct--walk.is-armed.is-in .wl__icon::before { transform: none; opacity: 1; transition: transform 900ms var(--ease-out), opacity 500ms ease; transition-delay: calc(450ms + var(--k, 0) * 220ms); }
+:root body.lp .ct--walk.is-armed .wl__list li { opacity: 0; transform: translateY(16px); }
+:root body.lp .ct--walk.is-armed.is-in .wl__list li { opacity: 1; transform: none; transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--k, 0) * 220ms); }
+:root body.lp .wl__row[aria-pressed="true"] [data-ic="wi-metro"] svg { animation: ic-bob 0.9s ease-in-out infinite alternate; }
+:root body.lp .wl__row[aria-pressed="true"] [data-ic="wi-leaf"] svg { transform-origin: 20% 80%; animation: ic-swing 2.4s ease-in-out infinite; }
+:root body.lp .wl__row[aria-pressed="true"] [data-ic="wi-pin"] svg { animation: ic-drop 2.4s ease-in-out infinite; }
+/* the map: larger, no photo beside it */
+:root body.lp .ct--walk .ct__map { width: 100%; }
+@media (max-width: 899px) {
+  :root body.lp .wl__row { grid-template-columns: 48px minmax(0, 1fr); row-gap: 0; }
+  :root body.lp .wl__icon { width: 48px; height: 48px; grid-row: span 2; }
+  :root body.lp .wl__time { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp .wl__row svg { animation: none !important; }
+}
+/* v335b the map takes its whole column here (no photo beside it): larger, centred in the column */
+@media (min-width: 1024px) { :root:root:root body.lp .ct--walk .nm { width: min(100%, 46rem); justify-self: center; margin-inline: auto; } }

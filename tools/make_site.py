@@ -480,6 +480,37 @@ def about(lang, c, community):
     return values + '\n  ' + cm
 
 
+WALK = {'en': dict(label='How to get here', lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
+                   list_label='Walks from Resvés', hint='Pick one to see the way'),
+        'pt': dict(label='Como chegar', lead='Passa por cá para um café e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+                   list_label='A pé desde o Resvés', hint='Escolhe um para ver o caminho')}
+WALK_IC = {'rato': 'wi-metro', 'estrela': 'wi-leaf', 'market': 'wi-pin'}
+
+
+def walk_contact(after, lang):
+    """v335 Features: the contact + map block, after the offices' Location section but its own — no photo; the three
+    walks (Rato, Estrela, the market) are a list with the drawn icons, and each draws its route on the map."""
+    from features import ICONS
+    t = WALK[lang]
+    i = after.index('<section class="section ct"'); j = after.index('</section>', i)
+    ct = after[i:j]
+    lms = re.findall(r'data-lm="([a-z]+)"[^>]*aria-label="([^",]+), ([^"]+)"', ct)
+    order = ['rato', 'estrela', 'market']
+    lms = sorted(lms, key=lambda x: order.index(x[0]))
+    def ic(key):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+        return (f'<span class="wl__icon" data-ic="{key}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+                f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+    rows = ''.join(f'\n          <li style="--k:{k}"><button type="button" class="wl__row" data-walk="{lm}" aria-pressed="false">{ic(WALK_IC[lm])}'
+                   f'<span class="wl__name">{name}</span><span class="wl__time">{time}</span></button></li>' for k, (lm, name, time) in enumerate(lms))
+    walk = (f'\n        <div class="wl" data-acf="walks"><p class="label wl__label">{t["list_label"]} <span class="wl__hint">· {t["hint"]}</span></p>'
+            f'\n        <ul class="wl__list" data-walks>{rows}\n        </ul></div>')
+    ct = ct.replace('<section class="section ct"', '<section class="section ct ct--walk"', 1)
+    ct = re.sub(r'(<div class="ct__copy">\s*<p class="label">)[^<]*', lambda m: m.group(1) + t['label'], ct, count=1)
+    ct = re.sub(r'<p class="ct__lead">.*?</p>', f'<p class="ct__lead hm-lead" data-acf="contact_subtitle">{t["lead"]}</p>' + walk, ct, count=1, flags=re.S)
+    return after[:i] + ct + after[j:]
+
+
 # ---------------------------------------------------------------- contact (v325)
 CT = {
  'en': dict(label='Book a visit', title='Pick <small class="heading-aside">a</small> <span class="tw-hl">day</span>',
@@ -654,6 +685,7 @@ def build(key, lang):
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
     if key == 'features':   # v334: the shared contact title takes the offices' title treatment too
+        after = walk_contact(after, lang)   # v335: the map section, after the offices' Location — no photo, the list drives the map
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
