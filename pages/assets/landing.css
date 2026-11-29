@@ -8934,7 +8934,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* ==========================================================================
    v328 Features hero, after two26.studio: huge two-line title with tilted stickers, clay loops, a drawn scene that moves
    ========================================================================== */
-:root body.lp .fh { position: relative; overflow: hidden; padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-9); background: var(--color-bg); }
+:root body.lp .fh { position: relative; overflow: hidden; padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-9); }   /* v340: the page ground shows through (one scroll tone) */
 :root body.lp .fh__wrap { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
 :root body.lp .fh__kicker { margin-bottom: var(--space-5); }
 :root body.lp .fh__title { position: relative; margin: 0; display: grid; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;

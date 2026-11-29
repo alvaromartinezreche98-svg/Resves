@@ -397,7 +397,7 @@ def features(lang, c):
         </article>''' for i, (n, tx, p, ic, (l, h)) in enumerate(floors))
     works = f'''
   <!-- ============================================ v327 two floors (work cards) -->
-  <section class="section wk" id="floors" data-tone="paper" aria-labelledby="fl-title" data-acf="floors">
+  <section class="section wk" id="floors" data-tone="linen" aria-labelledby="fl-title" data-acf="floors">
     <div class="container">
       <header class="wk__head"><p class="label">{t["fl_label"]}</p><h2 id="fl-title" class="wk__title" data-acf="floors_title">{t["fl_title"]}</h2><p class="hm-lead" data-acf="floors_subtitle">{t["fl_lead"]}</p></header>
       <div class="wk__grid">{fl}

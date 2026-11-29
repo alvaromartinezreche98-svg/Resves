@@ -2330,9 +2330,9 @@
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
       const isFoot = next[0].matches('footer, .fe') && (!next[0].matches('.fe--clean') || !!next[0].querySelector('.fe__photo'));
-      const at = isFoot ? scrollY + header.offsetHeight : scrollY + innerHeight * 0.25;
+      const at = isFoot ? scrollY + header.offsetHeight : scrollY + innerHeight * 0.55;   /* v340: the offices' soft seam — the ground turns over half a screen, centred mid-view */
       if (at < nTop) {
-        const bl = isFoot ? header.offsetHeight : innerHeight * 0.6;
+        const bl = isFoot ? header.offsetHeight : innerHeight * 0.5;
         const t = smooth(clamp((at - (nTop - bl)) / bl));
         col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
         break;
