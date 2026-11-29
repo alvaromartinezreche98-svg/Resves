@@ -9628,3 +9628,15 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .ah2__art { overflow: visible; }
 :root body.lp .ah2__art .iso { position: absolute; inset: 0 0 var(--space-4); width: 100%; height: calc(100% - var(--space-4)); max-width: none; }
 @media (max-width: 767px) { :root body.lp .ah2__art .iso { width: 100%; height: calc(100% - var(--space-4)); } }
+
+/* v363 Features floors: each floor is its own card (photo + copy in one box), so the two read apart */
+:root body.lp .wk__card { border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: 0 18px 40px -30px var(--color-shadow);
+  padding: var(--space-5); transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+:root body.lp .wk__card:nth-child(2) { background: var(--color-bg-sage); }
+@media (hover: hover) { :root body.lp .wk__card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px var(--color-shadow); } }
+@media (min-width: 900px) {
+  :root body.lp .wk__grid { gap: var(--space-6); }
+  :root:root:root body.lp .wk__pic { height: clamp(240px, calc(100svh - 30rem), 420px); }
+  :root body.lp .wk__text { padding-right: var(--space-3); }
+}
+@media (max-width: 899px) { :root body.lp .wk__grid { gap: var(--space-5); } }
