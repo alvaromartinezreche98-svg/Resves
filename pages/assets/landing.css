@@ -9948,3 +9948,10 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .mj--c .mj__w:not(.is-on) { opacity: 0; }
 :root body.lp .mj--c .mj__w.is-out { transform: translateY(-110%); opacity: 0; }
 :root body.lp .mj--c .mj__w:not(.is-on):not(.is-out) { transform: translateY(110%); }
+
+/* v381 plan cards: smaller names, copy runs the full width of the photo */
+:root:root:root body.lp .msc__name { font-size: clamp(1.8rem, 1rem + 1.8vw, 2.8rem); }
+:root:root:root body.lp :is(.msc__text, .msc__line) { max-width: none; }
+:root body.lp .msc__body { justify-items: stretch; }
+:root body.lp .msc__body > .btn { justify-self: start; }
+:root:root:root body.lp .msc__note { max-width: none; }
