@@ -291,9 +291,9 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 
 FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
  'en': dict(l1='Everything you need,', l2='on two floors', stickers=['Campo de Ourique', '84 desks', 'Free coffee &amp; tea'],
-            art='A drawn desk: a laptop, a coffee with steam, a plant, a 24/7 clock and a dog asleep underneath.'),
+            art='A drawn desk: a laptop, a coffee with steam, a plant and a 24/7 clock.'),
  'pt': dict(l1='Tudo o que precisas,', l2='em dois pisos', stickers=['Campo de Ourique', '84 secretárias', 'Café e chá grátis'],
-            art='Uma secretária desenhada: portátil, café a fumegar, uma planta, um relógio 24/7 e um cão a dormir por baixo.'),
+            art='Uma secretária desenhada: portátil, café a fumegar, uma planta e um relógio 24/7.'),
 }
 
 SCENE = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
@@ -320,14 +320,6 @@ SCENE = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelled
     <path class="sc-steam sc-steam--3 sc-ink" fill="none" d="M444 188 c-7 -8 7 -14 0 -22 s7 -14 0 -22"/>
     <path class="sc-fill-clay sc-ink" d="M410 194 H454 V222 a8 8 0 0 1 -8 8 H418 a8 8 0 0 1 -8 -8 Z"/>
     <path class="sc-ink" fill="none" d="M454 200 h6 a9 9 0 0 1 0 18 h-6"/></g>
-  <g class="sc-dog"><g class="sc-tail"><path class="sc-ink" fill="none" d="M408 392 C 428 384, 438 366, 432 350"/></g>
-    <g class="sc-breath"><ellipse class="sc-fill-paper sc-ink" cx="330" cy="394" rx="84" ry="26"/>
-      <circle class="sc-fill-paper sc-ink" cx="250" cy="384" r="26"/>
-      <path class="sc-fill-ink" d="M232 364 C 222 368, 218 390, 228 398 C 236 388, 238 374, 232 364 Z"/>
-      <ellipse class="sc-fill-paper sc-ink" cx="228" cy="396" rx="14" ry="9"/><circle class="sc-fill-ink" cx="216" cy="394" r="3.5"/>
-      <path class="sc-ink" fill="none" d="M248 380 q6 5 12 0"/><path class="sc-fill-clay" d="M268 370 q8 16 2 30 l-6 -2 q5 -12 -2 -26 Z"/>
-      <path class="sc-ink" fill="none" d="M300 418 h22 M360 418 h22"/></g>
-    <text class="sc-z sc-z--1" x="206" y="344">z</text><text class="sc-z sc-z--2" x="190" y="322">z</text><text class="sc-z sc-z--3" x="172" y="298">z</text></g>
 </svg>"""
 
 
