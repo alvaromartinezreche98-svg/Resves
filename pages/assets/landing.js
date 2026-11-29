@@ -152,7 +152,8 @@
       );
     });
   };
-  const onScroll = () => setStuck(scrollY > 80);
+  const lightHero = document.body.classList.contains('ip--features');   /* v328: a paper hero — the header is the paper bar from the start */
+  const onScroll = () => setStuck(lightHero || scrollY > 80);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
   /* One yellow per view: the header's Get a quote stays outline while a

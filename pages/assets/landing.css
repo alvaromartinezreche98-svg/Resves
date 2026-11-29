@@ -8886,3 +8886,84 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .fs__w { transition: none; }
   :root body.lp :is(.fs__stk, .fp__row, .fp__group, .fp__note, .qa__bubble) { transition: none !important; animation: none !important; }
 }
+
+/* ==========================================================================
+   v328 Features hero, after two26.studio: huge two-line title with tilted stickers, clay loops, a drawn scene that moves
+   ========================================================================== */
+:root body.lp .fh { position: relative; overflow: hidden; padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-9); background: var(--color-bg); }
+:root body.lp .fh__wrap { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+:root body.lp .fh__kicker { margin-bottom: var(--space-5); }
+:root body.lp .fh__title { position: relative; margin: 0; display: grid; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.7rem, 0.6rem + 7.4vw, 8.6rem); line-height: 0.9; letter-spacing: -0.035em; color: var(--color-clay); }
+:root body.lp .fh__l1, :root body.lp .fh__l2 { display: block; }
+:root body.lp .fh__stk { position: absolute; padding: 0.55em 1.2em; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-bg);
+  font-family: var(--font-body); font-size: clamp(0.85rem, 0.6rem + 0.6vw, 1.2rem); font-weight: 700; letter-spacing: 0; text-transform: none; white-space: nowrap; line-height: 1.2;
+  box-shadow: 0 12px 24px -14px var(--color-shadow); transform: rotate(var(--r)); animation: fh-stk 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d); }
+:root body.lp .fh__stk--1 { --r: -9deg; --d: 0.35s; top: 46%; left: -2%; }
+:root body.lp .fh__stk--2 { --r: 4deg; --d: 0.5s; top: -15%; left: 52%; }
+:root body.lp .fh__stk--3 { --r: -5deg; --d: 0.65s; bottom: -14%; right: 0; }
+@keyframes fh-stk { from { opacity: 0; transform: translateY(18px) rotate(calc(var(--r) * 3)) scale(0.6); } to { opacity: 1; transform: rotate(var(--r)); } }
+:root body.lp .fh__title :is(.fh__l1, .fh__l2) { animation: fh-rise 0.9s var(--ease-out) both; }
+:root body.lp .fh__l2 { animation-delay: 0.12s !important; }
+@keyframes fh-rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+/* loops at the edges, drawn in once */
+:root body.lp .fh__loop { position: absolute; top: 4%; width: clamp(160px, 20vw, 320px); height: auto; pointer-events: none; }
+:root body.lp .fh__loop--l { left: 0; } :root body.lp .fh__loop--r { right: 0; top: 18%; }
+:root body.lp .fh__loop path { fill: none; stroke: var(--color-clay); stroke-width: 26; stroke-linecap: round; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: fh-draw 2.2s var(--ease-out) 0.2s forwards; }
+@keyframes fh-draw { to { stroke-dashoffset: 0; } }
+/* the scene */
+:root body.lp .fh__art { width: min(100%, 640px); margin-top: var(--space-5); }
+:root body.lp .fh__scene { display: block; width: 100%; height: auto; overflow: visible; }
+:root body.lp .fh__scene .sc-ink { stroke: var(--color-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+:root body.lp .fh__scene line.sc-ink { fill: none; }
+:root body.lp .fh__scene .sc-fill-paper { fill: var(--color-surface); }
+:root body.lp .fh__scene .sc-fill-wood { fill: var(--color-bg-alt); }
+:root body.lp .fh__scene .sc-fill-sun { fill: var(--color-accent); }
+:root body.lp .fh__scene .sc-fill-clay { fill: var(--color-clay); }
+:root body.lp .fh__scene .sc-fill-sage { fill: var(--color-secondary-soft); }
+:root body.lp .fh__scene .sc-fill-ink { fill: var(--color-text); }
+:root body.lp .fh__scene .sc-label { font-family: var(--font-label); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; fill: var(--color-text); }   /* check-tokens: allow — SVG user units */
+:root body.lp .fh__scene .sc-z { font-family: var(--font-display); font-weight: 700; font-size: 22px; fill: var(--color-clay); }   /* check-tokens: allow — SVG user units */
+:root body.lp .fh__scene :is(.sc-hand, .sc-leaf, .sc-tail, .sc-breath, .sc-steam, .sc-code, .sc-z) { transform-box: fill-box; }
+:root body.lp .fh__scene .sc-hand { transform-origin: 0 100%; }
+:root body.lp .fh__scene .sc-hand--m { transform-origin: 0 50%; animation: sc-spin 6s linear infinite; }
+:root body.lp .fh__scene .sc-hand--h { transform-origin: 50% 100%; animation: sc-spin 72s linear infinite; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+:root body.lp .fh__scene .sc-leaf { transform-origin: 50% 100%; animation: sc-sway 4.2s ease-in-out infinite alternate; }
+:root body.lp .fh__scene .sc-leaf--2 { animation-duration: 3.6s; animation-delay: -1.2s; }
+:root body.lp .fh__scene .sc-leaf--3 { animation-duration: 5s; animation-delay: -2s; }
+@keyframes sc-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+:root body.lp .fh__scene .sc-steam { stroke-dasharray: 60; animation: sc-steam 2.6s ease-in-out infinite; }
+:root body.lp .fh__scene .sc-steam--2 { animation-delay: -0.9s; } :root body.lp .fh__scene .sc-steam--3 { animation-delay: -1.7s; }
+@keyframes sc-steam { 0% { stroke-dashoffset: 60; opacity: 0; transform: translateY(6px); } 35% { opacity: 1; } 100% { stroke-dashoffset: -60; opacity: 0; transform: translateY(-10px); } }
+:root body.lp .fh__scene .sc-code { transform-origin: 0 50%; animation: sc-type 6s steps(8, end) infinite; }
+:root body.lp .fh__scene .sc-code--2 { animation-delay: 0.8s; } :root body.lp .fh__scene .sc-code--3 { animation-delay: 1.6s; } :root body.lp .fh__scene .sc-code--4 { animation-delay: 2.4s; }
+@keyframes sc-type { 0% { transform: scaleX(0); } 14%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+:root body.lp .fh__scene .sc-cursor { animation: sc-blink 1s steps(1) infinite; }
+@keyframes sc-blink { 50% { opacity: 0; } }
+:root body.lp .fh__scene .sc-tail { transform-origin: 0 100%; animation: sc-wag 0.5s ease-in-out infinite alternate; }
+@keyframes sc-wag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+:root body.lp .fh__scene .sc-breath { transform-origin: 50% 100%; animation: sc-breathe 3.2s ease-in-out infinite; }
+@keyframes sc-breathe { 50% { transform: scaleY(1.035); } }
+:root body.lp .fh__scene .sc-z { opacity: 0; animation: sc-z 3.6s ease-out infinite; }
+:root body.lp .fh__scene .sc-z--2 { animation-delay: 1.2s; } :root body.lp .fh__scene .sc-z--3 { animation-delay: 2.4s; }
+@keyframes sc-z { 0% { opacity: 0; transform: translate(0, 8px) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-10px, -18px) scale(1.2); } }
+/* foot: the subtitle left, the actions right */
+:root body.lp .fh__foot { width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5);
+  margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-line); text-align: left; }
+:root body.lp .fh__sub { margin: 0; max-width: 48ch; font-size: var(--fs-lead); color: var(--color-text-body); }
+:root body.lp .fh__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 899px) {
+  :root body.lp .fh { padding-top: calc(var(--header-h) + var(--space-7)); }
+  :root body.lp .fh__stk--1 { top: auto; bottom: -34%; left: 0; } :root body.lp .fh__stk--2 { top: 4%; left: auto; right: -4px; } :root body.lp .fh__stk--3 { bottom: -34%; right: 0; }
+  :root body.lp .fh__art { margin-top: var(--space-9); }
+  :root body.lp .fh__loop { width: 96px; top: 30%; } :root body.lp .fh__loop--l { left: -36px; } :root body.lp .fh__loop--r { top: 44%; right: -40px; }
+  :root body.lp .fh__title { font-size: min(11.6vw, 3.4rem); }
+  :root body.lp .fh__foot { flex-direction: column; align-items: stretch; }
+  :root body.lp .fh__actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp .fh *, :root body.lp .fh__scene * { animation: none !important; }
+  :root body.lp .fh__loop path { stroke-dashoffset: 0; }
+  :root body.lp .fh__scene .sc-z { opacity: 1; }
+}

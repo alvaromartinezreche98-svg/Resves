@@ -289,6 +289,68 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 }
 
 
+FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
+ 'en': dict(l1='Everything you need,', l2='on two floors', stickers=['Campo de Ourique', '84 desks', 'Free coffee &amp; tea'],
+            art='A drawn desk: a laptop, a coffee with steam, a plant, a 24/7 clock and a dog asleep underneath.'),
+ 'pt': dict(l1='Tudo o que precisas,', l2='em dois pisos', stickers=['Campo de Ourique', '84 secretárias', 'Café e chá grátis'],
+            art='Uma secretária desenhada: portátil, café a fumegar, uma planta, um relógio 24/7 e um cão a dormir por baixo.'),
+}
+
+SCENE = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
+  <g class="sc-clock"><circle class="sc-fill-paper" cx="118" cy="92" r="40"/><circle class="sc-ink" cx="118" cy="92" r="40" fill="none"/>
+    <text class="sc-label" x="118" y="126" text-anchor="middle">24/7</text>
+    <line class="sc-ink sc-hand sc-hand--h" x1="118" y1="92" x2="118" y2="70"/><line class="sc-ink sc-hand sc-hand--m" x1="118" y1="92" x2="138" y2="92"/>
+    <circle class="sc-fill-clay" cx="118" cy="92" r="4"/></g>
+  <g class="sc-art" transform="rotate(4 490 82)"><rect class="sc-fill-paper sc-ink" x="434" y="36" width="112" height="86" rx="4"/>
+    <circle class="sc-fill-sun" cx="470" cy="70" r="14"/><path class="sc-ink" fill="none" d="M446 108 C 470 86, 488 112, 508 92 S 532 84, 536 98"/></g>
+  <line class="sc-ink" x1="24" y1="420" x2="616" y2="420"/>
+  <g class="sc-desk"><rect class="sc-fill-wood sc-ink" x="116" y="230" width="408" height="16" rx="6"/>
+    <line class="sc-ink" x1="146" y1="246" x2="146" y2="420"/><line class="sc-ink" x1="494" y1="246" x2="494" y2="420"/></g>
+  <g class="sc-plant"><path class="sc-fill-sage sc-ink sc-leaf sc-leaf--1" d="M170 200 C 140 180, 140 150, 152 132 C 168 150, 174 176, 170 200 Z"/>
+    <path class="sc-fill-sage sc-ink sc-leaf sc-leaf--2" d="M170 200 C 170 168, 186 140, 206 132 C 210 160, 194 186, 170 200 Z"/>
+    <path class="sc-fill-sage sc-ink sc-leaf sc-leaf--3" d="M170 200 C 160 174, 166 140, 176 118 C 190 140, 184 176, 170 200 Z"/></g>
+  <path class="sc-fill-sun sc-ink" d="M148 200 L192 200 L186 230 L154 230 Z"/>
+  <g class="sc-laptop"><rect class="sc-fill-paper sc-ink" x="232" y="120" width="150" height="102" rx="8"/>
+    <rect class="sc-code sc-code--1 sc-fill-clay" x="248" y="138" width="70" height="7" rx="3.5"/><rect class="sc-code sc-code--2 sc-fill-sage" x="260" y="154" width="96" height="7" rx="3.5"/>
+    <rect class="sc-code sc-code--3 sc-fill-sun" x="260" y="170" width="52" height="7" rx="3.5"/><rect class="sc-code sc-code--4 sc-fill-clay" x="248" y="186" width="84" height="7" rx="3.5"/>
+    <rect class="sc-cursor sc-fill-ink" x="338" y="185" width="3" height="10"/>
+    <path class="sc-fill-paper sc-ink" d="M212 230 L402 230 L390 222 L224 222 Z"/></g>
+  <g class="sc-mug"><path class="sc-steam sc-steam--1 sc-ink" fill="none" d="M420 188 c-7 -8 7 -14 0 -22 s7 -14 0 -22"/>
+    <path class="sc-steam sc-steam--2 sc-ink" fill="none" d="M432 186 c-7 -8 7 -14 0 -22 s7 -14 0 -22"/>
+    <path class="sc-steam sc-steam--3 sc-ink" fill="none" d="M444 188 c-7 -8 7 -14 0 -22 s7 -14 0 -22"/>
+    <path class="sc-fill-clay sc-ink" d="M410 194 H454 V222 a8 8 0 0 1 -8 8 H418 a8 8 0 0 1 -8 -8 Z"/>
+    <path class="sc-ink" fill="none" d="M454 200 h6 a9 9 0 0 1 0 18 h-6"/></g>
+  <g class="sc-dog"><g class="sc-tail"><path class="sc-ink" fill="none" d="M408 392 C 428 384, 438 366, 432 350"/></g>
+    <g class="sc-breath"><ellipse class="sc-fill-paper sc-ink" cx="330" cy="394" rx="84" ry="26"/>
+      <circle class="sc-fill-paper sc-ink" cx="250" cy="384" r="26"/>
+      <path class="sc-fill-ink" d="M232 364 C 222 368, 218 390, 228 398 C 236 388, 238 374, 232 364 Z"/>
+      <ellipse class="sc-fill-paper sc-ink" cx="228" cy="396" rx="14" ry="9"/><circle class="sc-fill-ink" cx="216" cy="394" r="3.5"/>
+      <path class="sc-ink" fill="none" d="M248 380 q6 5 12 0"/><path class="sc-fill-clay" d="M268 370 q8 16 2 30 l-6 -2 q5 -12 -2 -26 Z"/>
+      <path class="sc-ink" fill="none" d="M300 418 h22 M360 418 h22"/></g>
+    <text class="sc-z sc-z--1" x="206" y="344">z</text><text class="sc-z sc-z--2" x="190" y="322">z</text><text class="sc-z sc-z--3" x="172" y="298">z</text></g>
+</svg>"""
+
+
+def features_hero(lang, p, visit):
+    """v328: the page's own hero — not the photo hero the other pages share."""
+    t = FH[lang]; en = lang == 'en'
+    stk = ''.join(f'<span class="fh__stk fh__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
+    return f"""<section class="fh" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
+    <svg class="fh__loop fh__loop--l" viewBox="0 0 300 700" aria-hidden="true" focusable="false"><path d="M-80 40 C 180 120, 260 330, 120 420 C 0 500, -40 300, 80 300 C 220 300, 240 560, -60 680"/></svg>
+    <svg class="fh__loop fh__loop--r" viewBox="0 0 300 700" aria-hidden="true" focusable="false"><path d="M380 120 C 120 160, 60 380, 190 460 C 300 520, 330 330, 220 330 C 90 330, 70 590, 380 660"/></svg>
+    <div class="container fh__wrap">
+      <p class="label fh__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
+      <h1 id="hero-title" class="fh__title" data-acf="hero_title"><span class="fh__l1">{t["l1"]}</span> <span class="fh__l2">{t["l2"]}</span>{stk}</h1>
+      <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
+      <div class="fh__art">{SCENE.replace("{lang}", lang).replace("{art}", t["art"])}</div>
+      <div class="fh__foot">
+        <p class="fh__sub" data-acf="hero_subtitle">{p["sub"]}</p>
+        <div class="fh__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
+      </div>
+    </div>
+  </section>"""
+
+
 def _icon_title(name, k):
     """Big feature title with its icon set between the first word and the rest (two26's service rows)."""
     words = name.split(' ')
@@ -590,6 +652,9 @@ def build(key, lang):
         ct = re.sub(r'\s*<ul class="qm__alt">.*?</ul>', '', ct, count=1, flags=re.S)   # the ways to reach us already sit by the form
         after = after[:ct_i] + ct
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
+    if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
+        vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
+        hero = features_hero(lang, p, vb.group(0) if vb else '')
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
         html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
