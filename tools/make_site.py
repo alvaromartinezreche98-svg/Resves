@@ -1031,6 +1031,8 @@ def build(key, lang):
     if key == 'contact':   # v344: Contact in the Features design — its own drawn scene (the shopfront at 1C)
         cp = dict(p, sub=re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' '))
         hero = features_hero(lang, cp, '<a class="btn btn--primary" href="#book">' + CT[lang]['label'] + ARROW + '</a>', CH[lang], SCENE_CT)
+        hero = re.sub(r'<span class="fh__stk[^"]*" aria-hidden="true">.*?</span>', '', hero)   # v378: no stickers (the kicker names the area; the address is in the map + footer)
+        hero = re.sub(r'\s*<p class="visually-hidden">[^<]*</p>', '', hero, count=1)
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
         html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
