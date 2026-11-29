@@ -8834,7 +8834,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .fp__group { display: flex; justify-content: center; }
 :root body.lp .fp__chip { padding: 0.6em 1.4em; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-bg);
   font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-:root body.lp .fp__row { --ic: clamp(5.5rem, 7vw, 7.5rem); display: grid; grid-template-columns: var(--ic) minmax(0, 1fr); align-items: start; column-gap: var(--space-6); width: min(100%, 980px); }
+:root body.lp .fp__row { --ic: clamp(7rem, 9vw, 9.75rem); display: grid; grid-template-columns: var(--ic) minmax(0, 1fr); align-items: start; column-gap: var(--space-6); width: min(100%, 980px); }
 :root body.lp .fp__row--r { justify-self: end; grid-template-columns: minmax(0, 1fr) var(--ic); text-align: right; }
 :root body.lp .fp__row--r .fp__icon { order: 2; }
 :root body.lp .fp__body { display: grid; gap: var(--space-4); justify-items: start; padding-top: calc(var(--ic) * 0.12); }
@@ -8890,7 +8890,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .fp.is-armed .fp__row.is-on:hover .fp__icon::before { transform: translate3d(-4px, -3px, 0) scale(1.15); transition-delay: 0ms; }
 }
 @media (max-width: 899px) {
-  :root body.lp .fp__row, :root body.lp .fp__row--r { --ic: 4.25rem; justify-self: stretch; grid-template-columns: var(--ic) minmax(0, 1fr); column-gap: var(--space-4); text-align: left; }
+  :root body.lp .fp__row, :root body.lp .fp__row--r { --ic: 5.25rem; justify-self: stretch; grid-template-columns: var(--ic) minmax(0, 1fr); column-gap: var(--space-4); text-align: left; }
   :root body.lp .fp__row--r .fp__icon { order: 0; }
   :root body.lp .fp__row--r .fp__body { justify-items: start; }
   :root body.lp .fp__group { justify-content: flex-start; }

@@ -648,6 +648,11 @@ def build(key, lang):
         ct = re.sub(r'\s*<ul class="qm__alt">.*?</ul>', '', ct, count=1, flags=re.S)   # the ways to reach us already sit by the form
         after = after[:ct_i] + ct
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
+    if key == 'features':   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
+        head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features page */", 1)
+        pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
+        head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
+        head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
