@@ -9583,7 +9583,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .ah2__art { position: relative; min-height: 0; display: grid; place-items: center; }
 :root body.lp .iso { width: auto; height: 100%; max-width: min(100%, 760px); overflow: visible; }
 :root body.lp .ah2__copy { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
-  background: var(--color-bg-alt); font-size: var(--fs-small); color: var(--color-text); }
 @keyframes ah2-pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
 :root:root:root:root:root body.lp .ah2 #hero-title.ah2__title { margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: none; letter-spacing: -0.03em;
   font-size: clamp(2.4rem, min(1rem + 4.6vw, 9svh), 6.2rem); line-height: 1; color: var(--color-text); text-wrap: balance; }
