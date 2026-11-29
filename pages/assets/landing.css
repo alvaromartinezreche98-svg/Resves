@@ -9541,3 +9541,22 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root body.lp .ai .ai__pre { font-size: var(--fs-sec); line-height: 1.04; letter-spacing: -0.02em; color: var(--color-text); text-transform: none; max-width: 18ch; }
 :root:root:root:root body.lp .ai .ai__word { text-transform: uppercase; }
 :root:root:root:root:root body.lp.ip--about #community-title.tm__title { text-align: left; justify-items: start; margin-inline: 0; }
+
+/* v358 Features floors: the arch as a tall 4:5 frame beside its copy (the wide dome read badly) */
+:root body.lp .wk__link { container-type: normal; }
+@media (min-width: 900px) {
+  :root body.lp .wk__card:nth-child(2) { margin-top: 0; }
+  :root body.lp .wk__grid { gap: var(--space-8); align-items: center; }
+  :root body.lp .wk__link { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-6); row-gap: var(--space-4); align-items: start; }
+  :root:root:root body.lp .wk__pic { grid-row: 1 / -1; width: auto; height: clamp(260px, calc(100svh - 26rem), 460px); aspect-ratio: 4 / 5; border-radius: var(--arch-45); }
+  :root body.lp .wk__meta { align-self: end; margin-top: var(--space-8); grid-template-columns: auto minmax(0, 1fr); }
+  :root body.lp .wk__go { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-3); }
+  :root body.lp .wk__card:nth-child(2) .wk__link { margin-top: var(--space-9); }
+}
+@media (max-width: 899px) { :root:root:root body.lp .wk__pic { border-radius: var(--arch-45); aspect-ratio: 4 / 5; height: auto; width: min(100%, 22rem); justify-self: center; } }
+@media (min-width: 900px) {
+  :root:root body.lp .wk__meta { grid-template-columns: auto minmax(0, 1fr) auto; }
+  :root:root body.lp .wk__go { grid-column: auto; margin-top: 0; }
+  :root:root body.lp .wk__card:nth-child(2) .wk__link { margin-top: 0; }
+}
+@media (max-width: 899px) { :root:root:root:root:root:root body.lp .wk .wk__pic { border-radius: var(--arch-45); aspect-ratio: 4 / 5; height: auto; width: min(100%, 20rem); justify-self: center; } }
