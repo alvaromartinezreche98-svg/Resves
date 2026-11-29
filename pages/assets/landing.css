@@ -9786,3 +9786,50 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .mj:not(.is-armed) .mj__film { display: none; }
 :root:root:root:root:root:root body.lp .mj .mj__otitle { text-transform: none; }
 :root body.lp .mj__otitle { text-transform: none !important; font-size: var(--fs-sec) !important; }   /* the optimizer drops the :root weight; the shared h2 rule set uppercase */
+
+/* ==========================================================================
+   v372 Memberships hero, centred after mojostudio.co: small + medium lines, then two huge lines with a middle row —
+   a tilted film card and a tilted sticker word (brand colours stacked like a print offset) — soft rings behind.
+   ========================================================================== */
+:root body.lp .mj--c .mj__pin { grid-template-rows: 1fr; }
+:root body.lp .mj__rings { position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 108%, transparent 0 120px, color-mix(in srgb, var(--color-bg-alt) 70%, transparent) 120px 240px); opacity: 0.9; }
+:root body.lp .mj--c .mj__wrap { justify-items: center; text-align: center; gap: var(--space-4); padding-top: calc(var(--header-h) + var(--space-2)); }
+:root:root:root:root:root:root body.lp .mj--c #hero-title.mj__title { display: grid; justify-items: center; gap: 0; font-size: inherit; line-height: 1; letter-spacing: 0; text-transform: none; }
+:root body.lp .mj__s1 { font-family: var(--font-label); font-weight: 400; font-size: clamp(1rem, 0.8rem + 0.6vw, 1.4rem); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); }
+:root body.lp .mj__s2 { margin-top: var(--space-1); font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); letter-spacing: -0.02em; text-transform: uppercase; color: var(--color-text); }
+:root body.lp .mj__big { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.86;
+  font-size: clamp(3.4rem, min(1rem + 9.4vw, 17svh), 12.5rem); color: var(--color-text); white-space: nowrap; }
+:root body.lp .mj__mid { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(var(--space-4), 3vw, var(--space-8)); margin-block: calc(clamp(1rem, 2vw, 2rem) * -1); z-index: 2; }
+:root:root body.lp .mj--c .mj__slot { width: clamp(150px, 17vw, 300px); height: clamp(96px, 11vw, 190px); border-radius: 6px; transform: rotate(-5deg); }
+/* the sticker word: tilted, stacked offset copies in the brand colours behind the ink-edged white word */
+:root body.lp .mj__stk { position: relative; transform: rotate(-9deg); }
+:root body.lp .mj--c .mj__rot { display: inline-grid; color: var(--color-surface); }
+:root body.lp .mj--c .mj__w { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9; white-space: nowrap;
+  font-size: clamp(2.6rem, 1rem + 5vw, 7rem); -webkit-text-stroke: 2px var(--color-text);
+  text-shadow: 4px 4px 0 var(--color-clay), 8px 8px 0 var(--sun-500), 12px 12px 0 var(--leaf-600); }
+:root body.lp .mj__star { position: absolute; width: clamp(28px, 3vw, 48px); fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.6; animation: mj-twinkle 2.6s ease-in-out infinite; }
+:root body.lp .mj__star--1 { left: -6%; top: -30%; }
+:root body.lp .mj__star--2 { right: -4%; bottom: -34%; animation-delay: -1.2s; }
+@keyframes mj-twinkle { 50% { transform: scale(0.7) rotate(25deg); } }
+:root body.lp .mj--c .mj__sub { max-width: 52ch; text-align: center; font-size: var(--fs-body); }
+:root body.lp .mj--c .mj__actions { justify-content: center; }
+:root body.lp .mj--c .mj__film { border-radius: 6px; transform-origin: 50% 50%; }
+@media (max-width: 767px) {
+  :root body.lp .mj__big { font-size: min(15vw, 10svh); }
+  :root body.lp .mj__mid { flex-direction: column; gap: var(--space-3); margin-block: var(--space-2); }
+  :root:root body.lp .mj--c .mj__slot { width: 46vw; height: 28vw; }
+  :root body.lp .mj--c .mj__w { font-size: 11vw; }
+}
+@media (prefers-reduced-motion: reduce) { :root body.lp .mj__star { animation: none; } }
+:root body.lp .mj--c .mj__mid { margin-block: calc(var(--space-2) * -1); }
+@media (max-width: 767px) { :root body.lp .mj--c .mj__actions { width: 100%; } :root body.lp .mj--c .mj__wrap { justify-items: stretch; } }
+@media (max-width: 767px) {
+  :root body.lp .mj--c .mj__mid { margin-block: var(--space-3); gap: var(--space-4); }
+  :root:root body.lp .mj--c .mj__slot { width: 52vw; height: 30vw; }
+  :root body.lp .mj--c .mj__actions { box-sizing: border-box; }
+  :root body.lp .mj--c .mj__actions .btn { width: 100%; }
+  :root body.lp .mj__star--2 { right: 2%; }
+  :root body.lp .mj__star--1 { left: 2%; }
+}
+@media (max-width: 767px) { :root body.lp .mj--c .mj__wrap { grid-template-columns: minmax(0, 1fr); } :root body.lp .mj--c .mj__wrap > * { min-width: 0; max-width: 100%; } :root body.lp .mj__big, :root body.lp .mj--c .mj__w { white-space: normal; } }

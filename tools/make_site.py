@@ -185,33 +185,33 @@ def _pic(n, cls, sizes, lazy=True):
 
 
 def memberships_hero(lang, p, visit):
-    """v370 after mojostudio.co: a big stacked statement whose last word turns (flexibility → day passes → your own
-    desk → your team), a short film set into the first line like a word; on scroll the film opens to the full screen.
-    A ticker of the prices runs under it. Copy = the page's own facts."""
+    """v372 after mojostudio.co's first screen: centred, huge type — a small line, a medium line, then
+    FROM A DAY / [tilted film] [tilted sticker word that turns] / TO A YEAR, soft rings behind. On scroll the film
+    straightens and opens to the content box with the intro on it (v371)."""
     en = lang == 'en'
-    words = (['flexibility.', 'day passes.', 'your own desk.', 'your team.'] if en else
-             ['flexibilidade.', 'passes diários.', 'a tua secretária.', 'a tua equipa.'])
-    rot = ''.join(f'<span class="mj__w{" is-on" if k == 0 else ""}">{w}</span>' for k, w in enumerate(words))
-    l1, l2 = (('Coworking', 'is all about') if en else ('Coworking', 'é tudo sobre'))
-    label = ('Coworking is all about flexibility.' if en else 'Coworking é tudo sobre flexibilidade.')
-    run = ''.join(f'<span>{re.sub(r"</?b>", "", f)}</span><i aria-hidden="true">•</i>' for f in p['facts'])
-    return f"""<section class="mj" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
+    words = (['day pass', 'hot desk', 'own desk', 'team space', 'virtual office'] if en else
+             ['passe diário', 'hot desk', 'secretária', 'espaço de equipa', 'escritório virtual'])
+    rot = ''.join(f'<span class="mj__w{" is-on" if k == 0 else ""}" data-t="{w}">{w}</span>' for k, w in enumerate(words))
+    s1, s2, b1, b2 = (('Coworking is all about', 'flexibility', 'from a day', 'to a year.') if en else
+                      ('Coworking é tudo sobre', 'flexibilidade', 'de um dia', 'a um ano.'))
+    label = (f'{s1} {s2}, {b1} {b2}')
+    star = '<svg class="mj__star mj__star--{n}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>'
+    return f"""<section class="mj mj--c" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
     <div class="mj__pin">
+      <div class="mj__rings" aria-hidden="true"></div>
       <div class="container mj__wrap">
-        <p class="label mj__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
         <h1 id="hero-title" class="mj__title" aria-label="{label}" data-acf="hero_title">
-          <span class="mj__l mj__l--1" aria-hidden="true">{l1}<span class="mj__slot" data-mj-slot></span></span>
-          <span class="mj__l mj__l--2" aria-hidden="true">{l2}</span>
-          <span class="mj__l mj__l--3" aria-hidden="true"><span class="mj__rot" data-mj-rot>{rot}</span></span>
+          <span class="mj__s1" aria-hidden="true">{s1}</span>
+          <span class="mj__s2" aria-hidden="true">{s2}</span>
+          <span class="mj__big" aria-hidden="true">{b1}</span>
+          <span class="mj__mid" aria-hidden="true"><span class="mj__slot" data-mj-slot></span><span class="mj__stk"><span class="mj__rot" data-mj-rot>{rot}</span>{star.replace("{n}", "1")}{star.replace("{n}", "2")}</span></span>
+          <span class="mj__big" aria-hidden="true">{b2}</span>
         </h1>
-        <div class="mj__foot">
-          <p class="mj__sub" data-acf="hero_subtitle">{p["sub"]}</p>
-          <div class="mj__actions">{visit}<a class="btn btn--outline" href="#compare">{MS[lang]["cmp"][0]}{ARROW}</a></div>
-        </div>
+        <p class="mj__sub" data-acf="hero_subtitle">{p["sub"]}</p>
+        <div class="mj__actions">{visit}<a class="btn btn--outline" href="#compare">{MS[lang]["cmp"][0]}{ARROW}</a></div>
       </div>
       <figure class="mj__film" data-mj-film><video aria-hidden="true" muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-office-desks.webp"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video>
         <figcaption class="mj__over" data-acf="intro"><h2 class="mj__otitle" data-acf="intro_title">{MS[lang]["film_title"]}</h2><p class="mj__otext" data-acf="intro_text">{p["intro_text"]}</p></figcaption></figure>
-      <div class="mj__tick" aria-hidden="true"><div class="mj__run">{run * 3}</div><div class="mj__run">{run * 3}</div></div>
       <ul class="visually-hidden">{"".join(f"<li>{f}</li>" for f in p["facts"])}</ul>
     </div>
   </section>"""
