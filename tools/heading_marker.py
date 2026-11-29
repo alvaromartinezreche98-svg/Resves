@@ -6,9 +6,9 @@ per line (transform only); landing.css v229 holds the type and the motion.
 """
 import re
 
-PAGES = ('private-offices/index.html', 'pt/escritorios-privados/index.html', 'features/index.html', 'pt/o-espaco/index.html', 'contact/index.html', 'pt/contacto/index.html', 'about/index.html', 'pt/sobre-nos/index.html')   # v334: Features titles like the offices
+PAGES = ('private-offices/index.html', 'pt/escritorios-privados/index.html', 'features/index.html', 'pt/o-espaco/index.html', 'contact/index.html', 'pt/contacto/index.html', 'about/index.html', 'pt/sobre-nos/index.html', 'memberships/index.html', 'pt/planos/index.html')   # v334: Features titles like the offices
 MARKER = ('included_title', 'offices_title', 'location_title', 'community_title', 'faq_title', 'quote_title',
-          'floors_title', 'features_title', 'questions_title', 'contact_title', 'book_title')
+          'floors_title', 'features_title', 'questions_title', 'contact_title', 'book_title', 'plans_title')
 FLAT = ('intro_statement',)
 
 

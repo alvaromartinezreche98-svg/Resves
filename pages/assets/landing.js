@@ -152,7 +152,7 @@
       );
     });
   };
-  const lightHero = document.body.matches('.ip--features, .ip--contact, .ip--about');   /* v328: a paper hero — the header is the paper bar from the start */
+  const lightHero = document.body.matches('.ip--features, .ip--contact, .ip--about, .ip--memberships');   /* v328: a paper hero — the header is the paper bar from the start */
   const onScroll = () => setStuck(lightHero || scrollY > 80);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
@@ -2494,4 +2494,26 @@
     }, { threshold: 0.6 });
     io.observe(el);
   });
+})();
+
+/* v348 Memberships: the hero photos drift a little with the scroll; the split headline's photos open as it crosses the
+   screen; the plan cards rise in as they come */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const par = [...document.querySelectorAll('[data-mh-par]')], msp = document.querySelector('.msp'), grid = document.querySelector('.msc__grid');
+  if (grid && 'IntersectionObserver' in window) {
+    grid.classList.add('is-armed');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    grid.querySelectorAll('.msc').forEach((c) => io.observe(c));
+  }
+  if (!par.length && !msp) return;
+  if (msp) msp.classList.add('is-armed');
+  let q = false;
+  const tick = () => {
+    q = false; const vh = innerHeight;
+    par.forEach((el) => { el.style.translate = `0 ${(scrollY * +el.dataset.mhPar).toFixed(1)}px`; });
+    if (msp) { const r = msp.getBoundingClientRect(); msp.style.setProperty('--p', Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.7))).toFixed(3)); }
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  tick();
 })();

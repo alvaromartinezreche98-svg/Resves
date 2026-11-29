@@ -165,10 +165,78 @@ def plan_card(p, c, pid, extra_id=''):
             f'{note}{rows}{price}<a class="{cls}" {attrs}>{name}{ARROW}</a></article>')
 
 
+MS = {   # v348 Memberships, after studiomodular.be's first sections: hero with two framed photos, a headline split by photos
+         # that open with the scroll, the plans as "case" cards (photo, name, price line, what's in it). Copy = the site's own.
+ 'en': dict(h1='Coworking is all about <span class="tw-hl">flexibility.</span>', cmp=('Compare the plans', '#compare'),
+            split=[('Every plan', 'private-office-whiteboard'), ('from a single day', 'lounge-window-plants'), ('to a year.', 'private-office-wood-door')],
+            split_label='Every plan, from a single day to a year.', vat='Prices are shown without VAT.', more='What’s in it', plans_title='Pick <small class="heading-aside">your</small> <span class="tw-hl">plan</span>'),
+ 'pt': dict(h1='Coworking é <span class="tw-hl">flexibilidade</span> acima de tudo.', cmp=('Comparar os planos', '#compare'),
+            split=[('Todos os planos', 'private-office-whiteboard'), ('de um só dia', 'lounge-window-plants'), ('a um ano.', 'private-office-wood-door')],
+            split_label='Todos os planos, de um só dia a um ano.', vat='Os preços não incluem IVA.', more='O que inclui', plans_title='Escolhe <small class="heading-aside">o teu</small> <span class="tw-hl">plano</span>'),
+}
+MS_PICS = [('community-coworking', 'kitchen-coffee-corner'), ('plant-wall-art', 'lounge-window-plants'),
+           ('meeting-room', 'community-coworking'), ('private-office-wood-door', 'private-office-whiteboard')]
+
+
+def _pic(n, cls, sizes, lazy=True):
+    lz = ' loading="lazy"' if lazy else ''
+    return (f'<img class="{cls}" src="/img/{n}-800.webp" srcset="/img/{n}-800.webp 800w, /img/{n}-1600.webp 1600w" sizes="{sizes}" '
+            f'width="1600" height="1067" alt=""{lz} decoding="async">')
+
+
+def memberships_hero(lang, p, visit):
+    t = MS[lang]
+    facts = ''.join(f'<li>{f}</li>' for f in p['facts'])
+    return f"""<section class="mh" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
+    <div class="container mh__grid">
+      <div class="mh__copy">
+        <p class="label mh__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
+        <h1 id="hero-title" class="mh__title" data-acf="hero_title">{t["h1"]}</h1>
+        <p class="mh__sub" data-acf="hero_subtitle">{p["sub"]}</p>
+        <div class="mh__actions">{visit}<a class="btn btn--outline" href="{t["cmp"][1]}">{t["cmp"][0]}{ARROW}</a></div>
+        <ul class="mh__facts" data-acf="hero_facts">{facts}</ul>
+      </div>
+      <div class="mh__art" aria-hidden="true" data-acf="hero_media">
+        <figure class="mh__img mh__img--1" data-mh-par="-0.06">{_pic("kitchen-coffee-corner", "", "(min-width: 900px) 30vw, 70vw", False)}</figure>
+        <figure class="mh__img mh__img--2" data-mh-par="0.08">{_pic("lounge-window-plants", "", "(min-width: 900px) 22vw, 50vw", False)}</figure>
+      </div>
+    </div>
+  </section>"""
+
+
+def ms_split(lang):
+    """the headline split by photos that open as it scrolls through (studiomodular's 'Van strategie / tot implementatie')"""
+    t = MS[lang]
+    parts = ''.join(f'<span class="msp__line"><span class="msp__w">{w}</span><span class="msp__img" style="--k:{k}">{_pic(n, "", "20vw")}</span></span>'
+                    for k, (w, n) in enumerate(t['split']))
+    return f'''
+  <!-- ============================================ v348 split headline -->
+  <section class="section msp" id="intro" data-tone="paper" aria-label="{t["split_label"]}" data-acf="intro_statement">
+    <div class="container"><p class="msp__title" aria-hidden="true" data-msp>{parts}</p><p class="visually-hidden">{t["split_label"]}</p></div>
+  </section>'''
+
+
+def ms_card(p, c, pid, k, extra_id=''):
+    name, href, kind = p['cta']
+    attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
+             'anchor': 'href="#contact"', 'page': f'href="{href}"'}[kind]
+    a, b = MS_PICS[k]
+    price = f'{p["from_"] + " " if p["from_"] else ""}<b>{p["price"]}</b>{" " + p["per"] if p["per"] else ""}'
+    rows = ''.join(f'<li><span>{x}</span><b>{y}</b></li>' for x, y in p['rows'])
+    tags = (f'<ul class="msc__rows">{rows}</ul>' if rows else '') + (f'<p class="msc__note">{p["note"]}</p>' if p['note'] else '')
+    pre = f'<span id="{extra_id}" class="mb__anchor" aria-hidden="true"></span>' if extra_id else ''
+    return (f'\n        <article class="msc{" msc--featured" if p.get("featured") else ""}" id="{pid}" style="--k:{k}">{pre}'
+            f'<figure class="msc__pic" aria-hidden="true">{_pic(a, "msc__a", "(min-width: 900px) 42vw, 100vw")}{_pic(b, "msc__b", "(min-width: 900px) 42vw, 100vw")}'
+            f'<span class="msc__num">{k + 1:02d}</span></figure>'
+            f'<div class="msc__body"><p class="msc__price">{price}</p><h3 class="msc__name">{p["name"]}</h3><p class="msc__line">{p["line"]}</p>'
+            f'<p class="msc__text">{p["text"]}</p>{tags}'
+            f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
+
+
 def memberships(lang, c):
     en = lang == 'en'
     ids = ['hot-desk', 'dedicated-desks', 'team-spaces', 'private-offices'] if en else ['hot-desk', 'secretarias-dedicadas', 'espacos-para-equipas', 'escritorios-privados']
-    cards = ''.join(plan_card(p, c, ids[i], 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))
+    cards = ''.join(ms_card(p, c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))   # v348
     vo, ev = c['others']
     meeting = (dict(name='Meeting Room', text='The meeting room can also be booked by the hour if you are not a member.', price='20€', per='/ hour', note='Non-members', cta=('Contact Us', '#contact'))
                if en else dict(name='Sala de Reuniões', text='A sala de reuniões também pode ser reservada à hora, mesmo sem seres membro.', price='20€', per='/ hora', note='Não membros', cta=('Contacta-nos', '#contact')))
@@ -190,16 +258,16 @@ def memberships(lang, c):
     trs = ''.join(f'\n            <tr><th scope="row">{a}</th><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for a, b, d, e in rows)
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
     vat = 'Prices are shown without VAT.' if en else 'Os preços não incluem IVA.'
-    return f'''
+    return ms_split(lang) + f'''
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
   <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
     <div class="container">
       <header class="mb__head">
         <p class="label">{c["mb_label"]}</p>
-        <h2 id="mb-title" class="mb__title">{c["mb_title"]}</h2>
+        <h2 id="mb-title" class="mb__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
         <p class="mb__vat">{vat}</p>
       </header>
-      <div class="mb__grid">{cards}
+      <div class="msc__grid">{cards}
       </div>
     </div>
   </section>
@@ -848,17 +916,19 @@ def build(key, lang):
         after = walk_contact(after, lang, lead=t['find_lead'])   # v344: the Features map section (walk list drives the map)
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
-    if key in ('features', 'contact', 'about'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
+    if key in ('features', 'contact', 'about', 'memberships'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
         head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features / Contact pages */", 1)
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
-    if key in ('features', 'about'):   # v334: the shared contact title takes the offices' title treatment too
+    if key in ('features', 'about', 'memberships'):   # v334: the shared contact title takes the offices' title treatment too
         after = walk_contact(after, lang)   # v335: the map section, after the offices' Location — no photo, the list drives the map
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
+    if key == 'memberships':   # v348: its own hero, after studiomodular.be
+        hero = memberships_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'about':   # v345: its own hero, after wearebulletproof.com/us
         hero = about_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'contact':   # v344: Contact in the Features design — its own drawn scene (the shopfront at 1C)
