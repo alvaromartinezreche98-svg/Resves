@@ -785,9 +785,7 @@ def merge_close(after, lang):
     after = after[:i] + after[j:]
     after = after.replace('<div class="fe__invite">', '<div class="fe__invite" id="contact">', 1)
     lead = t['lead']
-    extra = (f'\n      <p class="fe__desc fe__desc--visit" data-acf="contact_subtitle">{lead}</p>'
-             + (f'\n      <ul class="qm__alt fe__alt" aria-label="{"Other ways to reach us" if en else "Outras formas de nos contactar"}">' + alt.group(0)[len('<ul class="qm__alt">'):] if alt else '')
-             + (f'\n      <p class="fe__hours-line">{hours.group(1)}</p>' if hours else ''))
+    extra = f'\n      <p class="fe__desc fe__desc--visit" data-acf="contact_subtitle">{lead}</p>'   # v356: contacts + team hours already sit in the footer below
     after = re.sub(r'<p class="fe__desc">.*?</p>', lambda m: extra.lstrip('\n'), after, count=1, flags=re.S)
     # Book a visit leads here (the visit is the page's goal), the quote is the second button
     after = re.sub(r'(<div class="fe__actions">\s*)(<a class="btn btn--primary" href="[^"]*#quote">.*?</a>)(\s*)<a class="btn btn--on-dark"( href="[^"]*" data-open-dialog="visit"[^>]*>.*?</a>)',
