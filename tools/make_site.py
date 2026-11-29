@@ -204,7 +204,7 @@ def memberships_hero(lang, p, visit):
           <span class="mj__s1" aria-hidden="true">{s1}</span>
           <span class="mj__s2" aria-hidden="true">{s2}</span>
           <span class="mj__big" aria-hidden="true">{b1}</span>
-          <span class="mj__mid" aria-hidden="true"><span class="mj__slot" data-mj-slot></span><span class="mj__stk"><span class="mj__rot" data-mj-rot>{rot}</span>{star.replace("{n}", "1")}{star.replace("{n}", "2")}</span></span>
+          <span class="mj__mid" aria-hidden="true"><span class="mj__slot" data-mj-slot></span><span class="mj__stk"><span class="mj__rot" data-mj-rot>{rot}</span></span></span>
           <span class="mj__big" aria-hidden="true">{b2}</span>
         </h1>
         <p class="mj__sub" data-acf="hero_subtitle">{p["sub"]}</p>
