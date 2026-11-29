@@ -9640,3 +9640,16 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .wk__text { padding-right: var(--space-3); }
 }
 @media (max-width: 899px) { :root body.lp .wk__grid { gap: var(--space-5); } }
+
+/* v364 About intro: a statement and its purpose, set as a pair under one rule (it read as two loose lines) */
+:root body.lp .ai__wrap { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-6) var(--space-10); align-items: end; }
+:root body.lp .ai__col { display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-5); border-top: 1.5px solid var(--color-text); }
+:root body.lp .ai__lab { margin: 0; }
+:root body.lp .ai__lab::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border-radius: 50%; background: var(--color-clay); vertical-align: 0.1em; }
+:root body.lp .ai__col--purpose .ai__lab::before { background: var(--leaf-600); }
+:root:root body.lp .ai__claim { font-size: clamp(1.9rem, 1rem + 2.4vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; max-width: 20ch; }
+:root:root body.lp .ai__purpose { font-size: var(--fs-lead); line-height: 1.6; max-width: 40ch; }
+@media (max-width: 767px) { :root body.lp .ai__wrap { grid-template-columns: 1fr; gap: var(--space-7); } }
+:root:root body.lp .ai__wrap { align-items: start; }
+:root:root:root body.lp .ai__claim { font-size: clamp(1.6rem, 1rem + 1.5vw, 2.5rem); line-height: 1.2; max-width: 26ch; }
+:root:root:root body.lp .ai__purpose { padding-top: 0.35em; }

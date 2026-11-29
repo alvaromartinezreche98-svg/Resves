@@ -653,8 +653,10 @@ def about(lang, c, community):
   <!-- ============================================ v345 intro: claim + letter-split word -->
   <section class="section ai" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro">
     <div class="container ai__wrap">
-      <p class="ai__claim" data-acf="intro_claim">{t["claim"]}</p>
-      <p class="ai__purpose" data-acf="intro_text">{v[0]}</p>
+      <div class="ai__col ai__col--claim"><p class="label ai__lab">{"Who we are" if en else "Quem somos"}</p>
+        <p class="ai__claim" data-acf="intro_claim">{t["claim"]}</p></div>
+      <div class="ai__col ai__col--purpose"><p class="label ai__lab">{"Our purpose" if en else "O nosso objetivo"}</p>
+        <p class="ai__purpose" data-acf="intro_text">{v[0]}</p></div>
       <h2 id="ai-title" class="ai__title" aria-label="{re.sub("&amp;", "&", t["pre"])} {t["word"].lower()}."><span class="ai__pre" aria-hidden="true">{t["pre"]}</span>
         <span class="ai__word" aria-hidden="true" data-ai-word>{word}</span></h2>
     </div>
