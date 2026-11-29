@@ -636,7 +636,7 @@ def about_hero(lang, p, visit):
     <div class="ah2__pin">
       <div class="ah2__art" data-acf="hero_illustration">{room(lang)}</div>
       <div class="container ah2__copy">
-        <p class="ah2__badge" data-acf="hero_kicker"><i aria-hidden="true"></i>{badge}</p>
+        <p class="label ah2__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
         <h1 id="hero-title" class="ah2__title" data-acf="hero_title">{h1}</h1>
         <p class="ah2__sub" data-acf="hero_subtitle">{sub}</p>
         <div class="ah2__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
