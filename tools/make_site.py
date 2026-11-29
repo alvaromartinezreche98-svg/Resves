@@ -310,6 +310,24 @@ def memberships(lang, c):
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
     vat = 'Prices are shown without VAT.' if en else 'Os preços não incluem IVA.'
     os_html = other_solutions(lang, c, oid)
+    # v376 compare: one ink-edged board, a column per plan (icon, name, price, then access and desk) — the page's card language
+    from features import ICONS
+    cic = ['wi-clock', 'wi-desk', 'wi-layout', 'wi-users', 'wi-mail']
+    href = ['#hot-desk', '#dedicated-desks', '/private-offices/' if en else '/pt/escritorios-privados/', '#team-spaces', '#virtual-office'] if en else \
+           ['#hot-desk', '#secretarias-dedicadas', '/pt/escritorios-privados/', '#espacos-para-equipas', '#escritorio-virtual']
+    def cic_svg(k):
+        return ('<span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+                + ''.join(f'<path d="{d}"/>' for d in ICONS[cic[k]]) + '</svg></span>')
+    lab = dict(zip(['plan', 'access', 'desk', 'price'], T))
+    cols = ''.join(f"""
+        <li class="cmx__col{" cmx__col--hl" if k == 2 else ""}" style="--k:{k}">
+          <a class="cmx__top" href="{href[k]}">{cic_svg(k)}<h3 class="cmx__name">{a}</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">{lab["price"]}</span>{e}</p>
+          <p class="cmx__row"><span class="cmx__k">{lab["access"]}</span>{b}</p>
+          <p class="cmx__row"><span class="cmx__k">{lab["desk"]}</span>{d}</p>
+        </li>""" for k, (a, b, d, e) in enumerate(rows))
+    cmp_cols = f'''      <ul class="cmx" role="list">{cols}
+      </ul>'''
     return f'''
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
   <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
@@ -329,13 +347,7 @@ def memberships(lang, c):
   <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">
     <div class="container">
       <header class="cmp__head"><p class="label">{"Side by side" if en else "Lado a lado"}</p><h2 id="cmp-title" class="cmp__title" data-acf="compare_title">{cmp_title}</h2></header>
-      <div class="cmp__wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
-        <table class="cmp__table">
-          <thead><tr>{"".join(f'<th scope="col">{t}</th>' for t in T)}</tr></thead>
-          <tbody>{trs}
-          </tbody>
-        </table>
-      </div>
+{cmp_cols}
       <p class="cmp__vat">{vat}</p>
     </div>
   </section>'''

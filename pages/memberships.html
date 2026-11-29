@@ -213,18 +213,38 @@
   <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">
     <div class="container">
       <header class="cmp__head"><p class="label">Side by side</p><h2 id="cmp-title" class="cmp__title" data-acf="compare_title">Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span></h2></header>
-      <div class="cmp__wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
-        <table class="cmp__table">
-          <thead><tr><th scope="col">Plan</th><th scope="col">Access</th><th scope="col">Desk</th><th scope="col">Price</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Hot desk</th><td>Monday – Friday, 9h–18h (except national holidays)</td><td>Shared hot desks</td><td>25€ / day · 205€ / month</td></tr>
-            <tr><th scope="row">Dedicated desk</th><td>24/7</td><td>Your own desk, with an ergonomic chair</td><td>from 255€ / month</td></tr>
-            <tr><th scope="row">Private office</th><td>24/7</td><td>A furnished office for your team, up to 20 people</td><td>from 1,100€ / month</td></tr>
-            <tr><th scope="row">Team spaces</th><td>Upon request</td><td>Tailored to your team</td><td>Upon request</td></tr>
-            <tr><th scope="row">Virtual office</th><td>—</td><td>Company address, mail and packages</td><td>540€ / year</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <ul class="cmx" role="list">
+        <li class="cmx__col" style="--k:0">
+          <a class="cmx__top" href="#hot-desk"><span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7a17 17 0 1 0 .01 0"/><path d="M24 13v11l7 5"/></svg></span><h3 class="cmx__name">Hot desk</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">Price</span>25€ / day · 205€ / month</p>
+          <p class="cmx__row"><span class="cmx__k">Access</span>Monday – Friday, 9h–18h (except national holidays)</p>
+          <p class="cmx__row"><span class="cmx__k">Desk</span>Shared hot desks</p>
+        </li>
+        <li class="cmx__col" style="--k:1">
+          <a class="cmx__top" href="#dedicated-desks"><span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27h38"/><path d="M8 27v14M40 27v14"/><path d="M15 12a5 5 0 0 1 10 0v9a5 5 0 0 1-10 0z"/><path d="M20 26v6M14 38l6-6 6 6"/></svg></span><h3 class="cmx__name">Dedicated desk</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">Price</span>from 255€ / month</p>
+          <p class="cmx__row"><span class="cmx__k">Access</span>24/7</p>
+          <p class="cmx__row"><span class="cmx__k">Desk</span>Your own desk, with an ergonomic chair</p>
+        </li>
+        <li class="cmx__col cmx__col--hl" style="--k:2">
+          <a class="cmx__top" href="/private-offices/"><span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h13v13H8z"/><path d="M27 8h13v13H27z"/><path d="M8 27h13v13H8z"/><path d="M27 27h13v13H27z"/></svg></span><h3 class="cmx__name">Private office</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">Price</span>from 1,100€ / month</p>
+          <p class="cmx__row"><span class="cmx__k">Access</span>24/7</p>
+          <p class="cmx__row"><span class="cmx__k">Desk</span>A furnished office for your team, up to 20 people</p>
+        </li>
+        <li class="cmx__col" style="--k:3">
+          <a class="cmx__top" href="#team-spaces"><span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13a5 5 0 1 0 .01 0"/><path d="M31 13a5 5 0 1 0 .01 0"/><path d="M7 38c0-6 4-11 10-11s10 5 10 11"/><path d="M24 30c2-2 4-3 7-3 6 0 10 5 10 11"/></svg></span><h3 class="cmx__name">Team spaces</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">Price</span>Upon request</p>
+          <p class="cmx__row"><span class="cmx__k">Access</span>Upon request</p>
+          <p class="cmx__row"><span class="cmx__k">Desk</span>Tailored to your team</p>
+        </li>
+        <li class="cmx__col" style="--k:4">
+          <a class="cmx__top" href="#virtual-office"><span class="cmx__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h36v23H6z"/><path d="M6 14l18 14 18-14"/></svg></span><h3 class="cmx__name">Virtual office</h3><span class="cmx__more" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <p class="cmx__price"><span class="cmx__k">Price</span>540€ / year</p>
+          <p class="cmx__row"><span class="cmx__k">Access</span>—</p>
+          <p class="cmx__row"><span class="cmx__k">Desk</span>Company address, mail and packages</p>
+        </li>
+      </ul>
       <p class="cmp__vat">Prices are shown without VAT.</p>
     </div>
   </section>
