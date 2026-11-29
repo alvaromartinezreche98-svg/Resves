@@ -198,7 +198,6 @@ def memberships_hero(lang, p, visit):
     star = '<svg class="mj__star mj__star--{n}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>'
     return f"""<section class="mj mj--c" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
     <div class="mj__pin">
-      <div class="mj__rings" aria-hidden="true"></div>
       <div class="container mj__wrap">
         <h1 id="hero-title" class="mj__title" aria-label="{label}" data-acf="hero_title">
           <span class="mj__s1" aria-hidden="true">{s1}</span>
@@ -890,7 +889,8 @@ def contact(lang, c):
     sizes = ''.join(pill('team_size', v, v, False, k) for k, v in enumerate(['1', '2–5', '6–10', '11–20', '20+']))
     times = ''.join(pill('time', v, l, True, k) for k, (v, l) in enumerate([('morning', f['am']), ('afternoon', f['pm'])]))
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
-    return re.sub(r'\s*<div class="rb".*?</div>', '', statement_ribbon(CS[lang], lang, 'contact_statement'), count=1, flags=re.S) + f'''   # v368: no ribbon on Contact
+    # v368: no ribbon on Contact
+    return re.sub(r'\s*<div class="rb".*?</div>', '', statement_ribbon(CS[lang], lang, 'contact_statement'), count=1, flags=re.S) + f'''
   <!-- ============================================ Book a visit (v325: the page's form, in the offices quote form's design) -->
   <section class="section qm ct-book" id="book" data-tone="paper" aria-labelledby="book-title" data-acf="contact_book">
     <div class="container">
