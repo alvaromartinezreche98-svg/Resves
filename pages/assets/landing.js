@@ -2297,7 +2297,10 @@
       const r = track.getBoundingClientRect();
       const p = clamp((vh * 0.6 - r.top) / r.height);
       line.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
-      rows.forEach((row) => { if (!row.classList.contains('is-on') && row.getBoundingClientRect().top < vh * 0.78) row.classList.add('is-on'); });
+      rows.forEach((row) => {   /* v342: in when the row's top passes 78% of the screen, out again once it drops below 92% (scrolling up) */
+        const t = row.getBoundingClientRect().top, on = row.classList.contains('is-on');
+        if (!on && t < vh * 0.78) row.classList.add('is-on'); else if (on && t > vh * 0.92) row.classList.remove('is-on');
+      });
     }
     if (rb) rb.setAttribute('startOffset', `${(-((scrollY * 0.04) % 50)).toFixed(2)}%`);
   };

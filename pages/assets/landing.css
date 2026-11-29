@@ -9159,3 +9159,27 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 }
 /* the 110% width was capped by svg max-width: 100%, so the −5% margin pushed the arc 72px left — centre it */
 :root body.lp .rb__svg { width: 100%; max-width: none; margin-left: 0; }
+
+/* v342 feature rows: icon → title → note arrive in order as a row enters, and leave again (quicker, all together)
+   when it drops back below the screen on the way up. Enter transitions live on .is-on, exit ones on the base state. */
+:root body.lp .fp.is-armed .fp__row .fp__body { opacity: 1; transform: none; transition: none; }
+:root body.lp .fp.is-armed .fp__row .fp__icon { opacity: 0; transform: translateY(18px) scale(0.86);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out); }
+:root body.lp .fp.is-armed .fp__row.is-on .fp__icon { opacity: 1; transform: none;
+  transition: opacity 0.45s var(--ease-out), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+:root body.lp .fp.is-armed .fp__row .fp__title { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out), clip-path 0.3s var(--ease-out); }
+:root body.lp .fp.is-armed .fp__row.is-on .fp__title { opacity: 1; transform: none; clip-path: inset(-0.2em -0.1em -0.25em -0.1em);
+  transition: opacity 0.5s var(--ease-out) 0.3s, transform 0.8s var(--ease-out) 0.3s, clip-path 0.8s var(--ease-out) 0.3s; }
+:root body.lp .fp.is-armed .fp__row .fp__note { opacity: 0; transform: translateY(12px) rotate(var(--tilt)) scale(0.85);
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-out); }
+:root body.lp .fp.is-armed .fp__row.is-on .fp__note { opacity: 1; transform: rotate(var(--tilt));
+  transition: opacity 0.4s var(--ease-out) 0.65s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s; }
+/* exit: the strokes rewind quickly, then the icon hides (so the round caps never show as dots) */
+:root body.lp .fp.is-armed .fp__row:not(.is-on) .fp__draw path { transition: stroke-dashoffset 0.35s ease-in; }
+:root body.lp .fp.is-armed .fp__row:not(.is-on) .fp__icon::before { transition: transform 0.3s ease-in, opacity 0.25s ease; }
+:root body.lp .fp.is-armed .fp__group { transition: opacity 0.3s ease, transform 0.35s var(--ease-out); }
+:root body.lp .fp.is-armed .fp__group.is-on { transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp .fp.is-armed .fp__row :is(.fp__icon, .fp__title, .fp__note) { opacity: 1; transform: none; clip-path: none; transition: none; }
+}
