@@ -9512,3 +9512,26 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root:root body.lp .fe__invite .fe__alt a:hover { background: var(--color-text-on-dark); color: var(--color-text); }
 @media (max-width: 767px) { :root body.lp .fe__alt { gap: var(--space-2); } :root:root:root:root:root:root body.lp .fe__invite .fe__alt a { min-height: 44px; padding: 0.4em 0.9em; } }
 :root:root:root:root:root:root body.lp .fe__invite .fe__alt svg { color: var(--color-text-on-dark); }
+
+/* ==========================================================================
+   v355 The arch: the site's picture motif (a true half-circle top on a 4:5 frame, soft bottom corners), now on the
+   lead photo of each inner page. 4:5 → the top radius is 50% of the width = 40% of the height, so nothing rescales.
+   ========================================================================== */
+:root { --arch-45: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg) var(--radius-lg); }
+/* Memberships hero: the big photo */
+:root body.lp .mh__img--1 { width: auto; height: 88%; aspect-ratio: 4 / 5; border-radius: var(--arch-45); clip-path: inset(100% 0 0 0); animation-name: mh-open-arch; }
+@keyframes mh-open-arch { to { clip-path: inset(0 0 0 0); } }
+/* Features: the two floors */
+:root body.lp .wk__pic { border-radius: var(--arch-45); }
+/* About: the hero frame and the panel photos (desktop) */
+:root body.lp .ah__art { width: auto; aspect-ratio: 4 / 5; }
+:root body.lp .ah__arch { border-radius: var(--arch-45); }
+@media (min-width: 900px) {
+  :root body.lp .apn__pic { justify-self: end; align-self: center; width: min(100%, 25rem); min-height: 0; aspect-ratio: 4 / 5; border-radius: var(--arch-45); }
+  :root body.lp .apn__big { right: auto; left: 50%; translate: -50% 0; }
+}
+@media (max-width: 767px) { :root body.lp .ah__art { height: 27svh; } }
+@media (prefers-reduced-motion: reduce) { :root body.lp .mh__img--1 { clip-path: none; } }
+/* Features floors: the photo height is fixed (one screen), so the arch is drawn from the width — a true half circle */
+:root body.lp .wk__link { container-type: inline-size; }
+:root body.lp .wk__pic { border-radius: 50cqw 50cqw var(--radius-lg) var(--radius-lg) / 50cqw 50cqw var(--radius-lg) var(--radius-lg); }
