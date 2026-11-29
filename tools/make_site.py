@@ -169,10 +169,10 @@ MS = {   # v348 Memberships, after studiomodular.be's first sections: hero with 
          # that open with the scroll, the plans as "case" cards (photo, name, price line, what's in it). Copy = the site's own.
  'en': dict(h1='Coworking is all about <span class="tw-hl">flexibility.</span>', cmp=('Compare the plans', '#compare'),
             split=[('Every plan', 'private-office-whiteboard'), ('from a single day', 'lounge-window-plants'), ('to a year.', 'private-office-wood-door')],
-            split_label='Every plan, from a single day to a year.', vat='Prices are shown without VAT.', more='What’s in it', plans_title='Pick <small class="heading-aside">your</small> <span class="tw-hl">plan</span>'),
+            split_label='Every plan, from a single day to a year.', film_title='Every plan, <span class="tw-hl">from a single day to a year.</span>', vat='Prices are shown without VAT.', more='What’s in it', plans_title='Pick <small class="heading-aside">your</small> <span class="tw-hl">plan</span>'),
  'pt': dict(h1='Coworking é <span class="tw-hl">flexibilidade</span> acima de tudo.', cmp=('Comparar os planos', '#compare'),
             split=[('Todos os planos', 'private-office-whiteboard'), ('de um só dia', 'lounge-window-plants'), ('a um ano.', 'private-office-wood-door')],
-            split_label='Todos os planos, de um só dia a um ano.', vat='Os preços não incluem IVA.', more='O que inclui', plans_title='Escolhe <small class="heading-aside">o teu</small> <span class="tw-hl">plano</span>'),
+            split_label='Todos os planos, de um só dia a um ano.', film_title='Todos os planos, <span class="tw-hl">de um só dia a um ano.</span>', vat='Os preços não incluem IVA.', more='O que inclui', plans_title='Escolhe <small class="heading-aside">o teu</small> <span class="tw-hl">plano</span>'),
 }
 MS_PICS = [('community-coworking', 'kitchen-coffee-corner'), ('plant-wall-art', 'lounge-window-plants'),
            ('meeting-room', 'community-coworking'), ('private-office-wood-door', 'private-office-whiteboard')]
@@ -209,7 +209,8 @@ def memberships_hero(lang, p, visit):
           <div class="mj__actions">{visit}<a class="btn btn--outline" href="#compare">{MS[lang]["cmp"][0]}{ARROW}</a></div>
         </div>
       </div>
-      <figure class="mj__film" aria-hidden="true" data-mj-film><video muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-office-desks.webp"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video></figure>
+      <figure class="mj__film" data-mj-film><video aria-hidden="true" muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-office-desks.webp"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video>
+        <figcaption class="mj__over" data-acf="intro"><h2 class="mj__otitle" data-acf="intro_title">{MS[lang]["film_title"]}</h2><p class="mj__otext" data-acf="intro_text">{p["intro_text"]}</p></figcaption></figure>
       <div class="mj__tick" aria-hidden="true"><div class="mj__run">{run * 3}</div><div class="mj__run">{run * 3}</div></div>
       <ul class="visually-hidden">{"".join(f"<li>{f}</li>" for f in p["facts"])}</ul>
     </div>
@@ -270,7 +271,7 @@ def memberships(lang, c):
     trs = ''.join(f'\n            <tr><th scope="row">{a}</th><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for a, b, d, e in rows)
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
     vat = 'Prices are shown without VAT.' if en else 'Os preços não incluem IVA.'
-    return ms_split(lang) + f'''
+    return f'''
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
   <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
     <div class="container">

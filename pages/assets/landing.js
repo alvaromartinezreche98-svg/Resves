@@ -2575,16 +2575,21 @@
   setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
     k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);
   hero.classList.add('is-armed');
-  const pin = hero.querySelector('.mj__pin'), slot = hero.querySelector('[data-mj-slot]'), film = hero.querySelector('[data-mj-film]'), wrap = hero.querySelector('.mj__wrap');
+  const pin = hero.querySelector('.mj__pin'), slot = hero.querySelector('[data-mj-slot]'), film = hero.querySelector('[data-mj-film]'), wrap = hero.querySelector('.mj__wrap'), tickEl = hero.querySelector('.mj__tick');
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
   let q = false;
   const tick = () => {
     q = false;
     const pr = pin.getBoundingClientRect(), sr = slot.getBoundingClientRect();
     const p = ease(clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight) * 1.15));
-    const x = lerp(sr.left - pr.left, 0, p), y = lerp(sr.top - pr.top, 0, p), w = lerp(sr.width, pr.width, p), h = lerp(sr.height, pr.height, p);
-    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${lerp(sr.height / 2, 0, p).toFixed(1)}px`;
+    /* v371: it opens to the page's content box (container width, under the header), not the whole screen */
+    const wr = wrap.getBoundingClientRect(), hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 72;
+    const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
+    const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${lerp(sr.height / 2, 36, p).toFixed(1)}px`;
+    film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     wrap.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
+    if (tickEl) tickEl.style.opacity = (1 - clamp(p * 2.2)).toFixed(3);
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); addEventListener('load', tick); tick();

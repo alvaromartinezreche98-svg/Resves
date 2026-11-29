@@ -9773,3 +9773,16 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .mj__actions .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { :root body.lp .mj__run { animation: none; } :root body.lp .mj__w { transition: none; } }
+
+/* v371 the opened film is a framed box on the content width; the next section's title + text sit on it */
+:root body.lp .mj__film { pointer-events: auto; }
+:root body.lp .mj__film video { position: absolute; inset: 0; }
+:root body.lp .mj__over { position: absolute; inset: 0; display: grid; align-content: end; gap: var(--space-4); padding: clamp(var(--space-5), 4vw, var(--space-8));
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-scrim) 82%, transparent), color-mix(in srgb, var(--color-scrim) 25%, transparent) 55%, transparent);
+  color: var(--color-text-on-dark); opacity: var(--op, 0); transform: translateY(calc((1 - var(--op, 0)) * 24px)); }
+:root:root:root:root body.lp .mj__otitle { margin: 0; max-width: 16ch; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sec); line-height: 1.02; letter-spacing: -0.03em; color: var(--color-text-on-dark); text-transform: none; }
+:root body.lp .mj__otitle .tw-hl { color: var(--sun-500); }
+:root body.lp .mj__otext { margin: 0; max-width: 52ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--color-text-on-dark); }
+:root body.lp .mj:not(.is-armed) .mj__film { display: none; }
+:root:root:root:root:root:root body.lp .mj .mj__otitle { text-transform: none; }
+:root body.lp .mj__otitle { text-transform: none !important; font-size: var(--fs-sec) !important; }   /* the optimizer drops the :root weight; the shared h2 rule set uppercase */
