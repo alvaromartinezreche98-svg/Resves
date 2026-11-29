@@ -9491,3 +9491,9 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 
 /* v351 feature titles on the path: ink, a step smaller than the section titles */
 :root:root:root:root:root:root:root:root body.lp .fp .fp__title { font-size: max(1.75rem, calc(var(--fs-sec) * 0.6)); color: var(--color-text); }   /* same weight as v338, so it wins */
+
+/* v353 plan card photos: shorter, so photo + copy read together on one screen */
+:root body.lp .msc__pic { aspect-ratio: auto; height: clamp(200px, 34svh, 340px); }
+:root body.lp .msc:nth-child(even) { margin-top: var(--space-9); }
+:root body.lp .msc__num { font-size: clamp(2.8rem, 1.6rem + 3vw, 4.6rem); }
+@media (max-width: 899px) { :root body.lp .msc__pic { height: auto; aspect-ratio: 16 / 10; } :root body.lp .msc:nth-child(even) { margin-top: 0; } }
