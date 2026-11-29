@@ -9940,3 +9940,11 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp.ip--contact .fh__scene > .sc-plant { --sd: 0.6s; }
 :root body.lp.ip--contact .fh__scene > .sc-bubble { --sd: 0.8s; }
 :root body.lp.ip--contact .fh__scene > .sc-plane { --sd: 0.95s; }
+
+/* v380 the turning sticker word: straight, and the words change inside a clipped window (the old one no longer lingers on the new) */
+:root body.lp .mj__stk { transform: none; }
+:root body.lp .mj--c .mj__rot { overflow: clip; overflow-clip-margin: 0; padding: 0.06em 16px 18px 4px; }
+:root body.lp .mj--c .mj__w { clip-path: none; transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease; }
+:root body.lp .mj--c .mj__w:not(.is-on) { opacity: 0; }
+:root body.lp .mj--c .mj__w.is-out { transform: translateY(-110%); opacity: 0; }
+:root body.lp .mj--c .mj__w:not(.is-on):not(.is-out) { transform: translateY(110%); }
