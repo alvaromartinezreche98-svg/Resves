@@ -2470,3 +2470,28 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { t0 = performance.now() - held; run(); } });
   }
 })();
+
+/* v346 About: the hero arch's photos crossfade; the numbers count up once when they come in */
+(() => {
+  const arch = document.querySelector('[data-ah-slides]'), nums = [...document.querySelectorAll('[data-count]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (arch && !reduce) {
+    const ss = [...arch.querySelectorAll('.ah__s')]; let k = 0;
+    ss.slice(1).forEach((im) => { im.loading = 'eager'; });
+    setInterval(() => { if (document.hidden) return; ss[k].classList.remove('is-on'); k = (k + 1) % ss.length; ss[k].classList.add('is-on'); }, 4200);
+  }
+  if (!nums.length || reduce || !('IntersectionObserver' in window)) return;
+  const fmt = (v, el) => { const d = +el.dataset.dec; const s = v.toFixed(d); return el.dataset.count.includes(',') ? s.replace('.', ',') : s; };
+  nums.forEach((el) => {
+    const to = parseFloat(el.dataset.count.replace(',', '.')), from = to >= 1000 ? to - 19 : 0;
+    el.textContent = fmt(from, el);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(from + (to - from) * q, el); if (p < 1) requestAnimationFrame(step); else el.textContent = el.dataset.count; };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  });
+})();

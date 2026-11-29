@@ -525,6 +525,7 @@ AB = {   # v345 About, after wearebulletproof.com/us: stacked hero + stamp, lett
             panels=[('Light', 'plant-wall-art', 0, ['Natural light', 'Quirky artwork', 'Small details in every corner']),
                     ('Work', 'private-office-wood-door', 1, ['Desks for one', 'Desks for companies', 'Four private offices', 'A central base in Lisbon']),
                     ('People', 'kitchen-coffee-corner', 2, ['Collaboration', 'Respect', 'Honesty', 'Creativity', 'Growth', 'A good laugh'])],
+            stats=[('2019', 'Open since', 0), ('4.9', 'Google rating', 1), ('84', 'Desks', 0), ('4', 'Private offices', 0)], stats_label='Resvés in numbers',
             pn_label='What we offer', places=['Campo de Ourique', 'Rato', 'Jardim da Estrela', 'Lisboa', 'Since 2019']),
  'pt': dict(h=[('É tudo', 'a'), ('sobre as', 'b'), ('pessoas.', 'c')], h_label='É tudo sobre as pessoas.',
             stamp='Resvés Cowork • Desde 2019 • Campo de Ourique • Lisboa • ', cue='Scroll',
@@ -533,6 +534,7 @@ AB = {   # v345 About, after wearebulletproof.com/us: stacked hero + stamp, lett
             panels=[('Luz', 'plant-wall-art', 0, ['Luz natural', 'Arte original', 'Pequenos detalhes em cada canto']),
                     ('Trabalho', 'private-office-wood-door', 1, ['Secretárias individuais', 'Secretárias para empresas', 'Quatro escritórios privados', 'Uma base central em Lisboa']),
                     ('Pessoas', 'kitchen-coffee-corner', 2, ['Colaboração', 'Respeito', 'Honestidade', 'Criatividade', 'Crescimento', 'Boa disposição'])],
+            stats=[('2019', 'Abertos desde', 0), ('4,9', 'No Google', 1), ('84', 'Lugares', 0), ('4', 'Escritórios privados', 0)], stats_label='O Resvés em números',
             pn_label='O que oferecemos', places=['Campo de Ourique', 'Rato', 'Jardim da Estrela', 'Lisboa', 'Desde 2019']),
 }
 
@@ -560,12 +562,17 @@ def about_hero(lang, p, visit):
     for txt, k in t['h']:
         lt, i = _letters(txt, i); lines.append(f'<span class="ah__l ah__l--{k}" aria-hidden="true">{lt}</span>')
     facts = ''.join(f'<li>{f}</li>' for f in p['facts'])
+    slides = ''.join(f'<img class="ah__s{" is-on" if k == 0 else ""}" src="/img/{n}-800.webp" srcset="/img/{n}-800.webp 800w, /img/{n}-1600.webp 1600w" '
+                     f'sizes="(min-width: 900px) 34vw, 60vw" width="1600" height="1067" alt=""{"" if k == 0 else " loading=\"lazy\""} decoding="async">'
+                     for k, n in enumerate(['community-coworking', 'kitchen-coffee-corner', 'lounge-window-plants', 'plant-wall-art']))
     sub = re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' ').strip()
     return f"""<section class="ah" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
     <div class="container ah__wrap">
       <p class="label ah__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
-      <h1 id="hero-title" class="ah__title" aria-label="{t["h_label"]}" data-acf="hero_title">{"".join(lines)}</h1>
-      {_stamp(t, lang)}
+      <div class="ah__main">
+        <h1 id="hero-title" class="ah__title" aria-label="{t["h_label"]}" data-acf="hero_title">{"".join(lines)}</h1>
+        <div class="ah__art" aria-hidden="true" data-acf="hero_slides"><div class="ah__arch" data-ah-slides>{slides}</div>{_stamp(t, lang)}</div>
+      </div>
       <div class="ah__foot">
         <p class="ah__sub" data-acf="hero_subtitle">{sub}</p>
         <ul class="ah__facts" data-acf="hero_facts">{facts}</ul>
@@ -590,6 +597,11 @@ def about(lang, c, community):
         <span class="ai__word" aria-hidden="true" data-ai-word>{word}</span></h2>
     </div>
   </section>'''
+    # 1b · numbers that count up (bulletproof's "25 years" claim, as a band): all facts from the hero / homepage
+    nums = ''.join(f'<li class="anum__i" style="--k:{k}"><span class="anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="anum__l">{l}</span></li>'
+                   for k, (n, l, d) in enumerate(t['stats']))
+    intro += f'''
+  <section class="anum" aria-label="{t["stats_label"]}" data-acf="about_numbers"><div class="container"><ul class="anum__list">{nums}</ul></div></section>'''
     # 2 · three stacked panels (bulletproof's "What we deliver"): each sticks, the next slides over it
     tag = {0: ab[0], 1: ab[1], 2: v[1]}
     n = len(t['panels']); cards = []
@@ -604,7 +616,7 @@ def about(lang, c, community):
           <p class="apn__tag">{tag[ti]}</p>
           <ul class="apn__list">{lis}</ul>
         </div>
-        <figure class="apn__pic">{img(pic, lang, "(min-width: 900px) 45vw, 100vw")}</figure>
+        <figure class="apn__pic">{img(pic, lang, "(min-width: 900px) 45vw, 100vw")}<span class="apn__big" aria-hidden="true">{k + 1:02d}</span></figure>
       </article>''')
     panels = f'''
   <!-- ============================================ v345 stacked panels -->
@@ -625,7 +637,9 @@ def about(lang, c, community):
             'We often hear from our members that the energy here feels special. We say it’s because of the people.' if en else
             'Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
     # 4 · the places ticker (bulletproof's studio cities)
-    run = ''.join(f'<span class="amq__w{" amq__w--o" if k % 2 else ""}">{x}</span><span class="amq__dot">•</span>' for k, x in enumerate(t['places']))
+    pics = ['lounge-window-plants', 'community-coworking', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room']
+    run = ''.join(f'<span class="amq__w{" amq__w--o" if k % 2 else ""}">{x}</span><span class="amq__pic"><img src="/img/{pics[k % len(pics)]}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span>'
+                  for k, x in enumerate(t['places']))
     ticker = f'''
   <div class="amq" aria-hidden="true"><div class="amq__track">{run * 3}</div><div class="amq__track">{run * 3}</div></div>'''
     return intro + panels + '\n  ' + cm + ticker
