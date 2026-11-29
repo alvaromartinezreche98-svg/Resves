@@ -2257,19 +2257,23 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   let words = [], stks = [], rows = [], line = null, len = 0, track = null, lastOn = -1;
   if (fs) { fs.classList.add('is-armed'); words = [...fs.querySelectorAll('.fs__w')]; stks = [...fs.querySelectorAll('.fs__stk')]; }
-  const build = () => {   /* the curve runs through each row's icon (each group chip), with vertical tangents */
+  const build = () => {   /* v329: like a metro line — down from each icon, across in the gap between rows, down into the next icon;
+                              it never crosses a title (the icons sit in their own column) */
     if (!fp) return;
-    const tr = track.getBoundingClientRect(), phone = innerWidth < 900;
-    const pts = [[phone ? 8 : tr.width / 2, 0]];
-    rows.forEach((r, i) => {
-      const a = (r.querySelector('.fp__ic') || r.querySelector('.fp__chip')).getBoundingClientRect();
-      pts.push([phone ? (i % 2 ? 14 : 4) : a.left + a.width / 2 - tr.left, a.top + a.height / 2 - tr.top]);
+    const tr = track.getBoundingClientRect(), phone = innerWidth < 900, R = 36;
+    const firstIc = fp.querySelector('.fp__icon').getBoundingClientRect(), phoneX = firstIc.left + firstIc.width / 2 - tr.left;
+    const items = rows.map((r) => {
+      const box = r.getBoundingClientRect(), a = (r.querySelector('.fp__icon') || r.querySelector('.fp__chip')).getBoundingClientRect();
+      return { x: phone ? phoneX : a.left + a.width / 2 - tr.left, y: a.top + a.height / 2 - tr.top, top: box.top - tr.top, bottom: box.bottom - tr.top };
     });
-    pts.push([phone ? 8 : tr.width / 2, tr.height]);
-    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-    for (let i = 1; i < pts.length; i++) {
-      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = (y1 - y0) * 0.55;
-      d += ` C${x0.toFixed(1)} ${(y0 + dy).toFixed(1)} ${x1.toFixed(1)} ${(y1 - dy).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    const f = (v) => v.toFixed(1);
+    let d = `M${f(items[0].x)} 0 V${f(items[0].y)}`;
+    for (let i = 1; i <= items.length; i++) {
+      const a = items[i - 1], b = items[i] || { x: a.x, y: tr.height, top: tr.height };
+      const gy = (a.bottom + b.top) / 2, dx = b.x - a.x;
+      if (Math.abs(dx) < 2) { d += ` V${f(b.y)}`; continue; }
+      const r = Math.min(R, Math.abs(dx) / 2, (gy - a.y) - 2, (b.y - gy) - 2), s = Math.sign(dx);
+      d += ` V${f(gy - r)} Q${f(a.x)} ${f(gy)} ${f(a.x + s * r)} ${f(gy)} H${f(b.x - s * r)} Q${f(b.x)} ${f(gy)} ${f(b.x)} ${f(gy + r)} V${f(b.y)}`;
     }
     line.setAttribute('d', d); len = line.getTotalLength();
     line.style.strokeDasharray = `${len} ${len}`;

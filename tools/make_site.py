@@ -351,13 +351,19 @@ def features_hero(lang, p, visit):
   </section>"""
 
 
-def _icon_title(name, k):
-    """Big feature title with its icon set between the first word and the rest (two26's service rows)."""
-    words = name.split(' ')
-    ic = f'<img class="fp__ic" src="/img/icons/{k}.webp" width="72" height="72" alt="" loading="lazy" decoding="async">'
-    if len(words) == 1:
-        return f'<span class="fp__w">{name}</span>{ic}'
-    return f'<span class="fp__w">{words[0]}</span>{ic}<span class="fp__w">{" ".join(words[1:])}</span>'
+FP_IC = {'internet': 'wi-wifi', 'table-chair': 'wi-desk', 'meeting-room': 'wi-meet', 'print': 'wi-print', 'locker': 'wi-locker',
+         'coffee': 'wi-coffee', 'lounge': 'wi-sofa', 'wellbeing': 'wi-leaf', 'art-culture': 'wi-frame', 'location': 'wi-pin',
+         'hours': 'wi-clock', 'pet': 'wi-dog', 'cleaning': 'wi-clean', 'staff': 'wi-smile', 'community': 'wi-users'}
+
+
+def _fp_icon(k):
+    """v329: the offices landing's drawn icons (features.ICONS): strokes draw one after another, an offset brand circle
+    grows behind, then a small loop keeps it alive (landing.css v329)."""
+    from features import ICONS
+    key = FP_IC[k]
+    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+    return (f'<span class="fp__icon" data-ic="{key}" aria-hidden="true"><svg class="fp__draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" '
+            f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
 
 
 def features(lang, c):
@@ -414,9 +420,9 @@ def features(lang, c):
         rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
         for k in keys:
             note = FEAT_NOTE[lang].get(k)
-            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
-                     f'<h3 class="fp__title">{_icon_title(names[k], k)}</h3>'
-                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</li>')
+            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"} fp__row--c{n % 5}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
+                     f'{_fp_icon(k)}<div class="fp__body"><h3 class="fp__title">{names[k]}</h3>'
+                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</div></li>')
             n += 1
     path = f'''
   <!-- ============================================ v327 every feature, on a drawn path -->
