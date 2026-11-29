@@ -9479,3 +9479,12 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp :is(.mh__kicker, .mh__title, .mh__sub, .mh__actions, .mh__facts, .mh__img, .mh__img img) { animation: none !important; clip-path: none !important; transform: none !important; }
 }
 :root:root:root:root body.lp .mh #hero-title.mh__title { text-transform: none; }
+
+/* v349 inner pages close with the visit block alone (docs: "shared on every page"); the map stays on Contact */
+:root:root:root:root body.lp main > .section.ct--close:not([hidden]), :root:root:root:root body.lp .ct--close { min-height: 0; padding-block: var(--space-11); }
+:root body.lp .ct__close { display: grid; justify-items: center; gap: var(--space-5); text-align: center; }
+:root body.lp .ct__close .label, :root body.lp .ct__close .ct__title, :root body.lp .ct__close .ct__lead { margin: 0; }
+:root body.lp .ct__close .ct__lead { max-width: 34ch; }
+:root body.lp .ct__close .qm__alt { justify-content: center; margin: var(--space-2) 0 0; }
+:root body.lp .ct__close .ct__hours { margin: 0; }
+:root:root:root body.lp .ct__close .ct__lead.hm-lead { max-width: 36ch; }

@@ -746,6 +746,32 @@ def walk_contact(after, lang, lead=None):
     return after[:i] + ct + after[j:]
 
 
+
+def visit_close(after, lang):
+    """v349: the docs (PAGE_UX_SPECIFICATIONS: "shared on every page") ask only for the closing visit block — Book a visit,
+    WhatsApp, phone, email. The map and the walks are the Contact page's (and the homepage's), so the inner pages close
+    with the block alone: no map, no walk list, no address card."""
+    t = WALK[lang]
+    i = after.index('<section class="section ct"'); j = after.index('</section>', i) + len('</section>')
+    ct = after[i:j]
+    title = re.search(r'<h2 id="ct-title".*?</h2>', ct, flags=re.S).group(0).replace('class="ct__title">', 'class="ct__title" data-acf="contact_title">', 1)
+    hours = re.search(r'<p class="ct__hours">.*?</p>', ct, flags=re.S)
+    alt = re.search(r'<ul class="qm__alt">.*?</ul>', ct, flags=re.S)
+    act = re.search(r'<div class="ct__actions">.*?</div>', ct, flags=re.S)
+    label = 'Book a visit' if lang == 'en' else 'Marcar visita'
+    block = f'''<section class="section ct ct--close" id="contact" data-tone="linen" aria-labelledby="ct-title">
+    <div class="container ct__close">
+      <p class="label">{label}</p>
+      {title}
+      <p class="ct__lead hm-lead" data-acf="contact_subtitle">{t["lead"]}</p>
+      {alt.group(0) if alt else ""}
+      {hours.group(0) if hours else ""}
+      {act.group(0) if act else ""}
+    </div>
+  </section>'''
+    return after[:i] + block + after[j:]
+
+
 # ---------------------------------------------------------------- contact (v325)
 CT = {
  'en': dict(label='Book a visit', title='Pick <small class="heading-aside">a</small> <span class="tw-hl">day</span>',
@@ -921,9 +947,8 @@ def build(key, lang):
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
-    if key in ('features', 'about', 'memberships'):   # v334: the shared contact title takes the offices' title treatment too
-        after = walk_contact(after, lang)   # v335: the map section, after the offices' Location — no photo, the list drives the map
-        after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
+    if key in ('features', 'about', 'memberships'):   # v349: the closing visit block only (map + walks stay on Contact)
+        after = visit_close(after, lang)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
