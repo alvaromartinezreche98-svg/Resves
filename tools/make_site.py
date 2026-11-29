@@ -138,7 +138,7 @@ PAGE = {
   facts=['Desde <b>2019</b>', '<b>4,9</b> no Google', '<b>84</b> lugares', 'Gerido localmente'],
   b2=('O espaço', '/pt/o-espaco/'),
   intro=['Um', 'coworking', 'gerido', 'localmente,', 'para quem valoriza', 'a colaboração, autenticidade', 'e criatividade.'],
-  intro_text='O nosso objectivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.',
+  intro_text='O nosso objetivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.',
   thumb='plant-wall-art', caption=('Os nossos valores', '#values'),
  ),
 }
@@ -703,7 +703,7 @@ def about(lang, c, community):
     cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + (
         '<p class="tm__quote">“It’s all about the people”</p><p>' + (
             'We often hear from our members that the energy here feels special. We say it’s because of the people.' if en else
-            'Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
+            'Ouvimos bastantes vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
     # 4 · the places ticker (bulletproof's studio cities)
     pics = ['lounge-window-plants', 'community-coworking', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room']
     run = ''.join(f'<span class="amq__w{" amq__w--o" if k % 2 else ""}">{x}</span><span class="amq__pic"><img src="/img/{pics[k % len(pics)]}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span>'
