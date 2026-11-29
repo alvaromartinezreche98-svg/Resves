@@ -625,28 +625,22 @@ def _stamp(t, lang):
 
 
 def about_hero(lang, p, visit):
-    """v345: the About page's own hero — a stacked, mixed-scale headline whose letters rise in turn, and a turning stamp."""
-    t = AB[lang]; i = 0; lines = []
-    for txt, k in t['h']:
-        lt, i = _letters(txt, i); lines.append(f'<span class="ah__l ah__l--{k}" aria-hidden="true">{lt}</span>')
-    facts = ''.join(f'<li>{f}</li>' for f in p['facts'])
-    slides = ''.join(f'<img class="ah__s{" is-on" if k == 0 else ""}" src="/img/{n}-800.webp" srcset="/img/{n}-800.webp 800w, /img/{n}-1600.webp 1600w" '
-                     f'sizes="(min-width: 900px) 34vw, 60vw" width="1600" height="1067" alt=""{"" if k == 0 else " loading=\"lazy\""} decoding="async">'
-                     for k, n in enumerate(['community-coworking', 'kitchen-coffee-corner', 'lounge-window-plants', 'plant-wall-art']))
+    """v362: after mkvision.studio — an isometric drawing of the room on top, the headline under it. On load the room
+    assembles; it floats while idle and follows the pointer a little; on scroll (pinned) it comes apart."""
+    from iso_room import room
+    en = lang == 'en'
     sub = re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' ').strip()
-    return f"""<section class="ah" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
-    <div class="container ah__wrap">
-      <p class="label ah__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
-      <div class="ah__main">
-        <h1 id="hero-title" class="ah__title" aria-label="{t["h_label"]}" data-acf="hero_title">{"".join(lines)}</h1>
-        <div class="ah__art" aria-hidden="true" data-acf="hero_slides"><div class="ah__arch" data-ah-slides>{slides}</div>{_stamp(t, lang)}</div>
+    h1 = ('It’s all about <span class="tw-hl">the people.</span>' if en else 'É tudo sobre <span class="tw-hl">as pessoas.</span>')
+    badge = 'Since 2019 · Campo de Ourique' if en else 'Desde 2019 · Campo de Ourique'
+    return f"""<section class="ah2" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-ah2>
+    <div class="ah2__pin">
+      <div class="ah2__art" data-acf="hero_illustration">{room(lang)}</div>
+      <div class="container ah2__copy">
+        <p class="ah2__badge" data-acf="hero_kicker"><i aria-hidden="true"></i>{badge}</p>
+        <h1 id="hero-title" class="ah2__title" data-acf="hero_title">{h1}</h1>
+        <p class="ah2__sub" data-acf="hero_subtitle">{sub}</p>
+        <div class="ah2__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
       </div>
-      <div class="ah__foot">
-        <p class="ah__sub" data-acf="hero_subtitle">{sub}</p>
-        <ul class="ah__facts" data-acf="hero_facts">{facts}</ul>
-        <div class="ah__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
-      </div>
-      <a class="ah__cue" href="#intro"><span>{t["cue"]}</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
     </div>
   </section>"""
 

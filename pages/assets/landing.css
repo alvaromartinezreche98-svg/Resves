@@ -9571,3 +9571,60 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root body.lp .wk__meta { grid-row: 2; margin-top: 0; align-self: auto; }
   :root:root:root body.lp .wk__text { grid-row: 3; }
 }
+
+/* ==========================================================================
+   v362 About hero after mkvision.studio: the isometric room on top, the headline under it. Pinned for one extra
+   screen while the room comes apart (landing.js v362). Without JS / reduced motion: one still screen.
+   ========================================================================== */
+:root body.lp .ah2 { position: relative; height: 100svh; }
+:root body.lp .ah2.is-armed { height: 175svh; }
+:root body.lp .ah2__pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden;
+  padding: calc(var(--header-h) + var(--space-2)) 0 var(--space-7); box-sizing: border-box; }
+:root body.lp .ah2__art { position: relative; min-height: 0; display: grid; place-items: center; }
+:root body.lp .iso { width: auto; height: 100%; max-width: min(100%, 760px); overflow: visible; }
+:root body.lp .ah2__copy { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+:root body.lp .ah2__badge { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0.35em 0.95em; border-radius: var(--radius-pill);
+  background: var(--color-bg-alt); font-size: var(--fs-small); color: var(--color-text); }
+:root body.lp .ah2__badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf-600); box-shadow: 0 0 0 4px color-mix(in srgb, var(--leaf-600) 25%, transparent); animation: ah2-pulse 2s ease-in-out infinite; }
+@keyframes ah2-pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
+:root:root:root:root:root body.lp .ah2 #hero-title.ah2__title { margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: none; letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, min(1rem + 4.6vw, 9svh), 6.2rem); line-height: 1; color: var(--color-text); text-wrap: balance; }
+:root body.lp .ah2__sub { margin: 0; max-width: 46ch; font-size: var(--fs-lead); color: var(--color-text-body); }
+:root body.lp .ah2__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+@media (max-width: 767px) {
+  :root body.lp .ah2__pin { padding-bottom: var(--space-6); }
+  :root body.lp .iso { width: 100%; height: auto; max-height: 100%; }
+  :root body.lp .ah2__actions .btn { flex: 1 1 100%; }
+}
+
+/* the drawing: materials (top / left face / right face), from the palette */
+:root body.lp .iso polygon { stroke: var(--grey-800); stroke-width: 0.8; stroke-linejoin: round; }
+:root body.lp .m-wall.f-t { fill: var(--cream-50); } :root body.lp .m-wall.f-l { fill: var(--cream-100); } :root body.lp .m-wall.f-r { fill: var(--cream-50); }
+:root body.lp .m-floor.f-t { fill: var(--cream-200); } :root body.lp .m-floor.f-l { fill: var(--cream-400); } :root body.lp .m-floor.f-r { fill: var(--cream-300); }
+:root body.lp .m-wood.f-t { fill: var(--cream-300); } :root body.lp .m-wood.f-l { fill: var(--cream-400); } :root body.lp .m-wood.f-r { fill: var(--clay-300); }
+:root body.lp .m-sun.f-t { fill: var(--sun-300); } :root body.lp .m-sun.f-l { fill: var(--sun-600); } :root body.lp .m-sun.f-r { fill: var(--sun-500); }
+:root body.lp .m-clay.f-t { fill: var(--clay-300); } :root body.lp .m-clay.f-l { fill: var(--clay-700); } :root body.lp .m-clay.f-r { fill: var(--clay-500); }
+:root body.lp .m-sage.f-t { fill: var(--sage-200); } :root body.lp .m-sage.f-l { fill: var(--sage-700); } :root body.lp .m-sage.f-r { fill: var(--sage-400); }
+:root body.lp .m-sofa.f-t { fill: var(--sage-300); } :root body.lp .m-sofa.f-l { fill: var(--green-600); } :root body.lp .m-sofa.f-r { fill: var(--sage-400); }
+:root body.lp .m-ink.f-t { fill: var(--grey-600); } :root body.lp .m-ink.f-l { fill: var(--green-950); } :root body.lp .m-ink.f-r { fill: var(--grey-800); }
+:root body.lp .m-rug.f-t { fill: var(--clay-500); } :root body.lp .m-rug.f-l, :root body.lp .m-rug.f-r { fill: var(--clay-700); }
+:root body.lp .iso .iso-glass { fill: var(--sage-100); stroke: none; }
+:root body.lp .iso .iso-frame { fill: none; stroke: var(--grey-800); stroke-width: 2.2; }
+:root body.lp .iso-line { fill: none; stroke: var(--grey-800); stroke-width: 1.4; }
+:root body.lp .iso .iso-sunpatch { fill: var(--sun-300); opacity: 0.55; stroke: none; }
+:root body.lp .iso .iso-poster { fill: var(--clay-500); } :root body.lp .iso .iso-poster--b { fill: var(--sun-500); }
+:root body.lp .iso-leaf { fill: var(--leaf-600); stroke: var(--green-800); stroke-width: 0.8; }
+:root body.lp .iso-leaf--sm { fill: var(--sage-400); }
+:root body.lp .iso-vine { fill: none; stroke: var(--green-700); stroke-width: 1.4; stroke-linecap: round; }
+:root body.lp .iso-code { fill: var(--sun-500); }
+:root body.lp .iso-steam { fill: none; stroke: var(--grey-600); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 40; animation: sc-steam 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
+/* idle life inside the objects */
+:root body.lp .iso-p { will-change: transform; }
+:root body.lp .iso-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-sway 4s ease-in-out infinite alternate; }
+:root body.lp .iso-vine { transform-box: fill-box; transform-origin: 50% 0; animation: iso-vine 5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+@keyframes iso-vine { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { :root body.lp :is(.iso-sway, .iso-vine, .iso-steam, .ah2__badge i) { animation: none; } }
+:root body.lp .iso-p { transform-box: fill-box; transform-origin: 50% 50%; }
+:root body.lp .ah2__art { overflow: visible; }
+:root body.lp .ah2__art .iso { position: absolute; inset: 0 0 var(--space-4); width: 100%; height: calc(100% - var(--space-4)); max-width: none; }
+@media (max-width: 767px) { :root body.lp .ah2__art .iso { width: 100%; height: calc(100% - var(--space-4)); } }

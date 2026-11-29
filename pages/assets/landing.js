@@ -2521,3 +2521,34 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   tick();
 })();
+
+/* v362 About hero: the isometric room assembles on load (pieces drop in, back to front), floats and follows the pointer
+   a little while idle, and comes apart while the hero is pinned — each piece flies out along its own vector. */
+(() => {
+  const hero = document.querySelector('[data-ah2]'); if (!hero) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.classList.add('is-armed');
+  const ps = [...hero.querySelectorAll('.iso-p')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r, z: +el.dataset.depth, ph: i * 1.7 }));
+  const copy = hero.querySelector('.ah2__copy');
+  const t0 = performance.now(); let mx = 0, my = 0, tx = 0, ty = 0, on = true, raf = 0;
+  const clamp = (v) => Math.max(0, Math.min(1, v)), eIn = (t) => t * t * t, eOut = (t) => 1 - Math.pow(1 - t, 3);
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(hero);
+  function frame(now) {
+    raf = 0; if (!on) return;
+    const t = (now - t0) / 1000, run = hero.offsetHeight - innerHeight;
+    const p = clamp(-hero.getBoundingClientRect().top / Math.max(1, run));
+    tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
+    ps.forEach((q) => {
+      const a = eOut(clamp((t - 0.15 - q.i * 0.07) / 0.8));                    // assemble: drop in back to front
+      const s = eIn(clamp((p - 0.05 - (q.i % 5) * 0.03) / 0.75));              // scatter with the scroll
+      const fl = Math.sin(t * 1.1 + q.ph) * 2.2 * q.z * (1 - s);               // idle float, deeper pieces more
+      const x = q.dx * s + tx * 14 * q.z, y = q.dy * s + fl + ty * 10 * q.z - (1 - a) * 90;
+      q.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(q.r * s).toFixed(2)}deg)`;
+      q.el.style.opacity = (a * (1 - clamp((s - (q.dy > 0 ? 0.2 : 0.5)) / 0.45))).toFixed(3);   /* pieces heading down fade sooner (they would cross the headline) */
+    });
+    if (copy) { copy.style.transform = `translateY(${(-p * 40).toFixed(1)}px)`; }
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
