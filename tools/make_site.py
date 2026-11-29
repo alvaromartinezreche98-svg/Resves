@@ -516,29 +516,106 @@ def features(lang, c):
 
 
 # ---------------------------------------------------------------- about
+AB = {   # v345 About, after wearebulletproof.com/us: stacked hero + stamp, letter-split word, stacked panels, places ticker.
+         # Every line is the site's own copy (PAGE about, HOME about / values / ab_*), only rearranged.
+ 'en': dict(h=[("It’s all", 'a'), ('about the', 'b'), ('people.', 'c')], h_label='It’s all about the people.',
+            stamp='Resvés Cowork • Since 2019 • Campo de Ourique • Lisboa • ', cue='Scroll',
+            claim='A locally-owned coworking space for those who value collaboration, authenticity and creativity.',
+            pre='Natural light, thoughtful details &amp; a', word='Community',
+            panels=[('Light', 'plant-wall-art', 0, ['Natural light', 'Quirky artwork', 'Small details in every corner']),
+                    ('Work', 'private-office-wood-door', 1, ['Desks for one', 'Desks for companies', 'Four private offices', 'A central base in Lisbon']),
+                    ('People', 'kitchen-coffee-corner', 2, ['Collaboration', 'Respect', 'Honesty', 'Creativity', 'Growth', 'A good laugh'])],
+            pn_label='What we offer', places=['Campo de Ourique', 'Rato', 'Jardim da Estrela', 'Lisboa', 'Since 2019']),
+ 'pt': dict(h=[('É tudo', 'a'), ('sobre as', 'b'), ('pessoas.', 'c')], h_label='É tudo sobre as pessoas.',
+            stamp='Resvés Cowork • Desde 2019 • Campo de Ourique • Lisboa • ', cue='Scroll',
+            claim='Um coworking gerido localmente, para quem valoriza a colaboração, autenticidade e criatividade.',
+            pre='Luz natural, detalhes pensados &amp; uma', word='Comunidade',
+            panels=[('Luz', 'plant-wall-art', 0, ['Luz natural', 'Arte original', 'Pequenos detalhes em cada canto']),
+                    ('Trabalho', 'private-office-wood-door', 1, ['Secretárias individuais', 'Secretárias para empresas', 'Quatro escritórios privados', 'Uma base central em Lisboa']),
+                    ('Pessoas', 'kitchen-coffee-corner', 2, ['Colaboração', 'Respeito', 'Honestidade', 'Criatividade', 'Crescimento', 'Boa disposição'])],
+            pn_label='O que oferecemos', places=['Campo de Ourique', 'Rato', 'Jardim da Estrela', 'Lisboa', 'Desde 2019']),
+}
+
+
+def _letters(txt, start=0):
+    """letter spans for the staggered reveal (screen readers get the word from the parent's aria-label)"""
+    out, i = [], start
+    for ch in txt:
+        if ch == ' ': out.append(' '); continue
+        out.append(f'<span class="lt" style="--i:{i}">{ch}</span>'); i += 1
+    return ''.join(out), i
+
+
+def _stamp(t, lang):
+    from features import ICONS
+    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS['wi-smile']))
+    return (f'<div class="ast" aria-hidden="true"><svg class="ast__ring" viewBox="0 0 200 200"><defs><path id="ast-c-{lang}" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>'
+            f'<text><textPath href="#ast-c-{lang}" textLength="486">{t["stamp"]}</textPath></text></svg>'
+            f'<svg class="ast__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{paths}</svg></div>')
+
+
+def about_hero(lang, p, visit):
+    """v345: the About page's own hero — a stacked, mixed-scale headline whose letters rise in turn, and a turning stamp."""
+    t = AB[lang]; i = 0; lines = []
+    for txt, k in t['h']:
+        lt, i = _letters(txt, i); lines.append(f'<span class="ah__l ah__l--{k}" aria-hidden="true">{lt}</span>')
+    facts = ''.join(f'<li>{f}</li>' for f in p['facts'])
+    sub = re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' ').strip()
+    return f"""<section class="ah" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
+    <div class="container ah__wrap">
+      <p class="label ah__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
+      <h1 id="hero-title" class="ah__title" aria-label="{t["h_label"]}" data-acf="hero_title">{"".join(lines)}</h1>
+      {_stamp(t, lang)}
+      <div class="ah__foot">
+        <p class="ah__sub" data-acf="hero_subtitle">{sub}</p>
+        <ul class="ah__facts" data-acf="hero_facts">{facts}</ul>
+        <div class="ah__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
+      </div>
+      <a class="ah__cue" href="#intro"><span>{t["cue"]}</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+    </div>
+  </section>"""
+
+
 def about(lang, c, community):
-    en = lang == 'en'
-    v = c['values']
-    t = 'Our <span class="tw-hl">values</span>' if en else 'Os <small class="heading-aside">nossos</small> <span class="tw-hl">valores</span>'
-    values = f'''
-  <!-- ============================================ Our values (resvescowork.pt, word for word) -->
-  <section class="section vl" id="values" data-tone="linen" aria-labelledby="vl-title">
-    <div class="container vl__grid">
-      <div class="vl__copy">
-        <p class="label">{"About Resvés" if en else "Sobre o Resvés"}</p>
-        <h2 id="vl-title" class="vl__title">{t}</h2>
-        <p class="vl__big">{v[1]}</p>
-        <p class="vl__close">{v[2]}</p>
-      </div>
-      <div class="vl__pics">
-        <figure class="vl__pic">{img("kitchen-coffee-corner", lang, "(min-width: 900px) 30vw, 100vw")}</figure>
-        <figure class="vl__pic vl__pic--b">{img("lounge-window-plants", lang, "(min-width: 900px) 20vw, 60vw")}</figure>
-      </div>
+    en = lang == 'en'; t = AB[lang]; v = c['values']; ab = c['about']
+    # 1 · claim + the big word, its letters rise with the scroll (bulletproof's "DISRUPTION")
+    word, _ = _letters(t['word'].upper())
+    intro = f'''
+  <!-- ============================================ v345 intro: claim + letter-split word -->
+  <section class="section ai" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro">
+    <div class="container ai__wrap">
+      <p class="ai__claim" data-acf="intro_claim">{t["claim"]}</p>
+      <p class="ai__purpose" data-acf="intro_text">{v[0]}</p>
+      <h2 id="ai-title" class="ai__title" aria-label="{re.sub("&amp;", "&", t["pre"])} {t["word"].lower()}."><span class="ai__pre" aria-hidden="true">{t["pre"]}</span>
+        <span class="ai__word" aria-hidden="true" data-ai-word>{word}</span></h2>
     </div>
   </section>'''
-    # community: the reviews carousel, with its own title here (the hero already says "not alone")
+    # 2 · three stacked panels (bulletproof's "What we deliver"): each sticks, the next slides over it
+    tag = {0: ab[0], 1: ab[1], 2: v[1]}
+    n = len(t['panels']); cards = []
+    for k, (name, pic, ti, items) in enumerate(t['panels']):
+        h, _ = _letters(name.upper())
+        lis = ''.join(f'<li>{x}</li>' for x in items)
+        cards.append(f'''
+      <article class="apn__card apn__card--{k}" style="--k:{k}" aria-labelledby="apn-{k}">
+        <div class="apn__copy">
+          <p class="label apn__count"><span>{k + 1:02d}</span> / {n:02d} · {t["pn_label"]}</p>
+          <h3 id="apn-{k}" class="apn__title" aria-label="{name}"><span aria-hidden="true">{h}</span></h3>
+          <p class="apn__tag">{tag[ti]}</p>
+          <ul class="apn__list">{lis}</ul>
+        </div>
+        <figure class="apn__pic">{img(pic, lang, "(min-width: 900px) 45vw, 100vw")}</figure>
+      </article>''')
+    panels = f'''
+  <!-- ============================================ v345 stacked panels -->
+  <section class="section apn" id="values" data-tone="paper" aria-label="{t["pn_label"]}" data-acf="about_panels">
+    <div class="container apn__stack">{"".join(cards)}
+      <p class="apn__close" data-acf="values_close">{v[2]}</p>
+    </div>
+  </section>'''
+    # 3 · community: the reviews carousel, with its own title (offices treatment)
     cm = community
-    cm = cm.replace(' tm--light', '').replace('id="community" data-tone="sage"', 'id="community" data-tone="dark"').replace('id="community" data-tone="paper"', 'id="community" data-tone="dark"').replace(' tm--dark', '').replace(' tm--panel', '').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"')   # the dark header + floating carousel is the offices page's own (v99)
+    cm = cm.replace(' tm--light', '').replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"').replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"').replace(' tm--dark', '').replace(' tm--panel', '')
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
         '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
@@ -547,7 +624,12 @@ def about(lang, c, community):
         '<p class="tm__quote">“It’s all about the people”</p><p>' + (
             'We often hear from our members that the energy here feels special. We say it’s because of the people.' if en else
             'Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
-    return values + '\n  ' + cm
+    # 4 · the places ticker (bulletproof's studio cities)
+    run = ''.join(f'<span class="amq__w{" amq__w--o" if k % 2 else ""}">{x}</span><span class="amq__dot">•</span>' for k, x in enumerate(t['places']))
+    ticker = f'''
+  <div class="amq" aria-hidden="true"><div class="amq__track">{run * 3}</div><div class="amq__track">{run * 3}</div></div>'''
+    return intro + panels + '\n  ' + cm + ticker
+
 
 
 WALK = {'en': dict(label='How to get here', lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
@@ -752,17 +834,19 @@ def build(key, lang):
         after = walk_contact(after, lang, lead=t['find_lead'])   # v344: the Features map section (walk list drives the map)
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'about': body += '\n' + partners_html(c, 'paper')   # v162: the logos on About too
-    if key in ('features', 'contact'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
+    if key in ('features', 'contact', 'about'):   # v332: no preloader on this page (the scroll lock is never switched on; the markup is gone)
         head = head.replace("if (!reduce && (force || !seen)) {", "if (false) {   /* v332: no intro on the Features / Contact pages */", 1)
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
-    if key == 'features':   # v334: the shared contact title takes the offices' title treatment too
+    if key in ('features', 'about'):   # v334: the shared contact title takes the offices' title treatment too
         after = walk_contact(after, lang)   # v335: the map section, after the offices' Location — no photo, the list drives the map
         after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
+    if key == 'about':   # v345: its own hero, after wearebulletproof.com/us
+        hero = about_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'contact':   # v344: Contact in the Features design — its own drawn scene (the shopfront at 1C)
         cp = dict(p, sub=re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' '))
         hero = features_hero(lang, cp, '<a class="btn btn--primary" href="#book">' + CT[lang]['label'] + ARROW + '</a>', CH[lang], SCENE_CT)

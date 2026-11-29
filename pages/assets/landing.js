@@ -152,7 +152,7 @@
       );
     });
   };
-  const lightHero = document.body.matches('.ip--features, .ip--contact');   /* v328: a paper hero — the header is the paper bar from the start */
+  const lightHero = document.body.matches('.ip--features, .ip--contact, .ip--about');   /* v328: a paper hero — the header is the paper bar from the start */
   const onScroll = () => setStuck(lightHero || scrollY > 80);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
@@ -2383,4 +2383,90 @@
     io.disconnect(); ct.classList.add('is-in');
     setTimeout(() => { if (user) return; pick(0); timer = setInterval(() => { if (!user) pick((i + 1) % rows.length); }, 3200); }, 1100);
   }, { threshold: 0.35 }).observe(ct);
+})();
+
+/* v345 About: the big word's letters rise with the scroll; each stacked panel's title and list come in when it does */
+(() => {
+  const word = document.querySelector('[data-ai-word]'), apn = document.querySelector('.apn');
+  if (!word && !apn) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (apn) {
+    apn.classList.add('is-armed');
+    apn.querySelectorAll('.apn__list').forEach((ul) => [...ul.children].forEach((li, n) => li.style.setProperty('--n', n)));
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' });
+    apn.querySelectorAll('.apn__card').forEach((c) => io.observe(c));
+  }
+  if (word) {
+    word.classList.add('is-armed');
+    const n = word.querySelectorAll('.lt').length;
+    let q = false;
+    const tick = () => {
+      q = false; const r = word.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.95 - r.top) / (innerHeight * 0.55)));
+      word.style.setProperty('--p', (p * n / 14).toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+    tick();
+  }
+})();
+
+/* v345 the reviews carousel on pages without the photo hero (About): the main code sits after the hero's early return.
+   Same code, copied verbatim, run only there. */
+(() => {
+  if (document.querySelector('[data-sf-hero]')) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tm = document.querySelector('[data-tm]');
+  if (tm) {
+    const cards = [...tm.querySelectorAll('[data-tc]')];
+    const count = tm.querySelector('[data-tm-count]');
+    const n = cards.length;
+    let cur = 0, t0 = performance.now(), held = 0, hold = false, seen = false;
+    /* v247: from 900px all three reviews sit side by side — no slide, no auto-advance, none hidden */
+    const allOn = () => matchMedia('(min-width: 900px)').matches && !!tm.closest('.tm--light');
+    const place = () => cards.forEach((c, k) => {
+      let d = ((k - cur) % n + n) % n; if (d > n / 2) d -= n;
+      c.dataset.pos = String(d);
+      c.setAttribute('aria-hidden', String(d !== 0 && !allOn()));
+      c.style.setProperty('--tp', '0');
+    }) || shift();
+    /* v99 floating carousel (offices): the track slides so the current card leads, without running past the last one */
+    const track = tm.querySelector('.tm__track');
+    const floating = !!tm.closest('.tm--dark');
+    const shift = () => {
+      if (!floating) return;
+      const per = allOn() ? n : matchMedia('(min-width: 900px)').matches ? 2.35 : 1;
+      track.style.setProperty('--tm-shift', String(Math.max(0, Math.min(cur, n - per))));
+    };
+    const go = (k) => { cur = (k + n) % n; place(); count.textContent = String(cur + 1).padStart(2, '0'); t0 = performance.now(); held = 0; };
+    place();
+    tm.querySelector('[data-tm-prev]').addEventListener('click', () => go(cur - 1));
+    tm.querySelector('[data-tm-next]').addEventListener('click', () => go(cur + 1));
+    tm.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+    const pause = (on) => { const now = performance.now(); if (on && !hold) held += now - t0; if (!on && hold) t0 = now; hold = on; };
+    tm.addEventListener('pointerenter', () => pause(true)); tm.addEventListener('pointerleave', () => pause(false));
+    tm.addEventListener('focusin', () => pause(true)); tm.addEventListener('focusout', () => pause(false));
+    /* the progress loop runs only while the carousel is on screen (it ran every frame for the whole visit) */
+    let raf = 0;
+    const loop = (now) => {
+      raf = 0;
+      if (!seen || document.hidden) return;
+      if (!hold && !allOn()) {
+        const prog = Math.min(1, (held + now - t0) / 7000);
+        cards[cur].style.setProperty('--tp', prog.toFixed(4));
+        if (prog >= 1) go(cur + 1);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const run = () => { if (!reduce && !raf && seen && !document.hidden) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { t0 = performance.now() - held; run(); } }, { threshold: 0.3 }).observe(floating ? track : tm);
+    if (floating) {
+      cards.forEach((c, k) => c.addEventListener('click', () => { if (k !== cur) go(k); }));      /* a peeking card comes forward */
+      let x0 = null;                                                                               /* swipe */
+      track.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+      track.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+      track.addEventListener('pointercancel', () => { x0 = null; });
+      addEventListener('resize', shift);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { t0 = performance.now() - held; run(); } });
+  }
 })();

@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:wght@400;500;700&display=swap">
-<link rel="preload" as="image" href="/img/hero/hero-office-door.webp">
 <link rel="stylesheet" href="/design-system/tokens.css?v=202611200907">
 <link rel="stylesheet" href="/design-system/base.css?v=202611200907">
 <link rel="stylesheet" href="/design-system/components.css?v=202611200907">
@@ -52,7 +51,7 @@
         document.documentElement.classList.add('m-js');
         setTimeout(function () { if (!document.documentElement.classList.contains('m-live')) document.documentElement.classList.remove('m-js'); }, 3500);
       }
-      if (!reduce && (force || !seen)) {
+      if (false) {   /* v332: no intro on the Features / Contact pages */
         document.documentElement.classList.add('is-preloading');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         /* the intro's motion engine, only when the intro plays (GSAP + MorphSVG, self-hosted next to the stylesheet) */
@@ -70,22 +69,6 @@
 </script>
 </head>
 <body class="lp hp ip ip--about">
-<div class="preloader" aria-hidden="true">
-  <!-- preloader:start (tools/make_preloader.py) -->
-  <div class="preloader__mark" translate="no">
-    <svg class="pl-word" viewBox="0 0 490.9 410.6" overflow="visible">
-      <defs><clipPath id="pl-row1"><rect x="-20" y="-40" width="540" height="212"/></clipPath><clipPath id="pl-row2"><rect x="-20" y="236" width="540" height="174"/></clipPath></defs>
-      <g clip-path="url(#pl-row1)"><path class="pl-l" data-pl-l="0" d="M142.8,164.9h-29.6l-51-46H45v46H24.9V32.3H88c22.9,0,34.3,12.7,34.3,31.7c0,20.1-11.4,31.7-32.4,31.7H55.6 L75,78.5h11.9c10.2,0,15.6-6.3,15.6-14.7c0-9.1-6.7-14.3-15.8-14.3H45v52h45.4c24.4,0,37.8-14.9,37.8-37.6 c0-23.1-14-37.6-39.7-37.6H29.7L49.1,9.2h44.1c32.8,0,55.1,20.5,55.1,54.9c0,34.6-21.6,54.9-54,54.9h-2.6L142.8,164.9z M50.8,55.4 h20.1V74L50.8,92.1V55.4z M50.8,124.7h8.4l11.7,10.6v8l-20.1,17.9C50.8,161.2,50.8,124.7,50.8,124.7z M106.3,123.8 c6.9-0.9,14.9-3.5,21.4-7.3l38,34.3L151.3,164L106.3,123.8z"/><path class="pl-e" id="pl-e1" d="M204.4,89.9h77.3v17.3h-77.3v40.4h77.3v17.3h-97.4V30.7l20.1-17.9L204.4,89.9L204.4,89.9z M230.3,62.5 l-20.1,17.9V9.2h97.4v17.3h-77.3V62.5z M210.2,113h20.1v6.9L210.2,138V113z M234.4,66.8h68.2l-19,17.3H215L234.4,66.8z M234.4,124.5h68.5l-19.2,17.3h-68.5L234.4,124.5z M236.1,32.3h66.5l-19.2,17.3h-47.3L236.1,32.3L236.1,32.3z M287.5,103.7V88.4 l20.1-17.9v14.9L287.5,103.7z M287.5,161.2v-15.1l20.1-17.9v15.1L287.5,161.2z"/><path class="pl-l" data-pl-l="1" d="M351,137c4.5,11.4,13.4,22.2,27,28.3c-18.6-0.2-39.3-10.4-46.9-28.3H351z M349.7,118h16.8l-14.7,13.2H335 L349.7,118z M390.6,108.7l-28.1-18.8c-12.5-8.2-23.1-20.5-23.1-39.3c0-27,23.3-41.5,46.4-41.5c25.7,0,42.1,13.8,47.7,29.8 l-16.2,14.3c-4.1-15.8-15.3-25.5-32.2-25.5c-14.5,0-25.7,8.9-25.7,23.1c0,11.9,7.6,20.9,19.4,28.9l27,17.7 c11.4,7.6,19,14.7,19,25.7s-8.6,17.3-19.9,17.3h-2.4c1.3-2.6,2.2-5.8,2.2-9.7C404.8,121.2,399.8,114.8,390.6,108.7z M430.7,123.2 c0-11.9-7.6-21.2-19.7-29.2l-27.4-17.9c-10.8-7.1-18.4-14.3-18.4-25.3s8.6-17.3,19.9-17.3c0.6,0,1.5,0,2.2,0.2 c-1.3,2.6-1.9,5.6-1.9,9.5c0,9.5,5,16,14.9,22.5l27.2,18.1c13.2,8.9,23.3,20.7,23.3,39.5c0,24.8-19,41.5-46.4,41.5 c-25.9,0-42.1-13.8-47.7-29.8l16.2-14.5c3.9,16,15.1,25.7,32.2,25.7C419.5,146.3,430.7,137.4,430.7,123.2z M439.2,37 c-4.8-11.4-13.6-22-27-28.3C430.5,8.9,451.5,19.3,459,37H439.2z M440.5,56h-16.8l14.7-13.2h16.8L440.5,56z"/></g>
-      <g clip-path="url(#pl-row2)"><path class="pl-l" data-pl-l="2" d="M83.7,359.2l66-114.2h21.8L83.4,397.2L8.7,268.1h22L83.7,359.2z M8.9,262.3L20.8,245h22.9l-11.9,17.3H8.9z M48.5,248.7l46,79.5L83.7,347l-47.1-81L48.5,248.7z M88.6,400.7l88.5-152.9l12.1,17.3l-78.6,135.6H88.6z"/><path class="pl-e" id="pl-e2" d="M228.4,325.8L305.7,325.8L305.7,343L228.4,343L228.4,383.4L305.7,383.4L305.7,400.7L208.3,400.7L208.3,266.6L228.4,248.7ZM234.2,348.9L254.3,348.9L254.3,355.8L234.2,373.9ZM258.4,302.7L326.6,302.7L307.6,319.9L238.9,319.9ZM258.4,360.3L326.8,360.3L307.6,377.6L239.2,377.6ZM260.1,268.1L326.6,268.1L307.4,285.4L260.1,285.4ZM311.5,339.6L311.5,324.2L331.6,306.3L331.6,321.2ZM311.5,397L311.5,381.9L331.6,364L331.6,379.1ZM254.1,298.5L234,316.4L234,245.1L331.4,245.1L331.4,262.4L254.1,262.4Z"/><path class="pl-l" data-pl-l="3" d="M375,372.8c4.5,11.4,13.4,22.2,27,28.3c-18.6-0.2-39.3-10.4-46.9-28.3H375z M373.7,353.8h16.8L375.9,367H359 L373.7,353.8z M414.5,344.5l-28.1-18.8c-12.5-8.2-23.1-20.5-23.1-39.3c0-27,23.3-41.5,46.4-41.5c25.7,0,42.1,13.8,47.7,29.8 L441.3,289c-4.1-15.8-15.3-25.5-32.2-25.5c-14.5,0-25.7,8.9-25.7,23.1c0,11.9,7.6,20.9,19.4,28.9l27,17.7c11.4,7.6,19,14.7,19,25.7 s-8.6,17.3-19.9,17.3h-2.4c1.3-2.6,2.2-5.8,2.2-9.7C428.8,357.1,423.8,350.6,414.5,344.5z M454.7,359c0-11.9-7.6-21.2-19.7-29.2 l-27.4-17.9c-10.8-7.1-18.4-14.3-18.4-25.3s8.6-17.3,19.9-17.3c0.6,0,1.5,0,2.2,0.2c-1.3,2.6-1.9,5.6-1.9,9.5c0,9.5,5,16,14.9,22.5 l27.2,18.1c13.2,8.9,23.3,20.7,23.3,39.5c0,24.8-19,41.5-46.4,41.5c-25.9,0-42.1-13.8-47.7-29.8l16.2-14.5 c3.9,16,15.1,25.7,32.2,25.7C443.5,382.1,454.7,373.3,454.7,359z M463.1,272.8c-4.8-11.4-13.6-22-27-28.3 c18.4,0.2,39.3,10.6,46.9,28.3H463.1z M464.4,291.9h-16.8l14.7-13.2h16.8L464.4,291.9z"/></g>
-      <path class="pl-accent" d="M236.9,208.2L248.5,212.4L248.4,224.5L236.9,220.3ZM250.6,209.3L239.7,205L286,194.5L298.1,198.6ZM253.3,212.3L300.4,201.9L300.4,214L253.3,224.4Z"/>
-    </svg>
-    <div class="pl-obj pl-obj--cup" style="left:37.482%;top:2.192%;width:25.056%;height:38.237%"><svg viewBox="184 9 123 157" overflow="visible"><path d="M196,62H276V112Q276,146 242,146H230Q196,146 196,112ZM276,74H286Q304,74 304,95Q304,116 286,116H276V104H285Q292,104 292,95Q292,86 285,86H276ZM186,152H304Q306,152 306,154V158Q306,162 302,162H188Q184,162 184,158V154Q184,152 186,152ZM222,50C214,40 230,32 222,20L228,17C238,31 222,39 230,48ZM246,50C238,40 254,32 246,20L252,17C262,31 246,39 254,48Z" data-pl-obj data-to="#pl-e1"/></svg></div>
-    <div class="pl-obj pl-obj--chair" style="left:42.371%;top:59.669%;width:25.056%;height:38.237%"><svg viewBox="208 245 123 157" overflow="visible"><path d="M246,247H292Q306,247 306,261V303Q306,317 292,317H246Q232,317 232,303V261Q232,247 246,247ZM263,317H273V324H263ZM228,324H308Q316,324 316,332Q316,340 308,340H228Q220,340 220,332Q220,324 228,324ZM214,312H222V332H214ZM314,312H322V332H314ZM264,340H272V372H264ZM226,372H310Q314,372 314,376Q314,380 310,380H226Q222,380 222,376Q222,372 226,372ZM222,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM260,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0ZM298,392a8,8 0 1,0 16,0a8,8 0 1,0 -16,0Z" data-pl-obj data-to="#pl-e2"/></svg></div>
-  </div>
-  <!-- preloader:end -->
-  <div class="preloader__frame"><img class="preloader__still" src="/img/lounge-window-plants-1600.webp" width="1600" height="1067" alt="" decoding="async" fetchpriority="high"></div>
-  <span class="preloader__ring"></span>
-</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="logo" viewBox="0 0 490.9 410.6"><path d="M142.8,164.9h-29.6l-51-46H45v46H24.9V32.3H88c22.9,0,34.3,12.7,34.3,31.7c0,20.1-11.4,31.7-32.4,31.7H55.6 L75,78.5h11.9c10.2,0,15.6-6.3,15.6-14.7c0-9.1-6.7-14.3-15.8-14.3H45v52h45.4c24.4,0,37.8-14.9,37.8-37.6 c0-23.1-14-37.6-39.7-37.6H29.7L49.1,9.2h44.1c32.8,0,55.1,20.5,55.1,54.9c0,34.6-21.6,54.9-54,54.9h-2.6L142.8,164.9z M50.8,55.4 h20.1V74L50.8,92.1V55.4z M50.8,124.7h8.4l11.7,10.6v8l-20.1,17.9C50.8,161.2,50.8,124.7,50.8,124.7z M106.3,123.8 c6.9-0.9,14.9-3.5,21.4-7.3l38,34.3L151.3,164L106.3,123.8z"/><path d="M204.4,89.9h77.3v17.3h-77.3v40.4h77.3v17.3h-97.4V30.7l20.1-17.9L204.4,89.9L204.4,89.9z M230.3,62.5 l-20.1,17.9V9.2h97.4v17.3h-77.3V62.5z M210.2,113h20.1v6.9L210.2,138V113z M234.4,66.8h68.2l-19,17.3H215L234.4,66.8z M234.4,124.5h68.5l-19.2,17.3h-68.5L234.4,124.5z M236.1,32.3h66.5l-19.2,17.3h-47.3L236.1,32.3L236.1,32.3z M287.5,103.7V88.4 l20.1-17.9v14.9L287.5,103.7z M287.5,161.2v-15.1l20.1-17.9v15.1L287.5,161.2z"/><path d="M351,137c4.5,11.4,13.4,22.2,27,28.3c-18.6-0.2-39.3-10.4-46.9-28.3H351z M349.7,118h16.8l-14.7,13.2H335 L349.7,118z M390.6,108.7l-28.1-18.8c-12.5-8.2-23.1-20.5-23.1-39.3c0-27,23.3-41.5,46.4-41.5c25.7,0,42.1,13.8,47.7,29.8 l-16.2,14.3c-4.1-15.8-15.3-25.5-32.2-25.5c-14.5,0-25.7,8.9-25.7,23.1c0,11.9,7.6,20.9,19.4,28.9l27,17.7 c11.4,7.6,19,14.7,19,25.7s-8.6,17.3-19.9,17.3h-2.4c1.3-2.6,2.2-5.8,2.2-9.7C404.8,121.2,399.8,114.8,390.6,108.7z M430.7,123.2 c0-11.9-7.6-21.2-19.7-29.2l-27.4-17.9c-10.8-7.1-18.4-14.3-18.4-25.3s8.6-17.3,19.9-17.3c0.6,0,1.5,0,2.2,0.2 c-1.3,2.6-1.9,5.6-1.9,9.5c0,9.5,5,16,14.9,22.5l27.2,18.1c13.2,8.9,23.3,20.7,23.3,39.5c0,24.8-19,41.5-46.4,41.5 c-25.9,0-42.1-13.8-47.7-29.8l16.2-14.5c3.9,16,15.1,25.7,32.2,25.7C419.5,146.3,430.7,137.4,430.7,123.2z M439.2,37 c-4.8-11.4-13.6-22-27-28.3C430.5,8.9,451.5,19.3,459,37H439.2z M440.5,56h-16.8l14.7-13.2h16.8L440.5,56z"/><path d="M83.7,359.2l66-114.2h21.8L83.4,397.2L8.7,268.1h22L83.7,359.2z M8.9,262.3L20.8,245h22.9l-11.9,17.3H8.9z M48.5,248.7l46,79.5L83.7,347l-47.1-81L48.5,248.7z M88.6,400.7l88.5-152.9l12.1,17.3l-78.6,135.6H88.6z"/><polygon points="228.4,325.8 305.7,325.8 305.7,343 228.4,343 228.4,383.4 305.7,383.4 305.7,400.7 208.3,400.7 208.3,266.6 228.4,248.7 "/><polygon points="234.2,348.9 254.3,348.9 254.3,355.8 234.2,373.9 "/><polygon points="258.4,302.7 326.6,302.7 307.6,319.9 238.9,319.9 "/><polygon points="258.4,360.3 326.8,360.3 307.6,377.6 239.2,377.6 "/><polygon points="260.1,268.1 326.6,268.1 307.4,285.4 260.1,285.4 "/><polygon points="311.5,339.6 311.5,324.2 331.6,306.3 331.6,321.2 "/><polygon points="311.5,397 311.5,381.9 331.6,364 331.6,379.1 "/><path d="M375,372.8c4.5,11.4,13.4,22.2,27,28.3c-18.6-0.2-39.3-10.4-46.9-28.3H375z M373.7,353.8h16.8L375.9,367H359 L373.7,353.8z M414.5,344.5l-28.1-18.8c-12.5-8.2-23.1-20.5-23.1-39.3c0-27,23.3-41.5,46.4-41.5c25.7,0,42.1,13.8,47.7,29.8 L441.3,289c-4.1-15.8-15.3-25.5-32.2-25.5c-14.5,0-25.7,8.9-25.7,23.1c0,11.9,7.6,20.9,19.4,28.9l27,17.7c11.4,7.6,19,14.7,19,25.7 s-8.6,17.3-19.9,17.3h-2.4c1.3-2.6,2.2-5.8,2.2-9.7C428.8,357.1,423.8,350.6,414.5,344.5z M454.7,359c0-11.9-7.6-21.2-19.7-29.2 l-27.4-17.9c-10.8-7.1-18.4-14.3-18.4-25.3s8.6-17.3,19.9-17.3c0.6,0,1.5,0,2.2,0.2c-1.3,2.6-1.9,5.6-1.9,9.5c0,9.5,5,16,14.9,22.5 l27.2,18.1c13.2,8.9,23.3,20.7,23.3,39.5c0,24.8-19,41.5-46.4,41.5c-25.9,0-42.1-13.8-47.7-29.8l16.2-14.5 c3.9,16,15.1,25.7,32.2,25.7C443.5,382.1,454.7,373.3,454.7,359z M463.1,272.8c-4.8-11.4-13.6-22-27-28.3 c18.4,0.2,39.3,10.6,46.9,28.3H463.1z M464.4,291.9h-16.8l14.7-13.2h16.8L464.4,291.9z"/><polygon points="254.1,298.5 234,316.4 234,245.1 331.4,245.1 331.4,262.4 254.1,262.4 "/><polygon points="236.9,208.2 248.5,212.4 248.4,224.5 236.9,220.3 "/><polygon points="250.6,209.3 239.7,205 286,194.5 298.1,198.6 "/><polygon points="253.3,212.3 300.4,201.9 300.4,214 253.3,224.4 "/></symbol>
   <symbol style="stroke-width:var(--icon-stroke)" id="b-desk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M3 11h18M5 11v9M19 11v9"/><rect vector-effect="non-scaling-stroke" x="8" y="3" width="8" height="5" rx="1"/><path vector-effect="non-scaling-stroke" d="M12 8v3"/></symbol>
@@ -156,88 +139,60 @@
   </div>
 </header>
 <main id="main">
-  <section class="sf-hero" data-tone="paper" data-sf-hero aria-labelledby="hero-title" data-bar-start>
-    <span class="sf-hero__anchor" id="intro" aria-hidden="true"></span>
-    <div class="sf-hero__stage">
-      <div class="sf-hero__top">
-        <div class="sf-hero__media" data-hero-media data-acf="hero_slides">
-        <div class="hs is-on" data-hs data-duration="4"><img fetchpriority="high" src="/img/lounge-window-plants-1600.webp" srcset="/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas" decoding="async"></div>
-        <div class="hs" data-hs data-duration="4"><img src="/img/kitchen-coffee-corner-1600.webp" srcset="/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais" loading="lazy" decoding="async"></div>
-        <div class="hs" data-hs data-duration="4"><img src="/img/plant-wall-art-1600.webp" srcset="/img/plant-wall-art-800.webp 800w, /img/plant-wall-art-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária" loading="lazy" decoding="async"></div>
-        <div class="hs" data-hs data-duration="4"><img src="/img/private-office-wood-door-1600.webp" srcset="/img/private-office-wood-door-800.webp 800w, /img/private-office-wood-door-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas" loading="lazy" decoding="async"></div>
-        <div class="sf-hero__shade" aria-hidden="true"></div>
+  <section class="ah" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
+    <div class="container ah__wrap">
+      <p class="label ah__kicker" data-acf="hero_kicker">Sobre nós · Campo de Ourique, Lisboa</p>
+      <h1 id="hero-title" class="ah__title" aria-label="É tudo sobre as pessoas." data-acf="hero_title"><span class="ah__l ah__l--a" aria-hidden="true"><span class="lt" style="--i:0">É</span> <span class="lt" style="--i:1">t</span><span class="lt" style="--i:2">u</span><span class="lt" style="--i:3">d</span><span class="lt" style="--i:4">o</span></span><span class="ah__l ah__l--b" aria-hidden="true"><span class="lt" style="--i:5">s</span><span class="lt" style="--i:6">o</span><span class="lt" style="--i:7">b</span><span class="lt" style="--i:8">r</span><span class="lt" style="--i:9">e</span> <span class="lt" style="--i:10">a</span><span class="lt" style="--i:11">s</span></span><span class="ah__l ah__l--c" aria-hidden="true"><span class="lt" style="--i:12">p</span><span class="lt" style="--i:13">e</span><span class="lt" style="--i:14">s</span><span class="lt" style="--i:15">s</span><span class="lt" style="--i:16">o</span><span class="lt" style="--i:17">a</span><span class="lt" style="--i:18">s</span><span class="lt" style="--i:19">.</span></span></h1>
+      <div class="ast" aria-hidden="true"><svg class="ast__ring" viewBox="0 0 200 200"><defs><path id="ast-c-pt" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text><textPath href="#ast-c-pt" textLength="486">Resvés Cowork • Desde 2019 • Campo de Ourique • Lisboa • </textPath></text></svg><svg class="ast__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--pj:0" d="M24 7a17 17 0 1 0 .01 0"/><path pathLength="1" style="--pj:1" d="M18 20h.01M30 20h.01"/><path pathLength="1" style="--pj:2" d="M16 28c4 5 12 5 16 0"/></svg></div>
+      <div class="ah__foot">
+        <p class="ah__sub" data-acf="hero_subtitle">Trabalho independente, não sozinho.</p>
+        <ul class="ah__facts" data-acf="hero_facts"><li>Desde <b>2019</b></li><li><b>4,9</b> no Google</li><li><b>84</b> lugares</li><li>Gerido localmente</li></ul>
+        <div class="ah__actions"><a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--outline" href="/pt/o-espaco/">O espaço<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
-
-
-      <!-- Hero copy on one 12-column grid: the kicker + stair title as one block in the optical centre;
-           a bottom band under a white rule — description · price · actions · slide controls. -->
-      <div class="sf-hero__copy uh on-dark">
-        <div class="container uh__inner">
-          <div class="uh__block">
-          <p class="uh__kicker sf-in" style="--d:1" data-acf="hero_label">Sobre nós · Campo de Ourique, Lisboa</p>
-          <h1 id="hero-title" class="uh__title"><span class="uh__l1 sf-hero__half sf-hero__half--a"><span class="ln"><span>It’s all <small class="heading-aside">about</small></span></span></span> <span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em><small class="heading-aside">the</small> <span class="uh__hl">people</span></em></span></span></h1>
-          </div>
-          <div class="uh__foot sf-in" style="--d:6">
-            <div class="uh__glass">
-              <p class="uh__sub">Trabalho independente,<br><mark class="uh__mark">não sozinho.</mark></p>
-              <ul class="uh__facts"><li>Desde <b>2019</b></li><li><b>4,9</b> no Google</li><li><b>84</b> lugares</li><li>Gerido localmente</li></ul>
-            </div>
-            <div class="uh__offer">
-              <div class="uh__actions">
-                <a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--on-dark" href="/pt/o-espaco/">O espaço<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-            <!-- the film plays as one continuous video (the clips cut straight into each other); only pause / play, the band's last column -->
-            <div class="hs-ctrl">
-              <div class="hs-bars" aria-hidden="true"><i data-hs-bar><b></b></i><i data-hs-bar><b></b></i><i data-hs-bar><b></b></i><i data-hs-bar><b></b></i></div>
-              <button class="sf-hero__toggle" type="button" aria-pressed="false" data-hs-toggle>
-                <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
-                <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg>
-                <span class="visually-hidden">Pausar as imagens</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      </div>
-
-      <!-- 02 · Introduction (ref: uptown.ae "About"): staggered title on the left, the hero
-           picture lands in the tall frame in the centre, a small photo with a caption
-           bottom-left, the paragraph on the right lights up word by word. -->
-      <div class="oc__next sf-next un" aria-labelledby="intro-title">
-        
-        <figure class="un__frame" data-oc-slot aria-hidden="true"><img src="/img/lounge-window-plants-1600.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></figure>
-        <div class="un__copy">
-        <h2 id="intro-title" class="un__title"><span class="un__t1"><span class="w" style="--w:0">Um</span> <span class="w" style="--w:1">coworking</span> <span class="w" style="--w:2">gerido</span> <span class="w" style="--w:3">localmente,</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:4">para quem valoriza</span></span></span> <em class="un__t3"><small class="heading-aside w" style="--w:5">a colaboração, autenticidade</small> <span class="w" style="--w:6">e criatividade.</span></em></h2>
-        <div class="un__side sf-reveal">
-          <p class="un__text" data-words data-acf="intro_text">O nosso objectivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.</p>
-          <p class="lp-price" data-acf="options.price_from"><span class="lp-price__from">Desde</span> <b>1.100 €</b> <span class="lp-price__per">/ escritório / mês + IVA</span></p>
-          <div class="actions" data-page-cta>
-            <a class="btn btn--primary" href="/pt/#contact" data-open-dialog="visit" data-plan="coworking">Marca uma visita<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--outline" href="/pt/o-espaco/">O espaço<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-        </div>
-      </div>
-
+      <a class="ah__cue" href="#intro"><span>Scroll</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
     </div>
   </section>
 
-  <!-- ============================================ Our values (resvescowork.pt, word for word) -->
-  <section class="section vl" id="values" data-tone="linen" aria-labelledby="vl-title">
-    <div class="container vl__grid">
-      <div class="vl__copy">
-        <p class="label">Sobre o Resvés</p>
-        <h2 id="vl-title" class="vl__title">Os <small class="heading-aside">nossos</small> <span class="tw-hl">valores</span></h2>
-        <p class="vl__big">Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.</p>
-        <p class="vl__close">Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!</p>
-      </div>
-      <div class="vl__pics">
-        <figure class="vl__pic"><img src="/img/kitchen-coffee-corner-1600.webp" srcset="/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 100vw" width="1600" height="1067" alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais" loading="lazy" decoding="async"></figure>
-        <figure class="vl__pic vl__pic--b"><img src="/img/lounge-window-plants-1600.webp" srcset="/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w" sizes="(min-width: 900px) 20vw, 60vw" width="1600" height="1067" alt="Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas" loading="lazy" decoding="async"></figure>
-      </div>
+  <!-- ============================================ v345 intro: claim + letter-split word -->
+  <section class="section ai" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro">
+    <div class="container ai__wrap">
+      <p class="ai__claim" data-acf="intro_claim">Um coworking gerido localmente, para quem valoriza a colaboração, autenticidade e criatividade.</p>
+      <p class="ai__purpose" data-acf="intro_text">O nosso objectivo é criar um espaço onde as pessoas se sentem acolhidas, onde lhes é dada uma boa base para produzir, criar, inspirarem-se e crescerem.</p>
+      <h2 id="ai-title" class="ai__title" aria-label="Luz natural, detalhes pensados & uma comunidade."><span class="ai__pre" aria-hidden="true">Luz natural, detalhes pensados &amp; uma</span>
+        <span class="ai__word" aria-hidden="true" data-ai-word><span class="lt" style="--i:0">C</span><span class="lt" style="--i:1">O</span><span class="lt" style="--i:2">M</span><span class="lt" style="--i:3">U</span><span class="lt" style="--i:4">N</span><span class="lt" style="--i:5">I</span><span class="lt" style="--i:6">D</span><span class="lt" style="--i:7">A</span><span class="lt" style="--i:8">D</span><span class="lt" style="--i:9">E</span></span></h2>
+    </div>
+  </section>
+  <!-- ============================================ v345 stacked panels -->
+  <section class="section apn" id="values" data-tone="paper" aria-label="O que oferecemos" data-acf="about_panels">
+    <div class="container apn__stack">
+      <article class="apn__card apn__card--0" style="--k:0" aria-labelledby="apn-0">
+        <div class="apn__copy">
+          <p class="label apn__count"><span>01</span> / 03 · O que oferecemos</p>
+          <h3 id="apn-0" class="apn__title" aria-label="Luz"><span aria-hidden="true"><span class="lt" style="--i:0">L</span><span class="lt" style="--i:1">U</span><span class="lt" style="--i:2">Z</span></span></h3>
+          <p class="apn__tag">Com um design simples que salienta a luz natural de Lisboa, com tons de amarelo e a presença de peças de arte originais, cada canto do espaço do nosso coworking está preenchido com pequenos detalhes que incentivam a produtividade e realçam o sentido de partilha e comunidade.</p>
+          <ul class="apn__list"><li>Luz natural</li><li>Arte original</li><li>Pequenos detalhes em cada canto</li></ul>
+        </div>
+        <figure class="apn__pic"><img src="/img/plant-wall-art-1600.webp" srcset="/img/plant-wall-art-800.webp 800w, /img/plant-wall-art-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1067" alt="Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="apn__card apn__card--1" style="--k:1" aria-labelledby="apn-1">
+        <div class="apn__copy">
+          <p class="label apn__count"><span>02</span> / 03 · O que oferecemos</p>
+          <h3 id="apn-1" class="apn__title" aria-label="Trabalho"><span aria-hidden="true"><span class="lt" style="--i:0">T</span><span class="lt" style="--i:1">R</span><span class="lt" style="--i:2">A</span><span class="lt" style="--i:3">B</span><span class="lt" style="--i:4">A</span><span class="lt" style="--i:5">L</span><span class="lt" style="--i:6">H</span><span class="lt" style="--i:7">O</span></span></h3>
+          <p class="apn__tag">As nossas desks podem ser alugadas tanto de forma individual, como em grupo para empresas, proporcionando assim um espaço de trabalho ideal e flexível para profissionais e startups. Para além disso, os nossos quatro escritórios privados são perfeitos para equipas que procuram privacidade e uma base para desenvolverem o seu trabalho no centro de Lisboa.</p>
+          <ul class="apn__list"><li>Secretárias individuais</li><li>Secretárias para empresas</li><li>Quatro escritórios privados</li><li>Uma base central em Lisboa</li></ul>
+        </div>
+        <figure class="apn__pic"><img src="/img/private-office-wood-door-1600.webp" srcset="/img/private-office-wood-door-800.webp 800w, /img/private-office-wood-door-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1067" alt="Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="apn__card apn__card--2" style="--k:2" aria-labelledby="apn-2">
+        <div class="apn__copy">
+          <p class="label apn__count"><span>03</span> / 03 · O que oferecemos</p>
+          <h3 id="apn-2" class="apn__title" aria-label="Pessoas"><span aria-hidden="true"><span class="lt" style="--i:0">P</span><span class="lt" style="--i:1">E</span><span class="lt" style="--i:2">S</span><span class="lt" style="--i:3">S</span><span class="lt" style="--i:4">O</span><span class="lt" style="--i:5">A</span><span class="lt" style="--i:6">S</span></span></h3>
+          <p class="apn__tag">Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastante vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.</p>
+          <ul class="apn__list"><li>Colaboração</li><li>Respeito</li><li>Honestidade</li><li>Criatividade</li><li>Crescimento</li><li>Boa disposição</li></ul>
+        </div>
+        <figure class="apn__pic"><img src="/img/kitchen-coffee-corner-1600.webp" srcset="/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1067" alt="Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais" loading="lazy" decoding="async"></figure>
+      </article>
+      <p class="apn__close" data-acf="values_close">Se para ti colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - serás muito bem-vindo aqui!</p>
     </div>
   </section>
   <section class="section tm" id="community" data-tone="sage" aria-labelledby="community-title">
@@ -285,6 +240,7 @@
     </div>
     </div>
   </section>
+  <div class="amq" aria-hidden="true"><div class="amq__track"><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span></div><div class="amq__track"><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span><span class="amq__w">Campo de Ourique</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Rato</span><span class="amq__dot">•</span><span class="amq__w">Jardim da Estrela</span><span class="amq__dot">•</span><span class="amq__w amq__w--o">Lisboa</span><span class="amq__dot">•</span><span class="amq__w">Desde 2019</span><span class="amq__dot">•</span></div></div>
 
   <section class="section lgs" id="partners" data-tone="paper" aria-labelledby="lgs-title">
     <div class="container">
@@ -354,14 +310,19 @@
   </section>
 
   <!-- ============================================ 07 · Contact: visit block + the drawn map of Campo de Ourique -->
-  <section class="section ct" id="contact" data-tone="linen" aria-labelledby="ct-title">
+  <section class="section ct ct--walk" id="contact" data-tone="linen" aria-labelledby="ct-title">
     <span id="location" aria-hidden="true"></span>
     <div class="container ct__grid">
       <div class="ct__copy">
-        <p class="label">Contacto</p>
-        <h2 id="ct-title" class="ct__title">Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span></h2>
-        <p class="ct__lead">Passa por cá para <mark class="mk">um café</mark> e mostramos-te o espaço.<br>Visitas de segunda a sexta, das 10h00 às 17h00.</p>
-        <address class="ct__addr"><span class="label">Visita-nos</span>Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa</address>
+        <p class="label">Como chegar</p>
+        <h2 id="ct-title" class="ct__title" data-acf="contact_title">Entra <small class="heading-aside">em</small> <span class="tw-hl">contacto</span></h2>
+        <p class="ct__lead hm-lead" data-acf="contact_subtitle">Passa por cá para um café e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.</p>
+        <div class="wl" data-acf="walks"><p class="label wl__label">A pé desde o Resvés <span class="wl__hint">· Escolhe um para ver o caminho</span></p>
+        <ul class="wl__list" data-walks>
+          <li style="--k:0"><button type="button" class="wl__row" data-walk="rato" aria-pressed="false"><span class="wl__icon" data-ic="wi-metro" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" style="--pj:0" d="M15 7h18a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z"/><path pathLength="1" style="--pj:1" d="M10 21h28"/><path pathLength="1" style="--pj:2" d="M17 28h.01M31 28h.01"/><path pathLength="1" style="--pj:3" d="M17 35l-5 7M31 35l5 7"/></svg></span><span class="wl__name">Metro do Rato</span><span class="wl__time">5 min a pé</span></button></li>
+          <li style="--k:1"><button type="button" class="wl__row" data-walk="estrela" aria-pressed="false"><span class="wl__icon" data-ic="wi-leaf" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" style="--pj:0" d="M10 38C10 20 22 10 40 8c-2 18-12 30-30 30z"/><path pathLength="1" style="--pj:1" d="M10 38L28 20"/></svg></span><span class="wl__name">Jardim da Estrela</span><span class="wl__time">5 min a pé</span></button></li>
+          <li style="--k:2"><button type="button" class="wl__row" data-walk="market" aria-pressed="false"><span class="wl__icon" data-ic="wi-pin" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" style="--pj:0" d="M24 43S11 31 11 20a13 13 0 0 1 26 0c0 11-13 23-13 23z"/><path pathLength="1" style="--pj:1" d="M24 15a5 5 0 1 0 .01 0"/></svg></span><span class="wl__name">Mercado de Campo de Ourique</span><span class="wl__time">~12 min a pé</span></button></li>
+        </ul></div>
         <p class="ct__hours">Equipa no local de segunda a sexta, das 9h00 às 18h00</p>
         <ul class="qm__alt">
           <li><a href="https://wa.me/351932034939" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>

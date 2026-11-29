@@ -9226,3 +9226,105 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp.ip--contact .fh__stk--1 { top: auto; bottom: -46%; left: 2%; right: auto; }
   :root body.lp.ip--contact .fh__stk--3 { bottom: -92%; right: 0; }
 }
+
+/* ==========================================================================
+   v345 About page, after wearebulletproof.com/us: stacked mixed-scale hero + turning stamp, a word whose letters rise
+   with the scroll, three panels that stack as you scroll, the places ticker. Without JS / reduced motion all is still.
+   ========================================================================== */
+/* 1 · hero: one screen */
+:root body.lp .ah { position: relative; min-height: 100svh; display: flex; padding: calc(var(--header-h) + var(--space-6)) 0 var(--space-6); }
+:root body.lp .ah__wrap { position: relative; flex: 1 1 auto; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-5); }
+:root body.lp .ah__title { margin: 0; align-self: center; display: grid; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  line-height: 0.86; letter-spacing: -0.035em; color: var(--color-text); font-size: clamp(3.4rem, min(1rem + 10.4vw, 19svh), 13rem); }
+:root body.lp .ah__l { display: block; white-space: nowrap; }
+:root body.lp .ah__l--b { font-size: 0.46em; letter-spacing: -0.01em; padding-left: 0.9em; line-height: 1.1; color: var(--color-text-body); }
+:root body.lp .ah__l--c { color: var(--color-clay); padding-left: 1.4em; }
+:root body.lp .lt { display: inline-block; }
+:root body.lp .ah__l .lt { animation: ah-rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) calc(0.1s + var(--i) * 32ms) both; }
+@keyframes ah-rise { from { opacity: 0; transform: translateY(0.55em) rotate(6deg); } to { opacity: 1; transform: none; } }
+:root body.lp .ast { position: absolute; top: calc(var(--space-9) + var(--space-6)); right: 2%; width: clamp(120px, 14vw, 200px); aspect-ratio: 1; display: grid; place-items: center;
+  animation: ah-rise 0.9s var(--ease-out) 0.7s both; }
+:root body.lp .ast__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: ast-turn 18s linear infinite; }
+:root body.lp .ast__ring text { font-family: var(--font-label); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--color-text); }   /* check-tokens: allow — SVG user units */
+:root body.lp .ast::before { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: var(--color-accent); }
+:root body.lp .ast__ic { position: relative; width: 34%; color: var(--color-text); }
+:root body.lp .ast__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ast-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(1s + var(--pj) * 0.18s) forwards; }
+@keyframes ast-turn { to { transform: rotate(360deg); } }
+@keyframes ast-draw { to { stroke-dashoffset: 0; } }
+:root body.lp .ah__foot { display: grid; grid-template-columns: minmax(0, 1.1fr) auto auto; align-items: end; gap: var(--space-6); padding-top: var(--space-5); border-top: 1.5px solid var(--color-text);
+  animation: ah-rise 0.8s var(--ease-out) 0.85s both; }
+:root body.lp .ah__sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lead); color: var(--color-text); }
+:root body.lp .ah__facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+:root body.lp .ah__facts li { padding: 0.4em 0.95em; border: 1.5px solid var(--color-text); border-radius: var(--radius-pill); font-size: var(--fs-small); white-space: nowrap; }
+:root body.lp .ah__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+:root body.lp .ah__cue { position: absolute; left: 0; bottom: calc(100% - var(--space-9)); display: none; }
+@media (max-width: 1099px) { :root body.lp .ah__foot { grid-template-columns: 1fr; align-items: start; gap: var(--space-4); } }
+@media (max-width: 767px) {
+  :root body.lp .ah__title { font-size: min(17vw, 11svh); align-self: start; margin-top: var(--space-6); }
+  :root body.lp .ah__l--b, :root body.lp .ah__l--c { padding-left: 0.4em; }
+  :root body.lp .ast { top: 37%; bottom: auto; right: 4%; width: 120px; }
+  :root body.lp .ah__actions .btn { flex: 1 1 100%; }
+}
+
+/* 2 · claim + the big word */
+:root body.lp .ai { padding-block: clamp(var(--space-10), 14vh, var(--space-12)) var(--space-10); overflow: hidden; }
+:root body.lp .ai__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5) var(--space-9); }
+:root body.lp .ai__claim { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sec-desc); line-height: 1.25; color: var(--color-text); }
+:root body.lp .ai__purpose { margin: 0; font-size: var(--fs-lead); line-height: 1.5; color: var(--color-text-body); }
+:root body.lp .ai__title { grid-column: 1 / -1; margin: var(--space-9) 0 0; display: grid; font-family: var(--font-display); font-weight: 700; }
+:root body.lp .ai__pre { font-size: var(--fs-sec-desc); color: var(--color-text-body); }
+:root body.lp .ai__word { display: block; overflow: hidden; padding-bottom: 0.06em; white-space: nowrap; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.04em;
+  color: var(--color-clay); font-size: clamp(3rem, 15.2vw, 17rem); }
+:root body.lp .ai__word.is-armed .lt { transform: translateY(calc((1 - clamp(0, var(--p, 0) * 14 - var(--i), 1)) * 105%)); }
+@media (max-width: 767px) { :root body.lp .ai__wrap { grid-template-columns: 1fr; } :root body.lp .ai__word { font-size: 14.4vw; } }
+
+/* 3 · stacked panels: each sticks under the header, the next one slides over it */
+:root body.lp .apn { padding-block: var(--space-6) var(--space-11); }
+:root body.lp .apn__stack { display: grid; gap: var(--space-6); }
+:root body.lp .apn__card { position: sticky; top: calc(var(--header-h) + var(--space-4) + var(--k) * var(--space-4)); min-height: min(640px, calc(100svh - var(--header-h) - var(--space-9)));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); padding: var(--space-7); border-radius: var(--radius-panel);
+  background: var(--color-bg-alt); color: var(--color-text); box-shadow: 0 -18px 40px -28px var(--color-shadow); }
+:root body.lp .apn__card--1 { background: var(--color-bg-sage); }
+:root body.lp .apn__card--2 { background: var(--color-primary); color: var(--color-text-on-dark); }
+:root body.lp .apn__copy { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+:root body.lp .apn__count { margin: 0; color: inherit; }
+:root body.lp .apn__count span { color: var(--color-clay); }
+:root body.lp .apn__card--2 .apn__count span { color: var(--color-accent); }
+:root body.lp .apn__title { margin: 0; overflow: hidden; font-family: var(--font-display); font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; font-size: clamp(3rem, 1rem + 6.4vw, 8rem); color: var(--color-clay); }
+:root body.lp .apn__card--2 .apn__title { color: var(--color-accent); }
+:root body.lp .apn__tag { margin: 0; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: inherit; }
+:root body.lp .apn__list { margin: auto 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+:root body.lp .apn__list li { padding: 0.45em 1em; border: 1.5px solid currentColor; border-radius: var(--radius-pill); font-size: var(--fs-small); font-weight: 700; }
+:root body.lp .apn__pic { margin: 0; min-height: 260px; border-radius: var(--radius-lg); overflow: hidden; }
+:root body.lp .apn__pic img { width: 100%; height: 100%; object-fit: cover; }
+:root body.lp .apn__close { margin: var(--space-8) auto 0; max-width: 30ch; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sec-desc); line-height: 1.3; color: var(--color-text); }
+/* the panel's title letters rise when it comes in (landing.js v345 adds .is-in), its list follows */
+:root body.lp .apn.is-armed .apn__title .lt { transform: translateY(105%); transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i) * 40ms); }
+:root body.lp .apn.is-armed .apn__card.is-in .apn__title .lt { transform: none; }
+:root body.lp .apn.is-armed .apn__list li { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.5s var(--ease-out); }
+:root body.lp .apn.is-armed .apn__card.is-in .apn__list li { opacity: 1; transform: none; }
+:root body.lp .apn.is-armed .apn__card.is-in .apn__list li:nth-child(n) { transition-delay: calc(0.35s + var(--n, 0) * 60ms); }
+@media (max-width: 899px) {
+  :root body.lp .apn__card { position: relative; top: auto; grid-template-columns: 1fr; padding: var(--space-5); gap: var(--space-5); min-height: 0; }   /* phones: taller than the screen, so no stacking */
+  :root body.lp .apn__pic { min-height: 0; aspect-ratio: 16 / 10; order: -1; }
+}
+
+/* 4 · places ticker */
+:root body.lp .amq { display: flex; overflow: hidden; padding-block: var(--space-7); border-block: 1.5px solid var(--color-text); }
+:root body.lp .amq__track { flex: none; display: flex; align-items: center; gap: var(--space-5); padding-right: var(--space-5); animation: amq-run 38s linear infinite; }
+:root body.lp .amq__w { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 1rem + 4.6vw, 6rem); line-height: 1; white-space: nowrap; color: var(--color-text); }
+:root body.lp .amq__w--o { color: transparent; -webkit-text-stroke: 1.5px var(--color-text); }
+:root body.lp .amq__dot { color: var(--color-clay); font-size: clamp(1.4rem, 3vw, 3rem); }
+@keyframes amq-run { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp :is(.ah__l .lt, .ast, .ast__ring, .ah__foot, .amq__track) { animation: none !important; }
+  :root body.lp .ast__ic path { animation: none; stroke-dashoffset: 0; }
+}
+/* v345 fixes: the hero wrap is a column flex item (it kept the container width), the title beats the shared h1 sizes,
+   panel 3 sits on the deeper green for its body text, pills follow the card colour */
+:root body.lp .ah { flex-direction: column; }
+:root:root:root:root body.lp .ah #hero-title.ah__title { font-size: clamp(3.4rem, min(1rem + 10.4vw, 19svh), 13rem); line-height: 0.86; }
+@media (max-width: 767px) { :root:root:root:root body.lp .ah #hero-title.ah__title { font-size: min(17vw, 11svh); } }
+:root body.lp .apn__card--2 { background: var(--color-primary-active); }
+:root body.lp .apn__list li { color: inherit; }
