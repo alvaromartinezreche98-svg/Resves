@@ -8850,7 +8850,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .fp__row--c2 .fp__icon::before { background: var(--sun-500); }
 :root body.lp .fp__row--c3 .fp__icon::before { background: var(--sage-200); }
 :root body.lp .fp__row--c4 .fp__icon::before { background: var(--sun-300); }
-:root body.lp .fp__icon::after { content: ""; position: absolute; z-index: -2; inset: 8%; border-radius: 50%; background: var(--color-bg); }   /* masks the line behind the icon (the page ground) */
+:root body.lp .fp__icon::after { content: ""; position: absolute; z-index: -2; inset: 8%; border-radius: 50%; background: var(--fp-ground, var(--color-bg)); }   /* masks the line behind the icon (the page ground) */
 :root body.lp .fp__draw { width: 100%; height: 100%; overflow: visible; }
 :root body.lp .fp__draw path { stroke-width: 1.4; }
 :root body.lp .fp.is-armed .fp__draw path { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -9036,3 +9036,15 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .fh__actions { flex-wrap: nowrap; }
   :root body.lp .fh__actions .btn { flex: 1 1 0; padding-inline: var(--space-3); }
 }
+
+/* v334 Features: section titles and descriptions as on the offices landing (heading_marker.py marks the titles .hm +
+   data-hm: one size, sentence case, marker reveal). Heads centred like What's included / FAQ; the descriptions in the
+   offices' description type (display face, --t-sub) */
+:root:root:root:root:root:root:root body.lp .hm:is([data-acf="floors_title"], [data-acf="features_title"]) { margin-inline: auto; text-align: center; }
+:root body.lp :is(.wk__head, .fp__head) { justify-items: center; text-align: center; }
+:root body.lp .hm-lead, :root body.lp .fh__sub { margin: 0; max-width: 30ch; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--lh-sub);
+  letter-spacing: var(--tr-sub); font-weight: var(--w-head); color: var(--color-text); }
+:root body.lp .fh__sub { max-width: 40ch; }
+:root body.lp .qa__head .hm-lead { max-width: 22ch; }
+:root body.lp .fp__note { font-size: var(--fs-body); }
+:root body.lp .qa__bubble, :root body.lp .qa__btn { font-size: var(--fs-body); }

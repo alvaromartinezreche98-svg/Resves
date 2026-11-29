@@ -254,10 +254,10 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
       'lounge areas indoors and an outdoor terrace,', 'and quirky artwork in every corner.'],
   stickers=['84 desks', '24/7 with a desk', 'Pet-friendly', 'Free coffee &amp; tea'],
   ribbon='Work independently, not alone',
-  fl_label='Room by room', fl_title='Two <span class="tw-hl">floors</span>',
+  fl_label='Room by room', fl_lead='Work and rest on the ground floor, the private offices one floor down.', fl_title='Two <span class="tw-hl">floors</span>',
   fl_tags=['Desks · lounges · kitchen · terrace', '4 private offices'],
-  ft_label='Features', ft_title='Every <small class="heading-aside">feature,</small> <span class="tw-hl">in detail</span>',
-  qa_label='Good to know', qa_title='Things <small class="heading-aside">you</small> <span class="tw-hl">might ask</span>',
+  ft_label='Features', ft_lead='What you’ll find on the two floors.', ft_title='Every <small class="heading-aside">feature,</small> <span class="tw-hl">in detail</span>',
+  qa_label='Good to know', qa_lead='Quick answers before your visit.', qa_title='Things <small class="heading-aside">you</small> <span class="tw-hl">might ask</span>',
   qa_more='Something else? Ask us on WhatsApp',
   qa=[('Can I bring my dog?', 'Yes. Resvés is pet-friendly.'),
       ('When can I come in?', 'Around the clock with a dedicated desk or a private office. Hot desks: Monday to Friday, 9h–18h.'),
@@ -273,10 +273,10 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
       'zonas de lounge e uma esplanada exterior,', 'e peças de arte originais em cada canto.'],
   stickers=['84 secretárias', '24/7 com secretária', 'Pet-friendly', 'Café e chá grátis'],
   ribbon='Trabalho independente, não sozinho',
-  fl_label='Divisão a divisão', fl_title='Dois <span class="tw-hl">pisos</span>',
+  fl_label='Divisão a divisão', fl_lead='Trabalho e pausa no piso térreo, os escritórios privados um piso abaixo.', fl_title='Dois <span class="tw-hl">pisos</span>',
   fl_tags=['Secretárias · lounge · cozinha · esplanada', '4 escritórios privados'],
-  ft_label='Características', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
-  qa_label='Bom saber', qa_title='Coisas <small class="heading-aside">que podes</small> <span class="tw-hl">perguntar</span>',
+  ft_label='Características', ft_lead='O que vais encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
+  qa_label='Bom saber', qa_lead='Respostas rápidas antes da tua visita.', qa_title='Coisas <small class="heading-aside">que podes</small> <span class="tw-hl">perguntar</span>',
   qa_more='Outra dúvida? Pergunta-nos por WhatsApp',
   qa=[('Posso trazer o meu cão?', 'Sim. O Resvés é pet-friendly.'),
       ('Quando posso entrar?', 'A qualquer hora com secretária dedicada ou escritório privado. Hot desk: segunda a sexta, 9h–18h.'),
@@ -399,7 +399,7 @@ def features(lang, c):
   <!-- ============================================ v327 two floors (work cards) -->
   <section class="section wk" id="floors" data-tone="paper" aria-labelledby="fl-title" data-acf="floors">
     <div class="container">
-      <header class="wk__head"><p class="label">{t["fl_label"]}</p><h2 id="fl-title" class="wk__title">{t["fl_title"]}</h2></header>
+      <header class="wk__head"><p class="label">{t["fl_label"]}</p><h2 id="fl-title" class="wk__title" data-acf="floors_title">{t["fl_title"]}</h2><p class="hm-lead" data-acf="floors_subtitle">{t["fl_lead"]}</p></header>
       <div class="wk__grid">{fl}
       </div>
     </div>
@@ -418,7 +418,7 @@ def features(lang, c):
   <!-- ============================================ v327 every feature, on a drawn path -->
   <section class="section fp" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features">
     <div class="container">
-      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2">{t["ft_title"]}</h2></header>
+      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
       <div class="fp__track">
         <svg class="fp__svg" aria-hidden="true" focusable="false"><path class="fp__line" d=""/></svg>
         <ul class="fp__list" data-fp>{rows}
@@ -436,7 +436,7 @@ def features(lang, c):
   <!-- ============================================ v327 good to know (chat-style questions) -->
   <section class="section qa" id="good-to-know" data-tone="paper" aria-labelledby="qa-title" data-acf="space_faq">
     <div class="container qa__grid">
-      <header class="qa__head"><p class="label">{t["qa_label"]}</p><h2 id="qa-title" class="qa__title">{t["qa_title"]}</h2>
+      <header class="qa__head"><p class="label">{t["qa_label"]}</p><h2 id="qa-title" class="qa__title" data-acf="questions_title">{t["qa_title"]}</h2><p class="hm-lead" data-acf="questions_subtitle">{t["qa_lead"]}</p>
         <a class="link qa__more" href="https://wa.me/351932034939" rel="noopener">{t["qa_more"]}{ARROW}</a></header>
       <ul class="qa__list" data-qa>{qa}
       </ul>
@@ -653,6 +653,8 @@ def build(key, lang):
         pre = r'<div class="preloader" aria-hidden="true">.*?<span class="preloader__ring"></span>\s*</div>\n?'
         head = re.sub(pre, '', head, count=1, flags=re.S); rest = re.sub(pre, '', rest, count=1, flags=re.S)
         head = re.sub(r'<link rel="preload" as="image" href="/img/hero/[^"]*">\n?', '', head)
+    if key == 'features':   # v334: the shared contact title takes the offices' title treatment too
+        after = after.replace('<h2 id="ct-title" class="ct__title">', '<h2 id="ct-title" class="ct__title" data-acf="contact_title">', 1)
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')

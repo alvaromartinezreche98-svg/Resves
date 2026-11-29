@@ -2305,3 +2305,50 @@
   addEventListener('load', () => { build(); tick(); });
   tick();
 })();
+
+/* v334 page tone on pages without the photo hero (Features): the main tone code sits after the hero's early return,
+   so it never ran here — the ground stayed paper at the footer. Same grounds, same seams, same header flip. */
+(() => {
+  if (document.querySelector('[data-sf-hero]')) return;
+  const header = document.querySelector('[data-lp-header]'); if (!header) return;
+  const clamp = (v) => Math.max(0, Math.min(1, v)), smooth = (t) => t * t * (3 - 2 * t);
+  const hex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const rgbOf = (tok) => { const h = hex(tok); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim', deep: '--color-surface-darkest' };
+  const TONES = [...document.querySelectorAll('main > [data-tone], footer[data-tone]')]
+    .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
+    .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);
+  if (!TONES.length) return;
+  const toned = TONES.map(([el]) => el), fpEl = document.querySelector('.fp');
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  let last = '', queued = false;
+  const render = () => {
+    queued = false;
+    let col = TONES[0][1];
+    for (let i = 0; i < TONES.length; i++) {
+      const next = TONES[i + 1];
+      if (!next) { col = TONES[i][1]; break; }
+      const nTop = top(next[0]);
+      const isFoot = next[0].matches('footer, .fe') && (!next[0].matches('.fe--clean') || !!next[0].querySelector('.fe__photo'));
+      const at = isFoot ? scrollY + header.offsetHeight : scrollY + innerHeight * 0.25;
+      if (at < nTop) {
+        const bl = isFoot ? header.offsetHeight : innerHeight * 0.6;
+        const t = smooth(clamp((at - (nTop - bl)) / bl));
+        col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
+        break;
+      }
+    }
+    const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
+    if (v !== last) { last = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (fpEl) fpEl.style.setProperty('--fp-ground', v); }   /* the icons' masks follow the ground */
+    const lineV = header.offsetHeight;
+    let tone = 'paper';
+    for (const el of toned) {
+      const line = el.matches('footer, .fe') ? (!el.matches('.fe--clean') || el.querySelector('.fe__photo') ? lineV : innerHeight * 0.45) : lineV;
+      if (el.getBoundingClientRect().top <= line) tone = el.dataset.tone;
+    }
+    if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('load', queue);
+  render();
+})();
