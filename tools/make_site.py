@@ -836,7 +836,7 @@ def contact(lang, c):
     sizes = ''.join(pill('team_size', v, v, False, k) for k, v in enumerate(['1', '2–5', '6–10', '11–20', '20+']))
     times = ''.join(pill('time', v, l, True, k) for k, (v, l) in enumerate([('morning', f['am']), ('afternoon', f['pm'])]))
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
-    return statement_ribbon(CS[lang], lang, 'contact_statement') + f'''
+    return re.sub(r'\s*<div class="rb".*?</div>', '', statement_ribbon(CS[lang], lang, 'contact_statement'), count=1, flags=re.S) + f'''   # v368: no ribbon on Contact
   <!-- ============================================ Book a visit (v325: the page's form, in the offices quote form's design) -->
   <section class="section qm ct-book" id="book" data-tone="paper" aria-labelledby="book-title" data-acf="contact_book">
     <div class="container">
