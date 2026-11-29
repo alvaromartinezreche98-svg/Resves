@@ -506,6 +506,7 @@ def walk_contact(after, lang):
     walk = (f'\n        <div class="wl" data-acf="walks"><p class="label wl__label">{t["list_label"]} <span class="wl__hint">· {t["hint"]}</span></p>'
             f'\n        <ul class="wl__list" data-walks>{rows}\n        </ul></div>')
     ct = ct.replace('<section class="section ct"', '<section class="section ct ct--walk"', 1)
+    ct = re.sub(r'\s*<address class="ct__addr">.*?</address>', '', ct, count=1, flags=re.S)   # v337: the map's card already gives the address
     ct = re.sub(r'(<div class="ct__copy">\s*<p class="label">)[^<]*', lambda m: m.group(1) + t['label'], ct, count=1)
     ct = re.sub(r'<p class="ct__lead">.*?</p>', f'<p class="ct__lead hm-lead" data-acf="contact_subtitle">{t["lead"]}</p>' + walk, ct, count=1, flags=re.S)
     return after[:i] + ct + after[j:]
