@@ -246,48 +246,145 @@ FEAT_GROUPS = {
 }
 
 
-def features(lang, c):
-    en = lang == 'en'
-    names = dict(c['features'])
-    floors = ([('Ground floor', 'The shared desks, the lounge areas, the kitchen and the outdoor terrace.', 'lounge-window-plants', ('Memberships', '/memberships/')),
-               ('Floor −1', 'The four private offices, furnished and ready for teams of up to 20 people.', 'private-office-wood-door', ('Private offices', '/private-offices/'))] if en else
-              [('Piso térreo', 'As secretárias partilhadas, as zonas lounge, a cozinha e a esplanada.', 'lounge-window-plants', ('Planos', '/pt/planos/')),
-               ('Piso −1', 'Os quatro escritórios privados, mobilados e prontos para equipas até 20 pessoas.', 'private-office-wood-door', ('Escritórios privados', '/pt/escritorios-privados/'))])
-    fl = ''.join(f'''
-        <article class="fl__card">
-          <figure class="fl__pic">{img(p, lang, "(min-width: 900px) 40vw, 100vw")}</figure>
-          <div class="fl__copy"><h3 class="fl__name">{n}</h3><p>{t}</p><a class="link" href="{h}">{l}{ARROW}</a></div>
-        </article>''' for n, t, p, (l, h) in floors)
-    groups = ''
-    for gid, gname, keys in FEAT_GROUPS[lang]:
-        items = ''.join(f'\n            <li><img class="ft-ic" src="/img/icons/{k}.webp" width="64" height="64" alt="" loading="lazy" decoding="async">'
-                        f'<div><h4 class="fg__name">{names[k]}</h4>{"<p>" + FEAT_NOTE[lang][k] + "</p>" if k in FEAT_NOTE[lang] else ""}</div></li>' for k in keys)
-        groups += f'''
-        <div class="fg__group" id="{gid}">
-          <h3 class="fg__h">{gname}</h3>
-          <ul class="fg__list">{items}
-          </ul>
-        </div>'''
-    t_fl = 'Two <span class="tw-hl">floors</span>' if en else 'Dois <span class="tw-hl">pisos</span>'
-    t_fg = 'Every <small class="heading-aside">feature,</small> <span class="tw-hl">in detail</span>' if en else 'Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>'
-    return f'''
-  <!-- ============================================ Two floors (content map: ground floor + floor −1) -->
-  <section class="section fl" id="floors" data-tone="linen" aria-labelledby="fl-title">
-    <div class="container">
-      <header class="fl__head"><p class="label">{"The space" if en else "O espaço"}</p><h2 id="fl-title" class="fl__title">{t_fl}</h2></header>
-      <div class="fl__grid">{fl}
-      </div>
-    </div>
-  </section>
+FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ribbon, work cards, drawn path, chat Q&A.
+         # Every sentence is a confirmed fact already on the site (FEAT_NOTE / the homepage), only rearranged.
+ 'en': dict(
+  st_label='The space',
+  st=['A quiet street, a 5-minute walk from Rato and the Estrela Park.', 'Free coffee and tea in a fully-equipped kitchen,',
+      'lounge areas indoors and an outdoor terrace,', 'and quirky artwork in every corner.'],
+  stickers=['84 desks', '24/7 with a desk', 'Pet-friendly', 'Free coffee &amp; tea'],
+  ribbon='Work independently, not alone',
+  fl_label='Room by room', fl_title='Two <span class="tw-hl">floors</span>',
+  fl_tags=['Desks · lounges · kitchen · terrace', '4 private offices'],
+  ft_label='Features', ft_title='Every <small class="heading-aside">feature,</small> <span class="tw-hl">in detail</span>',
+  qa_label='Good to know', qa_title='Things <small class="heading-aside">you</small> <span class="tw-hl">might ask</span>',
+  qa_more='Something else? Ask us on WhatsApp',
+  qa=[('Can I bring my dog?', 'Yes. Resvés is pet-friendly.'),
+      ('When can I come in?', 'Around the clock with a dedicated desk or a private office. Hot desks: Monday to Friday, 9h–18h.'),
+      ('Is coffee included?', 'Yes. Free coffee and tea in a fully-equipped kitchen.'),
+      ('Can I use the meeting room if I’m not a member?', 'Yes. It’s for members, and by the hour for non-members (20€ / hour).'),
+      ('Do I need to bring a monitor?', 'An ergonomic chair and a premium table come with every dedicated desk. Bring your monitor or rent one from us.'),
+      ('How do I get there?', 'We’re on a quiet street, a 5-minute walk from Rato and the Estrela Park.'),
+      ('Is someone there to help?', 'The team is on site Monday to Friday, 9:00–18:00.')],
+ ),
+ 'pt': dict(
+  st_label='O espaço',
+  st=['Uma rua calma, a 5 minutos do Largo do Rato e do Jardim da Estrela.', 'Café e chá numa cozinha totalmente equipada,',
+      'zonas de lounge e uma esplanada exterior,', 'e peças de arte originais em cada canto.'],
+  stickers=['84 secretárias', '24/7 com secretária', 'Pet-friendly', 'Café e chá grátis'],
+  ribbon='Trabalho independente, não sozinho',
+  fl_label='Divisão a divisão', fl_title='Dois <span class="tw-hl">pisos</span>',
+  fl_tags=['Secretárias · lounge · cozinha · esplanada', '4 escritórios privados'],
+  ft_label='Características', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
+  qa_label='Bom saber', qa_title='Coisas <small class="heading-aside">que podes</small> <span class="tw-hl">perguntar</span>',
+  qa_more='Outra dúvida? Pergunta-nos por WhatsApp',
+  qa=[('Posso trazer o meu cão?', 'Sim. O Resvés é pet-friendly.'),
+      ('Quando posso entrar?', 'A qualquer hora com secretária dedicada ou escritório privado. Hot desk: segunda a sexta, 9h–18h.'),
+      ('O café está incluído?', 'Sim. Café e chá numa cozinha totalmente equipada.'),
+      ('Posso usar a sala de reuniões sem ser membro?', 'Sim. É para membros e, à hora, para quem não é membro (20€ / hora).'),
+      ('Tenho de trazer monitor?', 'Todas as secretárias dedicadas têm cadeira ergonómica e mesa premium. Traz o teu monitor ou aluga um connosco.'),
+      ('Como chego lá?', 'Numa rua calma, a 5 minutos do Largo do Rato e do Jardim da Estrela.'),
+      ('Há alguém para ajudar?', 'A equipa está no local de segunda a sexta, das 9h00 às 18h00.')],
+ ),
+}
 
-  <!-- ============================================ The client's features, grouped (work · rest · access & care) -->
-  <section class="section fg" id="all-features" data-tone="sage" aria-labelledby="fg-title">
+
+def _icon_title(name, k):
+    """Big feature title with its icon set between the first word and the rest (two26's service rows)."""
+    words = name.split(' ')
+    ic = f'<img class="fp__ic" src="/img/icons/{k}.webp" width="72" height="72" alt="" loading="lazy" decoding="async">'
+    if len(words) == 1:
+        return f'<span class="fp__w">{name}</span>{ic}'
+    return f'<span class="fp__w">{words[0]}</span>{ic}<span class="fp__w">{" ".join(words[1:])}</span>'
+
+
+def features(lang, c):
+    en = lang == 'en'; t = FS[lang]
+    names = dict(c['features'])
+    # 1 · statement: words fill on scroll, stickers land on it (two26 "A bit about us")
+    words = ' '.join(t['st']).split(' ')
+    st = ' '.join(f'<span class="fs__w">{w}</span>' for w in words)
+    stick = ''.join(f'<span class="fs__stk fs__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
+    statement = f'''
+  <!-- ============================================ v327 statement (scroll fill + stickers) -->
+  <section class="section fs" id="space" data-tone="paper" aria-labelledby="fs-label" data-acf="space_statement">
+    <div class="container fs__wrap">
+      <p class="label fs__label" id="fs-label">{t["st_label"]}</p>
+      <p class="fs__text" data-fs>{st}</p>
+      <div class="fs__stks">{stick}</div>
+      <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
+    </div>
+  </section>'''
+    # 2 · ribbon (decorative: the tagline already reads in the footer)
+    rib = (' <tspan class="rb__dot">•</tspan> '.join([t['ribbon']] * 6))   # tspan: an HTML span inside SVG text breaks out of the SVG
+    ribbon = f'''
+  <div class="rb" aria-hidden="true">
+    <svg class="rb__svg" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><path id="rb-path-{lang}" class="rb__band" d="M-300 230 C 300 20, 1000 30, 1900 170"/>
+      <text class="rb__txt"><textPath href="#rb-path-{lang}" startOffset="0" data-rb>{rib} <tspan class="rb__dot">•</tspan> {rib}</textPath></text></svg>
+  </div>'''
+    # 3 · two floors as work cards (two26 "Selected works")
+    floors = ([('Ground floor', 'The shared desks, the lounge areas, the kitchen and the outdoor terrace.', 'lounge-window-plants', 'lounge', ('Memberships', '/memberships/')),
+               ('Floor −1', 'The four private offices, furnished and ready for teams of up to 20 people.', 'private-office-wood-door', 'table-chair', ('Private offices', '/private-offices/'))] if en else
+              [('Piso térreo', 'As secretárias partilhadas, as zonas lounge, a cozinha e a esplanada.', 'lounge-window-plants', 'lounge', ('Planos', '/pt/planos/')),
+               ('Piso −1', 'Os quatro escritórios privados, mobilados e prontos para equipas até 20 pessoas.', 'private-office-wood-door', 'table-chair', ('Escritórios privados', '/pt/escritorios-privados/'))])
+    fl = ''.join(f'''
+        <article class="wk__card" style="--k:{i}">
+          <a class="wk__link" href="{h}">
+            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}</figure>
+            <div class="wk__meta"><img class="wk__ic" src="/img/icons/{ic}.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
+              <div><h3 class="wk__name">{n}</h3><p class="wk__tag">{t["fl_tags"][i]}</p></div>
+              <span class="wk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
+            <p class="wk__text">{tx} <span class="wk__cta">{l}</span></p>
+          </a>
+        </article>''' for i, (n, tx, p, ic, (l, h)) in enumerate(floors))
+    works = f'''
+  <!-- ============================================ v327 two floors (work cards) -->
+  <section class="section wk" id="floors" data-tone="paper" aria-labelledby="fl-title" data-acf="floors">
     <div class="container">
-      <header class="fg__head"><p class="label">{"Features" if en else "Características"}</p><h2 id="fg-title" class="fg__title">{t_fg}</h2></header>
-      <div class="fg__groups">{groups}
+      <header class="wk__head"><p class="label">{t["fl_label"]}</p><h2 id="fl-title" class="wk__title">{t["fl_title"]}</h2></header>
+      <div class="wk__grid">{fl}
       </div>
     </div>
   </section>'''
+    # 4 · every feature on a path drawn by the scroll (two26 "This is our thing")
+    rows = ''; n = 0
+    for gid, gname, keys in FEAT_GROUPS[lang]:
+        rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
+        for k in keys:
+            note = FEAT_NOTE[lang].get(k)
+            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
+                     f'<h3 class="fp__title">{_icon_title(names[k], k)}</h3>'
+                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</li>')
+            n += 1
+    path = f'''
+  <!-- ============================================ v327 every feature, on a drawn path -->
+  <section class="section fp" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features">
+    <div class="container">
+      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2">{t["ft_title"]}</h2></header>
+      <div class="fp__track">
+        <svg class="fp__svg" aria-hidden="true" focusable="false"><path class="fp__line" d=""/></svg>
+        <ul class="fp__list" data-fp>{rows}
+        </ul>
+      </div>
+    </div>
+  </section>'''
+    # 5 · questions as a chat (two26 FAQ): one answer open at a time
+    qa = ''.join(f'''
+          <li class="qa__item">
+            <h3 class="qa__q"><button type="button" class="qa__btn" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="qa-{lang}-{i}" id="qa-{lang}-{i}-b">{q}</button></h3>
+            <div class="qa__a" id="qa-{lang}-{i}" role="region" aria-labelledby="qa-{lang}-{i}-b"{"" if i == 0 else " hidden"}><p class="qa__bubble">{a}</p><span class="qa__av" aria-hidden="true">R</span></div>
+          </li>''' for i, (q, a) in enumerate(t['qa']))
+    chat = f'''
+  <!-- ============================================ v327 good to know (chat-style questions) -->
+  <section class="section qa" id="good-to-know" data-tone="paper" aria-labelledby="qa-title" data-acf="space_faq">
+    <div class="container qa__grid">
+      <header class="qa__head"><p class="label">{t["qa_label"]}</p><h2 id="qa-title" class="qa__title">{t["qa_title"]}</h2>
+        <a class="link qa__more" href="https://wa.me/351932034939" rel="noopener">{t["qa_more"]}{ARROW}</a></header>
+      <ul class="qa__list" data-qa>{qa}
+      </ul>
+    </div>
+  </section>'''
+    return statement + ribbon + works + path + chat
 
 
 # ---------------------------------------------------------------- about

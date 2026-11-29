@@ -2239,3 +2239,64 @@
   };
   check(); setInterval(check, 60000);
 })();
+
+/* v327 Features page (after two26.studio): statement words fill with the scroll, stickers land; the ribbon slides;
+   a path is drawn through every feature as the reader goes down; questions open as chat bubbles. Without JS or with
+   reduced motion everything is simply there. */
+(() => {
+  const fs = document.querySelector('.fs'), fp = document.querySelector('.fp'), rb = document.querySelector('[data-rb]'), qa = document.querySelector('[data-qa]');
+  if (qa) qa.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.qa__btn'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') === 'true';
+    qa.querySelectorAll('.qa__btn').forEach((x) => { x.setAttribute('aria-expanded', 'false'); document.getElementById(x.getAttribute('aria-controls')).hidden = true; });
+    if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
+  });
+  if (!fs && !fp && !rb) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  let words = [], stks = [], rows = [], line = null, len = 0, track = null, lastOn = -1;
+  if (fs) { fs.classList.add('is-armed'); words = [...fs.querySelectorAll('.fs__w')]; stks = [...fs.querySelectorAll('.fs__stk')]; }
+  const build = () => {   /* the curve runs through each row's icon (each group chip), with vertical tangents */
+    if (!fp) return;
+    const tr = track.getBoundingClientRect(), phone = innerWidth < 900;
+    const pts = [[phone ? 8 : tr.width / 2, 0]];
+    rows.forEach((r, i) => {
+      const a = (r.querySelector('.fp__ic') || r.querySelector('.fp__chip')).getBoundingClientRect();
+      pts.push([phone ? (i % 2 ? 14 : 4) : a.left + a.width / 2 - tr.left, a.top + a.height / 2 - tr.top]);
+    });
+    pts.push([phone ? 8 : tr.width / 2, tr.height]);
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = (y1 - y0) * 0.55;
+      d += ` C${x0.toFixed(1)} ${(y0 + dy).toFixed(1)} ${x1.toFixed(1)} ${(y1 - dy).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    line.setAttribute('d', d); len = line.getTotalLength();
+    line.style.strokeDasharray = `${len} ${len}`;
+  };
+  if (fp) {
+    track = fp.querySelector('.fp__track'); line = fp.querySelector('.fp__line'); rows = [...fp.querySelectorAll('.fp__row, .fp__group')];
+    fp.classList.add('is-armed'); build();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { build(); tick(); }).observe(track);
+  }
+  let queued = false;
+  const tick = () => {
+    queued = false; const vh = innerHeight;
+    if (fs) {
+      const r = fs.querySelector('.fs__text').getBoundingClientRect();
+      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      const on = Math.round(p * words.length);
+      if (on !== lastOn) { words.forEach((w, i) => w.classList.toggle('is-on', i < on)); lastOn = on; }
+      stks.forEach((s, i) => s.classList.toggle('is-on', p > 0.18 + i * 0.22));
+    }
+    if (fp && len) {
+      const r = track.getBoundingClientRect();
+      const p = clamp((vh * 0.6 - r.top) / r.height);
+      line.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+      rows.forEach((row) => { if (!row.classList.contains('is-on') && row.getBoundingClientRect().top < vh * 0.78) row.classList.add('is-on'); });
+    }
+    if (rb) rb.setAttribute('startOffset', `${(-((scrollY * 0.04) % 50)).toFixed(2)}%`);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('load', () => { build(); tick(); });
+  tick();
+})();
