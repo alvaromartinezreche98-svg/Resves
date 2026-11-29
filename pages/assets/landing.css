@@ -9653,3 +9653,13 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root body.lp .ai__wrap { align-items: start; }
 :root:root:root body.lp .ai__claim { font-size: clamp(1.6rem, 1rem + 1.5vw, 2.5rem); line-height: 1.2; max-width: 26ch; }
 :root:root:root body.lp .ai__purpose { padding-top: 0.35em; }
+
+/* v365 floors: cards read apart from the linen ground (paper + ink-edged), bigger icons, the photo becomes video on hover */
+:root body.lp .wk__card, :root body.lp .wk__card:nth-child(2) { background: var(--color-surface); box-shadow: 0 0 0 1.5px var(--color-text), 0 22px 44px -32px var(--color-shadow); }
+:root body.lp .wk__card:nth-child(2) .wk__ic { background: var(--color-bg-sage); }
+:root body.lp .wk__card:nth-child(1) .wk__ic { background: var(--color-bg-alt); }
+:root:root body.lp .wk__ic { width: 64px; height: 64px; padding: 10px; }
+:root body.lp .wk__pic { position: relative; }
+:root body.lp .wk__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+:root body.lp .wk__card.is-playing .wk__vid { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { :root body.lp .wk__vid { display: none; } }

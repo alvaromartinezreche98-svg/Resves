@@ -2552,3 +2552,15 @@
   }
   raf = requestAnimationFrame(frame);
 })();
+
+/* v365 Features floors: on hover (or keyboard focus) a card's photo turns into its video; it pauses when you leave */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.wk__card').forEach((card) => {
+    const v = card.querySelector('[data-wk-vid]'); if (!v) return;
+    const on = () => { v.preload = 'auto'; const p = v.play(); card.classList.add('is-playing'); if (p) p.catch(() => card.classList.remove('is-playing')); };
+    const off = () => { card.classList.remove('is-playing'); setTimeout(() => { if (!card.classList.contains('is-playing')) v.pause(); }, 500); };
+    card.addEventListener('pointerenter', on); card.addEventListener('pointerleave', off);
+    card.addEventListener('focusin', on); card.addEventListener('focusout', off);
+  });
+})();

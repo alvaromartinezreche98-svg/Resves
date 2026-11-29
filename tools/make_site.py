@@ -526,7 +526,7 @@ def features(lang, c):
     fl = ''.join(f'''
         <article class="wk__card" style="--k:{i}">
           <a class="wk__link" href="{h}">
-            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}</figure>
+            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}<video class="wk__vid" muted loop playsinline preload="none" aria-hidden="true" data-wk-vid><source src="/img/hero/{"hero-reception" if i == 0 else "hero-office-desks"}-640.mp4" type="video/mp4"></video></figure>
             <div class="wk__meta"><img class="wk__ic" src="/img/icons/{ic}.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
               <div><h3 class="wk__name">{n}</h3><p class="wk__tag">{t["fl_tags"][i]}</p></div>
               <span class="wk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
