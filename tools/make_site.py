@@ -246,6 +246,44 @@ def ms_card(p, c, pid, k, extra_id=''):
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
 
 
+def other_solutions(lang, c, oid):
+    """v374 after edge.studio "Our focus": the title + lead stick on the left; on the right the three solutions stack as
+    panels — filled and open in turn, joined by inverted corners — each with its drawn icon, a big price and a CTA."""
+    from features import ICONS
+    en = lang == 'en'
+    ic = {0: 'wi-mail', 1: 'wi-meet', 2: 'wi-users'}
+    lead = ('Not ready for a membership? Register your company at our address, book the meeting room by the hour, '
+            'or bring your workshop to the Hall.' if en else
+            'Ainda não precisas de uma membership? Regista a tua empresa na nossa morada, reserva a sala de reuniões à hora '
+            'ou traz o teu workshop para o Hall.')
+    rows = []
+    for k, (aid, o) in enumerate(oid):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[ic[k]]))
+        icon = (f'<span class="os__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+                f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>')
+        price = '<span class="os__amt"><b>' + o["price"] + '</b>' + (f'<span>{o["per"]}</span>' if o['per'] else '') + '</span>'
+        rows.append(f"""
+          <article class="os__item os__item--{"fill" if k % 2 == 0 else "open"}" id="{aid}" style="--k:{k}">
+            <div class="os__top">{icon}<span class="os__n" aria-hidden="true">{k + 1:02d}</span></div>
+            <h3 class="os__name">{o["name"]}</h3>
+            <p class="os__text">{o["text"]}</p>
+            <div class="os__foot"><p class="os__price">{price}<small>{o["note"]}</small></p>
+              <a class="os__go" href="{o["cta"][1]}"><span>{o["cta"][0]}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>""")
+    return f"""  <!-- ============================================ v374 other solutions (after edge.studio "Our focus") -->
+  <section class="section os" id="other-solutions" data-tone="paper" aria-labelledby="os-title">
+    <div class="container os__grid">
+      <div class="os__head">
+        <p class="label">{c["other_label"]}</p>
+        <h2 id="os-title" class="os__title" data-acf="other_title">{c["other_title"].replace("<br>", " ")}</h2>
+        <p class="os__lead" data-acf="other_subtitle">{lead}</p>
+      </div>
+      <div class="os__list">{"".join(rows)}
+      </div>
+    </div>
+  </section>"""
+
+
 def memberships(lang, c):
     en = lang == 'en'
     ids = ['hot-desk', 'dedicated-desks', 'team-spaces', 'private-offices'] if en else ['hot-desk', 'secretarias-dedicadas', 'espacos-para-equipas', 'escritorios-privados']
@@ -271,6 +309,7 @@ def memberships(lang, c):
     trs = ''.join(f'\n            <tr><th scope="row">{a}</th><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for a, b, d, e in rows)
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
     vat = 'Prices are shown without VAT.' if en else 'Os preços não incluem IVA.'
+    os_html = other_solutions(lang, c, oid)
     return f'''
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
   <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
@@ -284,17 +323,7 @@ def memberships(lang, c):
       </div>
     </div>
   </section>
-  <!-- v127: the other solutions on a screen of their own -->
-  <section class="section mb mb--page mb--others" id="other-solutions" data-tone="paper" aria-labelledby="mb-more-title">
-    <div class="container">
-      <div class="mb__more mb__more--3">
-        <div class="mb__more-head"><h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
-        <p class="mb__more-title">{c["other_title"]}</p></div>
-        <div class="mb__more-list">{others}
-        </div>
-      </div>
-    </div>
-  </section>
+{os_html}
 
   <!-- ============================================ Comparison: for anyone choosing between two plans -->
   <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">

@@ -9836,3 +9836,58 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v373 the hero film a little shorter */
 :root:root:root body.lp .mj--c .mj__slot { height: clamp(80px, 8.6vw, 150px); }
 @media (max-width: 767px) { :root:root:root body.lp .mj--c .mj__slot { height: 24vw; } }
+
+/* ==========================================================================
+   v374 Memberships · other solutions, after edge.studio "Our focus": sticky title + rule + lead on the left; on the
+   right the solutions stack as panels, filled and open in turn, joined by inverted corners (the filled panel's
+   shape flows into the next). Each: drawn icon, index, name, text, a big price with its note, a round arrow CTA.
+   ========================================================================== */
+:root:root:root:root body.lp main > .section.os:not([hidden]) { min-height: 0; padding-block: var(--space-10); }
+:root body.lp .os__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 var(--space-8); align-items: start; }
+:root body.lp .os__head { position: sticky; top: calc(var(--header-h) + var(--space-7)); display: grid; gap: var(--space-5); padding-top: var(--space-7); }
+:root body.lp .os__head .label { margin: 0; }
+:root:root:root:root body.lp .os .os__title { margin: 0; padding-bottom: var(--space-6); border-bottom: 1.5px solid var(--color-text); }
+:root body.lp .os__lead { margin: 0; max-width: 44ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text-body); }
+/* the stack */
+:root body.lp .os__list { --r: 48px; display: grid; }
+:root body.lp .os__item { position: relative; display: grid; gap: var(--space-4); padding: var(--space-8) var(--space-7); }
+:root body.lp .os__item--fill { background: var(--color-bg-alt); border-radius: var(--r) 0 var(--r) var(--r); }
+:root body.lp .os__item--open { border-radius: 0 var(--r) var(--r) 0; }
+/* inverted corners: the filled panel's right edge runs into the open panel below, edge.studio style */
+:root body.lp .os__item--open:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--r); background: var(--color-bg-alt);
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--black) var(--r)) right / var(--r) var(--r) no-repeat, linear-gradient(var(--black), var(--black)) left / calc(100% - var(--r)) 100% no-repeat;
+          mask: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--black) var(--r)) right / var(--r) var(--r) no-repeat, linear-gradient(var(--black), var(--black)) left / calc(100% - var(--r)) 100% no-repeat; opacity: 0; }
+:root body.lp .os__top { display: flex; align-items: center; justify-content: space-between; }
+:root body.lp .os__ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-surface); color: var(--color-text); }
+:root body.lp .os__item--open .os__ic { background: var(--color-bg-sage); }
+:root body.lp .os__ic svg { width: 38px; height: 38px; }
+:root body.lp .os__n { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 1.6rem + 2.4vw, 4.2rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--color-text); opacity: 0.5; }
+:root:root:root body.lp .os__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.2rem + 2vw, 3.2rem); line-height: 1; letter-spacing: -0.025em; color: var(--color-text); text-transform: none; }
+:root body.lp .os__text { margin: 0; max-width: 46ch; line-height: 1.6; color: var(--color-text-body); }
+:root body.lp .os__foot { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+:root body.lp .os__price { margin: 0; display: grid; gap: var(--space-1); }
+:root body.lp .os__price b { font-family: var(--font-display); font-size: clamp(1.8rem, 1.2rem + 1.4vw, 2.6rem); line-height: 1; color: var(--color-clay); }
+:root body.lp .os__price span { margin-left: var(--space-2); font-size: var(--fs-small); color: var(--color-text-muted); }
+:root body.lp .os__price small { font-size: var(--fs-small); color: var(--color-text-muted); }
+:root body.lp .os__go { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0.35em 0.4em 0.35em 1.2em; border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-text); font-family: var(--font-label); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+:root body.lp .os__go svg { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--color-surface); transform: rotate(-45deg); transition: transform 0.35s var(--ease-out); }
+:root body.lp .os__go:hover svg, :root body.lp .os__go:focus-visible svg { transform: rotate(0deg); }
+/* the drawn icon draws in when the panel comes (landing.js v374) */
+:root body.lp .os.is-armed .os__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s + var(--pj) * 0.15s); }
+:root body.lp .os.is-armed .os__item.is-in .os__ic path { stroke-dashoffset: 0; }
+:root body.lp .os.is-armed .os__item { opacity: 0; transform: translateY(36px); transition: opacity 0.6s var(--ease-out), transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1); }
+:root body.lp .os.is-armed .os__item.is-in { opacity: 1; transform: none; }
+@media (max-width: 899px) {
+  :root body.lp .os__grid { grid-template-columns: 1fr; gap: var(--space-7); }
+  :root body.lp .os__head { position: static; padding-top: 0; }
+  :root body.lp .os__list { --r: 32px; }
+  :root body.lp .os__item { padding: var(--space-6) var(--space-5); }
+  :root body.lp .os__item--fill { border-radius: var(--r); }
+  :root body.lp .os__foot { flex-wrap: wrap; }
+}
+:root body.lp .os__amt { display: inline-flex; align-items: baseline; }
+:root body.lp .os__item--fill { border-radius: var(--r); }
+:root body.lp .os__item--open:not(:last-child)::after { display: none; }
+:root body.lp .os__item + .os__item { margin-top: var(--space-3); }
+@media (hover: hover) { :root body.lp .os__item--open { transition: background-color 0.4s ease; border-radius: var(--r); } :root body.lp .os__item--open:hover { background: var(--color-bg-sage); } }

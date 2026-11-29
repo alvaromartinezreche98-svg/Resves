@@ -2595,3 +2595,11 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); addEventListener('load', tick); tick();
 })();
+
+/* v374 other solutions: each panel rises in and its icon draws when it comes into view */
+(() => {
+  const os = document.querySelector('.os'); if (!os || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  os.classList.add('is-armed');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+  os.querySelectorAll('.os__item').forEach((it) => io.observe(it));
+})();
