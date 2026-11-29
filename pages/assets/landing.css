@@ -9564,3 +9564,10 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v359 About: the values line sits after the stacked panels (inside the stack the last sticky card covered it) */
 :root body.lp .apn__close { position: relative; z-index: 2; margin-top: var(--space-10); font-size: var(--fs-sec-desc); }
 :root:root:root:root:root body.lp.ip--about #community-title.tm__title { text-align: inherit; justify-items: normal; margin-inline: initial; }
+/* v360 floors: the copy sits at the arch's vertical centre */
+@media (min-width: 900px) {
+  :root:root:root body.lp .wk__link { grid-template-rows: 1fr auto auto 1fr; row-gap: var(--space-4); }
+  :root:root:root body.lp .wk__pic { grid-row: 1 / -1; }
+  :root:root:root body.lp .wk__meta { grid-row: 2; margin-top: 0; align-self: auto; }
+  :root:root:root body.lp .wk__text { grid-row: 3; }
+}
