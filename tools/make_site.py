@@ -290,9 +290,9 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 
 
 FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
- 'en': dict(l1='Everything you need,', l2='on two floors', stickers=['Campo de Ourique', '84 desks', 'Free coffee &amp; tea'],
+ 'en': dict(l1='Everything you need,', l2='on two floors', stickers=['Campo de Ourique', 'Free coffee &amp; tea'],
             art='A drawn desk: a laptop, a coffee with steam, a plant and a 24/7 clock.'),
- 'pt': dict(l1='Tudo o que precisas,', l2='em dois pisos', stickers=['Campo de Ourique', '84 secretárias', 'Café e chá grátis'],
+ 'pt': dict(l1='Tudo o que precisas,', l2='em dois pisos', stickers=['Campo de Ourique', 'Café e chá grátis'],
             art='Uma secretária desenhada: portátil, café a fumegar, uma planta e um relógio 24/7.'),
 }
 
@@ -326,10 +326,8 @@ SCENE = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelled
 def features_hero(lang, p, visit):
     """v328: the page's own hero — not the photo hero the other pages share."""
     t = FH[lang]; en = lang == 'en'
-    stk = ''.join(f'<span class="fh__stk fh__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
+    stk = ''.join(f'<span class="fh__stk fh__stk--{n}" aria-hidden="true">{x}</span>' for n, x in zip((1, 3), t['stickers']))   # v331: no "84 desks" (it sat on the kicker)
     return f"""<section class="fh" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero">
-    <svg class="fh__loop fh__loop--l" viewBox="0 0 300 700" aria-hidden="true" focusable="false"><path d="M-80 40 C 180 120, 260 330, 120 420 C 0 500, -40 300, 80 300 C 220 300, 240 560, -60 680"/></svg>
-    <svg class="fh__loop fh__loop--r" viewBox="0 0 300 700" aria-hidden="true" focusable="false"><path d="M380 120 C 120 160, 60 380, 190 460 C 300 520, 330 330, 220 330 C 90 330, 70 590, 380 660"/></svg>
     <div class="container fh__wrap">
       <p class="label fh__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
       <h1 id="hero-title" class="fh__title" data-acf="hero_title"><span class="fh__l1">{t["l1"]}</span> <span class="fh__l2">{t["l2"]}</span>{stk}</h1>
