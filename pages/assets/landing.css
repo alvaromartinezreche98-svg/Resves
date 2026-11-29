@@ -9488,3 +9488,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .ct__close .qm__alt { justify-content: center; margin: var(--space-2) 0 0; }
 :root body.lp .ct__close .ct__hours { margin: 0; }
 :root:root:root body.lp .ct__close .ct__lead.hm-lead { max-width: 36ch; }
+
+/* v351 feature titles on the path: ink, a step smaller than the section titles */
+:root body.lp .fp .fp__title { font-size: calc(var(--fs-sec) * 0.78); color: var(--color-text); }
