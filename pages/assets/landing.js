@@ -2255,7 +2255,7 @@
   if (!fs && !fp && !rb) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const clamp = (v) => Math.max(0, Math.min(1, v));
-  let words = [], stks = [], rows = [], line = null, len = 0, track = null, lastOn = -1;
+  let words = [], stks = [], rows = [], line = null, len = 0, track = null, lastOn = -1, marks = [];
   if (fs) { fs.classList.add('is-armed'); words = [...fs.querySelectorAll('.fs__w')]; stks = [...fs.querySelectorAll('.fs__stk')]; }
   const build = () => {   /* v329: like a metro line — down from each icon, across in the gap between rows, down into the next icon;
                               it never crosses a title (the icons sit in their own column) */
@@ -2277,6 +2277,9 @@
     }
     line.setAttribute('d', d); len = line.getTotalLength();
     line.style.strokeDasharray = `${len} ${len}`;
+    /* v361: the length of line at each row's icon (the path only goes down, so search on y) — a row shows exactly while
+       the drawn line has reached it, in both scroll directions */
+    marks = items.map((it) => { let lo = 0, hi = len; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (line.getPointAtLength(m).y < it.y) lo = m; else hi = m; } return hi; });
   };
   if (fp) {
     track = fp.querySelector('.fp__track'); line = fp.querySelector('.fp__line'); rows = [...fp.querySelectorAll('.fp__row, .fp__group')];
@@ -2297,9 +2300,10 @@
       const r = track.getBoundingClientRect();
       const p = clamp((vh * 0.6 - r.top) / r.height);
       line.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
-      rows.forEach((row) => {   /* v342: in when the row's top passes 78% of the screen, out again once it drops below 92% (scrolling up) */
-        const t = row.getBoundingClientRect().top, on = row.classList.contains('is-on');
-        if (!on && t < vh * 0.78) row.classList.add('is-on'); else if (on && t > vh * 0.92) row.classList.remove('is-on');
+      const drawn = len * p;
+      rows.forEach((row, i) => {   /* v361: on while the line has reached the row's icon; off again as the line retracts past it */
+        const on = row.classList.contains('is-on'), m = marks[i] ?? 0;
+        if (!on && drawn >= m - 8) row.classList.add('is-on'); else if (on && drawn < m - 60) row.classList.remove('is-on');
       });
     }
     if (rb) rb.setAttribute('startOffset', `${(-((scrollY * 0.04) % 50)).toFixed(2)}%`);
