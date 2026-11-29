@@ -707,7 +707,7 @@ def about(lang, c, community):
                   for k, x in enumerate(t['places']))
     ticker = f'''
   <div class="amq" aria-hidden="true"><div class="amq__track">{run * 3}</div><div class="amq__track">{run * 3}</div></div>'''
-    return intro + panels + '\n  ' + cm + ticker
+    return intro + panels + '\n  ' + cm   # v367: no places ticker (decorative, not in the docs)
 
 
 
