@@ -10074,3 +10074,11 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 }
 :root:root body.lp .wk__lvl { box-shadow: none; }
 :root:root body.lp .wk__play { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-shadow) 50%, transparent); }
+
+/* v389 floors: the arrow leaves the title row and sits in the card's bottom-right corner (the card's "open" affordance) */
+:root body.lp .wk__card { position: relative; }
+@media (min-width: 900px) {
+  :root:root:root body.lp .wk__meta { grid-template-columns: auto minmax(0, 1fr); }
+  :root:root:root body.lp .wk__go { position: absolute; right: var(--space-5); bottom: var(--space-5); width: 52px; height: 52px; margin: 0; }
+}
+@media (max-width: 899px) { :root:root:root body.lp .wk__go { position: absolute; right: var(--space-5); top: var(--space-6); z-index: 3; } }
