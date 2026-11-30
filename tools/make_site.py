@@ -411,9 +411,9 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 
 
 FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
- 'en': dict(l1='Everything you need,', l2='on two floors', stickers=['Campo de Ourique', 'Free coffee &amp; tea'],
+ 'en': dict(l1='Everything <small class="heading-aside">you need,</small>', l2='<small class="heading-aside">on</small> <span class="fh__acc">two floors</span>', stickers=['Campo de Ourique', 'Free coffee &amp; tea'],
             art='A drawn coworking corner: a desk with a laptop on wifi, a coffee with steam, a plant, a 24/7 clock, a yellow office chair, lockers, and a lounge armchair under a lamp.'),
- 'pt': dict(l1='Tudo o que precisas,', l2='em dois pisos', stickers=['Campo de Ourique', 'Café e chá grátis'],
+ 'pt': dict(l1='Tudo <small class="heading-aside">o que precisas,</small>', l2='<small class="heading-aside">em</small> <span class="fh__acc">dois pisos</span>', stickers=['Campo de Ourique', 'Café e chá grátis'],
             art='Um canto de coworking desenhado: secretária com portátil em wifi, café a fumegar, uma planta, relógio 24/7, cadeira amarela, cacifos e um cadeirão de lounge sob um candeeiro.'),
 }
 
@@ -465,6 +465,13 @@ SCENE = """<svg class="fh__scene" viewBox="-70 0 780 440" role="img" aria-labell
 </svg>"""
 
 
+def _sub2(sub):
+    """v394: the offices' hero sub — first sentence strong, the rest lighter"""
+    plain = re.sub(r'<br>|</?mark[^>]*>', ' ', sub).replace('  ', ' ').strip()
+    m = re.match(r'(.+?[.!?])\s+(.*)', plain)
+    return f'<b>{m.group(1)}</b> <span>{m.group(2)}</span>' if m else plain
+
+
 def features_hero(lang, p, visit, t=None, scene=None):
     """v328: the page's own hero — not the photo hero the other pages share. v344: Contact reuses it (own text + scene)."""
     t = t or FH[lang]; scene = scene or SCENE; en = lang == 'en'
@@ -476,7 +483,7 @@ def features_hero(lang, p, visit, t=None, scene=None):
       <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
       <div class="fh__art">{scene.replace("{lang}", lang).replace("{art}", t["art"])}</div>
       <div class="fh__foot">
-        <p class="fh__sub" data-acf="hero_subtitle">{p["sub"]}</p>
+        <p class="fh__sub" data-acf="hero_subtitle">{_sub2(p["sub"])}</p>
         <div class="fh__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
       </div>
     </div>
@@ -485,9 +492,9 @@ def features_hero(lang, p, visit, t=None, scene=None):
 
 # ---------------------------------------------------------------- v344 Contact in the Features page's design
 CH = {   # hero: the spec's main message ("Come by for a coffee and we'll show you around"), facts from PAGE contact
- 'en': dict(l1='Come by', l2='for a coffee.', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
+ 'en': dict(l1='Come by', l2='<small class="heading-aside">for</small> <span class="fh__acc">a coffee.</span>', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
             art='A drawn shopfront at number 1C: an open door, a coffee board with steam, a plant, a chat bubble and a paper plane.'),
- 'pt': dict(l1='Passa por cá', l2='para um café.', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
+ 'pt': dict(l1='Passa por cá', l2='<small class="heading-aside">para</small> <span class="fh__acc">um café.</span>', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
             art='Uma fachada desenhada no número 1C: porta aberta, um quadro com café a fumegar, uma planta, um balão de conversa e um avião de papel.'),
 }
 CS = {   # statement: only facts the page already gives (visits, team hours, the ways to reach us, the walk)

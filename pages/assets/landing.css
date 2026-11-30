@@ -10092,3 +10092,24 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root body.lp .wk__lvl b { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0; color: var(--color-clay); }
 /* v393 dog: ears flap in turn, the tongue wags */
 :root body.lp .fp__row.is-on [data-ic="wi-dog"] .fp__draw path:nth-child(6) { transform-box: fill-box; transform-origin: 50% 0; animation: ic-swing 0.9s ease-in-out var(--idle) infinite; }
+
+/* v394 Features / Contact hero type in the offices' manner: big ink caps, small light words set between them,
+   one accent phrase in clay; the sub as a strong line and a lighter one */
+:root:root:root body.lp .fh__title { color: var(--color-text); }
+:root:root:root body.lp .fh__title .heading-aside { display: inline-block; vertical-align: middle; margin: 0 0.08em; font-family: var(--font-label); font-size: 0.34em; line-height: 1;
+  font-weight: 400; letter-spacing: 0.04em; color: var(--color-text-muted); opacity: 1; }
+:root body.lp .fh__acc { color: var(--color-clay); }
+:root:root body.lp .fh__sub { display: grid; gap: var(--space-1); }
+:root:root body.lp .fh__sub b { font-family: var(--font-display); font-weight: 700; color: var(--color-text); }
+:root:root body.lp .fh__sub span { font-family: var(--font-display); font-weight: 400; color: var(--color-text-muted); }
+/* v394: stickers clear of the new title; on phones they sit in a row under it */
+@media (min-width: 768px) {
+  :root:root:root body.lp.ip--features .fh__stk--1 { top: -22%; left: -16%; bottom: auto; right: auto; }
+  :root:root:root body.lp.ip--features .fh__stk--3 { top: auto; bottom: -26%; right: -18%; left: auto; }
+}
+@media (max-width: 767px) {
+  :root:root:root body.lp .fh__title { font-size: min(13vw, 4rem); }
+  :root:root:root body.lp.ip--features .fh__title { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-2); }
+  :root:root:root body.lp.ip--features .fh__l1, :root:root:root body.lp.ip--features .fh__l2 { flex: 0 0 100%; }
+  :root:root:root body.lp.ip--features .fh__stk { position: static; font-size: var(--fs-eyebrow); margin-top: var(--space-2); }
+}
