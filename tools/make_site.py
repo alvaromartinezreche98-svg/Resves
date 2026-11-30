@@ -199,8 +199,7 @@ def memberships_hero(lang, p, visit):
     sm = lambda w: f'<small class="heading-aside">{w}</small>'
     s1 = s1.split(' ', 1); s1 = f'{s1[0]}{sm(s1[1])}'
     s2 = f'<span class="fh__acc">{s2}</span>'
-    b1 = b1.rsplit(' ', 1); b1 = f'{sm(b1[0])}{b1[1]}'
-    b2 = b2.rsplit(' ', 1); b2 = f'{sm(b2[0])}{b2[1]}'
+    # v398: FROM A DAY / TO A YEAR stay whole and big, as before
     star = '<svg class="mj__star mj__star--{n}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>'
     return f"""<section class="mj mj--c" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
     <div class="mj__pin">
