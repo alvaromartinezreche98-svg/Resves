@@ -15,7 +15,7 @@ TITLES = {'en': ['Your office', 'Beyond your office', 'Support &amp; community']
 
 # 48 × 48, drawn at stroke 2 in the CSS; one path per stroke (they draw one after another)
 ICONS = {
-    'wi-desk':     ['M5 27h38', 'M8 27v14M40 27v14', 'M15 12a5 5 0 0 1 10 0v9a5 5 0 0 1-10 0z', 'M20 26v6M14 38l6-6 6 6'],
+    'wi-desk':     ['M2 27h25M5 27v15M24 27v15', 'M7 12h15v10H7zM14.5 22v5', 'M35 10h9a3 3 0 0 1 3 3v11H32V13a3 3 0 0 1 3-3z', 'M30 26h19v4H30zM39.5 30v7M32 43l7.5-6 7.5 6'],
     'wi-layout':   ['M8 8h13v13H8z', 'M27 8h13v13H27z', 'M8 27h13v13H8z', 'M27 27h13v13H27z'],
     'wi-wifi':     ['M7 18a24 24 0 0 1 34 0', 'M13 25a15 15 0 0 1 22 0', 'M19 32a7 7 0 0 1 10 0', 'M24 38v.5'],
     'wi-bolt':     ['M16 9C11 17 8 21 8 26a8 8 0 0 0 16 0c0-5-3-9-8-17z', 'M34 7l-7 15h9l-6 17'],
