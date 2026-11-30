@@ -10022,3 +10022,22 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .apn__card.is-in [data-ic="wi-users"] path:nth-child(2) { animation-delay: 2.25s; }
 @media (prefers-reduced-motion: reduce) { :root body.lp .apn__ic path { animation: none !important; } }
 @media (max-width: 899px) { :root body.lp .apn__ic { width: 72px; } :root body.lp .apn__head { gap: var(--space-3); } }
+
+/* v385 Features hero scene, fuller: lockers, wifi over the laptop, a yellow office chair, a lounge armchair under a lamp.
+   Each pops in in turn after the desk; then small loops (wifi pulses, lock blinks, chair swivels, lamp swings, glow breathes). */
+:root body.lp .fh__scene > .sc-locker { --sd: 0.25s; }
+:root body.lp .fh__scene > .sc-chair { --sd: 0.95s; }
+:root body.lp .fh__scene > .sc-wifi { --sd: 1.25s; }
+:root body.lp .fh__scene > .sc-lounge { --sd: 1.05s; }
+:root body.lp .fh__scene > .sc-hang { --sd: 1.35s; transform-origin: 50% 0; }
+:root body.lp .fh__scene .sc-wave { stroke-linecap: round; animation: sc-wave 2.4s ease-in-out 2s infinite both; }
+:root body.lp .fh__scene .sc-wave--2 { animation-delay: 2.25s; } :root body.lp .fh__scene .sc-wave--3 { animation-delay: 2.5s; }
+@keyframes sc-wave { 0%, 100% { opacity: 0.18; } 35%, 60% { opacity: 1; } }
+:root body.lp .fh__scene .sc-lockdot { animation: ic-pulse 1.8s steps(2, end) 2s infinite; }
+:root body.lp .fh__scene .sc-swivel { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-swivel 3.6s ease-in-out 2s infinite alternate; }
+@keyframes sc-swivel { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+:root body.lp .fh__scene .sc-swing { transform-box: view-box; transform-origin: 622px 0; animation: sc-swing 4.4s ease-in-out 2s infinite alternate; }
+@keyframes sc-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+:root body.lp .fh__scene .sc-glow { opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: sc-glow 3s ease-in-out 2s infinite; }
+@keyframes sc-glow { 0%, 100% { opacity: 0.25; transform: scale(0.9); } 50% { opacity: 0.6; transform: scale(1.25); } }
+:root body.lp .fh__scene .sc-cushion { transform-box: fill-box; transform-origin: center; animation: ic-bob 2.2s ease-in-out 2s infinite alternate; }
