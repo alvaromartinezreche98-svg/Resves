@@ -600,9 +600,9 @@ def features(lang, c):
     fl = ''.join(f'''
         <article class="wk__card" style="--k:{i}">
           <a class="wk__link" href="{h}">
-            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}<video class="wk__vid" muted loop playsinline preload="none" aria-hidden="true" data-wk-vid><source src="/img/hero/{"hero-reception" if i == 0 else "hero-office-desks"}-640.mp4" type="video/mp4"></video></figure>
+            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}<span class="wk__lvl" aria-hidden="true">{"0" if i == 0 else "−1"}</span><span class="wk__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{"Hover to play" if en else "Passa o rato"}</span><video class="wk__vid" muted loop playsinline preload="none" aria-hidden="true" data-wk-vid><source src="/img/hero/{"hero-reception" if i == 0 else "hero-office-desks"}-640.mp4" type="video/mp4"></video></figure>
             <div class="wk__meta"><img class="wk__ic" src="/img/icons/{ic}.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
-              <div><h3 class="wk__name">{n}</h3><p class="wk__tag">{t["fl_tags"][i]}</p></div>
+              <div><h3 class="wk__name">{n}</h3><ul class="wk__chips">{"".join(f"<li>{x.strip()}</li>" for x in t["fl_tags"][i].split("·"))}</ul></div>
               <span class="wk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
             <p class="wk__text">{tx} <span class="wk__cta">{l}</span></p>
           </a>

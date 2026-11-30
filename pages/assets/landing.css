@@ -10042,3 +10042,26 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 @keyframes sc-glow { 0%, 100% { opacity: 0.25; transform: scale(0.9); } 50% { opacity: 0.6; transform: scale(1.25); } }
 :root body.lp .fh__scene .sc-cushion { transform-box: fill-box; transform-origin: center; animation: ic-bob 2.2s ease-in-out 2s infinite alternate; }
 :root body.lp .fh__scene .sc-base { stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* v387 floors: one hover for both cards (lift + ink offset shadow + video + arrow), a floor badge and a play hint on
+   the arch, what's on each floor as chips (no more wrapping tag line) */
+:root:root body.lp .wk__card { transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out); }
+@media (hover: hover) {
+  :root:root body.lp .wk__card:hover, :root:root body.lp .wk__card:nth-child(2):hover, :root:root body.lp .wk__card:focus-within {
+    transform: translateY(-6px); box-shadow: 0 0 0 1.5px var(--color-text), 8px 10px 0 var(--color-text); }
+  :root:root body.lp .wk__card:hover .wk__pic img, :root:root body.lp .wk__link:hover .wk__pic img { transform: none; }
+  :root:root body.lp .wk__card:hover .wk__go { transform: rotate(45deg); background: var(--color-text); color: var(--color-accent); }
+}
+:root body.lp .wk__go { transition: transform 0.4s var(--ease-out), background-color 0.3s ease, color 0.3s ease; }
+:root body.lp .wk__lvl { position: absolute; z-index: 2; left: 50%; top: var(--space-5); translate: -50% 0; display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 1.5px var(--color-text); font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--color-text); }
+:root body.lp .wk__play { position: absolute; z-index: 2; left: 50%; bottom: var(--space-4); translate: -50% 0; display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.4em 0.9em; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-text); font-family: var(--font-label);
+  font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--color-text); transition: opacity 0.3s ease; }
+:root body.lp .wk__play svg { width: 12px; height: 12px; fill: currentColor; }
+:root body.lp .wk__card.is-playing .wk__play { opacity: 0; }
+@media (hover: none), (prefers-reduced-motion: reduce) { :root body.lp .wk__play { display: none; } }
+:root body.lp .wk__chips { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+:root body.lp .wk__chips li { padding: 0.25em 0.7em; border-radius: var(--radius-pill); background: var(--color-bg-alt); font-family: var(--font-label); font-size: var(--fs-eyebrow);
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text); }
+:root body.lp .wk__card:nth-child(2) .wk__chips li { background: var(--color-bg-sage); }
