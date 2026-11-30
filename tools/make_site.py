@@ -554,7 +554,7 @@ def statement_ribbon(t, lang, acf):
 
 
 FP_IC = {'internet': 'wi-wifi', 'table-chair': 'wi-desk', 'meeting-room': 'wi-meet', 'print': 'wi-print', 'locker': 'wi-locker',
-         'coffee': 'wi-coffee', 'lounge': 'wi-sofa', 'wellbeing': 'wi-leaf', 'art-culture': 'wi-frame', 'location': 'wi-pin',
+         'coffee': 'wi-coffee', 'lounge': 'wi-sofa', 'wellbeing': 'wi-calm', 'art-culture': 'wi-frame', 'location': 'wi-pin',
          'hours': 'wi-clock', 'pet': 'wi-dog', 'cleaning': 'wi-clean', 'staff': 'wi-smile', 'community': 'wi-users'}
 
 

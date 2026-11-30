@@ -10082,3 +10082,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root body.lp .wk__go { position: absolute; right: var(--space-5); bottom: var(--space-5); width: 52px; height: 52px; margin: 0; }
 }
 @media (max-width: 899px) { :root:root:root body.lp .wk__go { position: absolute; right: var(--space-5); top: var(--space-6); z-index: 3; } }
+/* v391 wellbeing: a calm seated figure; the little rays pulse like a breath */
+:root body.lp .fp__row.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(5) { animation: ic-pulse 3.2s ease-in-out var(--idle) infinite; }
+:root body.lp .fp__row.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(-n+2) { animation: ic-bob 3.2s ease-in-out var(--idle) infinite alternate; }
