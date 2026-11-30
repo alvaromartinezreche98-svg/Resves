@@ -10065,3 +10065,12 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .wk__chips li { padding: 0.25em 0.7em; border-radius: var(--radius-pill); background: var(--color-bg-alt); font-family: var(--font-label); font-size: var(--fs-eyebrow);
   font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text); }
 :root body.lp .wk__card:nth-child(2) .wk__chips li { background: var(--color-bg-sage); }
+
+/* v388 floors cards: no ink border, no hard black shadow — a soft lifted card */
+:root:root:root body.lp .wk__card, :root:root:root body.lp .wk__card:nth-child(2) { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent), 0 22px 48px -30px color-mix(in srgb, var(--color-shadow) 45%, transparent); }
+@media (hover: hover) {
+  :root:root:root body.lp .wk__card:hover, :root:root:root body.lp .wk__card:nth-child(2):hover, :root:root:root body.lp .wk__card:focus-within {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--color-shadow) 8%, transparent), 0 36px 64px -30px color-mix(in srgb, var(--color-shadow) 55%, transparent); }
+}
+:root:root body.lp .wk__lvl { box-shadow: none; }
+:root:root body.lp .wk__play { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-shadow) 50%, transparent); }
