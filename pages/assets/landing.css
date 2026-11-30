@@ -10090,3 +10090,5 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   background: var(--color-surface); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-shadow) 50%, transparent);
   font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
 :root:root:root body.lp .wk__lvl b { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0; color: var(--color-clay); }
+/* v393 dog: ears flap in turn, the tongue wags */
+:root body.lp .fp__row.is-on [data-ic="wi-dog"] .fp__draw path:nth-child(6) { transform-box: fill-box; transform-origin: 50% 0; animation: ic-swing 0.9s ease-in-out var(--idle) infinite; }
