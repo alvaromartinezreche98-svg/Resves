@@ -10085,3 +10085,8 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v391 wellbeing: a calm seated figure; the little rays pulse like a breath */
 :root body.lp .fp__row.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(5) { animation: ic-pulse 3.2s ease-in-out var(--idle) infinite; }
 :root body.lp .fp__row.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(-n+2) { animation: ic-bob 3.2s ease-in-out var(--idle) infinite alternate; }
+/* v392 the floor badge must not look like the round yellow button: a small white label pill at the top of the arch */
+:root:root:root body.lp .wk__lvl { width: auto; height: auto; padding: 0.4em 0.95em; gap: var(--space-1); display: inline-flex; align-items: baseline; border-radius: var(--radius-pill);
+  background: var(--color-surface); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
+:root:root:root body.lp .wk__lvl b { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0; color: var(--color-clay); }
