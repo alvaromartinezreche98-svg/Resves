@@ -2603,3 +2603,14 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
   os.querySelectorAll('.os__item').forEach((it) => io.observe(it));
 })();
+
+/* v396 eyebrow labels: rise + tracking-in when they come on screen (all pages; the photo heroes keep their own intro) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main .label, footer .label, main .eyebrow')]
+    .filter((el) => !el.closest('.sf-hero, .preloader, dialog, .lp-header, [hidden]') && !el.matches('.visually-hidden'));
+  if (!els.length) return;
+  document.documentElement.classList.add('ey-js');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ey-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => { el.classList.add('ey'); io.observe(el); });
+})();

@@ -10113,3 +10113,11 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root body.lp.ip--features .fh__l1, :root:root:root body.lp.ip--features .fh__l2 { flex: 0 0 100%; }
   :root:root:root body.lp.ip--features .fh__stk { position: static; font-size: var(--fs-eyebrow); margin-top: var(--space-2); }
 }
+
+/* v396 every top title (eyebrow label) comes in with motion, on every page: it rises, fades in and its tracking
+   tightens from wide to its own spacing (landing.js v396 adds .ey-in when it is on screen) */
+@media (prefers-reduced-motion: no-preference) {
+  html.ey-js :root body.lp [data-m="label"].m-in, html.ey-js body.lp [data-m="label"].m-in { animation: none; }
+  html.ey-js body.lp .ey { transition: opacity 0.7s var(--ease-out), transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1), letter-spacing 1.1s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  html.ey-js body.lp .ey:not(.ey-in) { opacity: 0 !important; transform: translateY(14px); letter-spacing: 0.34em; }
+}
