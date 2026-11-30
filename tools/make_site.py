@@ -195,6 +195,12 @@ def memberships_hero(lang, p, visit):
     s1, s2, b1, b2 = (('Coworking is all about', 'flexibility', 'from a day', 'to a year.') if en else
                       ('Coworking é tudo sobre', 'flexibilidade', 'de um dia', 'a um ano.'))
     label = (f'{s1} {s2}, {b1} {b2}')
+    # v397: the offices' hero type — big caps, the small words set light between them, one accent word in clay
+    sm = lambda w: f'<small class="heading-aside">{w}</small>'
+    s1 = s1.split(' ', 1); s1 = f'{s1[0]}{sm(s1[1])}'
+    s2 = f'<span class="fh__acc">{s2}</span>'
+    b1 = b1.rsplit(' ', 1); b1 = f'{sm(b1[0])}{b1[1]}'
+    b2 = b2.rsplit(' ', 1); b2 = f'{sm(b2[0])}{b2[1]}'
     star = '<svg class="mj__star mj__star--{n}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>'
     return f"""<section class="mj mj--c" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-mj>
     <div class="mj__pin">
@@ -711,14 +717,17 @@ def about_hero(lang, p, visit):
     from iso_room import room
     en = lang == 'en'
     sub = re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' ').strip()
-    h1 = ('It’s all about <span class="tw-hl">the people.</span>' if en else 'É tudo sobre <span class="tw-hl">as pessoas.</span>')
+    # v397: the offices' hero type (big caps, light small words, one accent in clay)
+    h1_label = 'It’s all about the people.' if en else 'É tudo sobre as pessoas.'
+    h1 = ('It’s all<small class="heading-aside">about</small><span class="ah2__l2"><small class="heading-aside">the</small><span class="fh__acc">people.</span></span>' if en else
+          'É tudo<small class="heading-aside">sobre</small><span class="ah2__l2"><small class="heading-aside">as</small><span class="fh__acc">pessoas.</span></span>')
     badge = 'Since 2019 · Campo de Ourique' if en else 'Desde 2019 · Campo de Ourique'
     return f"""<section class="ah2" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-ah2>
     <div class="ah2__pin">
       <div class="ah2__art" data-acf="hero_illustration">{room(lang)}</div>
       <div class="container ah2__copy">
         <p class="label ah2__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
-        <h1 id="hero-title" class="ah2__title" data-acf="hero_title">{h1}</h1>
+        <h1 id="hero-title" class="ah2__title" aria-label="{h1_label}" data-acf="hero_title">{h1}</h1>
         <p class="ah2__sub" data-acf="hero_subtitle">{sub}</p>
         <div class="ah2__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
       </div>

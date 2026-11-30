@@ -10121,3 +10121,27 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   html.ey-js body.lp .ey { transition: opacity 0.7s var(--ease-out), transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1), letter-spacing 1.1s cubic-bezier(0.2, 0.9, 0.25, 1); }
   html.ey-js body.lp .ey:not(.ey-in) { opacity: 0 !important; transform: translateY(14px); letter-spacing: 0.34em; }
 }
+
+/* v397 Memberships + About hero type in the offices' manner (same as v394 Features/Contact): big ink caps,
+   the small words set light and small between them, one accent word in clay. The film, sticker word and room stay. */
+:root:root:root:root:root:root:root body.lp .mj--c #hero-title.mj__title { grid-template-columns: auto auto; column-gap: 0.3em; align-items: baseline; }
+:root:root body.lp .mj--c .mj__title > :not(.mj__s1, .mj__s2) { grid-column: 1 / -1; }
+:root:root body.lp .mj--c .mj__s1 { justify-self: end; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; color: var(--color-text); }
+:root:root body.lp .mj--c .mj__s2 { justify-self: start; margin-top: 0; line-height: 1; }
+:root:root body.lp .mj--c .mj__s2 .fh__acc, :root:root body.lp .ah2__title .fh__acc { color: var(--color-clay); }
+:root:root:root body.lp :is(.mj--c .mj__title, .ah2__title) .heading-aside { display: inline-block; vertical-align: middle; margin: 0 0.08em; font-family: var(--font-label);
+  font-size: 0.34em; line-height: 1; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); opacity: 1; }
+:root:root:root body.lp .mj--c .mj__big .heading-aside { font-size: 0.2em; }
+:root:root:root:root:root:root body.lp .ah2 #hero-title.ah2__title { text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; }
+:root body.lp .ah2__l2 { white-space: nowrap; }
+:root:root body.lp .ah2__sub { font-family: var(--font-display); font-weight: 700; color: var(--color-text); }
+@media (max-width: 767px) {
+  :root:root:root:root:root:root:root body.lp .mj--c #hero-title.mj__title { grid-template-columns: minmax(0, 1fr); }
+  :root:root body.lp .mj--c :is(.mj__s1, .mj__s2) { justify-self: center; }
+  :root:root:root:root:root:root body.lp .ah2 #hero-title.ah2__title { font-size: min(12vw, 3.4rem); }
+  :root body.lp .ah2__l2 { display: block; }
+}
+/* v397b: no full-size spaces around the small words; they keep their own small gap instead */
+:root:root:root:root body.lp :is(.mj--c .mj__title, .ah2__title) .heading-aside { margin-inline: 0.55em; }
+:root:root:root:root body.lp .mj--c .mj__s1 .heading-aside { margin-right: 0; }
+:root:root:root:root:root body.lp .ah2__title .ah2__l2 > .heading-aside:first-child { margin-left: 0; }
