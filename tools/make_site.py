@@ -698,45 +698,43 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · v489 every feature as three organic clusters (Work · Rest · Access & care): the section holds for three
-    #   scroll steps; each step brings one cluster to the centre — the group's title in the middle, its features as
-    #   pastel bubbles floating around it on hand-drawn curves; hover/focus shows the feature's line as a pill.
-    #   Phones: each cluster as a title + a compact grid of bubbles with their lines.
-    import math
+    # 4 · v493 every feature as a walk through the office (after layernative.com/tinkeroll): six rooms, 2–3 features
+    #   each — a floating panel (room name, accent, its features with drawn icons) beside a tilted polaroid of that
+    #   room, faint office objects drawn behind; a left rail of stops + 01 / 06 follows the walk. Phones: stacked.
     from features import ICONS
-    SUB = {'en': {'work': 'Everything you need to get things done.', 'rest': 'Places to pause between the work.', 'care': 'Looked after, all week long.'},
-           'pt': {'work': 'Tudo o que precisa para trabalhar.', 'rest': 'Espaços para fazer uma pausa.', 'care': 'Tudo cuidado, a semana inteira.'}}[lang]
-    def draw(k):
-        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FP_IC[k]]))
-        return (f'<svg class="oc__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+    ROOMS = [('desks', ('The', 'desks'), ('As', 'secretárias'), ['internet', 'table-chair', 'locker'], 'private-office-whiteboard', ['wi-desk', 'wi-wifi']),
+             ('meet', ('Meeting', 'room'), ('Sala de', 'reuniões'), ['meeting-room', 'print'], 'meeting-room', ['wi-meet', 'wi-print']),
+             ('kitchen', ('Kitchen &', 'lounge'), ('Cozinha e', 'lounge'), ['coffee', 'lounge'], 'kitchen-coffee-corner', ['wi-coffee', 'wi-sofa']),
+             ('calm', ('A calm', 'corner'), ('Um canto', 'calmo'), ['wellbeing', 'art-culture'], 'plant-wall-art', ['wi-frame', 'wi-calm']),
+             ('in', ('Getting', 'in'), ('Como', 'entrar'), ['location', 'hours', 'pet'], 'lounge-window-plants', ['wi-pin', 'wi-clock']),
+             ('care', ('Looked', 'after'), ('Bem', 'cuidado'), ['cleaning', 'staff', 'community'], 'private-office-wood-door', ['wi-clean', 'wi-users'])]
+    def draw(key, cls, sw):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+        return (f'<svg class="{cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" '
                 f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg>')
-    JIT = [(0, 0), (3, -4), (-4, 3), (2, 4), (-3, -3), (4, 2)]
-    clusters = ''; dots = ''
-    for ci, (gid, gname, keys) in enumerate(FEAT_GROUPS[lang]):
-        n = len(keys); bubbles = ''; curves = ''
-        for b, k in enumerate(keys):
-            a = -math.pi / 2 + (2 * math.pi) * b / n + (0.35 if n % 2 == 0 else 0)
-            jx, jy = JIT[b % len(JIT)]
-            x = 50 + 37 * math.cos(a) + jx; y = 50 + 33 * math.sin(a) + jy
-            cx = 50 + (x - 50) * 0.5 + (y - 50) * 0.28; cy = 50 + (y - 50) * 0.5 - (x - 50) * 0.28
-            curves += f'<path pathLength="1" style="--b:{b}" d="M50 50 Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}"/>'
-            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
-            bubbles += (f'\n            <li class="oc__b oc__c{(ci * 2 + b) % 5}" style="--x:{x:.1f}%;--y:{y:.1f}%;--b:{b}" tabindex="0" role="button" aria-expanded="false">'
-                        f'<span class="oc__disc" aria-hidden="true">{draw(k)}</span><span class="oc__name">{names[k]}</span>'
-                        + (f'<span class="oc__tip">{note}</span>' if note else '') + '</li>')
-        clusters += (f'\n        <div class="oc__set{" is-on" if ci == 0 else ""}" data-oc="{ci}" id="{gid}" aria-labelledby="oc-t-{lang}-{ci}">'
-                     f'<svg class="oc__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
-                     f'<div class="oc__core"><p class="oc__num" aria-hidden="true">{ci + 1:02d}</p><h3 class="oc__title" id="oc-t-{lang}-{ci}"><button type="button" class="oc__acc" aria-expanded="{"true" if ci == 0 else "false"}" aria-controls="oc-r-{lang}-{ci}">{gname}<span class="oc__chev" aria-hidden="true"></span></button></h3><p class="oc__sub">{SUB[gid]}</p></div>'
-                     f'<ul class="oc__ring" id="oc-r-{lang}-{ci}">{bubbles}\n          </ul></div>')
-        dots += f'<button type="button" class="oc__dot{" is-on" if ci == 0 else ""}" data-oc-go="{ci}" aria-label="{gname.replace("&amp;", "&")}"></button>'
+    rooms = ''; stops = ''; tot = len(ROOMS)
+    for ri, (rid, en_t, pt_t, keys, pic, bg) in enumerate(ROOMS):
+        t1, t2 = en_t if en else pt_t
+        items = ''.join(
+            f'<li class="wr__it"><div><h4 class="wr__name">{names[k]}</h4><p class="wr__txt">{FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ""}</p></div>'
+            f'<span class="wr__ic wr__c{(ri + n) % 5}" aria-hidden="true">{draw(FP_IC[k], "wr__svg", "1.6")}</span></li>' for n, k in enumerate(keys))
+        tags = ''.join(f'<li>{names[k].split(" &amp;")[0].split(" e ")[0]}</li>' for k in keys)
+        side = 'l' if ri % 2 == 0 else 'r'
+        rooms += (f'\n        <article class="wr__room wr__room--{side} wr__t{ri % 3}" id="room-{rid}" data-wr="{ri}" aria-labelledby="wr-{lang}-{ri}">'
+                  f'<div class="wr__bg" aria-hidden="true">{draw(bg[0], "wr__obj wr__obj--a", "0.7")}{draw(bg[1], "wr__obj wr__obj--b", "0.7")}</div>'
+                  f'<div class="wr__card"><p class="wr__kick">{"Room" if en else "Divisão"} {ri + 1:02d} · {len(keys)} {"features" if en else "características"}</p>'
+                  f'<h3 class="wr__title" id="wr-{lang}-{ri}">{t1} <span class="wr__acc">{t2}</span></h3><ul class="wr__list">{items}</ul></div>'
+                  f'<figure class="wr__pol" aria-hidden="true">{img(pic, lang, "(min-width: 900px) 26vw, 70vw")}<figcaption><span>No. {ri + 1:02d}</span><span>{t1} {t2}</span></figcaption></figure></article>')
+        stops += f'<li class="wr__stop{" is-on" if ri == 0 else ""}" data-wr-go="{ri}"><i></i><span>{t1} {t2}</span></li>'
     path = f"""
-  <!-- ============================================ v489 every feature — three organic clusters -->
-  <section class="section oc" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-oc-sec>
-    <div class="oc__pin">
-      <div class="container oc__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="oc__h2" data-acf="features_title">{t["ft_title"]}</h2></div>
-      <div class="oc__stage"><span class="oc__layer oc__layer--1" aria-hidden="true"></span><span class="oc__layer oc__layer--2" aria-hidden="true"></span>{clusters}
+  <!-- ============================================ v493 every feature — a walk through the office (after tinkeroll) -->
+  <section class="section wr" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-wr-sec>
+    <div class="container wr__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="wr__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
+    <div class="wr__walk">
+      <aside class="wr__rail" aria-hidden="true"><ol>{stops}</ol></aside>
+      <div class="wr__rooms">{rooms}
       </div>
-      <div class="oc__nav"><p class="oc__count" aria-hidden="true"><b data-oc-n>01</b> / 03</p><div class="oc__dots">{dots}</div></div>
+      <p class="wr__count" aria-hidden="true"><b data-wr-n>01</b> / {tot:02d}</p>
     </div>
   </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time

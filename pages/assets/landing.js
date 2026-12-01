@@ -1990,7 +1990,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2002,7 +2002,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -2907,51 +2907,33 @@
 
 
 
-/* v489 Features — three organic clusters: the held section's progress picks the cluster (one scroll step each);
-   the dots jump to a cluster. Phones / reduced motion: everything is simply listed. */
+/* v493 Features — a walk through the office: the held section's progress picks the room (one scroll step each);
+   the rail's stops jump to a room. Phones / reduced motion: the rooms are simply stacked (all shown). */
 (() => {
-  const sec = document.querySelector('[data-oc-sec]'); if (!sec) return;
-  const sets = [...sec.querySelectorAll('.oc__set')], dots = [...sec.querySelectorAll('.oc__dot')], nEl = sec.querySelector('[data-oc-n]');
+  const sec = document.querySelector('[data-wr-sec]'); if (!sec) return;
+  const walk = sec.querySelector('.wr__walk'), rooms = [...sec.querySelectorAll('.wr__room')], stops = [...sec.querySelectorAll('.wr__stop')], nEl = sec.querySelector('[data-wr-n]');
   const live = () => matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
-  let cur = 0, q = false;
-  const show = (i) => { if (i === cur) return; cur = i; sets.forEach((s, k) => s.classList.toggle('is-on', k === i)); dots.forEach((d, k) => d.classList.toggle('is-on', k === i)); nEl.textContent = String(i + 1).padStart(2, '0'); };
+  let cur = -1, q = false;
+  const show = (i) => { if (i === cur) return; cur = i; sec.dataset.step = String(i);
+    rooms.forEach((r, k) => { r.classList.toggle('is-on', k === i); r.toggleAttribute('inert', live() && k !== i); });
+    stops.forEach((s, k) => s.classList.toggle('is-on', k === i)); nEl.textContent = String(i + 1).padStart(2, '0'); };
+  /* the walk spans from the moment the box sticks to the end of the section */
+  const range = () => { const sTop = sec.getBoundingClientRect().top + scrollY, head = sec.querySelector('.wr__head'), cs = getComputedStyle(walk);
+    const start = sTop + head.offsetTop + head.offsetHeight + (parseFloat(getComputedStyle(head).marginBottom) || 0) - (parseFloat(cs.top) || 0);
+    const end = sTop + sec.offsetHeight - innerHeight; return [start, Math.max(start + 1, end)]; };
   const tick = () => {
-    q = false; if (!live()) return;
-    const r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(0.999, -r.top / Math.max(1, r.height - innerHeight)));
-    show(Math.floor(p * sets.length));
+    q = false;
+    if (!live()) { rooms.forEach((r) => { r.classList.add('is-on'); r.removeAttribute('inert'); }); cur = -1; return; }
+    const [a, b] = range(), p = Math.max(0, Math.min(0.999, (scrollY - a) / (b - a)));
+    show(Math.floor(p * rooms.length));
   };
-  dots.forEach((d, i) => d.addEventListener('click', () => {
-    const top = sec.getBoundingClientRect().top + scrollY, span = sec.offsetHeight - innerHeight;
-    const y = top + span * ((i + 0.5) / sets.length);
+  stops.forEach((s, i) => s.addEventListener('click', () => {
+    const [a, b] = range(), y = a + (b - a) * ((i + 0.5) / rooms.length);
     if (window.resvesScrollTo) window.resvesScrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
   }));
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', tick); tick();
-  /* the label / title of a held section are shown as soon as it is reached */
+  addEventListener('resize', () => { cur = -1; tick(); }); tick();
+  /* the rooms' photos sit in hidden rooms: fetch them all as the walk comes near, so each polaroid is ready when its room arrives */
+  if ('IntersectionObserver' in window) { const pre = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { sec.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }); pre.disconnect(); } }, { rootMargin: '1200px 0px' }); pre.observe(sec); }
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
-})();
-
-/* v492 Features clusters: the step on the section (stacked layers), bubbles open their pill on click / tap / Enter,
-   and on phones the hubs work as an accordion (one open at a time). */
-(() => {
-  const sec = document.querySelector('[data-oc-sec]'); if (!sec) return;
-  const sets = [...sec.querySelectorAll('.oc__set')], bubbles = [...sec.querySelectorAll('.oc__b')];
-  const phone = matchMedia('(max-width: 767px)');
-  const close = (except) => bubbles.forEach((b) => { if (b !== except) { b.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
-  const toggle = (b) => { const on = !b.classList.contains('is-open'); close(b); b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on)); };
-  bubbles.forEach((b) => {
-    b.addEventListener('click', (e) => { e.stopPropagation(); if (!phone.matches) toggle(b); });
-    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(b); } });
-  });
-  document.addEventListener('click', () => close());
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  /* the active step drives the stacked layers; leaving a cluster closes its pills */
-  const mo = new MutationObserver(() => { const i = sets.findIndex((s) => s.classList.contains('is-on')); sec.dataset.step = String(Math.max(0, i)); close(); });
-  sets.forEach((s) => mo.observe(s, { attributes: true, attributeFilter: ['class'] })); sec.dataset.step = '0';
-  /* phone accordion */
-  const accs = [...sec.querySelectorAll('.oc__acc')];
-  const setOpen = (i) => { sets.forEach((s, k) => { const on = k === i; s.classList.toggle('is-open', on); accs[k].setAttribute('aria-expanded', String(on)); }); };
-  accs.forEach((a, i) => a.addEventListener('click', (e) => { if (!phone.matches) return; e.stopPropagation(); setOpen(sets[i].classList.contains('is-open') ? -1 : i); }));
-  const sync = () => { if (phone.matches) { if (!sets.some((s) => s.classList.contains('is-open'))) setOpen(0); } else accs.forEach((a) => a.removeAttribute('aria-expanded')); };
-  phone.addEventListener('change', sync); sync();
 })();
