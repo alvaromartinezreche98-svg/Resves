@@ -2754,8 +2754,9 @@
     q = false; const vh = innerHeight;
     items.forEach((it, i) => {
       const r = it.getBoundingClientRect(), next = items[i + 1];
-      const target = next ? next.getBoundingClientRect().top : sec.getBoundingClientRect().bottom;
-      const p = Math.max(0, Math.min(1, 1 - (target - r.bottom) / (vh * 0.6)));
+      /* v433: the last card's line completes while it holds (the list ends after the hold space) */
+      const target = next ? next.getBoundingClientRect().top : it.parentElement.getBoundingClientRect().bottom;
+      const p = Math.max(0, Math.min(1, 1 - (target - r.bottom) / (vh * (next ? 0.6 : 0.4))));
       it.style.setProperty('--lp', p.toFixed(3));
     });
   };

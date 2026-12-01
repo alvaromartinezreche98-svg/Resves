@@ -299,7 +299,7 @@ def other_solutions(lang, c, oid):
             <div class="os__body"><h3 class="os__name">{o["name"]}</h3>
               <div class="os__side"><p class="os__text">{o["text"]}</p>
                 <div class="os__foot"><p class="os__price">{price}<small>{o["note"]}</small></p>
-                  <a class="os__go" href="{o["cta"][1]}"><span>{o["cta"][0]}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div>
+                  <a class="btn btn--outline os__btn" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></div></div></div>
             <span class="os__line" aria-hidden="true"></span>
           </article>""")
     return f"""  <!-- ============================================ v374 other solutions (after edge.studio "Our focus") -->
