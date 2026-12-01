@@ -11033,3 +11033,41 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root body.lp .fu__copy > :is(.fu__how, .fu__foot, .fu__book) { margin-top: var(--space-8); }
 :root:root:root:root:root:root body.lp .fu__book { padding-top: var(--space-8); }
 @media (min-width: 768px) { :root:root:root:root body.lp .mj--c .mj__slot { translate: 3vw 0; } }   /* v447: the film a little to the right (clear of the turning word) */
+
+/* ==========================================================================
+   v448 Features "Two floors" after hanaroadstudios.com's services: the title large on the left with the lead set in
+   from it, held while the floors pass; on the right each floor is a white rounded card — name and link on top, the
+   rounded photo (video on hover) under it, its words and line below — the second card slides up over the first.
+   ========================================================================== */
+@media (min-width: 900px) {
+  html:root:root:root:root:root body.lp #floors > .container { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(var(--space-8), 6vw, var(--space-11)); align-items: start; }
+  html:root:root:root:root:root body.lp #floors .wk__head { position: sticky; top: calc(var(--header-h) + var(--space-8)); margin: 0; justify-items: start; text-align: left; }
+  html:root:root:root:root:root:root body.lp #floors .wk__head :is(.label, .wk__title, .hm-lead) { text-align: left !important; margin-inline: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp #floors .wk__title { font-size: clamp(3.4rem, 1rem + 5.6vw, 7.6rem); line-height: 0.92; letter-spacing: -0.035em; }
+  html:root:root:root:root:root body.lp #floors .wk__head .hm-lead { max-width: 24ch; margin-top: var(--space-7) !important; margin-left: 32% !important; font-size: var(--fs-lead); font-weight: 400; }
+  html:root:root:root:root:root:root:root body.lp #floors .wk__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); }
+  html:root:root:root:root:root:root:root body.lp #floors .wk__card { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  html:root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) { top: calc(var(--header-h) + var(--space-7)); }
+  html:root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) .wk__link { margin-top: 0; }
+}
+html:root:root:root:root:root:root:root body.lp #floors .wk__card { background: var(--color-surface); border-radius: calc(var(--radius-lg) * 1.6); box-shadow: 0 24px 60px -40px var(--color-shadow);
+  padding: clamp(var(--space-5), 2.6vw, var(--space-7)); }
+html:root:root:root:root:root:root:root body.lp #floors .wk__link { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-5); }
+html:root:root:root:root:root:root:root body.lp #floors .wk__meta { order: -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-5); margin: 0; padding: 0; border: 0; }
+html:root:root:root:root:root:root:root:root body.lp #floors .wk__name { font-size: clamp(1.8rem, 1rem + 1.8vw, 2.8rem); line-height: 1; }
+html:root:root:root:root:root:root:root body.lp #floors .wk__meta > div { display: grid; gap: var(--space-2); }
+html:root:root:root:root:root:root:root body.lp #floors .wk__go { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-text); color: var(--color-bg); flex: none; }
+html:root:root:root:root:root:root:root body.lp #floors .wk__go svg { transform: rotate(-45deg); }
+html:root:root:root:root:root:root:root:root body.lp #floors .wk__pic, html:root:root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) .wk__pic {
+  width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: 52svh; border-radius: var(--radius-lg); }
+html:root:root:root:root:root:root:root body.lp #floors .wk__text { max-width: 52ch; margin: 0; font-size: var(--fs-body); }
+html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none; }
+@media (hover: hover) { html:root:root:root:root:root:root:root body.lp #floors .wk__card:hover .wk__go { background: var(--color-clay); } }
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root body.lp #floors .wk__grid { gap: var(--space-5); }
+  html:root:root:root:root:root:root:root:root body.lp #floors .wk__pic { aspect-ratio: 4 / 3; max-height: none; }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root body.lp #floors #fl-title.wk__title { font-size: clamp(3.4rem, 1rem + 5.6vw, 7.6rem) !important; line-height: 0.92; letter-spacing: -0.035em; }
+  html:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { margin: var(--space-7) 0 0 30% !important; max-width: 24ch; }
+}
