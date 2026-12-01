@@ -10676,3 +10676,30 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 @keyframes fu-rise { to { transform: none; } }
 @keyframes fu-line { from { transform: scaleX(0); } to { transform: none; } }
 :root:root:root:root:root:root:root body.lp .fu__book .btn--primary :is(.btn__t, .btn__icon) { color: var(--color-text-on-dark); }
+
+/* v422 Contact "getting here": each row leads with the offices Location list's drawn icon — 56px, the offset brand
+   circle (74%), the same colours in order; the line draws, then the circle grows, then the row's words come in.
+   The chips lose the stray rule above them. */
+:root:root:root:root:root body.lp .fu__chips, :root:root:root:root:root body.lp .fu .wl__list { border: 0; padding-top: 0; margin-top: 0; }
+:root:root:root:root:root body.lp .fu__chips li, :root:root:root:root:root body.lp .fu .wl__list li { border: 0 !important; }
+:root:root:root:root body.lp .fu__row { grid-template-columns: 56px 7.5rem minmax(0, 1fr); align-items: start; column-gap: var(--space-4); }
+:root body.lp .fu__ic { position: relative; isolation: isolate; display: grid; place-items: center; width: 56px; height: 56px; margin-top: -10px; color: var(--color-text); }
+:root body.lp .fu__ic svg { width: 100%; height: 100%; overflow: visible; }
+:root body.lp .fu__ic::before { content: ""; position: absolute; z-index: -1; width: 74%; aspect-ratio: 1; left: 34%; top: 30%; border-radius: 50%; background: var(--sun-300); }
+:root body.lp .fu__row:nth-child(2) .fu__ic::before { background: var(--clay-300); }
+:root body.lp .fu__row:nth-child(3) .fu__ic::before { background: var(--sage-300); }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .fu-go .fu__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fu-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(1.15s + var(--r) * 0.3s + var(--pj, 0) * 0.12s) both; }
+  :root body.lp .fu-go .fu__ic::before { animation: fu-dot 0.7s cubic-bezier(0.33, 1, 0.68, 1) calc(1.5s + var(--r) * 0.3s) both; }
+  :root:root body.lp .fu-go .fu__row > .fu__ic { animation: none; }
+  :root:root body.lp .fu-go .fu__row > :is(dt, dd) { animation-delay: calc(1.6s + var(--r) * 0.3s); }
+  :root:root body.lp .fu-go .fu__row::after { animation-delay: calc(1.1s + var(--r) * 0.3s); }
+  :root:root body.lp .fu-go .fu__chips li { animation-delay: calc(1.75s + var(--k, 0) * 0.08s); }
+  /* the small loops, as on the offices page, once drawn */
+  :root body.lp .fu-go .fu__ic[data-ic="wi-pin"] svg path:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: fu-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.15s both, ic-bob 1.6s ease-in-out 3s infinite alternate; }
+}
+@keyframes fu-draw { to { stroke-dashoffset: 0; } }
+@keyframes fu-dot { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 899px) { :root:root:root:root body.lp .fu__row { grid-template-columns: 48px minmax(0, 1fr); } :root body.lp .fu__ic { width: 48px; height: 48px; grid-row: span 2; } }
+@media (prefers-reduced-motion: no-preference) { :root body.lp .fu-go .fu__ic svg { animation: fu-show 0.01s linear calc(1.15s + var(--r) * 0.3s) both; } }
+@keyframes fu-show { from { opacity: 0; } to { opacity: 1; } }

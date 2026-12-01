@@ -992,9 +992,14 @@ def find_us(after, lang):
     mapblock = mapblock.replace('<div class="ct__map">', '<div class="ct__map fu__media" data-fu>', 1)   # v416: map only (no switch)
     mapblock = mapblock.replace('/img/map-campo-de-ourique.svg', '/img/map-campo-de-ourique-strong.svg', 1)   # v418: clearer streets on Contact
     rows = ''
+    from features import ICONS
+    keys = ['wi-pin', 'wi-metro', 'wi-parking']   # v422: the offices Location list's drawn icons (on foot, metro, car)
     for k, (lab, txt) in enumerate(t['rows']):
         extra = walks.replace('class="wl__list"', 'class="wl__list fu__chips"') if k == 0 else ''
-        rows += f'\n          <div class="fu__row"><dt>{lab}</dt><dd><p>{txt}</p>{extra}</dd></div>'
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[keys[k]]))
+        icon = (f'<span class="fu__ic" data-ic="{keys[k]}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" '
+                f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+        rows += f'\n          <div class="fu__row">{icon}<dt>{lab}</dt><dd><p>{txt}</p>{extra}</dd></div>'
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
     copy = (f'\n      <div class="fu__copy">'
             f'\n        <p class="label fu__kicker">{t["kicker"]}</p>'
