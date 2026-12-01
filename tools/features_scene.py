@@ -54,8 +54,8 @@ def scene():
   <g class="sc-shadows" style="--sd:0.6s"><ellipse class="sc-shadow" cx="62" cy="421" rx="116" ry="5"/><ellipse class="sc-shadow" cx="310" cy="421" rx="70" ry="5"/></g>
   <g class="sc-rug" style="--sd:0.7s"><ellipse class="sc-fill-rug" cx="600" cy="420" rx="118" ry="13"/>{rug}</g>
   <g class="sc-desk" style="--sd:0.8s"><rect class="sc-fill-pine sc-ink" x="-44" y="286" width="214" height="134"/>{grain}<rect pathLength="1" class="sc-dr sc-fill-wood sc-ink" x="-54" y="272" width="234" height="15" rx="3"/></g>
-  <g class="sc-table" style="--sd:0.95s"><line class="sc-ink" x1="310" y1="338" x2="310" y2="414"/><path class="sc-ink" fill="none" d="M282 419 L310 412 L338 419"/><rect class="sc-fill-wood sc-ink" x="252" y="328" width="116" height="10" rx="5"/></g>
-  {_eames(232, False, 1.02)}{_eames(388, True, 1.1)}
+  <g class="sc-table" style="--sd:0.95s"><line class="sc-ink" x1="310" y1="306" x2="310" y2="414"/><path class="sc-ink" fill="none" d="M286 419 L310 412 L334 419"/><rect class="sc-fill-wood sc-ink" x="266" y="296" width="88" height="10" rx="5"/></g>
+  {_eames(214, False, 1.02)}{_eames(406, True, 1.1)}
   <g class="sc-sofa" style="--sd:1.15s"><line class="sc-ink sc-wood-leg" x1="526" y1="394" x2="522" y2="414"/><line class="sc-ink sc-wood-leg" x1="676" y1="394" x2="680" y2="414"/>
     <rect class="sc-fill-grey sc-ink" x="528" y="308" width="146" height="52" rx="12"/><rect class="sc-fill-grey sc-ink" x="520" y="352" width="162" height="42" rx="9"/>
     <rect class="sc-fill-grey sc-ink" x="506" y="334" width="24" height="60" rx="10"/><rect class="sc-fill-grey sc-ink" x="672" y="334" width="24" height="60" rx="10"/>

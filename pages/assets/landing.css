@@ -10758,3 +10758,14 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root body.lp .fu__foot { display: flex; flex-wrap: wrap; }
 :root:root:root:root:root body.lp .fu__foot li { flex: 1 1 auto; }
 :root:root:root:root:root body.lp .fu__chan > span:last-child { overflow-wrap: normal; white-space: nowrap; }
+/* v426 the neon switches off and back on every few seconds (a short flicker each way) */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root body.lp .fh__scene--room .sc-neon { animation: sc-neon-cycle 6s linear 3s infinite; }
+}
+@keyframes sc-neon-cycle {
+  0%, 62% { opacity: 1; filter: drop-shadow(0 0 4px var(--sun-300)) drop-shadow(0 0 10px var(--sun-500)); }
+  64% { opacity: 0.3; } 65% { opacity: 1; } 67% { opacity: 0.25; }
+  68%, 84% { opacity: 0.16; filter: none; }
+  86% { opacity: 0.8; filter: drop-shadow(0 0 4px var(--sun-300)); } 87% { opacity: 0.2; filter: none; }
+  89%, 100% { opacity: 1; filter: drop-shadow(0 0 4px var(--sun-300)) drop-shadow(0 0 10px var(--sun-500)); }
+}
