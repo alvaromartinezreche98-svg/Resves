@@ -11097,3 +11097,9 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 }
 @media (min-width: 900px) { :root:root body.lp .wk__now { width: 100%; max-width: 46ch; } }
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root body.lp #floors .wk__head { gap: var(--space-5); } :root:root:root body.lp .wk__now { margin-top: var(--space-3); } }   /* v453: tighter gaps in the held column */
+/* v456 Memberships hero: a roomier middle row — taller film, bigger turning word, more space above and below */
+@media (min-width: 768px) {
+  :root:root:root:root:root:root:root body.lp .mj--c .mj__slot { height: clamp(110px, min(11.5vw, 19svh), 200px); width: clamp(190px, min(20vw, 33svh), 340px); }
+  :root:root:root:root:root:root body.lp .mj--c .mj__w { font-size: calc(var(--mjh) * 0.74); }
+  :root:root:root:root:root:root body.lp .mj--c .mj__mid { margin-block: clamp(var(--space-4), 3svh, var(--space-7)); }
+}
