@@ -10370,3 +10370,8 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v411 Floors: no rule under the photos */
 :root:root:root:root:root:root:root:root body.lp #floors .wk__meta { border-top: 0; padding-top: 0; }
 :root:root body.lp #floors .wk__meta::before { content: none; display: none; }
+/* v412 Memberships hero film: wider and lower (a landscape strip beside the turning word) */
+@media (min-width: 768px) {
+  :root:root:root:root body.lp .mj--c .mj__slot { width: clamp(200px, min(24vw, 38svh), 420px); height: clamp(72px, min(7.5vw, 12svh), 130px); }
+}
+@media (max-width: 767px) { :root:root:root:root body.lp .mj--c .mj__slot { width: 64vw; height: 24vw; } }
