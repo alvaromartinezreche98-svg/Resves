@@ -10571,3 +10571,32 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root body.lp .fu .fu__media { order: 0; position: relative; top: auto; height: 78vw; max-height: 460px; margin: var(--space-4) calc(var(--page-gutter) * -1) 0; }
   :root:root body.lp .fu__copy { order: 1; }
 }
+
+/* v417 Features "every feature" icons = the offices features view: same size (7–10.5rem), same line (1.35), the same
+   offset brand circle (88%, low-right) in the same colour order, and the same load — the strokes draw one after
+   another first, then the circle grows behind, then the small loop starts. */
+:root:root:root:root:root:root:root body.lp .fp__row, :root:root:root:root:root:root:root body.lp .fp__row--r { --ic: clamp(7rem, 10vw, 10.5rem); }
+:root:root:root:root:root:root:root body.lp .fp__icon { width: var(--ic); height: var(--ic); position: relative; isolation: isolate; }
+:root:root:root:root:root:root:root body.lp .fp__icon .fp__draw { width: 100%; height: 100%; overflow: visible; }
+:root:root:root:root:root:root:root body.lp .fp__icon .fp__draw path { stroke-width: 1.35; }
+:root:root:root:root:root:root:root body.lp .fp__icon::before { width: 88%; height: auto; aspect-ratio: 1; left: 36%; top: 28%; right: auto; bottom: auto; border-radius: 50%; z-index: -1; }
+:root:root:root:root:root:root:root body.lp .fp__row--c0 .fp__icon::before { background: var(--sun-300); }
+:root:root:root:root:root:root:root body.lp .fp__row--c1 .fp__icon::before { background: var(--clay-300); }
+:root:root:root:root:root:root:root body.lp .fp__row--c2 .fp__icon::before { background: var(--sage-300); }
+:root:root:root:root:root:root:root body.lp .fp__row--c3 .fp__icon::before { background: var(--sun-500); }
+:root:root:root:root:root:root:root body.lp .fp__row--c4 .fp__icon::before { background: var(--sage-200); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row .fp__icon { opacity: 1; transform: none; transition: none; }
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row .fp__draw { opacity: 1; }
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row .fp__draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s ease; }
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row.is-on .fp__draw path { stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(250ms + var(--pj, 0) * 160ms); }
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row .fp__icon::before { transform: scale(0.3); opacity: 0; transition: transform 0.35s ease, opacity 0.3s ease; }
+  :root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row.is-on .fp__icon::before { transform: none; opacity: 1;
+    transition: transform 900ms var(--m-ease, cubic-bezier(0.22, 1, 0.36, 1)) 950ms, opacity 600ms var(--m-ease, ease) 950ms; }
+  :root:root:root:root:root:root:root body.lp .fp__row.is-on [data-ic] .fp__draw { --idle: 1900ms; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row.is-on:hover .fp__icon::before { transform: translate3d(-4px, -3px, 0) scale(1.15); transition-delay: 0ms; transition-duration: 450ms; }
+}
+@media (max-width: 899px) { :root:root:root:root:root:root:root:root body.lp .fp__row, :root:root:root:root:root:root:root:root body.lp .fp__row--r { --ic: 5.5rem; } }
