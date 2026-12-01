@@ -11136,3 +11136,8 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 :root:root:root body.lp .msc__spec dt { grid-column: 2; align-self: end; }
 @media (max-width: 599px) { :root:root:root body.lp .msc__spec > div { grid-template-columns: minmax(0, 1fr); } :root body.lp .msc__ic { grid-row: auto; width: 32px; height: 32px; margin-bottom: var(--space-1); } :root:root:root body.lp .msc__spec :is(dt, dd) { grid-column: 1; } }
 :root:root:root:root body.lp .msc__spec > div { align-content: start; } @media (max-width: 599px) { :root:root:root:root body.lp .msc__spec > div { align-items: start; } }
+/* v464 Memberships: every card's button is the site's filled primary (green), not the outline */
+:root:root:root:root:root body.lp :is(.msc, .osx__card) .btn--outline { background: var(--color-primary); color: var(--color-text-on-dark); border-color: var(--color-primary);
+  box-shadow: none; --btn-bg: var(--color-primary); --btn-fg: var(--color-text-on-dark); }
+:root:root:root:root:root body.lp :is(.msc, .osx__card) .btn--outline :is(.btn__t, .btn__icon) { color: var(--color-text-on-dark); }
+@media (hover: hover) { :root:root:root:root:root body.lp :is(.msc, .osx__card) .btn--outline:hover { background: var(--color-primary-hover, var(--color-text)); border-color: var(--color-primary-hover, var(--color-text)); } }
