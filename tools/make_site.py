@@ -963,16 +963,16 @@ CT = {
 FU = {   # v414 Contact "find us" screen, after sondertattoolondon.com/find-the-shop — only facts already on the site
  'en': dict(kicker='Contact · Campo de Ourique, Lisbon', lead='We’ll show you around. Visits Monday to Friday, 10:00–17:00.',
             now='Team on site now · until 18:00', off='Team on site Monday to Friday, 9:00–18:00',
-            addr='Rua Saraiva de Carvalho, 1C<br>1250-240 Lisboa', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span><span class="fu__pc">1250-240 Lisboa · Campo de Ourique</span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
             book='Book a visit', dirs='Get directions', copy='Copy address', copied='Address copied',
             rows=[('On foot', 'Pick one to see the way on the map.'), ('By metro', 'Rato, on the yellow line, is a 5-minute walk.'), ('By car', 'Parking options nearby.')],
-            how='Getting here', view='View', map='Map', shop='Shopfront', shop_alt='The entrance of Resvés at Rua Saraiva de Carvalho 1C, Campo de Ourique'),
+            how='Getting here', wa_line='Message us', call='Call', view='View', map='Map', shop='Shopfront', shop_alt='The entrance of Resvés at Rua Saraiva de Carvalho 1C, Campo de Ourique'),
  'pt': dict(kicker='Contacto · Campo de Ourique, Lisboa', lead='Mostramos-lhe o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
             now='Equipa no local agora · até às 18h00', off='Equipa no local de segunda a sexta, das 9h00 às 18h00',
-            addr='Rua Saraiva de Carvalho, 1C<br>1250-240 Lisboa', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span><span class="fu__pc">1250-240 Lisboa · Campo de Ourique</span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
             book='Marcar visita', dirs='Como chegar', copy='Copiar morada', copied='Morada copiada',
             rows=[('A pé', 'Escolha um para ver o caminho no mapa.'), ('De metro', 'O Rato, na linha amarela, fica a 5 minutos a pé.'), ('De carro', 'Opções de estacionamento nas imediações.')],
-            how='Como chegar', view='Ver', map='Mapa', shop='Fachada', shop_alt='A entrada do Resvés na Rua Saraiva de Carvalho 1C, em Campo de Ourique'),
+            how='Como chegar', wa_line='Envie-nos uma mensagem', call='Ligar', view='Ver', map='Mapa', shop='Fachada', shop_alt='A entrada do Resvés na Rua Saraiva de Carvalho 1C, em Campo de Ourique'),
 }
 
 
@@ -1001,6 +1001,8 @@ def find_us(after, lang):
                 f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
         rows += f'\n          <div class="fu__row">{icon}<dt>{lab}</dt><dd><p>{txt}</p>{extra}</dd></div>'
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
+    _ic = lambda k: ('<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                     + ''.join(f'<path d="{d}"/>' for d in ICONS[k]) + '</svg>')
     copy = (f'\n      <div class="fu__copy">'
             f'\n        <p class="label fu__kicker">{t["kicker"]}</p>'
             f'\n        <h1 id="hero-title" class="fu__title" data-acf="hero_title"><span>{h["l1"]}</span> <span>{h["l2"]}</span></h1>'
@@ -1011,8 +1013,9 @@ def find_us(after, lang):
             f'<a class="fu__link" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener">{t["dirs"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>'
             f'<button type="button" class="fu__link fu__copybtn" data-copy="{t["addr_plain"]}" data-done="{t["copied"]}"><span>{t["copy"]}</span></button></div>'
             f'\n        <dl class="fu__how" aria-label="{t["how"]}">{rows}\n        </dl>'
-            f'\n        <ul class="fu__foot" data-acf="options.contact"><li><a href="https://wa.me/351932034939" rel="noopener">{wa}<span>WhatsApp</span></a></li>'
-            f'<li><a href="tel:+351932034939">+351 932 034 939</a></li><li><a href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a></li></ul>'
+            f'\n        <ul class="fu__foot" data-acf="options.contact"><li><a class="fu__chan fu__chan--wa" href="https://wa.me/351932034939" rel="noopener"><span class="fu__chi">{wa}</span><span><small>WhatsApp</small>{t["wa_line"]}</span></a></li>'
+            f'<li><a class="fu__chan" href="tel:+351932034939"><span class="fu__chi">{_ic("wi-phone")}</span><span><small>{t["call"]}</small>+351 932 034 939</span></a></li>'
+            f'<li><a class="fu__chan" href="mailto:hello@resvescowork.pt"><span class="fu__chi">{_ic("wi-mail")}</span><span><small>Email</small>hello@resvescowork.pt</span></a></li></ul>'
             f'\n      </div>')
     hero = (f'<section class="section ct ct--walk fu" id="contact" data-tone="paper" aria-labelledby="hero-title" data-acf="find_us">\n    <span id="location" aria-hidden="true"></span>'
             f'\n    <div class="fu__grid">\n      {mapblock}{copy}\n    </div>\n  </section>')
