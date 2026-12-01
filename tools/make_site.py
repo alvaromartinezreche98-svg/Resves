@@ -742,31 +742,31 @@ def features(lang, c):
             decor += glyph(DECO[ri], mx, my + (-190 if ri % 2 == 0 else 190), 130, 'wr__deco', '1.2')
     world = (f'<svg class="wr__world" viewBox="0 0 {W} {H}" data-w="{W}" aria-hidden="true" focusable="false">'
              f'<path class="wr__edge" d="{d}"/><path class="wr__road" d="{d}" data-wr-road/><path class="wr__lane" d="{d}"/>'
-             f'{decor}{stations}<g class="wr__coins" data-wr-coins></g>'
+             f'{decor}{stations}'
              f'<g class="wr__ball" data-wr-ball><ellipse class="wr__shadow" cx="6" cy="32" rx="32" ry="9"/>'
              f'<circle class="wr__orb" r="34"/><g data-wr-spin><path class="wr__stripe" d="M-34 0 A34 11 0 0 0 34 0"/><circle class="wr__dot" cx="0" cy="-20" r="5"/></g>'
              f'<circle class="wr__shine" cx="-12" cy="-13" r="8"/></g></svg>')
-    rooms = ''; stops = ''; tot = len(ROOMS)
+    rooms = ''; tot = len(ROOMS)
     for ri, (rid, en_t, pt_t, keys, thing) in enumerate(ROOMS):
         t1, t2 = en_t if en else pt_t
         items = ''.join(
             f'<li class="wr__it"><div><h4 class="wr__name">{names[k]}</h4><p class="wr__txt">{FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ""}</p></div>'
-            f'<span class="wr__ic wr__c{(ri + n) % 5}" aria-hidden="true">{draw(FP_IC[k], "wr__svg", "1.6")}</span></li>' for n, k in enumerate(keys))
+            f'<span class="wr__ic wr__c{(ri + n) % 5}" style="--n:{n}">{_fp_icon(k)}</span></li>' for n, k in enumerate(keys))
         rooms += (f'\n        <article class="wr__room" id="room-{rid}" data-wr="{ri}" aria-labelledby="wr-{lang}-{ri}">'
                   f'<span class="wr__mark wr__c{ri % 5}" aria-hidden="true">{draw(thing, "wr__svg", "1.5")}</span>'
                   f'<p class="wr__kick">{"Stop" if en else "Paragem"} {ri + 1:02d} · {len(keys)} {"features" if en else "características"}</p>'
                   f'<h3 class="wr__title" id="wr-{lang}-{ri}">{t1} <span class="wr__acc">{t2}</span></h3><ul class="wr__list">{items}</ul></article>')
-        stops += f'<li class="wr__stop{" is-on" if ri == 0 else ""}" data-wr-go="{ri}"><i></i><span>{t1} {t2}</span></li>'
     path = f"""
   <!-- ============================================ v494 every feature — a road through the office (after tinkeroll) -->
   <section class="section wr" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-wr-sec>
-    <div class="container wr__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="wr__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
     <div class="wr__walk">
-      <div class="wr__view" aria-hidden="true">{world}</div>
-      <aside class="wr__rail" aria-hidden="true"><ol>{stops}</ol></aside>
-      <div class="wr__rooms">{rooms}
+      <div class="container wr__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="wr__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
+      <div class="wr__stage">
+        <div class="wr__view" aria-hidden="true">{world}</div>
+        <div class="wr__rooms">{rooms}
+        </div>
+        <p class="wr__count" aria-hidden="true"><i></i><b data-wr-n>01</b> / {tot:02d}</p>
       </div>
-      <p class="wr__count" aria-hidden="true"><i></i><b data-wr-n>01</b> / {tot:02d}</p>
     </div>
   </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time

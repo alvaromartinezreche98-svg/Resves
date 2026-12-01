@@ -2907,53 +2907,46 @@
 
 
 
-/* v494 Features — a road through the office: the held section's progress rolls the ball along the road (it
-   rests at each station for a while, then rolls on to the next), the view follows the ball, coins on the way are
-   picked up, and the card of the station reached is shown. Rail stops jump to a station.
+/* v495 Features — a road through the office: entering the held section turns the page ground to the stop's tone;
+   its progress sets a target on the road (rest at each station, then roll on) and the ball eases towards it, so
+   the ride stays soft however the wheel moves. The view follows the ball; the card of the station reached shows.
    Phones / reduced motion: the cards are simply stacked (all shown). */
 (() => {
   const sec = document.querySelector('[data-wr-sec]'); if (!sec) return;
-  const walk = sec.querySelector('.wr__walk'), world = sec.querySelector('.wr__world'), road = sec.querySelector('[data-wr-road]');
-  const ball = sec.querySelector('[data-wr-ball]'), spin = sec.querySelector('[data-wr-spin]'), coinsG = sec.querySelector('[data-wr-coins]');
-  const rooms = [...sec.querySelectorAll('.wr__room')], stops = [...sec.querySelectorAll('.wr__stop')], sts = [...sec.querySelectorAll('[data-wr-st]')], nEl = sec.querySelector('[data-wr-n]');
+  const walk = sec.querySelector('.wr__walk'), stage = sec.querySelector('.wr__stage'), world = sec.querySelector('.wr__world'), road = sec.querySelector('[data-wr-road]');
+  const ball = sec.querySelector('[data-wr-ball]'), spin = sec.querySelector('[data-wr-spin]');
+  const rooms = [...sec.querySelectorAll('.wr__room')], sts = [...sec.querySelectorAll('[data-wr-st]')], nEl = sec.querySelector('[data-wr-n]');
   const live = () => matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
   const N = rooms.length, L = road.getTotalLength(), VH = 1000;
-  /* road length at each station: the point of the road nearest the station's x */
   const at = sts.map((g) => { const x = +g.dataset.x; let lo = 0, hi = L; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (road.getPointAtLength(m).x < x) lo = m; else hi = m; } return lo; });
-  /* coins: three between each pair of stations */
-  const NS = 'http://www.w3.org/2000/svg', coins = [];
-  for (let i = 0; i < N - 1; i++) for (const f of [0.28, 0.5, 0.72]) { const s = at[i] + (at[i + 1] - at[i]) * f, p = road.getPointAtLength(s);
-    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', '14'); c.setAttribute('class', 'wr__coin'); coinsG.appendChild(c); coins.push([s, c]); }
-  let cur = -1, q = false;
+  let cur = -1, target = at[0], pos = at[0], raf = 0;
   const show = (i) => { if (i === cur) return; cur = i; sec.dataset.step = String(i);
     rooms.forEach((r, k) => { r.classList.toggle('is-on', k === i); r.toggleAttribute('inert', k !== i); });
-    stops.forEach((s, k) => s.classList.toggle('is-on', k === i)); sts.forEach((g, k) => { g.classList.toggle('is-on', k === i); if (k <= i) g.classList.add('is-seen'); });
+    sts.forEach((g, k) => { g.classList.toggle('is-on', k === i); if (k <= i) g.classList.add('is-seen'); });
     nEl.textContent = String(i + 1).padStart(2, '0'); };
-  const range = () => { const sTop = sec.getBoundingClientRect().top + scrollY, head = sec.querySelector('.wr__head');
-    const start = sTop + head.offsetTop + head.offsetHeight + (parseFloat(getComputedStyle(head).marginBottom) || 0) - (parseFloat(getComputedStyle(walk).top) || 0);
-    return [start, Math.max(start + 1, sTop + sec.offsetHeight - innerHeight)]; };
-  const ease = (t) => t * t * (3 - 2 * t);
-  const tick = () => {
-    q = false;
-    if (!live()) { rooms.forEach((r) => { r.classList.add('is-on'); r.removeAttribute('inert'); }); cur = -1; return; }
-    const [a, b] = range(), p = Math.max(0, Math.min(0.9999, (scrollY - a) / (b - a)));
-    /* N-1 rides; each: rest at the station for 40%, roll for 60% */
-    const u = p * (N - 1), i = Math.min(N - 2, Math.floor(u)), f = u - i, t = ease(Math.max(0, (f - 0.4) / 0.6));
-    const s = p >= 0.9999 ? at[N - 1] : at[i] + (at[i + 1] - at[i]) * t, pt = road.getPointAtLength(s);
-    /* the view: the ball sits at ~64% of the box (72% on narrower screens) */
-    const k = walk.clientHeight / VH, bw = walk.clientWidth, aim = bw < 1024 ? 0.76 : 0.7, ww = Math.round(+world.dataset.w * k);
-    if (world.style.width !== ww + 'px') { world.style.width = ww + 'px'; world.style.height = walk.clientHeight + 'px'; }
+  const range = () => { const sTop = sec.getBoundingClientRect().top + scrollY; return [sTop, Math.max(sTop + 1, sTop + sec.offsetHeight - innerHeight)]; };
+  const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
+  /* the target on the road for a scroll progress: N-1 rides, each rests 35% at its station and rolls 65% */
+  const toS = (p) => { if (p >= 0.9999) return at[N - 1]; const u = p * (N - 1), i = Math.floor(u), f = u - i; return at[i] + (at[i + 1] - at[i]) * ease(Math.max(0, (f - 0.35) / 0.65)); };
+  const place = () => {
+    const k = stage.clientHeight / VH, bw = walk.clientWidth, aim = bw < 1024 ? 0.76 : 0.7, ww = Math.round(+world.dataset.w * k);
+    if (world.style.width !== ww + 'px') { world.style.width = ww + 'px'; world.style.height = stage.clientHeight + 'px'; }
+    const pt = road.getPointAtLength(pos);
     world.style.transform = `translate3d(${(bw * aim - pt.x * k).toFixed(1)}px, 0, 0)`;
     ball.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y - 6).toFixed(1)})`);
-    spin.setAttribute('transform', `rotate(${(s / 34 * 57.3 % 360).toFixed(1)})`);
-    coins.forEach(([cs, c]) => c.classList.toggle('is-got', s > cs - 6));
-    show(t > 0.55 ? i + 1 : i);
+    spin.setAttribute('transform', `rotate(${(pos / 34 * 57.3 % 360).toFixed(1)})`);
+    /* the card: the station the ball is nearest to */
+    let i = 0; for (let n = 1; n < N; n++) if (pos > (at[n - 1] + at[n]) / 2) i = n; show(i);
   };
-  stops.forEach((st, i) => st.addEventListener('click', () => {
-    const [a, b] = range(), y = a + (b - a) * (i === 0 ? 0 : Math.min(0.9999, (i - 1 + 0.98) / (N - 1)));
-    if (window.resvesScrollTo) window.resvesScrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
-  }));
-  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', () => { cur = -1; tick(); }); tick();
+  const loop = () => { const d = target - pos; pos += Math.abs(d) < 0.5 ? d : d * 0.075; place(); raf = Math.abs(target - pos) > 0.1 ? requestAnimationFrame(loop) : 0; };
+  const tick = () => {
+    if (!live()) { sec.classList.remove('is-in'); rooms.forEach((r) => { r.classList.add('is-on'); r.removeAttribute('inert'); }); cur = -1; return; }
+    const [a, b] = range(), r = sec.getBoundingClientRect();
+    sec.classList.toggle('is-in', r.top < innerHeight * 0.35 && r.bottom > innerHeight * 0.65);
+    target = toS(Math.max(0, Math.min(0.9999, (scrollY - a) / (b - a))));
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', () => { cur = -1; world.style.width = ''; place(); tick(); }); tick(); pos = target; place();
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
 })();

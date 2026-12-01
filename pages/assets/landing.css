@@ -11458,33 +11458,34 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 }
 
 /* ==========================================================================
-   v494 Features — every feature as a road through the office (after layernative.com/tinkeroll). The section holds
-   while a ball rolls along a winding road (the view follows it) and stops at six stations, each a drawn office
-   object on a pastel pad; at each stop a floating white card shows that room's 2–3 features. Coins on the road
-   are picked up as the ball passes. A rail of stops (click = go there) and 01 / 06 follow the ride.
-   Phones / reduced motion: no hold — the cards stacked along a dashed road line.
+   v495 Features — every feature as a road through the office (after layernative.com/tinkeroll). Entering the
+   section turns the whole page ground to the stop's tone (it shifts per stop). The section holds full-screen: the
+   label, title and line stay at the top; below, a ball rolls (eased, slow) along a winding road and rests at six
+   stations — each a drawn office object on a pastel pad — while a white card shows that stop's 2–3 features with
+   the site's drawn icons (strokes draw, the offset disc grows, then the small idle loop). 01 / 06 bottom-right.
+   Phones / reduced motion: no hold — the cards stacked along a road line.
    ========================================================================== */
-:root:root:root:root:root body.lp main > .section.wr:not([hidden]) { display: block; min-height: 0; padding: var(--section-y) 0 var(--space-8); }
-:root body.lp .section.wr { position: relative; }
-:root body.lp .section.wr::after { content: ""; display: block; height: 520svh; }
-:root body.lp .wr__head { display: grid; justify-items: center; gap: var(--space-3); text-align: center; margin-bottom: var(--space-7); }
+:root:root:root:root:root body.lp main > .section.wr:not([hidden]) { display: block; min-height: 0; padding: 0; background: var(--color-bg); transition: background-color 1.2s ease; }
+:root body.lp .section.wr { position: relative; --wr-bg: var(--linho-200); }
+:root body.lp .section.wr::after { content: ""; display: block; height: 760svh; }
+:root:root:root:root:root:root body.lp main > .section.wr.is-in { background: var(--wr-bg); }
+:root body.lp [data-wr-sec][data-step="1"] { --wr-bg: var(--sage-200); }
+:root body.lp [data-wr-sec][data-step="2"] { --wr-bg: var(--linho-100); }
+:root body.lp [data-wr-sec][data-step="3"] { --wr-bg: var(--sage-200); }
+:root body.lp [data-wr-sec][data-step="4"] { --wr-bg: var(--linho-warm); }
+:root body.lp [data-wr-sec][data-step="5"] { --wr-bg: var(--sage-200); }
+:root body.lp .wr__walk { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  padding-top: calc(var(--header-h) + var(--space-4)); box-sizing: border-box; }
+:root body.lp .wr__head { display: grid; justify-items: center; gap: var(--space-2); text-align: center; position: relative; z-index: 3; }
 :root body.lp .wr__head .hm-lead { max-width: 54ch; margin: 0; }
-:root body.lp .wr__walk { --wr-bg: var(--linho-200); position: sticky; top: calc(var(--header-h) + var(--space-3)); height: calc(100svh - var(--header-h) - var(--space-6));
-  width: min(100% - 2 * var(--page-gutter), var(--page-max)); margin-inline: auto; border-radius: 28px; overflow: hidden; background: var(--wr-bg);
-  transition: background-color 1.2s ease; isolation: isolate; }
-:root body.lp [data-wr-sec][data-step="1"] .wr__walk { --wr-bg: var(--sage-200); }
-:root body.lp [data-wr-sec][data-step="2"] .wr__walk { --wr-bg: var(--linho-100); }
-:root body.lp [data-wr-sec][data-step="3"] .wr__walk { --wr-bg: var(--sage-200); }
-:root body.lp [data-wr-sec][data-step="4"] .wr__walk { --wr-bg: var(--linho-warm); }
-:root body.lp [data-wr-sec][data-step="5"] .wr__walk { --wr-bg: var(--sage-200); }
+:root body.lp .wr__stage { position: relative; min-height: 0; }
 /* the world: one wide svg, moved by the script so the ball stays in view */
-:root body.lp .wr__view { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 7%, var(--black) 26%); mask-image: linear-gradient(to right, transparent 0, transparent 7%, var(--black) 26%); }
+:root body.lp .wr__view { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 :root:root body.lp .wr__world { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; max-height: none; overflow: visible; will-change: transform; }
 :root body.lp .wr__edge, :root body.lp .wr__road, :root body.lp .wr__lane { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 :root body.lp .wr__edge { stroke: var(--color-border); stroke-width: 96; }
 :root body.lp .wr__road { stroke: var(--color-surface); stroke-width: 84; }
-:root body.lp .wr__lane { stroke: var(--wr-bg); stroke-width: 4; stroke-dasharray: 22 26; transition: stroke 1.2s ease; }
+:root body.lp .wr__lane { stroke: var(--linho-200); stroke-width: 4; stroke-dasharray: 22 26; }
 :root body.lp .wr__pad { fill: var(--sun-300); opacity: 0.85; }
 :root body.lp .wr__c1 .wr__pad { fill: var(--clay-300); } :root body.lp .wr__c2 .wr__pad { fill: var(--sage-300); }
 :root body.lp .wr__c3 .wr__pad { fill: var(--linho-100); } :root body.lp .wr__c4 .wr__pad { fill: var(--sun-500); }
@@ -11492,14 +11493,11 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 :root body.lp .wr__thing path { stroke-dasharray: 1; stroke-dashoffset: 0; }
 :root body.lp .wr__sign { font-family: var(--font-label); font-size: 30px; font-weight: 700; letter-spacing: 0.14em; fill: var(--color-text-muted); } /* svg user units, not text size — check-tokens: allow */
 :root body.lp .wr__deco { color: var(--color-text); opacity: 0.18; }
-:root body.lp .wr__coin { fill: var(--sun-500); stroke: var(--sun-700); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.64, 1), opacity 0.45s ease; }
-:root body.lp .wr__coin.is-got { transform: translateY(-40px) scale(1.4); opacity: 0; }
 :root body.lp .wr__orb { fill: var(--color-clay); }
 :root body.lp .wr__stripe { fill: none; stroke: var(--color-surface); stroke-width: 6; stroke-linecap: round; opacity: 0.85; }
 :root body.lp .wr__dot { fill: var(--color-surface); opacity: 0.85; }
 :root body.lp .wr__shine { fill: var(--color-surface); opacity: 0.55; }
 :root body.lp .wr__shadow { fill: var(--color-text); opacity: 0.16; }
-/* the station the ball is at: its object draws itself and its pad swells */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   :root body.lp .wr__st .wr__thing path { stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s ease; }
   :root body.lp .wr__st.is-seen .wr__thing path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--pj) * 0.12s); }
@@ -11507,62 +11505,89 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root body.lp .wr__st.is-seen .wr__pad { transform: scale(1); }
   :root body.lp .wr__st.is-on .wr__pad { transform: scale(1.12); }
 }
-/* rail of stops */
-:root body.lp .wr__rail { position: absolute; left: var(--space-6); top: 50%; transform: translateY(-50%); z-index: 3; }
-:root body.lp .wr__rail ol { position: relative; display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-:root body.lp .wr__rail ol::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1.5px; background: var(--color-border); }
-:root body.lp .wr__stop { position: relative; display: flex; align-items: center; gap: var(--space-3); cursor: pointer; font-family: var(--font-label); font-size: var(--fs-eyebrow);
-  font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); transition: color 0.4s ease; }
-:root body.lp .wr__stop i { width: 10px; height: 10px; flex: none; border: 1.5px solid var(--color-text-muted); border-radius: 50%; background: var(--wr-bg); transition: background-color 0.4s, border-color 0.4s, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
-:root body.lp .wr__stop.is-on { color: var(--color-text); }
-:root body.lp .wr__stop.is-on i { border-color: var(--color-clay); background: var(--color-clay); transform: scale(1.3); }
-:root body.lp .wr__stop:hover { color: var(--color-text); }
-:root body.lp .wr__count { position: absolute; right: var(--space-6); bottom: var(--space-5); z-index: 3; display: flex; align-items: center; gap: var(--space-2); margin: 0;
+:root body.lp .wr__count { position: absolute; right: max(var(--page-gutter), (100% - var(--page-max)) / 2); bottom: var(--space-5); z-index: 3; display: flex; align-items: center; gap: var(--space-2); margin: 0;
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--color-surface); font-family: var(--font-display); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 :root body.lp .wr__count i { width: 12px; height: 12px; border-radius: 50%; background: var(--color-clay); }
 :root body.lp .wr__count b { color: var(--color-text); }
 /* the cards: one at a time, floating over the road */
-:root body.lp .wr__rooms { position: absolute; z-index: 2; left: calc(var(--space-6) + 13rem); top: var(--space-7); width: min(30rem, 38%); }
+:root body.lp .wr__rooms { position: absolute; z-index: 2; left: max(var(--page-gutter), (100% - var(--page-max)) / 2); top: var(--space-6); width: min(30rem, 40%); }
 :root body.lp .wr__room { position: absolute; inset: 0 0 auto; padding: var(--space-6) var(--space-6) var(--space-4); border-radius: 24px; background: var(--color-surface);
   box-shadow: 0 40px 80px -50px var(--color-shadow); visibility: hidden; transition: visibility 0s linear 0.5s; }
 :root body.lp .wr__room.is-on { visibility: visible; transition: visibility 0s; }
 :root body.lp .wr__mark { display: none; }
 :root body.lp .wr__kick { margin: 0 0 var(--space-3); font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
-:root:root:root:root:root:root:root:root body.lp .wr__title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 1.1rem + 1.8vw, 2.9rem);
+:root:root:root:root:root:root:root:root body.lp .wr__title { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 1.1rem + 1.6vw, 2.7rem);
   line-height: 1; letter-spacing: -0.02em; text-transform: none; color: var(--color-text); }
 :root:root body.lp .wr__title .wr__acc { color: var(--color-clay); }
 :root body.lp .wr__list { display: grid; margin: 0; padding: 0; list-style: none; }
 :root body.lp .wr__it { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); padding-block: var(--space-3); border-top: 1px solid var(--color-border); }
 :root:root:root:root:root body.lp .wr__name { margin: 0 0 var(--space-1); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); line-height: 1.25; text-transform: none; letter-spacing: 0; color: var(--color-text); }
 :root body.lp .wr__txt { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-body); }
-:root body.lp .wr__ic, :root body.lp .wr__mark { place-items: center; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--sun-300); }
-:root body.lp .wr__ic { display: grid; }
-:root body.lp .wr__ic.wr__c1, :root body.lp .wr__mark.wr__c1 { background: var(--clay-300); } :root body.lp .wr__ic.wr__c2, :root body.lp .wr__mark.wr__c2 { background: var(--sage-300); }
-:root body.lp .wr__ic.wr__c3, :root body.lp .wr__mark.wr__c3 { background: var(--linho-200); } :root body.lp .wr__ic.wr__c4, :root body.lp .wr__mark.wr__c4 { background: var(--sun-500); }
+/* the site's drawn icons (v329 style): strokes, an offset brand disc behind */
+:root body.lp .wr__ic { display: block; }
+:root:root:root body.lp .wr__ic { --ic: 3.6rem; }
+:root:root:root body.lp .wr__ic .fp__icon { width: var(--ic); height: var(--ic); --fp-ground: var(--color-surface); }
+:root body.lp .wr__ic.wr__c1 .fp__icon::before { background: var(--sage-300); }
+:root body.lp .wr__ic.wr__c2 .fp__icon::before { background: var(--sun-500); }
+:root body.lp .wr__ic.wr__c3 .fp__icon::before { background: var(--sage-200); }
+:root body.lp .wr__ic.wr__c4 .fp__icon::before { background: var(--sun-300); }
+:root body.lp .wr__ic .fp__draw :is(path, *) { transform-box: fill-box; transform-origin: 50% 50%; }
+:root body.lp .wr__room.is-on [data-ic] .fp__draw { --idle: 1800ms; }
+:root body.lp .wr__room.is-on [data-ic] .fp__draw { --idle: 1600ms; }
+:root body.lp .wr__room.is-on [data-ic="wi-clock"] .fp__draw path:nth-child(2) { transform-box: view-box; transform-origin: 24px 24px; animation: ic-spin 7s linear var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-wifi"] .fp__draw path:nth-child(-n+3) { animation: ic-pulse 2.2s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-wifi"] .fp__draw path:nth-child(2) { animation-delay: calc(var(--idle) + 0.25s); }
+:root body.lp .wr__room.is-on [data-ic="wi-wifi"] .fp__draw path:nth-child(1) { animation-delay: calc(var(--idle) + 0.5s); }
+:root body.lp .wr__room.is-on [data-ic="wi-coffee"] .fp__draw path:nth-child(3) { animation: ic-steam 2.4s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-clean"] .fp__draw path:nth-child(3) { animation: ic-pulse 1.4s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-users"] .fp__draw path:nth-child(-n+2) { animation: ic-bob 1.9s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-users"] .fp__draw path:nth-child(2) { animation-delay: calc(var(--idle) + 0.45s); }
+:root body.lp .wr__room.is-on [data-ic="wi-desk"] .fp__draw path:nth-child(3) { animation: ic-sway 2.6s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-print"] .fp__draw path:nth-child(3) { animation: ic-feed 2.4s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-pin"] .fp__draw { animation: ic-drop 3s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-meet"] .fp__draw path:nth-child(1) { animation: ic-bob 1.8s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-meet"] .fp__draw path:nth-child(2) { animation: ic-bob 1.8s ease-in-out calc(var(--idle) + 0.9s) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-sofa"] .fp__draw path:nth-child(1) { animation: ic-pop 3.2s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-leaf"] .fp__draw { animation: ic-swing 3s ease-in-out var(--idle) infinite; transform-origin: 20% 80%; }
+:root body.lp .wr__room.is-on [data-ic="wi-frame"] .fp__draw path:nth-child(3) { animation: ic-pulse 2.6s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-locker"] .fp__draw path:nth-child(4) { animation: ic-pulse 1.8s steps(2, end) var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-smile"] .fp__draw path:nth-child(3) { animation: ic-bob 1.6s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-dog"] .fp__draw path:nth-child(2) { transform-origin: 80% 10%; animation: ic-swing 1.2s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-dog"] .fp__draw path:nth-child(3) { transform-origin: 20% 10%; animation: ic-swing 1.2s ease-in-out calc(var(--idle) + 0.6s) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(5) { animation: ic-pulse 3.2s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__room.is-on [data-ic="wi-calm"] .fp__draw path:nth-child(-n+2) { animation: ic-bob 3.2s ease-in-out var(--idle) infinite alternate; }
+:root body.lp .wr__room.is-on [data-ic="wi-dog"] .fp__draw path:nth-child(6) { transform-box: fill-box; transform-origin: 50% 0; animation: ic-swing 0.9s ease-in-out var(--idle) infinite; }
+:root body.lp .wr__mark { place-items: center; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--sun-300); }
+:root body.lp .wr__mark.wr__c1 { background: var(--clay-300); } :root body.lp .wr__mark.wr__c2 { background: var(--sage-300); }
+:root body.lp .wr__mark.wr__c3 { background: var(--linho-200); } :root body.lp .wr__mark.wr__c4 { background: var(--sun-500); }
 :root body.lp .wr__svg { width: 62%; height: 62%; color: var(--color-text); overflow: visible; }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  :root body.lp .wr__room { opacity: 0; transform: translateY(36px) scale(0.98); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
-  :root body.lp .wr__room.is-on { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
-  :root body.lp .wr__it { opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease; }
-  :root body.lp .wr__room.is-on .wr__it { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  :root body.lp .wr__room.is-on .wr__it:nth-child(1) { transition-delay: 0.15s; }
-  :root body.lp .wr__room.is-on .wr__it:nth-child(2) { transition-delay: 0.24s; }
-  :root body.lp .wr__room.is-on .wr__it:nth-child(3) { transition-delay: 0.3s; }
+  :root body.lp .wr__room { opacity: 0; transform: translateY(36px) scale(0.98); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
+  :root body.lp .wr__room.is-on { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+  :root body.lp .wr__it > div { opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease; }
+  :root body.lp .wr__room.is-on .wr__it > div { opacity: 1; transform: none; transition: opacity 0.5s ease calc(0.15s + var(--n, 0) * 0.1s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.15s + var(--n, 0) * 0.1s); }
+  :root body.lp .wr__it:nth-child(2) { --n: 1; } :root body.lp .wr__it:nth-child(3) { --n: 2; }
+  /* icons: the strokes draw one after another, then the disc grows (as on the offices landing) */
+  :root body.lp .wr__ic .fp__draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s ease-in; }
+  :root body.lp .wr__room:not(.is-on) .wr__ic .fp__draw { opacity: 0; transition: opacity 0.2s 0.3s; }
+  :root body.lp .wr__room.is-on .wr__ic .fp__draw path { stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms cubic-bezier(0.65, 0, 0.35, 1) calc(250ms + var(--n, 0) * 140ms + var(--pj, 0) * 160ms); }
+  :root body.lp .wr__ic .fp__icon::before { transform: scale(0.4); opacity: 0; transition: transform 0.3s ease-in, opacity 0.25s ease; }
+  :root body.lp .wr__room.is-on .wr__ic .fp__icon::before { transform: none; opacity: 1; transition: transform 900ms var(--ease-out) calc(450ms + var(--n, 0) * 140ms), opacity 500ms ease calc(450ms + var(--n, 0) * 140ms); }
 }
 @media (max-width: 1199px) {
-  :root body.lp .wr__stop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  :root body.lp .wr__rooms { left: calc(var(--space-6) + var(--space-6)); width: min(28rem, 44%); }
+  :root body.lp .wr__rooms { width: min(28rem, 46%); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  :root body.lp .wr__rooms { width: 52%; top: var(--space-6); }
+  :root body.lp .wr__rooms { width: 54%; top: var(--space-5); }
   :root body.lp .wr__room { padding: var(--space-5) var(--space-5) var(--space-3); }
 }
-/* phones and reduced motion: no hold, the cards stacked along a dashed road */
+/* phones and reduced motion: no hold, the cards stacked along a road line */
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   :root body.lp .section.wr::after { display: none; }
-  :root body.lp .wr__walk { position: relative; top: auto; height: auto; overflow: visible; background: none; border-radius: 0; }
-  :root body.lp .wr__view, :root body.lp .wr__rail, :root body.lp .wr__count { display: none; }
-  :root body.lp .wr__rooms { position: relative; left: auto; top: auto; width: min(100%, 40rem); margin-inline: auto; display: grid; gap: var(--space-6); }
+  :root:root:root:root:root body.lp main > .section.wr:not([hidden]) { padding-block: var(--section-y); }
+  :root body.lp .wr__walk { position: relative; top: auto; height: auto; overflow: visible; padding-top: 0; gap: var(--space-6); }
+  :root body.lp .wr__view, :root body.lp .wr__count { display: none; }
+  :root body.lp .wr__rooms { position: relative; left: auto; top: auto; width: min(100% - 2 * var(--page-gutter), 40rem); margin-inline: auto; display: grid; gap: var(--space-6); }
   :root body.lp .wr__rooms::before { content: ""; position: absolute; left: calc(var(--space-5) + 1.6rem - 6px); top: var(--space-5); bottom: var(--space-5); width: 12px;
     border-radius: 6px; background: var(--color-surface); box-shadow: 0 0 0 2px var(--color-border); }
   :root body.lp .wr__room { position: relative; inset: auto; visibility: visible; }
@@ -11570,5 +11595,5 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 }
 @media (max-width: 767px) {
   :root body.lp .wr__room { padding: var(--space-5); }
-  :root body.lp .wr__ic { width: 2.8rem; }
+  :root:root:root body.lp .wr__ic { --ic: 3.2rem; }
 }
