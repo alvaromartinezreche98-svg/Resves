@@ -11542,3 +11542,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root body.lp .mj--c .mj__rot { justify-items: start; text-align: left; }
   :root:root:root:root:root:root body.lp .mj--c .mj__stk { transform: none; transform-origin: 0 50%; }
 }
+@media (min-width: 768px) { :root:root:root:root:root:root body.lp .mj--c .mj__mid { translate: 5vw 0; } }   /* v491: the film + turning word a little to the right */
