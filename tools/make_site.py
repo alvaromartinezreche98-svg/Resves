@@ -280,10 +280,11 @@ def other_solutions(lang, c, oid):
     from features import ICONS
     en = lang == 'en'
     ic = {0: 'wi-mail', 1: 'wi-meet', 2: 'wi-users'}
-    lead = ('Not ready for a membership? Register your company at our address, book the meeting room by the hour, '
-            'or bring your workshop to the Hall.' if en else
-            'Ainda não precisa de uma membership? Registe a sua empresa na nossa morada, reserve a sala de reuniões à hora '
-            'ou traga o seu workshop para o Hall.')
+    lead = ('Not ready for a membership? Use our address, book the meeting room or host a workshop.' if en else
+            'Ainda sem membership? Use a nossa morada, reserve a sala de reuniões ou organize um workshop.')
+    # v431: a shorter title on this page (the homepage keeps the client's line)
+    os_title = ('Solutions <small class="heading-aside">for</small> <span class="tw-hl">your growth.</span>' if en else
+                'Soluções <small class="heading-aside">para o</small> <span class="tw-hl">seu crescimento.</span>')
     rows = []
     for k, (aid, o) in enumerate(oid):
         paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[ic[k]]))
@@ -306,7 +307,7 @@ def other_solutions(lang, c, oid):
     <div class="container os__grid">
       <div class="os__head">
         <p class="label">{c["other_label"]}</p>
-        <h2 id="os-title" class="os__title" data-acf="other_title">{c["other_title"].replace("<br>", " ")}</h2>
+        <h2 id="os-title" class="os__title" data-acf="other_title">{os_title}</h2>
         <p class="os__lead" data-acf="other_subtitle">{lead}</p>
       </div>
       <div class="os__list">{"".join(rows)}

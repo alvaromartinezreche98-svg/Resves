@@ -10831,3 +10831,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root:root body.lp .mj--c .mj__w { font-size: calc(var(--mjh) * 0.6); }
 }
 :root:root body.lp .mj--c { --mjh: min(8.75vw, 14vh, 8rem); }
+/* v431 Other solutions: names at the site's section-title size; the last card holds in place a while before the
+   footer comes up (its line finishes drawing meanwhile) */
+:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__name { font-size: var(--fs-sec); line-height: 1.02; letter-spacing: -0.02em; text-transform: none; }
+@media (min-width: 600px) { :root:root:root:root:root:root body.lp #other-solutions .os__list::after { content: ""; display: block; height: 55svh; } }
