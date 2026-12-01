@@ -212,7 +212,7 @@ def memberships_hero(lang, p, visit):
           <span class="mj__big" aria-hidden="true">{b2}</span>
         </h1>
         <p class="mj__sub" data-acf="hero_subtitle">{p["sub"]}</p>
-        <div class="mj__actions">{visit}<a class="btn btn--outline" href="#compare">{MS[lang]["cmp"][0]}{ARROW}</a></div>
+        <div class="mj__actions">{visit}<a class="mj__jump" href="#compare">{MS[lang]["cmp"][0]}<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <figure class="mj__film" data-mj-film><video aria-hidden="true" muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-office-desks.webp"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video>
         <figcaption class="mj__over" data-acf="intro"><h2 class="mj__otitle" data-acf="intro_title">{MS[lang]["film_title"]}</h2><p class="mj__otext" data-acf="intro_text">{p["intro_text"]}</p></figcaption></figure>
@@ -238,15 +238,21 @@ def ms_split(lang):
 # wording is tightened. PT in the formal register.
 MS_SHORT = {
  'en': [dict(line='For individuals who need a flexible desk.', text='Shared hot desks, lounge areas and phone booths.',
-             note='Mon–Fri, 9h–18h (except national holidays)'),
-        dict(line='Your own desk, for stability &amp; community.', text='An ergonomic chair comes with it. Bring your monitor or rent one from us.'),
-        dict(line='For teams working on a project together.', text='Tailored space for remote or hybrid teams spending a few days or weeks in Lisbon.', note=''),
-        dict(line='Fewer distractions, more collaboration.', text='Furnished offices with ergonomic chairs and premium worktables, plus the meeting room, phone booths, events and coffee &amp; tea.')],
+             note='Except national holidays.', spec=[('Access', 'Mon–Fri, <span class="nw">9h–18h</span>'), ('Desk', 'Shared'), ('Term', 'A day to a month')]),
+        dict(line='Your own desk, for stability &amp; community.', text='An ergonomic chair comes with it. Bring your monitor or rent one from us.',
+             note='', spec=[('Access', '24/7'), ('Desk', 'Your own'), ('Term', 'Monthly')]),
+        dict(line='For teams working on a project together.', text='Tailored space for remote or hybrid teams spending a few days or weeks in Lisbon.',
+             note='', spec=[('Access', 'Upon request'), ('Desk', 'For your team'), ('Term', 'Days or weeks')]),
+        dict(line='Fewer distractions, more collaboration.', text='Furnished offices with ergonomic chairs and premium worktables, plus the meeting room, phone booths, events and coffee &amp; tea.',
+             note='', spec=[('Access', '24/7'), ('Desk', 'Private, up to 20'), ('Term', 'Monthly')])],
  'pt': [dict(line='Para profissionais que precisam de uma desk flexível.', text='Mesas partilhadas, zonas de lounge e phone booths.',
-             note='Seg–Sex, 9h–18h (exceto feriados nacionais)'),
-        dict(line='Uma desk só sua, com estabilidade e comunidade.', text='Inclui cadeira ergonómica. Traga o seu monitor ou alugue um connosco.'),
-        dict(line='Para equipas a trabalhar num projeto em conjunto.', text='Espaço à medida para equipas remotas ou híbridas que passam alguns dias ou semanas em Lisboa.', note=''),
-        dict(line='Menos distrações, mais colaboração.', text='Escritórios mobilados com cadeiras ergonómicas e mesas premium, mais a sala de reuniões, phone booths, eventos e café &amp; chá.')],
+             note='Exceto feriados nacionais.', spec=[('Acesso', 'Seg–Sex, <span class="nw">9h–18h</span>'), ('Secretária', 'Partilhada'), ('Duração', 'Um dia a um mês')]),
+        dict(line='Uma desk só sua, com estabilidade e comunidade.', text='Inclui cadeira ergonómica. Traga o seu monitor ou alugue um connosco.',
+             note='', spec=[('Acesso', '24/7'), ('Secretária', 'Só sua'), ('Duração', 'Mensal')]),
+        dict(line='Para equipas a trabalhar num projeto em conjunto.', text='Espaço à medida para equipas remotas ou híbridas que passam alguns dias ou semanas em Lisboa.',
+             note='', spec=[('Acesso', 'Sob pedido'), ('Secretária', 'Para a equipa'), ('Duração', 'Dias ou semanas')]),
+        dict(line='Menos distrações, mais colaboração.', text='Escritórios mobilados com cadeiras ergonómicas e mesas premium, mais a sala de reuniões, phone booths, eventos e café &amp; chá.',
+             note='', spec=[('Acesso', '24/7'), ('Secretária', 'Privada, até 20'), ('Duração', 'Mensal')])],
 }
 
 
@@ -263,7 +269,8 @@ def ms_card(p, c, pid, k, extra_id=''):
             f'<figure class="msc__pic" aria-hidden="true">{_pic(a, "msc__a", "(min-width: 900px) 42vw, 100vw")}{_pic(b, "msc__b", "(min-width: 900px) 42vw, 100vw")}'
             f'<span class="msc__num">{k + 1:02d}</span></figure>'
             f'<div class="msc__body"><p class="msc__price">{price}</p><h3 class="msc__name">{p["name"]}</h3><p class="msc__line">{p["line"]}</p>'
-            f'<p class="msc__text">{p["text"]}</p>{tags}'
+            + (('<dl class="msc__spec">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['spec']) + '</dl>') if p.get('spec') else '')
+            + f'<p class="msc__text">{p["text"]}</p>{tags}'
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
 
 
@@ -285,9 +292,9 @@ def other_solutions(lang, c, oid):
         price = '<span class="os__amt"><b>' + o["price"] + '</b>' + (f'<span>{o["per"]}</span>' if o['per'] else '') + '</span>'
         rows.append(f"""
           <article class="os__item os__item--{"fill" if k % 2 == 0 else "open"}" id="{aid}" style="--k:{k}">
-            <div class="os__top">{icon}<span class="os__n" aria-hidden="true">{k + 1:02d}</span></div>
-            <h3 class="os__name">{o["name"]}</h3>
-            <p class="os__text">{o["text"]}</p>
+            <span class="os__n" aria-hidden="true">{k + 1:02d}</span>
+            <div class="os__copy"><h3 class="os__name">{o["name"]}</h3>
+            <p class="os__text">{o["text"]}</p></div>
             <div class="os__foot"><p class="os__price">{price}<small>{o["note"]}</small></p>
               <a class="os__go" href="{o["cta"][1]}"><span>{o["cta"][0]}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>""")

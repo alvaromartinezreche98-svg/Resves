@@ -10239,3 +10239,60 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root body.lp .fh__scene .sc-swing { animation-delay: 2.8s; }
   :root:root body.lp .fh__scene .sc-glow { animation-delay: 2.7s; }
 }
+
+/* ==========================================================================
+   v407 Memberships, art-direction pass (header and footer untouched)
+   ========================================================================== */
+/* 1 · Hero: the sub reads at lead size under the big type; one button leads, the in-page jump is a quiet link */
+:root:root body.lp .mj--c .mj__sub { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.45; text-wrap: balance; color: var(--color-text); }
+:root:root body.lp .mj--c .mj__actions { align-items: center; gap: var(--space-6); }
+:root body.lp .mj__jump { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min, 44px); font-family: var(--font-label); font-size: var(--fs-small);
+  font-weight: 700; letter-spacing: var(--tr-meta, 0.12em); text-transform: uppercase; color: var(--color-text); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat; transition: background-size 0.35s var(--ease-out); }
+:root body.lp .mj__jump svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { :root body.lp .mj__jump:hover { background-size: 0 1px; background-position-x: 100%; } :root body.lp .mj__jump:hover svg { transform: translateY(3px); } }
+:root body.lp .mj__jump:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+@media (max-width: 767px) { :root:root body.lp .mj--c .mj__actions { justify-items: center; gap: var(--space-3); } :root body.lp .mj__jump { justify-content: center; width: 100%; } }
+
+/* 2 · Plans: the same three facts in the same place on every card, so they compare at a glance */
+:root body.lp .msc__spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin: var(--space-2) 0 var(--space-1);
+  border-block: 1.5px solid var(--color-text); }
+:root body.lp .msc__spec > div { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-3) 0; }
+:root body.lp .msc__spec > div + div { padding-left: var(--space-4); border-left: 1px solid var(--color-border); }
+:root body.lp .msc__spec dt { font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+:root body.lp .msc__spec dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); line-height: 1.25; color: var(--color-text); }
+:root:root body.lp .msc__rows { border-top: 0; }
+:root:root body.lp .msc__line { font-size: var(--fs-body); }
+:root:root body.lp .msc__text { color: var(--color-text-body); }
+:root:root body.lp .msc__note { color: var(--color-text-muted); }
+@media (max-width: 420px) { :root body.lp .msc__spec > div { padding-inline: 0 var(--space-2); } :root body.lp .msc__spec > div + div { padding-left: var(--space-2); } }
+
+/* 3 · Other solutions: an editorial ledger — hairline rows, outline numeral, copy, then the price and a text link;
+   no panels, no icons, no yellow pills (yellow stays the header's one call to action) */
+:root:root body.lp .os__list { border-top: 1.5px solid var(--color-text); }
+:root:root body.lp .os__item, :root:root body.lp .os__item--fill, :root:root body.lp .os__item--open { background: none; border-radius: 0; margin: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); row-gap: var(--space-4);
+  padding: var(--space-7) 0; border-bottom: 1px solid var(--color-border); }
+:root:root body.lp .os__item + .os__item { margin-top: 0; }
+:root:root body.lp .os__item--open::after { display: none; }
+@media (hover: hover) { :root:root body.lp .os__item--open:hover { background: none; } }
+:root:root body.lp .os__n { grid-row: 1 / span 2; align-self: start; opacity: 1; -webkit-text-stroke-color: var(--color-clay); font-size: clamp(2.4rem, 1.4rem + 2vw, 3.6rem); }
+:root body.lp .os__copy { display: grid; gap: var(--space-3); }
+:root:root body.lp .os__foot { grid-column: 2; margin: 0; padding: 0; border: 0; align-items: center; }
+:root:root body.lp .os__go { padding: 0; background: none; border-radius: 0; min-height: var(--tap-min, 44px); font-family: var(--font-label); font-size: var(--fs-small);
+  font-weight: 700; letter-spacing: var(--tr-meta, 0.12em); text-transform: uppercase; color: var(--color-text); box-shadow: none; }
+:root:root body.lp .os__go span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
+:root:root body.lp .os__go svg { width: 34px; height: 34px; padding: 9px; background: var(--color-text); color: var(--color-bg); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .os.is-armed .os__item { transform: translateY(24px); }
+  :root:root body.lp .os.is-armed .os__item .os__n { clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+  :root:root body.lp .os.is-armed .os__item.is-in .os__n { clip-path: inset(0); }
+}
+@media (max-width: 767px) {
+  :root:root body.lp .os__item, :root:root body.lp .os__item--fill, :root:root body.lp .os__item--open { column-gap: var(--space-4); padding: var(--space-6) 0; }
+  :root:root body.lp .os__foot { grid-column: 1 / -1; }
+}
+/* v407b: the hours never split at the dash; the ledger price sits flush; the phone jump link is only as wide as its words */
+:root body.lp .msc__spec .nw { white-space: nowrap; }
+:root:root body.lp .os__price > .os__amt { margin-left: 0; }
+@media (max-width: 767px) { :root:root:root body.lp .mj--c .mj__jump { width: auto; justify-self: center; align-self: center; margin-inline: auto; } }
