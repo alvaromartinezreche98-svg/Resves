@@ -11144,3 +11144,6 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v466 VAT note as the section's description line (not a pill) */
 :root:root:root:root:root body.lp .mb--page .mb__vat { display: block; margin: var(--space-4) auto 0; font-family: var(--font-display); font-size: var(--t-sub, var(--fs-lead)); font-weight: 400;
   letter-spacing: normal; text-transform: none; color: var(--color-text); text-align: center; }
+/* v467 Contact head: one gap between kicker, title, lead, status, address and actions */
+:root:root:root:root:root:root body.lp .fu__copy > :is(.fu__kicker, .fu__title, .fu__lead, .fu__status, .fu__addr, .fu__actions) { margin-top: 0; margin-bottom: 0; }
+:root:root:root:root:root:root body.lp .fu__copy > :is(.fu__title, .fu__lead, .fu__status, .fu__addr, .fu__actions) { margin-top: var(--space-2); }
