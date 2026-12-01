@@ -10512,3 +10512,35 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root body.lp .fu .wl__icon svg { opacity: 1 !important; }
 :root:root:root:root:root body.lp .fu__chips .wl__row[aria-pressed="true"] { color: var(--color-bg); }
 :root:root:root:root:root body.lp .fu__chips .wl__row[aria-pressed="true"] :is(.wl__name, .wl__time, .wl__icon) { color: var(--color-bg); opacity: 1; }
+
+/* v415 Features hero scene — the office itself, in the same line language (ink strokes, flat brand fills) */
+:root body.lp .fh__scene--room .sc-thin { stroke-width: 1.6; }
+:root body.lp .fh__scene--room .sc-wood-leg { stroke: var(--carvalho-700); stroke-width: 3; }
+:root body.lp .fh__scene--room .sc-fill-leaf { fill: var(--leaf-600); }
+:root body.lp .fh__scene--room .sc-fill-pine { fill: var(--carvalho-400); }
+:root:root body.lp .fh__scene--room .sc-fill-wood { fill: var(--carvalho-100); }
+:root body.lp .fh__scene--room .sc-fill-grey { fill: var(--pedra-300); }
+:root body.lp .fh__scene--room .sc-fill-sky { fill: var(--azul-200); opacity: 0.55; }
+:root body.lp .fh__scene--room .sc-fill-primary { fill: var(--color-primary); }
+:root body.lp .fh__scene--room .sc-fill-rug { fill: var(--linho-200); }
+:root body.lp .fh__scene--room .sc-rugline { stroke: var(--sun-500); stroke-width: 3; }
+:root body.lp .fh__scene--room .sc-grain { stroke: var(--carvalho-700); stroke-width: 1.2; opacity: 0.35; }
+:root body.lp .fh__scene--room .sc-shadow { fill: var(--color-text); opacity: 0.07; }
+:root body.lp .fh__scene--room .sc-neon { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 40px; letter-spacing: 0.01em;   /* check-tokens: allow — SVG user units */
+  fill: none; stroke: var(--sun-500); stroke-width: 1.8; filter: drop-shadow(0 0 4px var(--sun-300)) drop-shadow(0 0 10px var(--sun-500)); }
+@media (prefers-reduced-motion: no-preference) {
+  /* every group pops in on its own --sd (set in the markup), in the shared ease; the wall pieces drop from above */
+  :root:root:root body.lp .fh__scene--room > :is(.sc-vine, .sc-frame, .sc-sky, .sc-duct) { animation-name: sc-drop; }
+  :root:root:root body.lp .fh__scene--room > .sc-neonwrap { animation: sc-neon-on 1.2s steps(1, end) var(--sd) both; }
+  :root body.lp .fh__scene--room .sc-vsway { transform-box: fill-box; transform-origin: 50% 0; animation: sc-vsway 5s ease-in-out calc(2.2s + var(--vk) * 0.4s) infinite alternate; }
+  :root body.lp .fh__scene--room .sc-neon { animation: sc-flicker 7s linear 3s infinite; }
+  :root body.lp .fh__scene--room .sc-crown { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-sway 4.6s ease-in-out 2.4s infinite alternate; }
+  :root body.lp .fh__scene--room .sc-pillow { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-breathe 3.4s ease-in-out 2.6s infinite; }
+  :root:root body.lp .fh__scene--room .sc-pillow--2 { animation-delay: 3.3s; }
+}
+@keyframes sc-vsway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes sc-neon-on { 0% { opacity: 0; } 20% { opacity: 1; } 28% { opacity: 0.2; } 40% { opacity: 1; } 48% { opacity: 0.4; } 60%, 100% { opacity: 1; } }
+@keyframes sc-flicker { 0%, 91%, 100% { opacity: 1; } 92% { opacity: 0.35; } 93% { opacity: 1; } 95% { opacity: 0.5; } 96% { opacity: 1; } }
+:root body.lp .fh__scene--room .sc-wall { fill: var(--color-bg-alt); opacity: 0.8; }
+:root:root body.lp .fh__scene--room .sc-rugline { stroke-width: 2; opacity: 0.7; }
+@media (prefers-reduced-motion: no-preference) { :root:root:root body.lp .fh__scene--room > .sc-wall { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--sd) both; } }

@@ -432,9 +432,9 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 
 FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
  'en': dict(l1='Everything <small class="heading-aside">you need,</small>', l2='<small class="heading-aside">on</small> <span class="fh__acc">two floors</span>', stickers=['Campo de Ourique', 'Free coffee &amp; tea'],
-            art='A drawn coworking corner: a desk with a laptop on wifi, a coffee with steam, a plant, a 24/7 clock, a yellow office chair, lockers, and a lounge armchair under a lamp.'),
+            art='A drawing of the Resvés room: the yellow ceiling duct, the “foi por um triz” neon, hanging plants and small prints on the white wall, the pine counter with a laptop and a coffee, yellow shell chairs at a round table, and the grey sofa with yellow cushions under a pendant lamp.'),
  'pt': dict(l1='Tudo <small class="heading-aside">o que precisa,</small>', l2='<small class="heading-aside">em</small> <span class="fh__acc">dois pisos</span>', stickers=['Campo de Ourique', 'Café e chá grátis'],
-            art='Um canto de coworking desenhado: secretária com portátil em wifi, café a fumegar, uma planta, relógio 24/7, cadeira amarela, cacifos e um cadeirão de lounge sob um candeeiro.'),
+            art='Um desenho da sala do Resvés: a conduta amarela no teto, o néon “foi por um triz”, plantas suspensas e pequenos quadros na parede branca, o balcão de pinho com um portátil e um café, cadeiras amarelas numa mesa redonda e o sofá cinzento com almofadas amarelas sob um candeeiro.'),
 }
 
 SCENE = """<svg class="fh__scene" viewBox="-70 0 780 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
@@ -486,6 +486,8 @@ SCENE = """<svg class="fh__scene" viewBox="-70 0 780 440" role="img" aria-labell
     <path pathLength="1" class="sc-dr sc-fill-sun sc-ink" d="M596 222 L648 222 L636 196 L608 196 Z"/></g></g>
 </svg>"""
 
+from features_scene import scene as _room_scene
+SCENE = _room_scene()   # v415: the office itself (duct, neon, hanging plants, pine counter, shell chairs, sofa)
 
 def _sub2(sub):
     """v394: the offices' hero sub — first sentence strong, the rest lighter"""
