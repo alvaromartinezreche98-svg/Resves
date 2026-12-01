@@ -2300,20 +2300,33 @@
       if (on !== lastOn) { words.forEach((w, i) => w.classList.toggle('is-on', i < on)); lastOn = on; }
       stks.forEach((s, i) => s.classList.toggle('is-on', p > 0.18 + i * 0.22));
     }
-    if (fp && len) {
-      const r = track.getBoundingClientRect();
-      const p = clamp((vh * 0.6 - r.top) / r.height);
-      line.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
-      const drawn = len * p;
-      rows.forEach((row, i) => {   /* v361: on while the line has reached the row's icon; off again as the line retracts past it */
-        const on = row.classList.contains('is-on'), m = marks[i] ?? 0;
-        if (!on && drawn >= m - 8) row.classList.add('is-on'); else if (on && drawn < m - 60) row.classList.remove('is-on');
-      });
-    }
+    /* v457: the path is no longer tied to the scroll position — see the time-driven loop below */
     if (rb) rb.setAttribute('startOffset', `${(-((scrollY * 0.04) % 50)).toFixed(2)}%`);
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('load', () => { build(); tick(); });
+  /* v457 every feature: once the section is reached the path draws itself slowly, on its own clock; scrolling down
+     speeds it up, scrolling up slows it (it never runs backwards). Rows come in as the line reaches their icon. */
+  if (fp) {
+    let drawn = 0, started = false, lastT = 0, lastY = scrollY, boost = 0;
+    const BASE = 320;                       /* px of path per second (≈ one feature every 3 s) */
+    const loop = (t) => {
+      if (!len) { requestAnimationFrame(loop); return; }
+      const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
+      const dy = scrollY - lastY; lastY = scrollY;
+      boost = boost * 0.9 + (dy > 0 ? dy * 2.2 : 0);           /* scrolling down pushes it along */
+      let mult = dy < 0 ? 0.35 : 1;                              /* scrolling up holds it back */
+      const tip = track.getBoundingClientRect().top + (line.getPointAtLength(Math.min(drawn, len)).y || 0);
+      if (tip > innerHeight * 1.05) mult *= 0.25;                /* well ahead of the reader: ease off */
+      drawn = Math.min(len, drawn + (BASE * mult) * dt + boost * dt * 8);
+      line.style.strokeDashoffset = (len - drawn).toFixed(1);
+      rows.forEach((row, i) => { if (!row.classList.contains('is-on') && drawn >= (marks[i] ?? 0) - 8) row.classList.add('is-on'); });
+      if (drawn < len) requestAnimationFrame(loop);
+    };
+    const go = () => { if (started) return; started = true; lastY = scrollY; drawn = Math.max(drawn, (marks[0] ?? 0) - 4); requestAnimationFrame(loop); };   /* the first stop shows at once */
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(); io.disconnect(); } }), { rootMargin: '0px 0px -25% 0px' }); io.observe(track); }
+    else go();
+  }
   tick();
 })();
 
