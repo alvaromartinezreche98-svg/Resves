@@ -2806,9 +2806,9 @@
     zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.6) * 60).toFixed(3));
     zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.6) / 0.1)).toFixed(3));
     const tt = ease(clamp((p - 0.7) / 0.14)).toFixed(3);   /* the line comes in */
-    shade.style.setProperty('--fv-t', tt); copy.style.setProperty('--fv-t', tt);
-    if (tt > 0.45 && !copy.classList.contains('is-on')) copy.classList.add('is-on');
-    else if (tt < 0.15 && copy.classList.contains('is-on')) copy.classList.remove('is-on');
+    /* v462: the line no longer follows the scroll — once the film has opened it plays in on its own clock */
+    if (p > 0.66 && !copy.classList.contains('is-on')) { copy.classList.add('is-on'); shade.classList.add('is-on'); }
+    else if (p < 0.3 && copy.classList.contains('is-on')) { copy.classList.remove('is-on'); shade.classList.remove('is-on'); }
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
