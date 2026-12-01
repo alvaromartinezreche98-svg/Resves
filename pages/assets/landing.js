@@ -2591,6 +2591,26 @@
   setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
     k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);
   hero.classList.add('is-armed');
+  /* v403: the film title split into masked words (the offices' heading reveal), the accent span kept */
+  const ot = hero.querySelector('.mj__otitle');
+  if (ot && !ot.dataset.split) {
+    ot.dataset.split = '1'; ot.setAttribute('aria-label', ot.textContent.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const wrapWords = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(' '); return; }
+          const o = document.createElement('span'); o.className = 'mo-w'; o.setAttribute('aria-hidden', 'true');
+          const w = document.createElement('span'); w.className = 'mo-w__i'; w.style.setProperty('--i', i++); w.textContent = t; o.append(w); frag.append(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrapWords(n);
+    });
+    wrapWords(ot);
+    ot.parentElement.style.setProperty('--n', i);
+  }
   const pin = hero.querySelector('.mj__pin'), slot = hero.querySelector('[data-mj-slot]'), film = hero.querySelector('[data-mj-film]'), wrap = hero.querySelector('.mj__wrap'), tickEl = hero.querySelector('.mj__tick');
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
   let q = false;
@@ -2605,6 +2625,10 @@
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
     film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(6, 20, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(${c ? lerp(-5, 0, p).toFixed(2) : 0}deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
+    /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
+       closes again, so it plays each time */
+    if (p > 0.86 && !film.classList.contains('is-open')) film.classList.add('is-open');
+    else if (p < 0.6 && film.classList.contains('is-open')) film.classList.remove('is-open');
     wrap.style.opacity = (1 - clamp(p * 1.6)).toFixed(3);
     if (tickEl) tickEl.style.opacity = (1 - clamp(p * 2.2)).toFixed(3);
   };
