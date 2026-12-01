@@ -10198,3 +10198,44 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 @media (min-width: 768px) {
   :root:root:root:root body.lp.ip--features .fh__stk--3 { top: auto; bottom: -18%; right: -4%; left: auto; }
 }
+
+/* v406 Features hero scene — design + load order.
+   Design: the site's arch as a soft wall behind the desk (the clock, picture and wifi now sit on something), light
+   shadows under the furniture, the picture hangs from a nail on a string.
+   Order (after the title has risen): floor → wall → furniture left to right (the chair rolls in) → what is on the desk
+   (plant, laptop — its code starts typing —, mug) → the wall (clock, picture) → wifi → last, the lamp drops down on its
+   cord from the "Free coffee & tea" sticker. One timing family (ease-out pops, 0.1s steps that tighten). */
+:root body.lp .fh__scene .sc-wall { fill: var(--color-bg-alt); opacity: 0.75; }
+:root body.lp .fh__scene .sc-shadow { fill: var(--color-text); opacity: 0.07; }
+:root body.lp .fh__scene .sc-string { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .fh__scene > .sc-floor { --sd: 0.45s; }
+  :root:root body.lp .fh__scene > .sc-wall { --sd: 0.55s; transform-box: fill-box; transform-origin: 50% 100%; animation: sc-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--sd) both; }
+  :root:root body.lp .fh__scene > .sc-shadows { --sd: 0.7s; animation: sc-fade 0.8s ease var(--sd) both; }
+  :root:root body.lp .fh__scene > .sc-locker { --sd: 0.7s; }
+  :root:root body.lp .fh__scene > .sc-desk { --sd: 0.8s; }
+  :root:root body.lp .fh__scene > .sc-chair { --sd: 0.92s; animation-name: sc-roll; }
+  :root:root body.lp .fh__scene > .sc-lounge { --sd: 1.02s; }
+  :root:root body.lp .fh__scene > .sc-pot { --sd: 1.12s; }
+  :root:root body.lp .fh__scene > .sc-plant { --sd: 1.18s; }
+  :root:root body.lp .fh__scene > .sc-laptop { --sd: 1.26s; }
+  :root:root body.lp .fh__scene > .sc-mug { --sd: 1.36s; }
+  :root:root body.lp .fh__scene > .sc-clock { --sd: 1.46s; }
+  :root:root body.lp .fh__scene > .sc-art { --sd: 1.54s; }
+  :root:root body.lp .fh__scene > .sc-wifi { --sd: 1.64s; }
+  :root:root body.lp .fh__scene > .sc-hang { --sd: 1.78s; animation-name: sc-drop; animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); }
+  /* the laptop's code starts typing once the laptop is there; the steam once the mug is */
+  :root:root body.lp .fh__scene .sc-code { animation: sc-type 6s steps(8, end) calc(1.7s + var(--ci, 0) * 0.8s) infinite both; }
+  :root:root body.lp .fh__scene .sc-code--2 { --ci: 1; } :root:root body.lp .fh__scene .sc-code--3 { --ci: 2; } :root:root body.lp .fh__scene .sc-code--4 { --ci: 3; }
+  :root:root body.lp .fh__scene .sc-steam { animation-delay: 1.8s; } :root:root body.lp .fh__scene .sc-steam--2 { animation-delay: 2.5s; } :root:root body.lp .fh__scene .sc-steam--3 { animation-delay: 3.2s; }
+  :root:root body.lp .fh__scene .sc-pic { transform-box: view-box; transform-origin: 490px 12px; animation: sc-picsway 5s ease-in-out 2.4s infinite alternate; }
+}
+@keyframes sc-rise { from { opacity: 0; transform: scaleY(0.4); } to { opacity: 1; transform: none; } }
+@keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-roll { from { opacity: 0; transform: translateX(-40px) rotate(-4deg); } 70% { opacity: 1; transform: translateX(4px) rotate(0.6deg); } to { opacity: 1; transform: none; } }
+@keyframes sc-drop { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+@keyframes sc-picsway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .fh__scene .sc-swing { animation-delay: 2.8s; }
+  :root:root body.lp .fh__scene .sc-glow { animation-delay: 2.7s; }
+}

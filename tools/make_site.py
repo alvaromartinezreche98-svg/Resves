@@ -431,12 +431,14 @@ FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with 
 }
 
 SCENE = """<svg class="fh__scene" viewBox="-70 0 780 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
+  <path class="sc-wall" d="M178 230 V176 A142 142 0 0 1 462 176 V230 Z"/>
+  <g class="sc-shadows"><ellipse class="sc-shadow" cx="-6" cy="421" rx="52" ry="5"/><ellipse class="sc-shadow" cx="310" cy="421" rx="74" ry="6"/><ellipse class="sc-shadow" cx="622" cy="421" rx="70" ry="5"/></g>
   <g class="sc-clock"><circle class="sc-fill-paper" cx="118" cy="92" r="40"/><circle pathLength="1" class="sc-dr sc-ink" cx="118" cy="92" r="40" fill="none"/>
     <text class="sc-label" x="118" y="126" text-anchor="middle">24/7</text>
     <line class="sc-ink sc-hand sc-hand--h" x1="118" y1="92" x2="118" y2="70"/><line class="sc-ink sc-hand sc-hand--m" x1="118" y1="92" x2="138" y2="92"/>
     <circle class="sc-fill-clay" cx="118" cy="92" r="4"/></g>
-  <g class="sc-art"><g transform="rotate(4 490 82)"><rect pathLength="1" class="sc-dr sc-fill-paper sc-ink" x="434" y="36" width="112" height="86" rx="4"/>
-    <circle class="sc-fill-sun" cx="470" cy="70" r="14"/><path pathLength="1" class="sc-dr sc-ink" fill="none" d="M446 108 C 470 86, 488 112, 508 92 S 532 84, 536 98"/></g></g>
+  <g class="sc-art"><g class="sc-pic"><path class="sc-ink sc-string" fill="none" d="M450 40 L490 12 L530 46"/><circle class="sc-fill-ink" cx="490" cy="12" r="3.5"/><g transform="rotate(4 490 82)"><rect pathLength="1" class="sc-dr sc-fill-paper sc-ink" x="434" y="36" width="112" height="86" rx="4"/>
+    <circle class="sc-fill-sun" cx="470" cy="70" r="14"/><path pathLength="1" class="sc-dr sc-ink" fill="none" d="M446 108 C 470 86, 488 112, 508 92 S 532 84, 536 98"/></g></g></g>
   <line pathLength="1" class="sc-dr sc-ink sc-floor" x1="-60" y1="420" x2="700" y2="420"/>
   <g class="sc-desk"><rect pathLength="1" class="sc-dr sc-fill-wood sc-ink" x="116" y="230" width="408" height="16" rx="6"/>
     <line pathLength="1" class="sc-dr sc-ink" x1="146" y1="246" x2="146" y2="420"/><line pathLength="1" class="sc-dr sc-ink" x1="494" y1="246" x2="494" y2="420"/></g>
