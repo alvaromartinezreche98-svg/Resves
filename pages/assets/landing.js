@@ -2784,16 +2784,17 @@
   const tick = () => {
     q = false;
     const r = sec.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight));
-    const z = ease(clamp((p - 0.12) / 0.5));                 /* 0.12 → 0.62: the letters open */
+    const z = ease(clamp((p - 0.14) / 0.56));                 /* v438: 0.14 → 0.70, slower */
     /* written straight on the few elements that read them (the variable router cannot write into SVG) */
-    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.2) * 60).toFixed(3));
-    zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.5) / 0.12)).toFixed(3));
-    const tt = ease(clamp((p - 0.62) / 0.16)).toFixed(3);   /* the line comes in */
+    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.6) * 60).toFixed(3));
+    zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.6) / 0.1)).toFixed(3));
+    const tt = ease(clamp((p - 0.7) / 0.14)).toFixed(3);   /* the line comes in */
     shade.style.setProperty('--fv-t', tt); copy.style.setProperty('--fv-t', tt);
     if (tt > 0.45 && !copy.classList.contains('is-on')) copy.classList.add('is-on');
     else if (tt < 0.15 && copy.classList.contains('is-on')) copy.classList.remove('is-on');
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
+  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('fv-in'); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }   /* v438: letters one by one */
   if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); })).observe(sec);
 })();

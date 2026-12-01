@@ -10878,3 +10878,12 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .fv__copy:not(.is-on) .fv__label { opacity: 0; letter-spacing: 0.34em; }
 }
 @media (max-width: 767px) { :root:root body.lp :is(.fv__vid, .fv__shade) { border-radius: var(--radius-md, 14px); } }
+/* v438 "The space": a longer, slower open; the wordmark's letters come in one by one; the label in white */
+:root:root:root:root:root:root body.lp main > .section.fv:not([hidden]) { height: 340svh; }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp [data-fv]:not(.fv-in) .fv__l { fill: white; }
+  :root body.lp .fv__l { transition: fill 0.6s ease calc(var(--li) * 0.14s); }
+  :root body.lp [data-fv]:not(.fv-in) .fv__le { opacity: 0; }
+  :root body.lp .fv__le { transition: opacity 0.6s ease calc(var(--li) * 0.14s); }
+}
+:root:root:root:root:root:root body.lp #fv-label, :root:root:root:root:root:root body.lp .fv #fv-label.ey { color: var(--color-text-on-dark) !important; }
