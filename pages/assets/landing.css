@@ -10340,3 +10340,30 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v408c: the floor list separator ends a line instead of starting one */
 :root:root:root:root:root:root body.lp #floors .wk__chips li + li::before { content: none; }
 :root:root:root:root:root:root body.lp #floors .wk__chips li:not(:last-child)::after { content: "·"; margin: 0 0.6em; color: var(--color-clay); }
+
+/* v410 Floors: two equal halves, a wider gap, the photo sized so a whole floor (photo + name + words + text) fits one
+   screen; every part comes in with motion — the arch opens from the bottom, the rule draws, the name rises, then
+   the words and the text (landing.js v410 adds .is-in). */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root body.lp #floors .wk__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(var(--space-8), 7vw, var(--space-11)); align-items: start; }
+  :root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) .wk__link { margin-top: 0; }
+  :root:root:root:root:root:root:root body.lp #floors .wk__pic, :root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) .wk__pic {
+    aspect-ratio: auto; height: clamp(280px, calc(100svh - var(--header-h) - 21rem), 620px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp #floors.wk-armed .wk__pic { clip-path: inset(100% 0 0 0 round 50% 50% 0 0); transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--fd, 0s); }
+  :root body.lp #floors.wk-armed .wk__pic img { transform: scale(1.12); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) var(--fd, 0s); }
+  :root:root:root:root:root:root:root body.lp #floors.wk-armed .wk__meta { border-top-color: transparent; position: relative; }
+  :root body.lp #floors.wk-armed .wk__meta::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--color-text);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--fd, 0s) + 0.45s); }
+  :root body.lp #floors.wk-armed :is(.wk__name, .wk__chips, .wk__text) { opacity: 0; transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :root body.lp #floors.wk-armed .wk__name { transition-delay: calc(var(--fd, 0s) + 0.6s); }
+  :root body.lp #floors.wk-armed .wk__chips { transition-delay: calc(var(--fd, 0s) + 0.72s); }
+  :root body.lp #floors.wk-armed .wk__text { transition-delay: calc(var(--fd, 0s) + 0.84s); }
+  :root body.lp #floors.wk-armed .wk__card:nth-child(2) { --fd: 0.18s; }
+  :root body.lp #floors.wk-armed .wk__card.is-in .wk__pic { clip-path: inset(0 0 0 0 round 0); }
+  :root body.lp #floors.wk-armed .wk__card.is-in .wk__pic img { transform: none; }
+  :root body.lp #floors.wk-armed .wk__card.is-in .wk__meta::before { transform: none; }
+  :root body.lp #floors.wk-armed .wk__card.is-in :is(.wk__name, .wk__chips, .wk__text) { opacity: 1; transform: none; }
+}

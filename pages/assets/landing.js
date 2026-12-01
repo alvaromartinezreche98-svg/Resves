@@ -2675,3 +2675,12 @@
   if (document.fonts) document.fonts.ready.then(place);
   place();
 })();
+
+/* v410 Features floors: each floor comes in once it is on screen (photo, rule, name, words, text — CSS v410) */
+(() => {
+  const sec = document.querySelector('#floors'); if (!sec || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...sec.querySelectorAll('.wk__card')]; if (!cards.length) return;
+  sec.classList.add('wk-armed');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  cards.forEach((c) => io.observe(c));
+})();
