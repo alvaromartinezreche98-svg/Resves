@@ -11129,3 +11129,10 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root:root body.lp .fv__copy:not(.is-on) #fv-label { opacity: 0 !important; }
   :root:root:root:root:root:root:root body.lp .fv__copy.is-on #fv-label { opacity: 1 !important; letter-spacing: var(--tr-meta, 0.14em); transition: opacity 0.9s ease 0.2s, letter-spacing 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) 0.2s; }
 }
+/* v463 plan facts carry the client's icons: icon, label, value — easier to scan */
+:root:root:root body.lp .msc__spec > div { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); row-gap: 2px; align-items: center; }
+:root body.lp .msc__ic { grid-row: 1 / span 2; width: 40px; height: 40px; object-fit: contain; }
+:root:root:root body.lp .msc__spec dd { grid-column: 2; }
+:root:root:root body.lp .msc__spec dt { grid-column: 2; align-self: end; }
+@media (max-width: 599px) { :root:root:root body.lp .msc__spec > div { grid-template-columns: minmax(0, 1fr); } :root body.lp .msc__ic { grid-row: auto; width: 32px; height: 32px; margin-bottom: var(--space-1); } :root:root:root body.lp .msc__spec :is(dt, dd) { grid-column: 1; } }
+:root:root:root:root body.lp .msc__spec > div { align-content: start; } @media (max-width: 599px) { :root:root:root:root body.lp .msc__spec > div { align-items: start; } }

@@ -256,6 +256,12 @@ MS_SHORT = {
 }
 
 
+# v463: the client's own icon family on the plan facts (Access · Desk · Term)
+SPEC_IC = ['<img class="msc__ic" src="/img/icons/hours.webp" width="64" height="64" alt="" loading="lazy" decoding="async">',
+           '<img class="msc__ic" src="/img/icons/table-chair.webp" width="64" height="64" alt="" loading="lazy" decoding="async">',
+           '<svg class="msc__ic" aria-hidden="true"><use href="#wi-calendar"/></svg>']
+
+
 def ms_card(p, c, pid, k, extra_id=''):
     name, href, kind = p['cta']
     attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
@@ -269,7 +275,7 @@ def ms_card(p, c, pid, k, extra_id=''):
             f'<figure class="msc__pic" aria-hidden="true">{_pic(a, "msc__a", "(min-width: 900px) 42vw, 100vw")}{_pic(b, "msc__b", "(min-width: 900px) 42vw, 100vw")}'
             f'<span class="msc__num">{k + 1:02d}</span></figure>'
             f'<div class="msc__body"><p class="msc__price">{price}</p><h3 class="msc__name">{p["name"]}</h3><p class="msc__line">{p["line"]}</p>'
-            + (('<dl class="msc__spec">' + ''.join(f'<div><dt>{a}</dt><dd>{b}' + (f'<small>{p["note"]}</small>' if i == 0 and p['note'] else '') + '</dd></div>' for i, (a, b) in enumerate(p['spec'])) + '</dl>') if p.get('spec') else '')
+            + (('<dl class="msc__spec">' + ''.join(f'<div>{SPEC_IC[i]}<dt>{a}</dt><dd>{b}' + (f'<small>{p["note"]}</small>' if i == 0 and p['note'] else '') + '</dd></div>' for i, (a, b) in enumerate(p['spec'])) + '</dl>') if p.get('spec') else '')
             + f'<p class="msc__text">{p["text"]}</p>{tags}'
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
 
