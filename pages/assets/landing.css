@@ -11319,3 +11319,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 :root:root:root:root:root:root body.lp .fu__addr { padding-left: 0; border-left: 0; }
 :root:root:root:root:root:root body.lp .fu__copy > .fu__more { margin: var(--space-5) 0 0; font-size: var(--fs-small); color: var(--color-text-body); }
 :root body.lp .fu__more a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-clay); text-underline-offset: 4px; }
+:root:root:root:root:root:root:root body.lp .fu__copy > .fu__how { margin-top: var(--space-6); }   /* v479: closer to the actions */
