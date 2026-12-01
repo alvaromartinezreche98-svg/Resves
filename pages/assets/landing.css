@@ -11008,3 +11008,13 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root:root:root body.lp .fu__book .field__hint { margin-top: var(--space-2); }
 :root:root:root:root:root:root:root body.lp .fu__book .check { margin-top: var(--space-6); }
 :root:root:root:root:root:root:root body.lp .fu__book .form__foot { margin-top: var(--space-6); }
+/* v444 Other solutions: the drawing is a small mark in the panel's top-right (no turning) — it draws in and swaps with
+   the open card; the title and lead come in with motion when the section arrives */
+:root:root:root:root:root body.lp .osx__art { left: auto; top: var(--space-6); right: var(--space-7); width: clamp(7rem, 11vw, 10rem); transform: none; }
+:root:root body.lp .osx__draw path { stroke-width: 1.2; }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp [data-osx] .osx__title .mo-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  :root body.lp [data-osx] .osx__title .mo-w__i { display: inline-block; transform: translateY(110%); transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.1s + var(--i) * 70ms); }
+  :root body.lp [data-osx] .osx__lead { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease 0.55s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s; }
+  :root body.lp [data-osx].osx-in .osx__title .mo-w__i, :root body.lp [data-osx].osx-in .osx__lead { opacity: 1; transform: none; }
+}

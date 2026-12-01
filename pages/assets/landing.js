@@ -2808,6 +2808,18 @@
   const sec = document.querySelector('[data-osx]'); if (!sec) return;
   const track = sec.querySelector('.osx__track'), panel = sec.querySelector('.osx__panel'), art = sec.querySelector('.osx__art');
   const cards = [...sec.querySelectorAll('.osx__card')];
+  /* v444: the title in masked words + the lead, revealed when the section arrives */
+  const ttl = sec.querySelector('.osx__title');
+  if (ttl && !ttl.dataset.split) { ttl.dataset.split = '1'; ttl.setAttribute('aria-label', ttl.textContent.replace(/\s+/g, ' ').trim()); let wi = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; }
+          const o = document.createElement('span'); o.className = 'mo-w'; o.setAttribute('aria-hidden', 'true');
+          const i = document.createElement('span'); i.className = 'mo-w__i'; i.style.setProperty('--i', wi++); i.textContent = w; o.append(i); f.append(o); });
+        n.replaceWith(f); } else if (n.nodeType === 1) walk(n); });
+    walk(ttl); }
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('osx-in'); io.disconnect(); } }), { threshold: 0.15 }); io.observe(sec); }
+  else sec.classList.add('osx-in');
   const live = () => matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   let q = false;
@@ -2820,7 +2832,6 @@
     const max = Math.max(0, lastCentre - pw / 2);
     const x = -max * p;
     track.style.setProperty('--osx-x', `${x.toFixed(1)}px`);
-    art.style.setProperty('--osx-r', `${(p * 24 - 12).toFixed(2)}deg`); art.style.setProperty('--osx-z', (0.94 + Math.sin(p * Math.PI) * 0.1).toFixed(3));
     let best = 0, bd = Infinity;
     cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 + x - pw / 2); if (d < bd) { bd = d; best = i; } });
     cards.forEach((c, i) => c.classList.toggle('is-on', i === best));
