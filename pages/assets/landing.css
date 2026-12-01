@@ -11425,3 +11425,13 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root:root:root body.lp .fu__row { padding-block: var(--space-3); }
   :root:root:root:root:root:root:root:root body.lp .fu__chips .wl__row { min-height: 32px; }
 }
+/* v484 Memberships plan boxes: one gap between columns and rows, more inner padding, taller photos, photos level
+   (the #passes anchor no longer takes a flex slot in the first card), the same radius on box and photo */
+:root:root:root:root:root:root body.lp .msc > .mb__anchor { position: absolute; top: 0; left: 0; width: 0; height: 0; margin: 0; }
+:root:root:root:root:root:root body.lp .msc { padding: var(--space-5) var(--space-5) var(--space-7); border-radius: 20px; }
+:root:root:root:root:root:root body.lp .msc__body { padding-inline: var(--space-4); }
+:root:root:root:root:root:root:root body.lp .msc__pic { height: clamp(180px, 27svh, 260px); border-radius: 20px; }
+@media (min-width: 900px) {
+  :root:root:root:root:root:root:root body.lp .msc__grid { gap: clamp(var(--space-7), 4vw, var(--space-9)); column-gap: clamp(var(--space-7), 4vw, var(--space-9)); row-gap: clamp(var(--space-7), 4vw, var(--space-9)); }
+}
+@media (min-width: 900px) and (max-height: 760px) { :root:root:root:root:root:root:root:root body.lp .msc__pic { height: 150px; } }
