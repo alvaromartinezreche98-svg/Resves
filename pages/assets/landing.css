@@ -10961,3 +10961,26 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root body.lp .osx__price { grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--space-2); }
 :root:root body.lp .osx__price small { grid-column: 1 / -1; }
 @media (max-width: 899px), (prefers-reduced-motion: reduce) { :root:root:root:root body.lp .osx__card .osx__more { grid-template-rows: 1fr; } }
+
+/* v441 Contact right column, calmer: grouped spacing (title+lead · status+address · actions · getting here · channels),
+   slightly smaller supporting type, smaller icons and chips, more air in the timetable rows */
+:root:root:root:root body.lp .fu__copy { gap: var(--space-4); }
+:root:root:root:root body.lp .fu__copy > .fu__lead { margin-top: var(--space-1); max-width: 34ch; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }
+:root:root:root:root body.lp .fu__copy > .fu__status { margin-top: var(--space-6); }
+:root:root:root:root body.lp .fu__copy > .fu__addr { margin-top: var(--space-1); }
+:root:root:root:root body.lp .fu__street { font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.35rem); }
+:root:root:root:root body.lp .fu__street b { font-size: 0.78em; }
+:root:root:root:root body.lp .fu__copy > .fu__actions { margin-top: var(--space-5); }
+:root:root:root:root body.lp .fu__copy > .fu__how { margin-top: var(--space-9); }
+:root:root:root:root body.lp .fu__copy > .fu__foot { margin-top: var(--space-7); }
+:root:root:root:root:root body.lp .fu__row { padding: var(--space-6) 0; grid-template-columns: 44px 7rem minmax(0, 1fr); column-gap: var(--space-5); }
+:root:root:root:root:root body.lp .fu__ic { width: 44px; height: 44px; margin-top: -8px; }
+:root:root:root:root:root body.lp .fu__row dd p { font-size: var(--fs-small); }
+:root:root:root:root:root body.lp .fu__row dd { gap: var(--space-4); }
+:root:root:root:root:root:root body.lp .fu__chips .wl__row { min-height: 36px; padding: 0 var(--space-3) 0 var(--space-2); }
+:root:root:root:root:root:root body.lp .fu__chips .wl__icon { width: 22px; height: 22px; }
+:root:root:root:root:root:root body.lp .fu__chips .wl__name { font-size: var(--fs-eyebrow); }
+:root:root:root:root:root:root body.lp .fu__chips { gap: var(--space-2) var(--space-2); }
+:root:root:root:root:root body.lp .fu__foot .fu__chan { min-height: 56px; }
+:root:root:root:root:root body.lp .fu__chi { width: 38px; height: 38px; }
+@media (max-width: 899px) { :root:root:root:root:root body.lp .fu__row { grid-template-columns: 40px minmax(0, 1fr); } :root:root:root:root:root body.lp .fu__ic { width: 40px; height: 40px; } }
