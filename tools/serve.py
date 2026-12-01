@@ -27,7 +27,15 @@ class H(BaseHTTPRequestHandler):
         body = f.read_bytes()
         ctype = mimetypes.guess_type(f.name)[0] or 'application/octet-stream'
         if ctype.startswith('text/') or ctype == 'image/svg+xml': ctype += '; charset=utf-8'
-        self.send_response(status)
+        rng = re.match(r'bytes=(\d*)-(\d*)$', self.headers.get('Range', '') or '')
+        if rng and status == 200 and not ctype.startswith(TEXT):   # byte ranges, as Vercel serves media (seeking / looping)
+            a, b = rng.groups(); n = len(body)
+            start = int(a) if a else max(0, n - int(b)); end = int(b) if (a and b) else n - 1
+            end = min(end, n - 1); body = body[start:end + 1]; status = 206
+            self.send_response(206); self.send_header('Content-Range', f'bytes {start}-{end}/{n}')
+        else:
+            self.send_response(status)
+        self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Content-Type', ctype)
         for rx, hs in RULES:
             if rx.match(path):

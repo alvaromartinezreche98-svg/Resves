@@ -11249,3 +11249,6 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 }
 @media (min-width: 900px) and (max-height: 760px) { :root:root:root:root:root:root:root body.lp .msc__pic { height: 130px; } }
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root body.lp .msc .msc__body > .btn { margin-top: auto !important; } html:root:root:root:root:root:root:root:root body.lp .msc .msc__body > :is(.msc__rows, .msc__text, .msc__note) { margin-bottom: var(--space-4); } }
+/* v476 the two loop copies sit on top of each other: the base copy is always there, the twin fades over it when it leads */
+:root:root body.lp [data-fv] .fv__vid--twin { opacity: 0; transition: opacity 0.6s ease; }
+:root:root body.lp [data-fv] .fv__vid--twin.is-front { opacity: 1; }

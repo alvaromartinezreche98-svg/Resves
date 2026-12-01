@@ -2813,7 +2813,32 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
   if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('fv-in'); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }   /* v438: letters one by one */
-  if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }), { rootMargin: '400px 0px' }).observe(sec);   /* v455: loads only near the view */
+  /* v476: the clip is short (3.6 s) — it is loaded once into memory (blob) so the loop never re-fetches or stalls,
+     and plays a little slower so the loop comes round less often */
+  let fvLoaded = false;
+  const fvLoad = () => {
+    if (fvLoaded || !vid) return; fvLoaded = true;
+    const src = (vid.querySelector('source') || vid).getAttribute('src');
+    fetch(src).then((r) => r.blob()).then((b) => {
+      const url = URL.createObjectURL(b);
+      /* two copies, cross-faded just before the end: the loop never shows the decoder rewinding */
+      const twin = vid.cloneNode(false); twin.removeAttribute('autoplay'); twin.classList.add('fv__vid--twin'); twin.muted = true; twin.loop = false; vid.loop = false;
+      vid.after(twin); vid.src = url; twin.src = url; twin.load();
+      let front = vid, back = twin;
+      [vid, twin].forEach((v) => { v.playbackRate = 0.8; });
+      const swap = () => {
+        back.currentTime = 0; back.playbackRate = 0.8; back.play().catch(() => {});
+        back.classList.add('is-front'); front.classList.remove('is-front');
+        const old = front; setTimeout(() => { old.pause(); old.currentTime = 0; }, 700);
+        front = back; back = old;
+      };
+      [vid, twin].forEach((v) => v.addEventListener('timeupdate', () => { if (v === front && v.duration && v.currentTime > v.duration - 0.45) swap(); }));
+      vid.classList.add('is-front'); vid.play().catch(() => {});
+      sec.fvFront = () => front;
+    }).catch(() => { vid.loop = true; vid.preload = 'auto'; vid.play().catch(() => {}); });
+  };
+  if (vid) vid.addEventListener('playing', () => { vid.playbackRate = 0.8; });
+  if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fvLoad(); const f = sec.fvFront ? sec.fvFront() : vid; if (f.src) f.play().catch(() => {}); } else sec.querySelectorAll('.fv__vid').forEach((v) => v.pause()); }), { rootMargin: '400px 0px' }).observe(sec);   /* v455: loads only near the view */
 })();
 
 /* v440 Other solutions (after bakerstudio.nl): the track runs sideways with the scroll; the card nearest the centre opens */
