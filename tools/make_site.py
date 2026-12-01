@@ -336,7 +336,7 @@ def memberships(lang, c):
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
   <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
     <div class="container">
-      <header class="mb__head">
+      <header class="mb__head"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="mb__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
         <p class="mb__vat"><span class="badge badge--soon">{vat}</span></p>
@@ -345,16 +345,7 @@ def memberships(lang, c):
       </div>
     </div>
   </section>
-{os_html}
-
-  <!-- ============================================ Comparison: for anyone choosing between two plans -->
-  <section class="section cmp" id="compare" data-tone="sage" aria-labelledby="cmp-title">
-    <div class="container">
-      <header class="cmp__head"><p class="label">{"Side by side" if en else "Lado a lado"}</p><h2 id="cmp-title" class="cmp__title" data-acf="compare_title">{cmp_title}</h2></header>
-{cmp_cols}
-      <p class="cmp__vat">{vat}</p>
-    </div>
-  </section>'''
+{os_html}'''
 
 
 # ---------------------------------------------------------------- features

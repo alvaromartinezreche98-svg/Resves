@@ -81,7 +81,7 @@ C = {
    dict(name='Team Spaces', line='Ideal for a team collaborating on a project together.', text='Tailored solutions for remote or hybrid teams looking to spend a few days or weeks in sunny Lisbon.',
         note='Your team will enjoy the comfort and amenities ideal for collaboration &amp; productivity.', from_='', price='Upon request', per='', rows=[], cta=('Contact Us', '#contact', 'anchor')),
    dict(name='Private Offices', line='Fewer distractions, more collaboration.', text='Bring your team together in a private space where your ideas will become real and your business goals will be achieved. All private hubs are equipped with ergonomic chairs, premium worktables, access to a meeting room, phone booths, community events, coffee &amp; tea, and more.',
-        note='Up to 20 people.', from_='From', price='1,100€', per='/ month', rows=[], cta=('Request Proposal', '/private-offices/', 'page'), featured=True),
+        note='24/7 access · Up to 20 people.', from_='From', price='1,100€', per='/ month', rows=[], cta=('Request Proposal', '/private-offices/', 'page'), featured=True),
   ],
   other_label='Other Solutions', other_title='Elegant solutions <small class="heading-aside">to support your</small> business <small class="heading-aside">and</small> <span class="tw-hl">personal growth.</span>',
   others=[
@@ -157,7 +157,7 @@ C = {
    dict(name='Team Spaces', line='Ideal para equipas que estejam a trabalhar em projetos em conjunto.', text='Soluções personalizadas para equipas a trabalhar remotamente ou em sistema híbrido. Ideal para quem procura passar alguns dias ou semanas em Lisboa.',
         note='A sua equipa vai usufruir do conforto e das comodidades ideais para a colaboração e a produtividade.', from_='', price='Sob pedido', per='', rows=[], cta=('Contacte-nos', '#contact', 'anchor')),
    dict(name='Escritórios Privados', line='Menos distrações, mais colaboração.', text='Junte a sua equipa num espaço privado, onde as suas ideias se vão tornar realidade e os vossos objetivos serão alcançados. Todos os hubs privados estão equipados com cadeiras ergonómicas, mesas de trabalho premium e incluem acesso a sala de reuniões, phone booths, eventos da comunidade, café &amp; chá, e muito mais.',
-        note='Até 20 pessoas.', from_='A partir de', price='1.100€', per='/ mês', rows=[], cta=('Pedir Proposta', '/pt/escritorios-privados/', 'page'), featured=True),
+        note='Acesso 24/7 · Até 20 pessoas.', from_='A partir de', price='1.100€', per='/ mês', rows=[], cta=('Pedir Proposta', '/pt/escritorios-privados/', 'page'), featured=True),
   ],
   other_label='Outras Soluções', other_title='Soluções personalizadas <small class="heading-aside">para apoiar o</small> seu crescimento <small class="heading-aside">e da</small> <span class="tw-hl">sua equipa.</span>',
   others=[

@@ -10175,3 +10175,5 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root body.lp .hm-lead { font-weight: 400; }
 :root:root body.lp .mb--page .mb__vat { margin: var(--space-4) 0 0; display: flex; justify-content: center; }
 :root:root:root body.lp .fe--clean .fe__desc.fe__desc--visit { font-weight: 400; }
+/* v402 the plan cards are the comparison: "Compare the plans" (hero) lands on the plans header, clear of the fixed header */
+:root:root body.lp .mb__head > #compare.mb__anchor { display: block; height: 0; scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
