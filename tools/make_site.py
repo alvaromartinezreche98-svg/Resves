@@ -698,77 +698,28 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · v494 every feature as a road through the office (after layernative.com/tinkeroll): a winding road runs
-    #   through the held box, a ball rolls along it with the scroll and stops at six stations — each a drawn office
-    #   object (desk, meeting table, coffee, plant, the door, the team) — and at each stop a card shows that room's
-    #   2–3 features. Coins on the way are picked up. Phones / reduced motion: the cards stacked along a road line.
-    from features import ICONS
-    ROOMS = [('desks', ('The', 'desks'), ('As', 'secretárias'), ['internet', 'table-chair', 'locker'], 'wi-desk'),
-             ('meet', ('Meeting', 'room'), ('Sala de', 'reuniões'), ['meeting-room', 'print'], 'wi-meet'),
-             ('kitchen', ('Kitchen &', 'lounge'), ('Cozinha e', 'lounge'), ['coffee', 'lounge'], 'wi-coffee'),
-             ('calm', ('A calm', 'corner'), ('Um canto', 'calmo'), ['wellbeing', 'art-culture'], 'wi-leaf'),
-             ('in', ('Getting', 'in'), ('Como', 'entrar'), ['location', 'hours', 'pet'], 'wi-window'),
-             ('care', ('Looked', 'after'), ('Bem', 'cuidado'), ['cleaning', 'staff', 'community'], 'wi-users')]
-    def draw(key, cls, sw, extra=''):
-        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
-        return (f'<svg class="{cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" '
-                f'stroke-linejoin="round" aria-hidden="true" focusable="false"{extra}>{paths}</svg>')
-    def glyph(key, x, y, size, cls, sw):
-        """an icon placed inside the road's svg (48-unit icon scaled to size)"""
-        k = size / 48
-        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
-        return (f'<g class="{cls}" transform="translate({x - size / 2:.0f} {y - size / 2:.0f}) scale({k:.3f})" fill="none" stroke="currentColor" '
-                f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{paths}</g>')
-    # the road: stations every 1200 units, a bend between each pair, horizontal tangents (smooth S-curves)
-    SX, GAP, H = 900, 1200, 1000
-    W = SX * 2 + GAP * (len(ROOMS) - 1)
-    pts = [(-300, 800)]
-    for ri in range(len(ROOMS)):
-        sx = SX + ri * GAP; pts.append((sx, 720 if ri % 2 == 0 else 820))
-        if ri < len(ROOMS) - 1: pts.append((sx + GAP / 2, 900 if ri % 2 == 0 else 640))
-    pts.append((W + 300, 780))
-    d = f'M{pts[0][0]} {pts[0][1]}' + ''.join(
-        f' C{(a[0] + b[0]) / 2:.0f} {a[1]} {(a[0] + b[0]) / 2:.0f} {b[1]} {b[0]:.0f} {b[1]}' for a, b in zip(pts, pts[1:]))
-    stations = ''; decor = ''
-    DECO = ['wi-locker', 'wi-print', 'wi-sofa', 'wi-frame', 'wi-dog']
-    for ri, r in enumerate(ROOMS):
-        sx, sy = SX + ri * GAP, (720 if ri % 2 == 0 else 820)
-        stations += (f'<g class="wr__st wr__c{ri % 5}" data-wr-st="{ri}" data-x="{sx}">'
-                     f'<ellipse class="wr__pad" cx="{sx}" cy="{sy - 150}" rx="150" ry="38"/>'
-                     f'{glyph(r[4], sx, sy - 270, 220, "wr__thing", "1.3")}'
-                     f'<text class="wr__sign" x="{sx}" y="{sy + 110}" text-anchor="middle">{ri + 1:02d}</text></g>')
-        if ri < len(ROOMS) - 1:
-            mx = sx + GAP / 2; my = 900 if ri % 2 == 0 else 640
-            decor += glyph(DECO[ri], mx, my + (-190 if ri % 2 == 0 else 190), 130, 'wr__deco', '1.2')
-    world = (f'<svg class="wr__world" viewBox="0 0 {W} {H}" data-w="{W}" aria-hidden="true" focusable="false">'
-             f'<path class="wr__edge" d="{d}"/><path class="wr__road" d="{d}" data-wr-road/><path class="wr__lane" d="{d}"/>'
-             f'{decor}{stations}'
-             f'<g class="wr__ball" data-wr-ball><ellipse class="wr__shadow" cx="6" cy="32" rx="32" ry="9"/>'
-             f'<circle class="wr__orb" r="34"/><g data-wr-spin><path class="wr__stripe" d="M-34 0 A34 11 0 0 0 34 0"/><circle class="wr__dot" cx="0" cy="-20" r="5"/></g>'
-             f'<circle class="wr__shine" cx="-12" cy="-13" r="8"/></g></svg>')
-    rooms = ''; tot = len(ROOMS)
-    for ri, (rid, en_t, pt_t, keys, thing) in enumerate(ROOMS):
-        t1, t2 = en_t if en else pt_t
-        items = ''.join(
-            f'<li class="wr__it"><div><h4 class="wr__name">{names[k]}</h4><p class="wr__txt">{FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ""}</p></div>'
-            f'<span class="wr__ic wr__c{(ri + n) % 5}" style="--n:{n}">{_fp_icon(k)}</span></li>' for n, k in enumerate(keys))
-        rooms += (f'\n        <article class="wr__room" id="room-{rid}" data-wr="{ri}" aria-labelledby="wr-{lang}-{ri}">'
-                  f'<span class="wr__mark wr__c{ri % 5}" aria-hidden="true">{draw(thing, "wr__svg", "1.5")}</span>'
-                  f'<p class="wr__kick">{"Stop" if en else "Paragem"} {ri + 1:02d} · {len(keys)} {"features" if en else "características"}</p>'
-                  f'<h3 class="wr__title" id="wr-{lang}-{ri}">{t1} <span class="wr__acc">{t2}</span></h3><ul class="wr__list">{items}</ul></article>')
-    path = f"""
-  <!-- ============================================ v494 every feature — a road through the office (after tinkeroll) -->
-  <section class="section wr" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-wr-sec>
-    <div class="wr__walk">
-      <div class="container wr__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="wr__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
-      <div class="wr__stage">
-        <div class="wr__view" aria-hidden="true">{world}</div>
-        <div class="wr__rooms">{rooms}
-        </div>
-        <p class="wr__count" aria-hidden="true"><i></i><b data-wr-n>01</b> / {tot:02d}</p>
+    # 4 · every feature on a path drawn by the scroll (two26 "This is our thing")
+    rows = ''; n = 0
+    for gid, gname, keys in FEAT_GROUPS[lang]:
+        rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
+        for k in keys:
+            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k)
+            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"} fp__row--c{n % 5}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
+                     f'{_fp_icon(k)}<div class="fp__body"><h3 class="fp__title">{names[k]}</h3>'
+                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</div></li>')
+            n += 1
+    path = f'''
+  <!-- ============================================ v327 every feature, on a drawn path -->
+  <section class="section fp" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features">
+    <div class="container">
+      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
+      <div class="fp__track">
+        <svg class="fp__svg" aria-hidden="true" focusable="false"><path class="fp__line" d=""/></svg>
+        <ul class="fp__list" data-fp>{rows}
+        </ul>
       </div>
     </div>
-  </section>"""
+  </section>'''
     # 5 · questions as a chat (two26 FAQ): one answer open at a time
     qa = ''.join(f'''
           <li class="qa__item">
