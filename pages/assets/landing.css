@@ -10821,3 +10821,13 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp #other-solutions .os__num { margin-right: var(--space-3); font-weight: 700; color: var(--color-clay); }
 :root body.lp #other-solutions .os__barp { color: var(--color-text-muted); letter-spacing: 0.08em; }
 :root:root:root:root:root:root:root body.lp #other-solutions .os__bar { max-width: none; width: 100%; }
+/* v430 Memberships hero: the big lines at the offices title size (same formula), the top line in proportion; a taller film */
+:root body.lp .mj--c { --mjh: min(calc((100vw - 2 * var(--page-gutter)) / 7), 15vh); }
+@media (min-width: 1200px) { :root body.lp .mj--c { --mjh: min(calc((min(100vw, var(--page-max)) - 2 * var(--page-gutter) - 31rem - 5vw) / 6.9), 17vh); } }
+@media (min-width: 768px) {
+  :root:root:root:root body.lp .mj--c .mj__big { font-size: var(--mjh); }
+  :root:root:root:root body.lp .mj--c :is(.mj__s1, .mj__s2) { font-size: calc(var(--mjh) * 0.36); }
+  :root:root:root:root:root:root body.lp .mj--c .mj__slot { height: clamp(84px, min(8.8vw, 14svh), 156px); }
+  :root:root:root:root:root body.lp .mj--c .mj__w { font-size: calc(var(--mjh) * 0.6); }
+}
+:root:root body.lp .mj--c { --mjh: min(8.75vw, 14vh, 8rem); }
