@@ -11412,3 +11412,16 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v482 Features run: no curve behind the cards; the description as plain text (no pill box) */
 :root:root body.lp .hx__curve { display: none; }
 :root:root:root body.lp .hx__note { padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }
+/* v483 Contact (desktop): a tighter top so the three getting-here boxes fit the first screen */
+@media (min-width: 768px) {
+  :root:root:root:root:root:root:root body.lp .fu__copy { padding-top: calc(var(--header-h) + var(--space-6)); }
+  :root:root:root:root:root:root:root body.lp .fu__copy > :is(.fu__title, .fu__lead, .fu__status, .fu__addr, .fu__actions) { margin-top: var(--space-1); }
+  :root:root:root:root:root:root:root body.lp .fu__copy > .fu__how { margin-top: var(--space-5); gap: var(--space-2); }
+  :root:root:root:root:root:root:root body.lp .fu__row { padding: var(--space-4) var(--space-5); }
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  :root:root:root:root:root:root:root:root body.lp .fu__copy { padding-top: calc(var(--header-h) + var(--space-4)); }
+  :root:root:root:root:root:root:root:root body.lp .fu .fu__title { font-size: min(clamp(2rem, 1rem + 2.6vw, 3.6rem), 7vh) !important; }
+  :root:root:root:root:root:root:root:root body.lp .fu__row { padding-block: var(--space-3); }
+  :root:root:root:root:root:root:root:root body.lp .fu__chips .wl__row { min-height: 32px; }
+}
