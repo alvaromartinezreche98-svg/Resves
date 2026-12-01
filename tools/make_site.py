@@ -698,35 +698,45 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · v480 every feature as a pinned horizontal run: the section holds while the vertical scroll moves the row of
-    #   15 cards sideways; the card nearest the centre comes forward, the others recede; a progress bar + 01 / 15.
-    #   Phones: a native swipe carousel (scroll-snap).
+    # 4 · v489 every feature as three organic clusters (Work · Rest · Access & care): the section holds for three
+    #   scroll steps; each step brings one cluster to the centre — the group's title in the middle, its features as
+    #   pastel bubbles floating around it on hand-drawn curves; hover/focus shows the feature's line as a pill.
+    #   Phones: each cluster as a title + a compact grid of bubbles with their lines.
+    import math
     from features import ICONS
-    items = [(gname, k) for gid, gname, keys in FEAT_GROUPS[lang] for k in keys]
-    tot = len(items)
+    SUB = {'en': {'work': 'Everything you need to get things done.', 'rest': 'Places to pause between the work.', 'care': 'Looked after, all week long.'},
+           'pt': {'work': 'Tudo o que precisa para trabalhar.', 'rest': 'Espaços para fazer uma pausa.', 'care': 'Tudo cuidado, a semana inteira.'}}[lang]
     def draw(k):
         paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FP_IC[k]]))
-        return (f'<svg class="hx__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" '
+        return (f'<svg class="oc__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
                 f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg>')
-    cards = ''
-    for n, (gname, k) in enumerate(items):
-        note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
-        cards += (f'\n          <li class="hx__card hx__c{n % 5}" data-i="{n}" style="--k:{n}">'
-                  f'<span class="hx__art" aria-hidden="true"><span class="hx__sun"></span>{draw(k)}</span>'
-                  f'<p class="hx__meta"><span class="hx__n">{n + 1:02d}</span><span class="hx__g">{gname}</span></p>'
-                  f'<h3 class="hx__title">{names[k]}</h3>'
-                  + (f'<p class="hx__note">{note}</p>' if note else '') + '</li>')
+    JIT = [(0, 0), (3, -4), (-4, 3), (2, 4), (-3, -3), (4, 2)]
+    clusters = ''; dots = ''
+    for ci, (gid, gname, keys) in enumerate(FEAT_GROUPS[lang]):
+        n = len(keys); bubbles = ''; curves = ''
+        for b, k in enumerate(keys):
+            a = -math.pi / 2 + (2 * math.pi) * b / n + (0.35 if n % 2 == 0 else 0)
+            jx, jy = JIT[b % len(JIT)]
+            x = 50 + 37 * math.cos(a) + jx; y = 50 + 33 * math.sin(a) + jy
+            cx = 50 + (x - 50) * 0.5 + (y - 50) * 0.28; cy = 50 + (y - 50) * 0.5 - (x - 50) * 0.28
+            curves += f'<path pathLength="1" style="--b:{b}" d="M50 50 Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}"/>'
+            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
+            bubbles += (f'\n            <li class="oc__b oc__c{(ci * 2 + b) % 5}" style="--x:{x:.1f}%;--y:{y:.1f}%;--b:{b}" tabindex="0">'
+                        f'<span class="oc__disc" aria-hidden="true">{draw(k)}</span><span class="oc__name">{names[k]}</span>'
+                        + (f'<span class="oc__tip">{note}</span>' if note else '') + '</li>')
+        clusters += (f'\n        <div class="oc__set{" is-on" if ci == 0 else ""}" data-oc="{ci}" id="{gid}" aria-labelledby="oc-t-{lang}-{ci}">'
+                     f'<svg class="oc__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
+                     f'<div class="oc__core"><p class="oc__num" aria-hidden="true">{ci + 1:02d}</p><h3 class="oc__title" id="oc-t-{lang}-{ci}">{gname}</h3><p class="oc__sub">{SUB[gid]}</p></div>'
+                     f'<ul class="oc__ring">{bubbles}\n          </ul></div>')
+        dots += f'<button type="button" class="oc__dot{" is-on" if ci == 0 else ""}" data-oc-go="{ci}" aria-label="{gname.replace("&amp;", "&")}"></button>'
     path = f"""
-  <!-- ============================================ v480 every feature — pinned horizontal run -->
-  <section class="section hx" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-hx>
-    <div class="hx__pin">
-      <div class="container hx__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="hx__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
-      <div class="hx__view">
-        <svg class="hx__curve" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 150 C 260 40, 520 190, 800 100 S 1340 20, 1600 120"/></svg>
-        <ol class="hx__row">{cards}
-        </ol>
+  <!-- ============================================ v489 every feature — three organic clusters -->
+  <section class="section oc" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-oc-sec>
+    <div class="oc__pin">
+      <div class="container oc__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="oc__h2" data-acf="features_title">{t["ft_title"]}</h2></div>
+      <div class="oc__stage">{clusters}
       </div>
-      <div class="container hx__foot" aria-hidden="true"><span class="hx__bar"><i></i></span><p class="hx__count"><b data-hx-n>01</b> / {tot:02d}</p></div>
+      <div class="oc__nav"><p class="oc__count" aria-hidden="true"><b data-oc-n>01</b> / 03</p><div class="oc__dots">{dots}</div></div>
     </div>
   </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time
