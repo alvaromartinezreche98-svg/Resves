@@ -11534,3 +11534,11 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v489b: the curves fade in (the dash draw breaks with non-scaling strokes → they looked dashed) */
 :root:root body.lp .oc__lines path { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.5s ease; }
 :root:root body.lp .oc__set.is-on .oc__lines path { opacity: 1; transition: opacity 0.9s ease calc(0.3s + var(--b) * 0.09s); }
+/* v490 Memberships hero turning word: a little larger, left-aligned, 20px from the film */
+@media (min-width: 768px) {
+  :root:root:root:root:root:root body.lp .mj--c .mj__mid { gap: 16px; }   /* + the word box’s own 4px = 20px to the glyphs */
+  :root:root:root:root:root:root body.lp .mj--c .mj__slot { translate: 0 0; }
+  :root:root:root:root:root:root body.lp .mj--c .mj__w { font-size: calc(var(--mjh) * 0.84); text-align: left; justify-self: start; }
+  :root:root:root:root:root:root body.lp .mj--c .mj__rot { justify-items: start; text-align: left; }
+  :root:root:root:root:root:root body.lp .mj--c .mj__stk { transform: none; transform-origin: 0 50%; }
+}
