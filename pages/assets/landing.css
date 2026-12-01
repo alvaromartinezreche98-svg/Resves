@@ -11018,3 +11018,14 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp [data-osx] .osx__lead { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease 0.55s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s; }
   :root body.lp [data-osx].osx-in .osx__title .mo-w__i, :root body.lp [data-osx].osx-in .osx__lead { opacity: 1; transform: none; }
 }
+/* v445 Other solutions: bigger cards to fill the panel (wider, taller open card, larger type) */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root body.lp .osx__card { width: clamp(24rem, 50vw, 52rem); padding: var(--space-8) var(--space-9); column-gap: var(--space-6); }
+  :root:root:root body.lp .osx__card.is-on { min-height: min(26rem, 52svh); align-content: center; }
+  :root:root:root body.lp .osx__arrow { width: 56px; height: 56px; }
+  :root:root:root:root:root:root:root:root body.lp .osx__name { font-size: clamp(2rem, 1rem + 2.4vw, 3.6rem); }
+  :root:root:root body.lp .osx__text { font-size: var(--fs-lead); max-width: 44ch; margin-top: var(--space-5); }
+  :root:root:root body.lp .osx__price { margin-top: var(--space-6); }
+  :root:root:root body.lp .osx__price b { font-size: clamp(2rem, 1.4rem + 1.4vw, 3rem); }
+  :root:root:root body.lp .osx__track { gap: var(--space-8); }
+}
