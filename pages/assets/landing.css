@@ -11114,3 +11114,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root body.lp .osx__text { margin-top: var(--space-3); }
   :root:root:root:root:root body.lp .osx__price { margin-top: var(--space-4); }
 }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { :root:root:root:root:root:root body.lp .osx__card { padding-block: var(--space-7); } }   /* v459: a little more top/bottom padding */
