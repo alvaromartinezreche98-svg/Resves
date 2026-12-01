@@ -10984,3 +10984,17 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root body.lp .fu__foot .fu__chan { min-height: 56px; }
 :root:root:root:root:root body.lp .fu__chi { width: 38px; height: 38px; }
 @media (max-width: 899px) { :root:root:root:root:root body.lp .fu__row { grid-template-columns: 40px minmax(0, 1fr); } :root:root:root:root:root body.lp .fu__ic { width: 40px; height: 40px; } }
+/* v442 Other solutions centre: no photo — a large line drawing of the open solution on an offset sun circle;
+   it draws in when its card opens, the others fade out */
+:root:root:root body.lp .osx__art { border-radius: 0; overflow: visible; width: min(26vw, 40svh); aspect-ratio: 1; }
+:root body.lp .osx__sun { position: absolute; width: 74%; aspect-ratio: 1; left: 30%; top: 26%; border-radius: 50%; background: var(--sun-300); opacity: 0.85;
+  transition: background-color 0.8s ease; }
+:root body.lp .osx__art[data-on="1"] .osx__sun { background: var(--clay-300); }
+:root body.lp .osx__art[data-on="2"] .osx__sun { background: var(--sage-300); }
+:root body.lp .osx__draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--color-text); opacity: 0; transition: opacity 0.4s ease; }
+:root body.lp .osx__draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease; }
+:root body.lp .osx__draw.is-on { opacity: 1; transition-delay: 0.1s; }
+:root body.lp .osx__draw.is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s + var(--pj) * 0.2s); }
+@media (prefers-reduced-motion: reduce) { :root body.lp .osx__draw path { stroke-dashoffset: 0; transition: none; } }
+:root:root:root:root body.lp .osx__art { width: min(40vw, 74svh); }
+:root:root body.lp .osx__draw path { stroke-width: 0.55; }

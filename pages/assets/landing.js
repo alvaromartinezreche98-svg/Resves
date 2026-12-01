@@ -2820,6 +2820,7 @@
     let best = 0, bd = Infinity;
     cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 + x - pw / 2); if (d < bd) { bd = d; best = i; } });
     cards.forEach((c, i) => c.classList.toggle('is-on', i === best));
+    if (art.dataset.on !== String(best)) { art.dataset.on = best; art.querySelectorAll('.osx__draw').forEach((d) => d.classList.toggle('is-on', d.dataset.k === String(best))); }
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); addEventListener('load', tick); tick();

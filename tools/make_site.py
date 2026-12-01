@@ -312,11 +312,15 @@ def other_solutions(lang, c, oid):
                 <div class="osx__foot"><p class="osx__price"><b>{o["price"]}</b>{(" <span>" + o["per"] + "</span>") if o["per"] else ""}<small>{o["note"]}</small></p>
                   <a class="btn btn--outline" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></div></div></div></div>
           </article>""" for k, (aid, o) in enumerate(oid))
+    # v442: the centre is a large line drawing of the open card's subject (mail · talk · people), drawn in on its sun
+    art = ''.join('<svg class="osx__draw" data-k="' + str(k) + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">'
+                  + ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key])) + '</svg>'
+                  for k, key in enumerate(['wi-mail', 'wi-meet', 'wi-users']))
     return f"""  <!-- ============================================ v440 other solutions (after bakerstudio.nl) -->
   <section class="section osx" id="other-solutions" data-tone="paper" aria-labelledby="os-title" data-osx>
     <div class="osx__pin"><div class="osx__panel">
       <p class="label osx__tab">{c["other_label"]}</p>
-      <figure class="osx__art" aria-hidden="true"><img src="/img/plant-wall-art-1600.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="osx__art" aria-hidden="true"><span class="osx__sun"></span>{art}</figure>
       <div class="osx__track">
         <div class="osx__head"><h2 id="os-title" class="osx__title" data-acf="other_title">{os_title}</h2><p class="osx__lead" data-acf="other_subtitle">{lead}</p></div>{cards}
       </div>
