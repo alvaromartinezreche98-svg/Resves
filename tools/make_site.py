@@ -327,8 +327,8 @@ def other_solutions(lang, c, oid):
     <div class="osx__pin"><div class="osx__panel">
       <p class="label osx__tab">{c["other_label"]}</p>
       <figure class="osx__art" aria-hidden="true"><span class="osx__sun"></span>{art}</figure>
-      <div class="osx__track">
-        <div class="osx__head"><h2 id="os-title" class="osx__title" data-acf="other_title">{os_title}</h2><p class="osx__lead" data-acf="other_subtitle">{lead}</p></div>{cards}
+      <div class="osx__head"><h2 id="os-title" class="osx__title" data-acf="other_title">{os_title}</h2><p class="osx__lead" data-acf="other_subtitle">{lead}</p></div>
+      <div class="osx__track">{cards}
       </div>
     </div></div>
   </section>"""
