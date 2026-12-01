@@ -11150,3 +11150,9 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { text-wrap: balance; } }   /* v468: the two lines of the lead evenly split */
 .br-d { display: none; } @media (min-width: 900px) { .br-d { display: inline; } }
 :root:root:root:root:root:root body.lp .fp__list { gap: clamp(var(--space-9), 12vh, var(--space-11)); }   /* v469: a little more room above and below each icon (the path runs through the gaps) */
+/* v470 Features hero: a larger scene (cap 640 → 780px), the space around it tightened so the hero still fits one screen */
+@media (min-width: 900px) {
+  :root:root:root:root body.lp .fh__scene { max-width: min(100%, 780px); }
+  :root:root:root:root body.lp .fh__art { margin-top: var(--space-4); }
+  :root:root:root:root body.lp .fh__foot { margin-top: var(--space-3); gap: var(--space-3); }
+}
