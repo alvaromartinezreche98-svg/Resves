@@ -11409,3 +11409,6 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   html:root:root:root:root:root:root:root:root:root body.lp .fu__copy > .fu__more { margin-bottom: var(--space-6); }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root body.lp .fu__book form.form { row-gap: 0; } }
+/* v482 Features run: no curve behind the cards; the description as plain text (no pill box) */
+:root:root body.lp .hx__curve { display: none; }
+:root:root:root body.lp .hx__note { padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }

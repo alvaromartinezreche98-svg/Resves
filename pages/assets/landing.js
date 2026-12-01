@@ -2912,7 +2912,7 @@
     nEl = sec.querySelector('[data-hx-n]'), curve = sec.querySelector('.hx__curve');
   const live = () => matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
   const clamp = (v) => Math.max(0, Math.min(1, v));
-  let travel = 0, q = false, cur = -1;
+  let travel = 0, q = false, cur = -1, maxOn = 0;
   const measure = () => {
     if (!live()) { sec.style.removeProperty('--hx-h'); row.style.transform = ''; return; }
     const first = cards[0], last = cards[cards.length - 1];
@@ -2932,16 +2932,19 @@
     row.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     bar.style.setProperty('--hx-p', p.toFixed(3)); curve.style.setProperty('--hx-p', p.toFixed(3));
     const mid = innerWidth / 2; let best = 0, bd = Infinity;
+    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 + x - mid); if (d < bd) { bd = d; best = i; } });
+    if (best > maxOn) maxOn = best;
     cards.forEach((c, i) => {
       const cx = c.offsetLeft + c.offsetWidth / 2 + x, d = Math.abs(cx - mid);
-      if (d < bd) { bd = d; best = i; }
-      if (d > innerWidth) return;                     /* far off screen: untouched */
+      if (d > innerWidth && !(i <= maxOn && c._o !== '1.00')) return;   /* far off screen: untouched (a lit card is set once) */
       const t = clamp(d / (c.offsetWidth * 1.2));
-      const s = (1.05 - 0.13 * t).toFixed(3), o = (1 - 0.4 * t).toFixed(2);
+      /* v482: once a card has been in focus it stays lit (full opacity, full size); only cards still to come recede */
+      const lit = i <= maxOn;
+      const s = (lit ? 1.05 - 0.05 * t : 1.05 - 0.13 * t).toFixed(3), o = (lit ? 1 : 1 - 0.4 * t).toFixed(2);
       if (c._s !== s) { c.style.transform = `scale(${s})`; c._s = s; }
       if (c._o !== o) { c.style.opacity = o; c._o = o; }
     });
-    setOn(best);
+    setOn(best); if (best > maxOn) maxOn = best;
   };
   if (live()) sec.classList.add('hx-live');
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('hx-in'); io.disconnect(); } }), { threshold: 0.05 }); io.observe(sec); }
