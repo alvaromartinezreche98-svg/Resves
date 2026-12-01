@@ -10769,3 +10769,12 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   86% { opacity: 0.8; filter: drop-shadow(0 0 4px var(--sun-300)); } 87% { opacity: 0.2; filter: none; }
   89%, 100% { opacity: 1; filter: drop-shadow(0 0 4px var(--sun-300)) drop-shadow(0 0 10px var(--sun-500)); }
 }
+/* v428 Memberships hero: the film sits straight, a little narrower, with clear space above and below it (it no longer
+   overlaps FROM A DAY / TO A YEAR); the sub reads on two lines */
+@media (min-width: 768px) {
+  :root:root:root:root:root body.lp .mj--c .mj__slot { transform: none; width: clamp(180px, min(19vw, 30svh), 320px); height: clamp(64px, min(6.6vw, 10.5svh), 116px); }
+  :root:root:root:root body.lp .mj--c .mj__mid { margin-block: clamp(var(--space-3), 2svh, var(--space-5)); }
+  :root:root:root:root body.lp .mj--c .mj__sub { max-width: 62ch; }
+}
+@media (max-width: 767px) { :root:root:root:root:root body.lp .mj--c .mj__slot { transform: none; } }
+:root:root:root:root body.lp .mj--c .mj__film { transform: none; }

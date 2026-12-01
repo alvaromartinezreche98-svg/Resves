@@ -2623,7 +2623,7 @@
     const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
     const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
-    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(6, 20, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(${c ? lerp(-5, 0, p).toFixed(2) : 0}deg)`;
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(6, 20, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(0deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
        closes again, so it plays each time */
