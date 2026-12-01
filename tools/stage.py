@@ -150,7 +150,7 @@ def main(out):
             ('/pt/politica-de-privacidade/', '/politica-de-privacidade/'))],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(private-offices|memberships|features|about|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/(private-offices|memberships|features|about|contact|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
                     {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=86400'}]}],
     }, indent=2) + '\n')

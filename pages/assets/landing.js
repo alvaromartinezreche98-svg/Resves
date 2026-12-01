@@ -2800,7 +2800,7 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
   if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('fv-in'); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }   /* v438: letters one by one */
-  if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); })).observe(sec);
+  if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }), { rootMargin: '400px 0px' }).observe(sec);   /* v455: loads only near the view */
 })();
 
 /* v440 Other solutions (after bakerstudio.nl): the track runs sideways with the scroll; the card nearest the centre opens */
