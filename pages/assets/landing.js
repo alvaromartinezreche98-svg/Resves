@@ -1255,14 +1255,18 @@
   window.resvesScrollTo = (y) => { if (!running) current = scrollY; target = clamp(y); run(); };
   const ownScroll = (el) => {
     for (let n = el; n && n !== document.body; n = n.parentElement) {
-      if (n.matches && n.matches('textarea, select, iframe, dialog, [data-native-scroll]')) return true;
+      /* v443: a textarea / select only keeps the wheel when it can actually scroll (an empty message box used to
+         hand the wheel back to the browser mid-glide, and the two fought: the page stuck over the form) */
+      if (n.matches && n.matches('iframe, dialog, [data-native-scroll]')) return true;
+      if (n.matches && n.matches('textarea, select') && n.scrollHeight > n.clientHeight + 1) return true;
       const s = getComputedStyle(n);
       if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 1) return true;
     }
     return false;
   };
   addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.defaultPrevented || root.classList.contains('is-preloading') || document.querySelector('dialog[open]') || ownScroll(e.target)) return;
+    if (e.ctrlKey || e.defaultPrevented || root.classList.contains('is-preloading') || document.querySelector('dialog[open]')) return;
+    if (ownScroll(e.target)) { if (running) { running = false; target = current = scrollY; } return; }   /* v443: hand over cleanly */
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                 /* sideways gestures stay native */
     e.preventDefault();
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
