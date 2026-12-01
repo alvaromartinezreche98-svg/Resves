@@ -10835,3 +10835,4 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
    footer comes up (its line finishes drawing meanwhile) */
 :root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__name { font-size: var(--fs-sec); line-height: 1.02; letter-spacing: -0.02em; text-transform: none; }
 @media (min-width: 600px) { :root:root:root:root:root:root body.lp #other-solutions .os__list::after { content: ""; display: block; height: 55svh; } }
+:root:root:root:root:root:root:root body.lp #other-solutions .os__lead { justify-self: start; max-width: 40ch; }   /* v434: starts on the same line as the cards' copy */
