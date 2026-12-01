@@ -10703,3 +10703,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 @media (max-width: 899px) { :root:root:root:root body.lp .fu__row { grid-template-columns: 48px minmax(0, 1fr); } :root body.lp .fu__ic { width: 48px; height: 48px; grid-row: span 2; } }
 @media (prefers-reduced-motion: no-preference) { :root body.lp .fu-go .fu__ic svg { animation: fu-show 0.01s linear calc(1.15s + var(--r) * 0.3s) both; } }
 @keyframes fu-show { from { opacity: 0; } to { opacity: 1; } }
+/* v423 calmer room: the neon sits on the arch wall above the plants, smaller */
+:root:root body.lp .fh__scene--room .sc-neon { font-size: 30px; stroke-width: 1.5; }   /* check-tokens: allow — SVG user units */
+:root:root body.lp .fh__scene--room .sc-wall { opacity: 0.9; }
