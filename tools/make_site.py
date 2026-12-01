@@ -718,7 +718,7 @@ def features(lang, c):
       </ul>
     </div>
   </section>'''
-    return statement + ribbon + works + path   # v339: no questions block — the docs keep FAQs on Private offices and Memberships
+    return statement + works + path   # v437: no ribbon · v339: no questions block — the docs keep FAQs on Private offices and Memberships
 
 
 # ---------------------------------------------------------------- about
