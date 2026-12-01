@@ -11204,3 +11204,9 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root:root:root:root:root body.lp .fu__book .pill span { min-height: 28px; font-size: var(--fs-eyebrow); }
 }
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root body.lp .fu .fu__book .fu__blead { max-width: none !important; width: 100%; } }
+/* v473 Features hero: title and sub a little smaller, so the buttons sit clear of the screen's bottom edge */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root body.lp .fh #hero-title.fh__title { font-size: clamp(2.4rem, min(0.6rem + 6.2vw, 9svh), 7.4rem); }
+  :root:root:root:root:root body.lp .fh__sub { font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); }
+  :root:root:root:root:root:root body.lp .fh { padding-bottom: var(--space-8); }
+}
