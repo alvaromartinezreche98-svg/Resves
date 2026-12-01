@@ -2668,7 +2668,7 @@
     const k = Math.min(r.width / vb.width, r.height / vb.height), ox = r.left + (r.width - vb.width * k) / 2, oy = r.top + (r.height - vb.height * k) / 2;
     const x = ox + (cord.x1.baseVal.value - vb.x) * k - t.left, y = oy + (cord.y1.baseVal.value - vb.y) * k - t.top;
     stk.style.right = 'auto'; stk.style.bottom = 'auto';
-    stk.style.left = `${(x - stk.offsetWidth * 0.62).toFixed(1)}px`;
+    stk.style.left = `${(x - stk.offsetWidth * 0.38).toFixed(1)}px`;
     stk.style.top = `${(y - stk.offsetHeight + 6).toFixed(1)}px`;   /* the cord tucks in under the sticker */
   };
   addEventListener('resize', place); addEventListener('load', place);
