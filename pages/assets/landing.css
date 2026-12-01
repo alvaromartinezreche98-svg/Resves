@@ -11446,3 +11446,7 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root body.lp .osx__art { top: var(--space-7); }
 }
 :root:root:root:root:root:root:root:root body.lp .fu__copy > .fu__foot { margin-top: var(--space-5); }   /* v486: channels closer to the getting-here boxes */
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-area: auto !important; grid-row: 2 !important; grid-column: 1 / -1 !important; justify-self: center !important; margin-inline: 0 !important; } }   /* v487: back-to-top in the exact middle */
+@media (min-width: 900px) and (max-width: 1199px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-row: 3 !important; margin-top: var(--space-4) !important; } }
+/* v487b: from 600px up the back-to-top button sits on its own last row, in the middle */
+@media (min-width: 600px) and (max-width: 1199px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { grid-area: auto !important; grid-row: 99 !important; grid-column: 1 / -1 !important; justify-self: center !important; margin: var(--space-4) 0 0 !important; } }
