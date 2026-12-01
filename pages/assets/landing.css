@@ -11072,3 +11072,9 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   html:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { margin: var(--space-7) 0 0 30% !important; max-width: 24ch; }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { :root:root:root:root body.lp .osx__card { padding: var(--space-7) var(--space-8); } }   /* v449: a little less inner padding */
+/* v451 Floors: the held left column sits in the middle of the screen; a larger title; one gap between label, title and lead */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root body.lp #floors .wk__head { top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; align-content: center; gap: var(--space-7); }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #floors #fl-title.wk__title { font-size: clamp(4rem, 1rem + 7.4vw, 10rem) !important; line-height: 0.88; }
+}
