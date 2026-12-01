@@ -10620,3 +10620,10 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root:root body.lp .fu .fu__media { container-type: inline-size; padding: 0 var(--page-gutter); margin-inline: 0; height: auto; max-height: none; }
   :root:root:root:root:root body.lp .fu .nm { height: auto; aspect-ratio: 4 / 4.6; overflow: visible; }
 }
+/* v420 Contact title in the pages' h2 style: sentence case, one size for every word, the accent phrase in clay */
+:root:root:root:root:root:root:root:root body.lp .fu .fu__title { font-size: min(clamp(2.25rem, 1.2rem + 3.4vw, 4.6rem), 7.6vh); line-height: 1.12; letter-spacing: -0.02em; text-transform: none; font-weight: 700; }
+:root:root:root:root:root:root body.lp .fu__title > span { display: inline; }
+:root:root:root:root:root:root:root body.lp .fu__title .heading-aside { display: inline; vertical-align: baseline; margin: 0; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
+:root:root:root:root body.lp .fu__title .fh__acc { color: var(--color-clay); }
+:root:root:root:root:root:root:root:root body.lp .fu #hero-title.fu__title { font-size: min(clamp(2.25rem, 1.2rem + 3.4vw, 4.6rem), 7.6vh); line-height: 1.12; letter-spacing: -0.02em; text-transform: none; font-weight: 700; }
+:root:root:root:root:root:root:root:root body.lp .fu #hero-title .heading-aside { opacity: 1; color: var(--color-text); font-size: inherit; font-weight: inherit; }
