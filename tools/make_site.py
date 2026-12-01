@@ -698,40 +698,35 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · v477 every feature as sticky scroll storytelling: a held showcase on the left (the active feature's drawn icon
-    #   on its pastel circle, a counter, its group, a curved line drawn with the section's progress) and the 15
-    #   cards on the right, each taking the focus in turn (the others recede). Phones: a plain card deck.
+    # 4 · v480 every feature as a pinned horizontal run: the section holds while the vertical scroll moves the row of
+    #   15 cards sideways; the card nearest the centre comes forward, the others recede; a progress bar + 01 / 15.
+    #   Phones: a native swipe carousel (scroll-snap).
     from features import ICONS
     items = [(gname, k) for gid, gname, keys in FEAT_GROUPS[lang] for k in keys]
     tot = len(items)
-    def draw(k, cls, sw):
+    def draw(k):
         paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FP_IC[k]]))
-        return (f'<svg class="{cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" '
+        return (f'<svg class="hx__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" '
                 f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg>')
-    show_ic = ''.join(draw(k, 'fx__ic' + (' is-on' if n == 0 else ''), '1.1').replace('<svg ', f'<svg data-i="{n}" ', 1) for n, (_, k) in enumerate(items))
     cards = ''
     for n, (gname, k) in enumerate(items):
         note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
-        cards += (f'\n          <li class="fx__card fx__c{n % 5}" data-i="{n}" data-g="{gname}">'
-                  f'<span class="fx__cic" aria-hidden="true">{draw(k, "fx__mini", "1.5")}</span>'
-                  f'<p class="fx__meta"><span class="fx__n">{n + 1:02d}</span><span class="fx__g">{gname}</span></p>'
-                  f'<h3 class="fx__title">{names[k]}</h3>'
-                  + (f'<p class="fx__note">{note}</p>' if note else '') + '</li>')
+        cards += (f'\n          <li class="hx__card hx__c{n % 5}" data-i="{n}" style="--k:{n}">'
+                  f'<span class="hx__art" aria-hidden="true"><span class="hx__sun"></span>{draw(k)}</span>'
+                  f'<p class="hx__meta"><span class="hx__n">{n + 1:02d}</span><span class="hx__g">{gname}</span></p>'
+                  f'<h3 class="hx__title">{names[k]}</h3>'
+                  + (f'<p class="hx__note">{note}</p>' if note else '') + '</li>')
     path = f"""
-  <!-- ============================================ v477 every feature — sticky scroll storytelling + parallax stack -->
-  <section class="section fx" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fx>
-    <div class="container">
-      <header class="fx__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fx__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
-      <div class="fx__grid">
-        <div class="fx__show" aria-hidden="true">
-          <svg class="fx__curve" viewBox="0 0 400 600" preserveAspectRatio="none"><path pathLength="1" d="M30 590 C 40 420, 360 460, 330 300 S 40 160, 90 10"/></svg>
-          <div class="fx__stage"><span class="fx__sun"></span>{show_ic}</div>
-          <p class="fx__count"><b data-fx-n>01</b> / {tot:02d}</p>
-          <p class="fx__group" data-fx-g>{items[0][0]}</p>
-        </div>
-        <ol class="fx__list">{cards}
+  <!-- ============================================ v480 every feature — pinned horizontal run -->
+  <section class="section hx" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-hx>
+    <div class="hx__pin">
+      <div class="container hx__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="hx__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></div>
+      <div class="hx__view">
+        <svg class="hx__curve" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 150 C 260 40, 520 190, 800 100 S 1340 20, 1600 120"/></svg>
+        <ol class="hx__row">{cards}
         </ol>
       </div>
+      <div class="container hx__foot" aria-hidden="true"><span class="hx__bar"><i></i></span><p class="hx__count"><b data-hx-n>01</b> / {tot:02d}</p></div>
     </div>
   </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time

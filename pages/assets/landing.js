@@ -1990,7 +1990,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2002,7 +2002,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -2902,48 +2902,56 @@
   tick();
 })();
 
-/* v477 Features — sticky scroll storytelling: the card nearest the screen's centre drives the held showcase (icon,
-   circle colour + scale, counter, group); every card's depth (scale / opacity / small parallax) follows its distance
-   from the centre; the curved line draws with the section's progress. Phones: cards enter as they arrive. */
+
+
+/* v480 Features — pinned horizontal run: vertical scroll through the tall section moves the row sideways; the card
+   nearest the screen centre comes forward. Phones: the row scrolls natively (snap) and only the counter/bar follow it. */
 (() => {
-  const sec = document.querySelector('[data-fx]'); if (!sec) return;
-  const cards = [...sec.querySelectorAll('.fx__card')], ics = [...sec.querySelectorAll('.fx__ic')];
-  const sun = sec.querySelector('.fx__sun'), curve = sec.querySelector('.fx__curve'), nEl = sec.querySelector('[data-fx-n]'), gEl = sec.querySelector('[data-fx-g]');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 768px)');
-  const COLORS = ['--sun-300', '--clay-300', '--sage-300', '--sun-500', '--sage-200'];
-  const col = (i) => getComputedStyle(document.documentElement).getPropertyValue(COLORS[i % COLORS.length]).trim();
-  if (!wide.matches) {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    sec.classList.add('fx-armed');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-    cards.forEach((c) => io.observe(c)); return;
-  }
-  let cur = -1, q = false;
-  const activate = (i) => {
-    if (i === cur) return; cur = i;
-    ics.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
-    sun.style.setProperty('--fx-c', col(i));
-    sun.style.setProperty('--fx-z', '0.86'); setTimeout(() => sun.style.setProperty('--fx-z', '1'), 120);
-    nEl.textContent = String(i + 1).padStart(2, '0'); gEl.textContent = cards[i].dataset.g.replace('&amp;', '&');
+  const sec = document.querySelector('[data-hx]'); if (!sec) return;
+  const row = sec.querySelector('.hx__row'), cards = [...sec.querySelectorAll('.hx__card')], bar = sec.querySelector('.hx__bar i'),
+    nEl = sec.querySelector('[data-hx-n]'), curve = sec.querySelector('.hx__curve');
+  const live = () => matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  let travel = 0, q = false, cur = -1;
+  const measure = () => {
+    if (!live()) { sec.style.removeProperty('--hx-h'); row.style.transform = ''; return; }
+    const first = cards[0], last = cards[cards.length - 1];
+    travel = (last.offsetLeft + last.offsetWidth / 2) - (first.offsetLeft + first.offsetWidth / 2);
+    sec.style.setProperty('--hx-h', `${Math.round(travel + innerHeight * 1.15)}px`);
   };
+  const setOn = (i) => { if (i === cur) return; cur = i; nEl.textContent = String(i + 1).padStart(2, '0'); cards.forEach((c, k) => { c.classList.toggle('is-on', k === i); if (k <= i + 1) c.classList.add('is-seen'); }); };
   const tick = () => {
-    q = false; const vh = innerHeight, mid = vh * 0.5;
-    let best = 0, bd = Infinity;
+    q = false;
+    if (!live()) {   /* phones: follow the swipe */
+      const vr = row.getBoundingClientRect(); let best = 0, bd = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().left - vr.left - 16); if (d < bd) { bd = d; best = i; } });
+      setOn(best); bar.style.setProperty('--hx-p', (best / (cards.length - 1)).toFixed(3)); return;
+    }
+    const r = sec.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const x = -travel * p;
+    row.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    bar.style.setProperty('--hx-p', p.toFixed(3)); curve.style.setProperty('--hx-p', p.toFixed(3));
+    const mid = innerWidth / 2; let best = 0, bd = Infinity;
     cards.forEach((c, i) => {
-      const r = c.getBoundingClientRect(), cy = r.top + r.height / 2, d = cy - mid, a = Math.abs(d);
-      if (a < bd) { bd = a; best = i; }
-      if (!reduce && r.bottom > -vh * 0.3 && r.top < vh * 1.3) {   /* only cards near the screen are touched */
-        const t = Math.min(1, a / (vh * 0.55));
-        const tr = `translate3d(0, ${(-d * 0.06 * t).toFixed(1)}px, 0) scale(${(1 - 0.06 * t).toFixed(3)})`, op = (1 - 0.55 * t).toFixed(2);
-        if (c._tr !== tr) { c.style.transform = tr; c._tr = tr; }
-        if (c._op !== op) { c.style.opacity = op; c._op = op; }
-      }
+      const cx = c.offsetLeft + c.offsetWidth / 2 + x, d = Math.abs(cx - mid);
+      if (d < bd) { bd = d; best = i; }
+      if (d > innerWidth) return;                     /* far off screen: untouched */
+      const t = clamp(d / (c.offsetWidth * 1.2));
+      const s = (1.05 - 0.13 * t).toFixed(3), o = (1 - 0.4 * t).toFixed(2);
+      if (c._s !== s) { c.style.transform = `scale(${s})`; c._s = s; }
+      if (c._o !== o) { c.style.opacity = o; c._o = o; }
     });
-    activate(best);
-    const r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
-    curve.style.setProperty('--fx-p', p.toFixed(3));
+    setOn(best);
   };
+  if (live()) sec.classList.add('hx-live');
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('hx-in'); io.disconnect(); } }), { threshold: 0.05 }); io.observe(sec); }
+  else sec.classList.add('hx-in');
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', tick); tick();
+  row.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', () => { measure(); tick(); }); addEventListener('load', () => { measure(); tick(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); tick(); });
+  measure(); tick();
 })();
+/* v480b: the held features run shows its label as soon as the section is reached (the eyebrow observer misses it in the pin) */
+(() => { const s = document.querySelector('[data-hx]'); if (!s || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { s.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); s.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(s); })();

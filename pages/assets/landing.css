@@ -11320,3 +11320,63 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 :root:root:root:root:root:root body.lp .fu__copy > .fu__more { margin: var(--space-5) 0 0; font-size: var(--fs-small); color: var(--color-text-body); }
 :root body.lp .fu__more a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-clay); text-underline-offset: 4px; }
 :root:root:root:root:root:root:root body.lp .fu__copy > .fu__how { margin-top: var(--space-6); }   /* v479: closer to the actions */
+
+/* ==========================================================================
+   v480 Features — pinned horizontal run (15 cards). The section is (cards' travel + one screen) tall; its inner pin
+   sticks for that run and the row moves sideways with the scroll (landing.js v480, transform only). The card nearest
+   the centre comes forward (1.05, full opacity, lifted); the rest recede (0.92, 0.6). A clay bar + 01 / 15 track the
+   position; a soft curve behind the row draws with it. Phones: a native swipe carousel with scroll-snap.
+   ========================================================================== */
+:root:root:root:root:root body.lp main > .section.hx:not([hidden]) { display: block; padding: 0; min-height: 0; height: var(--hx-h, 400svh); }
+:root body.lp .hx__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto;
+  padding: calc(var(--header-h) + var(--space-6)) 0 var(--space-6); box-sizing: border-box; }
+:root body.lp .hx__head { display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
+:root body.lp .hx__view { position: relative; display: flex; align-items: center; min-height: 0; }
+:root body.lp .hx__curve { position: absolute; left: 0; width: 100%; top: 50%; height: 40%; transform: translateY(-50%); fill: none; stroke: var(--color-clay); stroke-width: 2;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--hx-p, 0)); opacity: 0.45; }
+:root body.lp .hx__row { position: relative; display: flex; gap: var(--space-6); margin: 0; list-style: none;
+  padding: var(--space-6) calc(50vw - min(24rem, 30vw) / 2); transform: translate3d(var(--hx-x, 0px), 0, 0); will-change: transform; }
+:root body.lp .hx__card { flex: none; width: min(24rem, 30vw); display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6);
+  background: var(--color-surface); border-radius: 22px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+  transform-origin: 50% 50%; transition: box-shadow 0.4s ease; contain: layout paint; }
+:root body.lp .hx__card.is-on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent), 0 34px 60px -34px var(--color-shadow); }
+:root body.lp .hx__art { position: relative; display: grid; place-items: center; width: min(9rem, 13svh); aspect-ratio: 1; margin-bottom: var(--space-2); }
+:root body.lp .hx__sun { position: absolute; width: 74%; aspect-ratio: 1; left: 30%; top: 26%; border-radius: 50%; background: var(--sun-300); }
+:root body.lp .hx__c1 .hx__sun { background: var(--clay-300); } :root body.lp .hx__c2 .hx__sun { background: var(--sage-300); }
+:root body.lp .hx__c3 .hx__sun { background: var(--sun-500); } :root body.lp .hx__c4 .hx__sun { background: var(--sage-200); }
+:root body.lp .hx__ic { position: relative; width: 100%; height: 100%; color: var(--color-text); overflow: visible; }
+:root body.lp .hx__meta { margin: 0; display: flex; gap: var(--space-3); font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+:root body.lp .hx__n { color: var(--color-clay); font-variant-numeric: tabular-nums; }
+:root body.lp .hx__g { color: var(--color-text-muted); }
+:root:root:root:root:root:root:root:root body.lp .hx__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 0.9rem + 1vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; text-transform: none; color: var(--color-text); }
+:root body.lp .hx__note { justify-self: start; margin: var(--space-1) 0 0; padding: var(--space-2) var(--space-4); border: 1.5px solid var(--color-clay); border-radius: var(--radius-lg);
+  background: var(--color-bg); font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-body); }
+:root body.lp .hx__foot { display: flex; align-items: center; gap: var(--space-5); }
+:root body.lp .hx__bar { flex: 1; height: 2px; background: color-mix(in srgb, var(--color-text) 14%, transparent); border-radius: 2px; overflow: hidden; }
+:root body.lp .hx__bar i { display: block; height: 100%; background: var(--color-clay); transform: scaleX(var(--hx-p, 0)); transform-origin: 0 50%; }
+:root body.lp .hx__count { margin: 0; font-family: var(--font-display); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+:root body.lp .hx__count b { font-size: var(--fs-lead); color: var(--color-text); }
+/* the strokes draw as a card comes forward */
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp [data-hx].hx-live .hx__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--pj) * 0.12s); }
+  :root body.lp [data-hx].hx-live .hx__card.is-seen .hx__ic path { stroke-dashoffset: 0; }
+  /* staggered entrance as the section arrives */
+  :root body.lp [data-hx].hx-live:not(.hx-in) .hx__card { opacity: 0 !important; transform: translateY(40px) scale(0.9) !important; }
+  :root body.lp [data-hx].hx-live .hx__card { transition: opacity 0.7s ease calc(min(var(--k), 5) * 70ms), box-shadow 0.4s ease; }
+}
+/* phones and reduced motion: no pin — a swipe carousel with snap */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root body.lp main > .section.hx:not([hidden]) { height: auto; padding-block: var(--section-y); }
+  :root body.lp .hx__pin { position: relative; height: auto; overflow: visible; padding: 0; gap: var(--space-6); }
+  :root body.lp .hx__curve { display: none; }
+  :root body.lp .hx__row { transform: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    padding: var(--space-4) var(--page-gutter); scroll-padding-inline: var(--page-gutter); gap: var(--space-4); }
+  :root body.lp .hx__row::-webkit-scrollbar { display: none; }
+  :root body.lp .hx__card { width: 80vw; scroll-snap-align: start; transform: none !important; opacity: 1 !important; }
+  :root body.lp .hx__foot { padding-top: var(--space-2); }
+}
+/* v480c: the long row must not widen the pin's grid (the head and the bar were pushed off screen to the right) */
+:root:root body.lp .hx__pin { grid-template-columns: minmax(0, 1fr); width: 100%; }
+:root:root body.lp .hx__view { min-width: 0; }
+:root:root body.lp .hx__row { width: max-content; }
+:root:root body.lp .hx__count { order: -1; }
