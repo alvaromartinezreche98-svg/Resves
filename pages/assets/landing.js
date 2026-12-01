@@ -2840,3 +2840,26 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); addEventListener('load', tick); tick();
 })();
+
+/* v452 Floors: the line of the card in view shows in the held column (outside the cards), swapping as you scroll */
+(() => {
+  const sec = document.querySelector('#floors'); if (!sec) return;
+  const head = sec.querySelector('.wk__head'), cards = [...sec.querySelectorAll('.wk__card')]; if (!head || !cards.length) return;
+  const now = document.createElement('p'); now.className = 'wk__now'; now.setAttribute('aria-hidden', 'true');
+  now.innerHTML = '<b></b><span></span>'; head.append(now);
+  const data = cards.map((c) => ({ n: (c.querySelector('.wk__name') || {}).textContent || '', t: ((c.querySelector('.wk__text') || {}).firstChild || {}).textContent || '' }));
+  let cur = -1, q = false, tm = 0;
+  const show = (i) => {
+    if (i === cur) return; const first = cur < 0; cur = i;
+    const put = () => { now.querySelector('b').textContent = data[i].n; now.querySelector('span').textContent = data[i].t.trim(); now.classList.remove('is-swap'); };
+    if (first) { put(); return; }
+    now.classList.add('is-swap'); clearTimeout(tm); tm = setTimeout(put, 320);
+  };
+  const tick = () => {
+    q = false; const mid = innerHeight / 2; let best = 0, bd = Infinity;
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    show(best);
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  tick();
+})();

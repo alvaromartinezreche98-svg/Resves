@@ -11078,3 +11078,21 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   html:root:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > * { margin-top: 0 !important; margin-bottom: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp #floors #fl-title.wk__title { font-size: clamp(4rem, 1rem + 7.4vw, 10rem) !important; line-height: 0.88; }
 }
+/* v452 Floors: smaller title; the lead left-aligned, wider (two lines); the open floor's line sits outside the cards in
+   the held column and changes with the card in view; the cards scroll normally (no stacking) */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #floors #fl-title.wk__title { font-size: clamp(3.2rem, 1rem + 4.4vw, 6.6rem) !important; line-height: 0.92; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { margin: 0 !important; max-width: 46ch; }
+  html:root:root:root:root:root:root:root:root body.lp #floors .wk__card, html:root:root:root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) { position: relative; top: auto; }
+  html:root:root:root:root:root:root:root:root body.lp #floors .wk__card .wk__text { display: none; }
+  html:root:root:root:root:root:root:root:root body.lp #floors .wk__grid { row-gap: var(--space-9); padding-block: 12svh; }
+}
+:root body.lp .wk__now { display: none; }
+@media (min-width: 900px) {
+  :root body.lp .wk__now { display: grid; gap: var(--space-2); max-width: 40ch; padding-top: var(--space-6); border-top: 1.5px solid var(--color-text); }
+  :root body.lp .wk__now b { font-family: var(--font-display); font-size: var(--fs-h3, 1.6rem); line-height: 1.1; color: var(--color-clay); }
+  :root body.lp .wk__now span { font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }
+  :root body.lp .wk__now > * { transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :root body.lp .wk__now.is-swap > * { opacity: 0; transform: translateY(10px); }
+}
+@media (min-width: 900px) { :root:root body.lp .wk__now { width: 100%; max-width: 46ch; } }
