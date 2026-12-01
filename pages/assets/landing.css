@@ -10836,3 +10836,28 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__name { font-size: var(--fs-sec); line-height: 1.02; letter-spacing: -0.02em; text-transform: none; }
 @media (min-width: 600px) { :root:root:root:root:root:root body.lp #other-solutions .os__list::after { content: ""; display: block; height: 55svh; } }
 :root:root:root:root:root:root:root body.lp #other-solutions .os__lead { justify-self: start; max-width: 40ch; }   /* v434: starts on the same line as the cards' copy */
+
+/* ==========================================================================
+   v435 Features "The space" after edge.studio's second section: the RESVÉS wordmark cut out of the page with a video
+   behind it; scrolling opens the letters (the paper scales up around the V) until the video fills the screen, then
+   a short line about the space comes in over it. Pinned for ~2.5 screens.
+   ========================================================================== */
+:root:root:root:root:root body.lp main > .section.fv:not([hidden]) { display: block; padding: 0; min-height: 0; height: 260svh; }
+:root body.lp .fv__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+:root body.lp .fv__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:root body.lp .fv__shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-scrim) 55%, transparent); opacity: var(--fv-t, 0); }
+:root body.lp .fv__cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+:root body.lp .fv__paper { fill: var(--color-bg); }
+:root body.lp .fv__word, :root body.lp .fv__edge { font-family: var(--font-display); font-weight: 700; font-size: 400px; letter-spacing: -0.02em; }   /* check-tokens: allow — SVG user units */
+:root body.lp .fv__edge { stroke: var(--color-text); stroke-width: 2; opacity: 0.12; }
+:root body.lp .fv__zoom { transform-box: view-box; transform-origin: 893px 430px; transform: scale(var(--fv-s, 1)); opacity: var(--fv-o, 1); }
+:root body.lp .fv__copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-4); text-align: center; opacity: var(--fv-t, 0);
+  transform: translateY(calc((1 - var(--fv-t, 0)) * 24px)); }
+:root:root:root body.lp .fv__label { margin: 0; color: var(--color-text-on-dark); }
+:root body.lp .fv__text { margin: 0; max-width: 26ch; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem); line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--color-text-on-dark); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root body.lp main > .section.fv:not([hidden]) { height: auto; }
+  :root body.lp .fv__pin { position: relative; height: 80svh; }
+  :root body.lp .fv__cover { display: none; } :root body.lp .fv__shade, :root body.lp .fv__copy { opacity: 1; transform: none; }
+}

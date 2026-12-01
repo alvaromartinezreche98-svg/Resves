@@ -2763,3 +2763,24 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
 })();
+
+/* v435 Features "The space" (after edge.studio): wordmark with the video through it → the letters open → the line */
+(() => {
+  const sec = document.querySelector('[data-fv]'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const zoom = sec.querySelector('.fv__zoom'), shade = sec.querySelector('.fv__shade'), copy = sec.querySelector('.fv__copy'), vid = sec.querySelector('video');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
+  let q = false;
+  const tick = () => {
+    q = false;
+    const r = sec.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const z = ease(clamp((p - 0.12) / 0.5));                 /* 0.12 → 0.62: the letters open */
+    /* written straight on the few elements that read them (the variable router cannot write into SVG) */
+    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.2) * 60).toFixed(3));
+    zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.5) / 0.12)).toFixed(3));
+    const tt = ease(clamp((p - 0.62) / 0.16)).toFixed(3);   /* the line comes in */
+    shade.style.setProperty('--fv-t', tt); copy.style.setProperty('--fv-t', tt);
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); tick();
+  if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); })).observe(sec);
+})();

@@ -630,16 +630,25 @@ def features(lang, c):
     words = ' '.join(t['st']).split(' ')
     st = ' '.join(f'<span class="fs__w">{w}</span>' for w in words)
     stick = ''.join(f'<span class="fs__stk fs__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
-    statement = f'''
-  <!-- ============================================ v327 statement (scroll fill + stickers) -->
-  <section class="section fs" id="space" data-tone="paper" aria-labelledby="fs-label" data-acf="space_statement">
-    <div class="fs__pin"><div class="container fs__wrap">
-      <p class="label fs__label" id="fs-label">{t["st_label"]}</p>
-      <p class="fs__text" data-fs>{st}</p>
-      <div class="fs__stks">{stick}</div>
-      <p class="visually-hidden">{" · ".join(t["stickers"])}</p>
-    </div></div>
-  </section>'''
+    # v435 after edge.studio's second section: the RESVÉS wordmark cut out of the page, a video playing through the
+    # letters; on scroll the letters open until the video fills the screen, then a short line about the space sits on it
+    short = ('A quiet street by Rato. Free coffee, lounges, a terrace and art in every corner.' if en else
+             'Uma rua calma junto ao Rato. Café grátis, lounges, esplanada e arte em cada canto.')
+    statement = f"""
+  <!-- ============================================ v435 wordmark → video (after edge.studio) -->
+  <section class="section fv" id="space" data-tone="paper" aria-labelledby="fv-label" data-acf="space_statement" data-fv>
+    <div class="fv__pin">
+      <video class="fv__vid" muted loop playsinline autoplay preload="metadata" poster="/img/hero/hero-reception.webp" aria-hidden="true"><source src="/img/hero/hero-reception.mp4" type="video/mp4"></video>
+      <span class="fv__shade" aria-hidden="true"></span>
+      <svg class="fv__cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs><mask id="fv-m-{lang}" maskUnits="userSpaceOnUse" x="-600" y="-2600" width="2800" height="6100"><rect x="-600" y="-2600" width="2800" height="6100" fill="white"/>
+          <text class="fv__word" x="800" y="565" text-anchor="middle" textLength="1360" lengthAdjust="spacingAndGlyphs" fill="black">RESVÉS</text></mask></defs>
+        <g class="fv__zoom"><rect class="fv__paper" x="-600" y="-2600" width="2800" height="6100" mask="url(#fv-m-{lang})"/>
+          <text class="fv__edge" x="800" y="565" text-anchor="middle" textLength="1360" lengthAdjust="spacingAndGlyphs" fill="none">RESVÉS</text></g>
+      </svg>
+      <div class="container fv__copy"><p class="label fv__label" id="fv-label">{t["st_label"]}</p><p class="fv__text">{short}</p></div>
+    </div>
+  </section>"""
     # 2 · ribbon (decorative: the tagline already reads in the footer)
     rib = (' <tspan class="rb__dot">•</tspan> '.join([t['ribbon']] * 6))   # tspan: an HTML span inside SVG text breaks out of the SVG
     ribbon = f'''
