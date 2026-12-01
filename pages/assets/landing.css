@@ -11071,3 +11071,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   html:root:root:root:root:root:root:root:root:root body.lp #floors #fl-title.wk__title { font-size: clamp(3.4rem, 1rem + 5.6vw, 7.6rem) !important; line-height: 0.92; letter-spacing: -0.035em; }
   html:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { margin: var(--space-7) 0 0 30% !important; max-width: 24ch; }
 }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { :root:root:root:root body.lp .osx__card { padding: var(--space-7) var(--space-8); } }   /* v449: a little less inner padding */
