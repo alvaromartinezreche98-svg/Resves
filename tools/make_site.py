@@ -698,28 +698,42 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · every feature on a path drawn by the scroll (two26 "This is our thing")
-    rows = ''; n = 0
-    for gid, gname, keys in FEAT_GROUPS[lang]:
-        rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
-        for k in keys:
-            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k)
-            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"} fp__row--c{n % 5}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
-                     f'{_fp_icon(k)}<div class="fp__body"><h3 class="fp__title">{names[k]}</h3>'
-                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</div></li>')
-            n += 1
-    path = f'''
-  <!-- ============================================ v327 every feature, on a drawn path -->
-  <section class="section fp" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features">
+    # 4 · v477 every feature as sticky scroll storytelling: a held showcase on the left (the active feature's drawn icon
+    #   on its pastel circle, a counter, its group, a curved line drawn with the section's progress) and the 15
+    #   cards on the right, each taking the focus in turn (the others recede). Phones: a plain card deck.
+    from features import ICONS
+    items = [(gname, k) for gid, gname, keys in FEAT_GROUPS[lang] for k in keys]
+    tot = len(items)
+    def draw(k, cls, sw):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FP_IC[k]]))
+        return (f'<svg class="{cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" '
+                f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg>')
+    show_ic = ''.join(draw(k, 'fx__ic' + (' is-on' if n == 0 else ''), '1.1').replace('<svg ', f'<svg data-i="{n}" ', 1) for n, (_, k) in enumerate(items))
+    cards = ''
+    for n, (gname, k) in enumerate(items):
+        note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
+        cards += (f'\n          <li class="fx__card fx__c{n % 5}" data-i="{n}" data-g="{gname}">'
+                  f'<span class="fx__cic" aria-hidden="true">{draw(k, "fx__mini", "1.5")}</span>'
+                  f'<p class="fx__meta"><span class="fx__n">{n + 1:02d}</span><span class="fx__g">{gname}</span></p>'
+                  f'<h3 class="fx__title">{names[k]}</h3>'
+                  + (f'<p class="fx__note">{note}</p>' if note else '') + '</li>')
+    path = f"""
+  <!-- ============================================ v477 every feature — sticky scroll storytelling + parallax stack -->
+  <section class="section fx" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fx>
     <div class="container">
-      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
-      <div class="fp__track">
-        <svg class="fp__svg" aria-hidden="true" focusable="false"><path class="fp__line" d=""/></svg>
-        <ul class="fp__list" data-fp>{rows}
-        </ul>
+      <header class="fx__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fx__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
+      <div class="fx__grid">
+        <div class="fx__show" aria-hidden="true">
+          <svg class="fx__curve" viewBox="0 0 400 600" preserveAspectRatio="none"><path pathLength="1" d="M30 590 C 40 420, 360 460, 330 300 S 40 160, 90 10"/></svg>
+          <div class="fx__stage"><span class="fx__sun"></span>{show_ic}</div>
+          <p class="fx__count"><b data-fx-n>01</b> / {tot:02d}</p>
+          <p class="fx__group" data-fx-g>{items[0][0]}</p>
+        </div>
+        <ol class="fx__list">{cards}
+        </ol>
       </div>
     </div>
-  </section>'''
+  </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time
     qa = ''.join(f'''
           <li class="qa__item">

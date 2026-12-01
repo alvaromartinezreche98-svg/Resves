@@ -11252,3 +11252,66 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v476 the two loop copies sit on top of each other: the base copy is always there, the twin fades over it when it leads */
 :root:root body.lp [data-fv] .fv__vid--twin { opacity: 0; transition: opacity 0.6s ease; }
 :root:root body.lp [data-fv] .fv__vid--twin.is-front { opacity: 1; }
+
+/* ==========================================================================
+   v477 Features — sticky scroll storytelling + parallax stack (15 features)
+   Left (45%): held showcase — the active feature's drawn icon on its pastel circle (colour + scale ease between
+   features, the icon cross-fades with a small rise/turn), a 01 / 15 counter, its group, and a curved line drawn with
+   the section's progress. Right (55%): the cards, one focus at a time — the others recede (scale .94, opacity .45).
+   Phones (< 768): a plain card deck with each card's own icon, entering as it arrives. Transform/opacity only.
+   ========================================================================== */
+:root body.lp .fx__head { display: grid; justify-items: center; gap: var(--space-3); text-align: center; margin-bottom: var(--space-9); }
+:root body.lp .fx__grid { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: clamp(var(--space-7), 5vw, var(--space-10)); }
+:root body.lp .fx__show { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; place-items: center; align-content: center; gap: var(--space-4); }
+:root body.lp .fx__curve { position: absolute; inset: 6% 0; width: 100%; height: 88%; fill: none; stroke: var(--color-clay); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fx-p, 0)); opacity: 0.55; vector-effect: non-scaling-stroke; }
+:root body.lp .fx__stage { position: relative; width: min(30vw, 46svh); aspect-ratio: 1; display: grid; place-items: center; }
+:root body.lp .fx__sun { position: absolute; width: 72%; aspect-ratio: 1; left: 30%; top: 26%; border-radius: 50%; background: var(--fx-c, var(--sun-300));
+  transform: scale(var(--fx-z, 1)); transition: background-color 0.7s ease, transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1); }
+:root body.lp .fx__ic { position: absolute; inset: 6%; width: 88%; height: 88%; color: var(--color-text); overflow: visible; opacity: 0; transform: translateY(18px) rotate(-4deg);
+  transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+:root body.lp .fx__ic.is-on { opacity: 1; transform: none; }
+:root body.lp .fx__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease; }
+:root body.lp .fx__ic.is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1) calc(0.1s + var(--pj) * 0.14s); }
+:root body.lp .fx__count { position: relative; margin: 0; font-family: var(--font-display); font-size: var(--fs-lead); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+:root body.lp .fx__count b { font-size: clamp(2rem, 1.2rem + 1.6vw, 3rem); color: var(--color-text); }
+:root body.lp .fx__group { position: relative; margin: 0; font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-clay); }
+/* the cards */
+:root body.lp .fx__list { margin: 0; padding: 20svh 0 30svh; list-style: none; display: grid; gap: var(--space-5); }
+:root body.lp .fx__card { min-height: 46svh; display: grid; align-content: center; gap: var(--space-3); padding: var(--space-7) var(--space-8);
+  background: var(--color-surface); border-radius: 22px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+  transform: translateY(var(--fx-y, 0px)) scale(var(--fx-s, 0.94)); opacity: var(--fx-o, 0.45); transform-origin: 50% 50%;
+  transition: box-shadow 0.5s ease; will-change: transform, opacity; }
+:root body.lp .fx__card.is-on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent), 0 30px 60px -36px var(--color-shadow); }
+:root body.lp .fx__cic { display: none; }
+:root body.lp .fx__meta { margin: 0; display: flex; gap: var(--space-3); align-items: baseline; font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+:root body.lp .fx__n { color: var(--color-clay); font-variant-numeric: tabular-nums; }
+:root body.lp .fx__g { color: var(--color-text-muted); }
+:root:root:root:root:root:root:root:root body.lp .fx__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 1rem + 1.6vw, 2.6rem); line-height: 1.08; letter-spacing: -0.02em; text-transform: none; color: var(--color-text); }
+:root body.lp .fx__note { justify-self: start; margin: var(--space-2) 0 0; max-width: 40ch; padding: var(--space-3) var(--space-4); border: 1.5px solid var(--color-clay); border-radius: var(--radius-lg);
+  background: var(--color-bg); font-size: var(--fs-body); line-height: 1.5; color: var(--color-text-body); }
+/* reduced motion: cards all present, the showcase just switches */
+@media (prefers-reduced-motion: reduce) {
+  :root body.lp .fx__card { transform: none; opacity: 1; }
+  :root body.lp :is(.fx__sun, .fx__ic, .fx__ic path) { transition: none; }
+}
+/* phones: a card deck, each card with its own icon on its circle */
+@media (max-width: 767px) {
+  :root body.lp .fx__grid { grid-template-columns: minmax(0, 1fr); }
+  :root body.lp .fx__show { display: none; }
+  :root body.lp .fx__list { padding: 0; gap: var(--space-4); }
+  :root body.lp .fx__card { min-height: 0; padding: var(--space-5); transform: none; opacity: 1; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--space-4); }
+  :root body.lp .fx__card > :not(.fx__cic) { grid-column: 2; }
+  :root body.lp .fx__cic { display: grid; grid-row: 1 / span 3; place-items: center; position: relative; width: 64px; height: 64px; align-self: start; }
+  :root body.lp .fx__cic::before { content: ""; position: absolute; width: 74%; aspect-ratio: 1; left: 32%; top: 28%; border-radius: 50%; background: var(--sun-300); }
+  :root body.lp .fx__c1 .fx__cic::before { background: var(--clay-300); } :root body.lp .fx__c2 .fx__cic::before { background: var(--sage-300); }
+  :root body.lp .fx__c3 .fx__cic::before { background: var(--sun-500); } :root body.lp .fx__c4 .fx__cic::before { background: var(--sage-200); }
+  :root body.lp .fx__mini { position: relative; width: 100%; height: 100%; color: var(--color-text); }
+  :root body.lp .fx__note { padding: var(--space-2) var(--space-3); font-size: var(--fs-small); }
+  @media (prefers-reduced-motion: no-preference) {
+    :root body.lp [data-fx].fx-armed .fx__card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    :root body.lp [data-fx].fx-armed .fx__card.is-in { opacity: 1; transform: none; }
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) { :root:root body.lp .fx__card { transform: scale(0.94); opacity: 0.45; } }
+:root:root body.lp .fx__card { contain: layout paint; }

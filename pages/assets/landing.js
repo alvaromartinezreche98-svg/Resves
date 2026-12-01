@@ -2901,3 +2901,49 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   tick();
 })();
+
+/* v477 Features — sticky scroll storytelling: the card nearest the screen's centre drives the held showcase (icon,
+   circle colour + scale, counter, group); every card's depth (scale / opacity / small parallax) follows its distance
+   from the centre; the curved line draws with the section's progress. Phones: cards enter as they arrive. */
+(() => {
+  const sec = document.querySelector('[data-fx]'); if (!sec) return;
+  const cards = [...sec.querySelectorAll('.fx__card')], ics = [...sec.querySelectorAll('.fx__ic')];
+  const sun = sec.querySelector('.fx__sun'), curve = sec.querySelector('.fx__curve'), nEl = sec.querySelector('[data-fx-n]'), gEl = sec.querySelector('[data-fx-g]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 768px)');
+  const COLORS = ['--sun-300', '--clay-300', '--sage-300', '--sun-500', '--sage-200'];
+  const col = (i) => getComputedStyle(document.documentElement).getPropertyValue(COLORS[i % COLORS.length]).trim();
+  if (!wide.matches) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    sec.classList.add('fx-armed');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    cards.forEach((c) => io.observe(c)); return;
+  }
+  let cur = -1, q = false;
+  const activate = (i) => {
+    if (i === cur) return; cur = i;
+    ics.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    sun.style.setProperty('--fx-c', col(i));
+    sun.style.setProperty('--fx-z', '0.86'); setTimeout(() => sun.style.setProperty('--fx-z', '1'), 120);
+    nEl.textContent = String(i + 1).padStart(2, '0'); gEl.textContent = cards[i].dataset.g.replace('&amp;', '&');
+  };
+  const tick = () => {
+    q = false; const vh = innerHeight, mid = vh * 0.5;
+    let best = 0, bd = Infinity;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect(), cy = r.top + r.height / 2, d = cy - mid, a = Math.abs(d);
+      if (a < bd) { bd = a; best = i; }
+      if (!reduce && r.bottom > -vh * 0.3 && r.top < vh * 1.3) {   /* only cards near the screen are touched */
+        const t = Math.min(1, a / (vh * 0.55));
+        const tr = `translate3d(0, ${(-d * 0.06 * t).toFixed(1)}px, 0) scale(${(1 - 0.06 * t).toFixed(3)})`, op = (1 - 0.55 * t).toFixed(2);
+        if (c._tr !== tr) { c.style.transform = tr; c._tr = tr; }
+        if (c._op !== op) { c.style.opacity = op; c._op = op; }
+      }
+    });
+    activate(best);
+    const r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+    curve.style.setProperty('--fx-p', p.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); tick();
+})();
