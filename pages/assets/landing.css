@@ -11543,3 +11543,39 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root body.lp .mj--c .mj__stk { transform: none; transform-origin: 0 50%; }
 }
 @media (min-width: 768px) { :root:root:root:root:root:root body.lp .mj--c .mj__mid { translate: 5vw 0; } }   /* v491: the film + turning word a little to the right */
+
+/* v492 Features clusters — stacked layers + click/tap pills + phone accordion
+   · two soft borderless layers (the other hubs) peek behind the active cluster and step forward as it changes
+   · a bubble's pill opens on hover, focus, or click / tap (stays open until clicked again, Esc, or a click elsewhere)
+   · phones: each hub is an accordion — its name toggles the bubbles; one open at a time, the first open */
+:root body.lp .oc__acc { all: unset; display: inline-flex; align-items: center; gap: var(--space-2); cursor: default; font: inherit; color: inherit; }
+:root body.lp .oc__chev { display: none; }
+:root body.lp .oc__layer { position: absolute; left: 50%; top: 50%; width: min(64vw, 46rem); aspect-ratio: 1.55; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-surface) 55%, transparent), transparent);
+  transform: translate(calc(-50% + var(--lx, 0px)), calc(-50% + var(--ly, 0px))) scale(var(--ls, 1)); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s ease; }
+:root body.lp .oc__layer--1 { --lx: 3.5rem; --ly: -1.5rem; --ls: 0.92; opacity: 0.8; }
+:root body.lp .oc__layer--2 { --lx: 6rem; --ly: -2.8rem; --ls: 0.84; opacity: 0.5; }
+:root body.lp [data-oc-sec][data-step="1"] .oc__layer--2, :root body.lp [data-oc-sec][data-step="2"] .oc__layer { opacity: 0; --lx: 0px; --ly: 0px; --ls: 1.05; }
+:root body.lp [data-oc-sec][data-step="1"] .oc__layer--1 { --lx: 3rem; --ly: -1.2rem; }
+:root body.lp .oc__b { cursor: pointer; }
+:root body.lp .oc__b.is-open { z-index: 5; }
+:root body.lp .oc__b.is-open .oc__disc { transform: scale(1.12); box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-surface) 70%, transparent); animation-play-state: paused; }
+:root body.lp .oc__b.is-open .oc__tip { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .oc__b.is-open .oc__disc::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--color-clay); animation: oc-pulse 1.6s ease-out infinite; }
+}
+@keyframes oc-pulse { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+/* phones: accordion */
+@media (max-width: 767px) {
+  :root body.lp .oc__layer { display: none; }
+  :root body.lp .oc__stage { gap: var(--space-3) !important; }
+  :root body.lp .oc__set { padding: var(--space-4) var(--space-4); border-radius: 22px; background: color-mix(in srgb, var(--color-surface) 70%, transparent); gap: 0 !important; }
+  :root body.lp .oc__acc { cursor: pointer; display: flex; width: 100%; justify-content: space-between; }
+  :root body.lp .oc__chev { display: block; width: 12px; height: 12px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.35s ease; }
+  :root body.lp .oc__acc[aria-expanded="true"] .oc__chev { transform: rotate(-135deg) translate(-3px, -3px); }
+  :root body.lp .oc__core { gap: var(--space-1) !important; }
+  :root body.lp .oc__ring { display: grid !important; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.45s; margin-top: 0; }
+  :root body.lp .oc__set.is-open .oc__ring { margin-top: var(--space-5); }
+  :root body.lp .oc__ring { grid-template-rows: none; max-height: 0; transition: max-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.45s; }
+  :root body.lp .oc__set.is-open .oc__ring { max-height: 120rem; }
+}

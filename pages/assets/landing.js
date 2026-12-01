@@ -2930,3 +2930,28 @@
   /* the label / title of a held section are shown as soon as it is reached */
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
 })();
+
+/* v492 Features clusters: the step on the section (stacked layers), bubbles open their pill on click / tap / Enter,
+   and on phones the hubs work as an accordion (one open at a time). */
+(() => {
+  const sec = document.querySelector('[data-oc-sec]'); if (!sec) return;
+  const sets = [...sec.querySelectorAll('.oc__set')], bubbles = [...sec.querySelectorAll('.oc__b')];
+  const phone = matchMedia('(max-width: 767px)');
+  const close = (except) => bubbles.forEach((b) => { if (b !== except) { b.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
+  const toggle = (b) => { const on = !b.classList.contains('is-open'); close(b); b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on)); };
+  bubbles.forEach((b) => {
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (!phone.matches) toggle(b); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(b); } });
+  });
+  document.addEventListener('click', () => close());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  /* the active step drives the stacked layers; leaving a cluster closes its pills */
+  const mo = new MutationObserver(() => { const i = sets.findIndex((s) => s.classList.contains('is-on')); sec.dataset.step = String(Math.max(0, i)); close(); });
+  sets.forEach((s) => mo.observe(s, { attributes: true, attributeFilter: ['class'] })); sec.dataset.step = '0';
+  /* phone accordion */
+  const accs = [...sec.querySelectorAll('.oc__acc')];
+  const setOpen = (i) => { sets.forEach((s, k) => { const on = k === i; s.classList.toggle('is-open', on); accs[k].setAttribute('aria-expanded', String(on)); }); };
+  accs.forEach((a, i) => a.addEventListener('click', (e) => { if (!phone.matches) return; e.stopPropagation(); setOpen(sets[i].classList.contains('is-open') ? -1 : i); }));
+  const sync = () => { if (phone.matches) { if (!sets.some((s) => s.classList.contains('is-open'))) setOpen(0); } else accs.forEach((a) => a.removeAttribute('aria-expanded')); };
+  phone.addEventListener('change', sync); sync();
+})();

@@ -721,20 +721,20 @@ def features(lang, c):
             cx = 50 + (x - 50) * 0.5 + (y - 50) * 0.28; cy = 50 + (y - 50) * 0.5 - (x - 50) * 0.28
             curves += f'<path pathLength="1" style="--b:{b}" d="M50 50 Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}"/>'
             note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
-            bubbles += (f'\n            <li class="oc__b oc__c{(ci * 2 + b) % 5}" style="--x:{x:.1f}%;--y:{y:.1f}%;--b:{b}" tabindex="0">'
+            bubbles += (f'\n            <li class="oc__b oc__c{(ci * 2 + b) % 5}" style="--x:{x:.1f}%;--y:{y:.1f}%;--b:{b}" tabindex="0" role="button" aria-expanded="false">'
                         f'<span class="oc__disc" aria-hidden="true">{draw(k)}</span><span class="oc__name">{names[k]}</span>'
                         + (f'<span class="oc__tip">{note}</span>' if note else '') + '</li>')
         clusters += (f'\n        <div class="oc__set{" is-on" if ci == 0 else ""}" data-oc="{ci}" id="{gid}" aria-labelledby="oc-t-{lang}-{ci}">'
                      f'<svg class="oc__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
-                     f'<div class="oc__core"><p class="oc__num" aria-hidden="true">{ci + 1:02d}</p><h3 class="oc__title" id="oc-t-{lang}-{ci}">{gname}</h3><p class="oc__sub">{SUB[gid]}</p></div>'
-                     f'<ul class="oc__ring">{bubbles}\n          </ul></div>')
+                     f'<div class="oc__core"><p class="oc__num" aria-hidden="true">{ci + 1:02d}</p><h3 class="oc__title" id="oc-t-{lang}-{ci}"><button type="button" class="oc__acc" aria-expanded="{"true" if ci == 0 else "false"}" aria-controls="oc-r-{lang}-{ci}">{gname}<span class="oc__chev" aria-hidden="true"></span></button></h3><p class="oc__sub">{SUB[gid]}</p></div>'
+                     f'<ul class="oc__ring" id="oc-r-{lang}-{ci}">{bubbles}\n          </ul></div>')
         dots += f'<button type="button" class="oc__dot{" is-on" if ci == 0 else ""}" data-oc-go="{ci}" aria-label="{gname.replace("&amp;", "&")}"></button>'
     path = f"""
   <!-- ============================================ v489 every feature — three organic clusters -->
   <section class="section oc" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-oc-sec>
     <div class="oc__pin">
       <div class="container oc__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="oc__h2" data-acf="features_title">{t["ft_title"]}</h2></div>
-      <div class="oc__stage">{clusters}
+      <div class="oc__stage"><span class="oc__layer oc__layer--1" aria-hidden="true"></span><span class="oc__layer oc__layer--2" aria-hidden="true"></span>{clusters}
       </div>
       <div class="oc__nav"><p class="oc__count" aria-hidden="true"><b data-oc-n>01</b> / 03</p><div class="oc__dots">{dots}</div></div>
     </div>
