@@ -436,7 +436,7 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
       'zonas de lounge e uma esplanada exterior,', 'e peças de arte originais em cada canto.'],
   stickers=['84 secretárias', '24/7 com secretária', 'Pet-friendly', 'Café e chá grátis'],
   ribbon='Trabalho independente, não sozinho',
-  fl_label='Divisão a divisão', fl_lead='Trabalho e pausa no piso térreo, os escritórios privados um piso abaixo.', fl_title='Dois <span class="tw-hl">pisos</span>',
+  fl_label='Divisão a divisão', fl_lead='Trabalho e pausa no piso térreo, os&nbsp;escritórios privados um piso abaixo.', fl_title='Dois <span class="tw-hl">pisos</span>',
   fl_tags=['Secretárias · lounge · cozinha · esplanada', '4 escritórios privados'],
   ft_label='Características', ft_lead='O que vai encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
   qa_label='Bom saber', qa_lead='Respostas rápidas antes da sua visita.', qa_title='Coisas <small class="heading-aside">que pode</small> <span class="tw-hl">perguntar</span>',

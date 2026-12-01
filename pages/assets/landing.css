@@ -11147,3 +11147,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v467 Contact head: one gap between kicker, title, lead, status, address and actions */
 :root:root:root:root:root:root body.lp .fu__copy > :is(.fu__kicker, .fu__title, .fu__lead, .fu__status, .fu__addr, .fu__actions) { margin-top: 0; margin-bottom: 0; }
 :root:root:root:root:root:root body.lp .fu__copy > :is(.fu__title, .fu__lead, .fu__status, .fu__addr, .fu__actions) { margin-top: var(--space-2); }
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root body.lp #floors .wk__head > .hm-lead { text-wrap: balance; } }   /* v468: the two lines of the lead evenly split */
