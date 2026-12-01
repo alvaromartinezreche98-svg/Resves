@@ -10608,3 +10608,15 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
     mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--color-text) 62%, transparent 100%); }
 }
 :root:root:root:root body.lp .fu .nm__route { stroke-width: 3.2; }
+/* v419 Contact map: in the site's arch (the house shape of the photos) instead of a soft circle — the map is cut to
+   the arch, the pins and the address card stay on top of it */
+@media (min-width: 900px) {
+  :root:root:root:root:root body.lp .fu .fu__media { padding: var(--space-6) clamp(var(--space-5), 3vw, var(--space-8)) var(--space-6) var(--page-gutter); container-type: inline-size; }
+  :root:root:root:root:root body.lp .fu .nm { overflow: visible; }
+}
+:root:root:root:root:root:root:root body.lp .fu .nm__shape { -webkit-mask-image: none; mask-image: none; overflow: hidden; background: var(--color-bg-alt);
+  border-radius: 50cqw 50cqw var(--radius-lg) var(--radius-lg) / 50cqw 50cqw var(--radius-lg) var(--radius-lg); }
+@media (max-width: 899px) {
+  :root:root:root:root:root body.lp .fu .fu__media { container-type: inline-size; padding: 0 var(--page-gutter); margin-inline: 0; height: auto; max-height: none; }
+  :root:root:root:root:root body.lp .fu .nm { height: auto; aspect-ratio: 4 / 4.6; overflow: visible; }
+}
