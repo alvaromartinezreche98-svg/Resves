@@ -10367,3 +10367,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp #floors.wk-armed .wk__card.is-in .wk__meta::before { transform: none; }
   :root body.lp #floors.wk-armed .wk__card.is-in :is(.wk__name, .wk__chips, .wk__text) { opacity: 1; transform: none; }
 }
+/* v411 Floors: no rule under the photos */
+:root:root:root:root:root:root:root:root body.lp #floors .wk__meta { border-top: 0; padding-top: 0; }
+:root:root body.lp #floors .wk__meta::before { content: none; display: none; }
