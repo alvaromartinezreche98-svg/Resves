@@ -2684,3 +2684,39 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   cards.forEach((c) => io.observe(c));
 })();
+
+/* v414 Contact find-us screen: Map | Shopfront switch, Copy address, and the live "team on site now" line */
+(() => {
+  const fu = document.querySelector('[data-fu]'); if (!fu) return;
+  const map = fu.querySelector('.nm'), shop = fu.querySelector('.fu__shop'), tabs = [...fu.querySelectorAll('[data-fu-view]')];
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.fuView;
+    tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (map) map.hidden = v !== 'map'; if (shop) shop.hidden = v !== 'shop';
+  }));
+  const cp = document.querySelector('.fu__copybtn');
+  if (cp) cp.addEventListener('click', async () => {
+    const label = cp.querySelector('span'), old = label.textContent;
+    try { await navigator.clipboard.writeText(cp.dataset.copy); label.textContent = cp.dataset.done; }
+    catch (e) { window.prompt('', cp.dataset.copy); }
+    setTimeout(() => { label.textContent = old; }, 2200);
+  });
+  const st = document.querySelector('[data-fu-status]');
+  if (st && window.Intl) {
+    const check = () => {
+      let on = false;
+      try {
+        const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+        const m = (+p.hour % 24) * 60 + +p.minute; on = !['Sat', 'Sun'].includes(p.weekday) && m >= 540 && m < 1080;
+      } catch (e) {}
+      st.classList.toggle('is-on', on); st.querySelector('[data-on]').hidden = !on; st.querySelector('[data-off]').hidden = on;
+    };
+    check(); setInterval(check, 60000);
+  }
+})();
+(() => {   /* v414b: the Contact form section comes in once on screen */
+  const b = document.querySelector('.ip--contact .ct-book'); if (!b || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  b.classList.add('fu-armed');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { b.classList.add('is-in'); io.disconnect(); } }), { rootMargin: '0px 0px -10% 0px' });
+  io.observe(b);
+})();

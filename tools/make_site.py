@@ -958,6 +958,60 @@ CT = {
 }
 
 
+FU = {   # v414 Contact "find us" screen, after sondertattoolondon.com/find-the-shop — only facts already on the site
+ 'en': dict(kicker='Contact · Campo de Ourique, Lisbon', lead='We’ll show you around. Visits Monday to Friday, 10:00–17:00.',
+            now='Team on site now · until 18:00', off='Team on site Monday to Friday, 9:00–18:00',
+            addr='Rua Saraiva de Carvalho, 1C<br>1250-240 Lisboa', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            book='Book a visit', dirs='Get directions', copy='Copy address', copied='Address copied',
+            rows=[('On foot', 'Pick one to see the way on the map.'), ('By metro', 'Rato, on the yellow line, is a 5-minute walk.'), ('By car', 'Parking options nearby.')],
+            how='Getting here', view='View', map='Map', shop='Shopfront', shop_alt='The entrance of Resvés at Rua Saraiva de Carvalho 1C, Campo de Ourique'),
+ 'pt': dict(kicker='Contacto · Campo de Ourique, Lisboa', lead='Mostramos-lhe o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+            now='Equipa no local agora · até às 18h00', off='Equipa no local de segunda a sexta, das 9h00 às 18h00',
+            addr='Rua Saraiva de Carvalho, 1C<br>1250-240 Lisboa', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            book='Marcar visita', dirs='Como chegar', copy='Copiar morada', copied='Morada copiada',
+            rows=[('A pé', 'Escolha um para ver o caminho no mapa.'), ('De metro', 'O Rato, na linha amarela, fica a 5 minutos a pé.'), ('De carro', 'Opções de estacionamento nas imediações.')],
+            how='Como chegar', view='Ver', map='Mapa', shop='Fachada', shop_alt='A entrada do Resvés na Rua Saraiva de Carvalho 1C, em Campo de Ourique'),
+}
+
+
+def find_us(after, lang):
+    """v414: the map section becomes the page's first screen — map (or the shopfront) on the left, everything needed
+    to get here on the right: title, a line, live team status, address + directions / copy, how to get here, contacts."""
+    t = FU[lang]; h = CH[lang]
+    i = after.index('<section class="section ct ct--walk"'); j = after.index('</section>', i) + len('</section>')
+    sec = after[i:j]
+    walks = re.search(r'<ul class="wl__list" data-walks>.*?</ul>', sec, flags=re.S).group(0)
+    m0 = sec.index('<div class="ct__map">')
+    end = sec.rindex('</div>', 0, sec.rindex('</section>'))          # closes .ct__grid
+    mapblock = sec[m0:end].rstrip()
+    tog = (f'<div class="fu__tog" role="group" aria-label="{t["view"]}"><button type="button" class="fu__tab" data-fu-view="map" aria-pressed="true">{t["map"]}</button>'
+           f'<button type="button" class="fu__tab" data-fu-view="shop" aria-pressed="false">{t["shop"]}</button></div>')
+    shop = (f'<figure class="fu__shop" hidden><img src="/img/hero/hero-entrance.webp" width="1280" height="720" alt="{t["shop_alt"]}" decoding="async"></figure>')
+    mapblock = mapblock.replace('<div class="ct__map">', '<div class="ct__map fu__media" data-fu>' + shop, 1)
+    mapblock = mapblock[:mapblock.rindex('</div>')] + tog + '</div>'
+    rows = ''
+    for k, (lab, txt) in enumerate(t['rows']):
+        extra = walks.replace('class="wl__list"', 'class="wl__list fu__chips"') if k == 0 else ''
+        rows += f'\n          <div class="fu__row"><dt>{lab}</dt><dd><p>{txt}</p>{extra}</dd></div>'
+    wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
+    copy = (f'\n      <div class="fu__copy">'
+            f'\n        <p class="label fu__kicker">{t["kicker"]}</p>'
+            f'\n        <h1 id="hero-title" class="fu__title" data-acf="hero_title"><span>{h["l1"]}</span> <span>{h["l2"]}</span></h1>'
+            f'\n        <p class="fu__lead" data-acf="hero_subtitle">{t["lead"]}</p>'
+            f'\n        <p class="fu__status" data-fu-status><i aria-hidden="true"></i><span data-on hidden>{t["now"]}</span><span data-off>{t["off"]}</span></p>'
+            f'\n        <address class="fu__addr">{t["addr"]}</address>'
+            f'\n        <div class="fu__actions"><a class="btn btn--primary" href="#book">{t["book"]}{ARROW}</a>'
+            f'<a class="fu__link" href="https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa" rel="noopener">{t["dirs"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>'
+            f'<button type="button" class="fu__link fu__copybtn" data-copy="{t["addr_plain"]}" data-done="{t["copied"]}"><span>{t["copy"]}</span></button></div>'
+            f'\n        <dl class="fu__how" aria-label="{t["how"]}">{rows}\n        </dl>'
+            f'\n        <ul class="fu__foot" data-acf="options.contact"><li><a href="https://wa.me/351932034939" rel="noopener">{wa}<span>WhatsApp</span></a></li>'
+            f'<li><a href="tel:+351932034939">+351 932 034 939</a></li><li><a href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a></li></ul>'
+            f'\n      </div>')
+    hero = (f'<section class="section ct ct--walk fu" id="contact" data-tone="paper" aria-labelledby="hero-title" data-acf="find_us">\n    <span id="location" aria-hidden="true"></span>'
+            f'\n    <div class="fu__grid">\n      {mapblock}{copy}\n    </div>\n  </section>')
+    return hero, after[:i] + after[j:]
+
+
 def contact(lang, c):
     """The visit form as the page's own section, in the offices quote form's design (.qm): copy + the ways to reach
     us on the left, the form on the right. Fields per BOOKING_ARCHITECTURE §3 (visit form); the plan is prefilled
@@ -970,7 +1024,8 @@ def contact(lang, c):
     times = ''.join(pill('time', v, l, True, k) for k, (v, l) in enumerate([('morning', f['am']), ('afternoon', f['pm'])]))
     wa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>'
     # v368: no ribbon on Contact
-    return re.sub(r'\s*<div class="rb".*?</div>', '', statement_ribbon(CS[lang], lang, 'contact_statement'), count=1, flags=re.S) + f'''
+    # v414: no statement — the find-us screen above says it
+    return f'''
   <!-- ============================================ Book a visit (v325: the page's form, in the offices quote form's design) -->
   <section class="section qm ct-book" id="book" data-tone="paper" aria-labelledby="book-title" data-acf="contact_book">
     <div class="container">
@@ -979,12 +1034,6 @@ def contact(lang, c):
           <p class="label qm__label" data-acf="book_label">{t["label"]}</p>
           <h2 id="book-title" class="qm__title" data-acf="book_title">{t["title"]}</h2>
           <p class="qm__lead" data-acf="book_subtitle">{t["lead"]}</p>
-          <p class="qm__text" data-acf="book_text">{t["text"]}</p>
-          <ul class="qm__alt" aria-label="{t["alt_label"]}" data-acf="options.contact">
-            <li><a href="https://wa.me/351932034939" rel="noopener">{wa}<span>WhatsApp</span></a></li>
-            <li><a href="tel:+351932034939"><svg aria-hidden="true"><use href="#wi-phone"/></svg><span>+351 932 034 939</span></a></li>
-            <li><a href="mailto:hello@resvescowork.pt"><svg aria-hidden="true"><use href="#wi-mail"/></svg><span>hello@resvescowork.pt</span></a></li>
-          </ul>
           <p class="qm__sign" data-acf="book_sign">{t["sign"]}</p>
         </div>
         <div class="qm__form">
@@ -1115,11 +1164,8 @@ def build(key, lang):
         hero = memberships_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'about':   # v345: its own hero, after wearebulletproof.com/us
         hero = about_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
-    if key == 'contact':   # v344: Contact in the Features design — its own drawn scene (the shopfront at 1C)
-        cp = dict(p, sub=re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' '))
-        hero = features_hero(lang, cp, '<a class="btn btn--primary" href="#book">' + CT[lang]['label'] + ARROW + '</a>', CH[lang], SCENE_CT)
-        hero = re.sub(r'<span class="fh__stk[^"]*" aria-hidden="true">.*?</span>', '', hero)   # v378: no stickers (the kicker names the area; the address is in the map + footer)
-        hero = re.sub(r'\s*<p class="visually-hidden">[^<]*</p>', '', hero, count=1)
+    if key == 'contact':   # v414: the find-us screen (map / shopfront + how to get here) is the page's first screen
+        hero, after = find_us(after, lang)
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
         html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
