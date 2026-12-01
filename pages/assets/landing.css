@@ -10375,3 +10375,40 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root body.lp .mj--c .mj__slot { width: clamp(200px, min(24vw, 38svh), 420px); height: clamp(72px, min(7.5vw, 12svh), 130px); }
 }
 @media (max-width: 767px) { :root:root:root:root body.lp .mj--c .mj__slot { width: 64vw; height: 24vw; } }
+
+/* v413 Memberships plans — a wider gutter, tidier details, and every part comes in in reading order */
+:root:root:root body.lp .msc__grid { column-gap: clamp(var(--space-8), 7vw, var(--space-11)); }
+:root body.lp .msc__spec dd small { display: block; margin-top: var(--space-1); font-family: var(--font-body, inherit); font-weight: 400; font-size: var(--fs-eyebrow); color: var(--color-text-muted); }
+:root:root body.lp :is(.msc__price b, .msc__rows b, .msc__spec dd) { font-variant-numeric: tabular-nums; }
+:root:root body.lp .msc__rows li { padding: var(--space-3) 0; }
+:root:root body.lp .msc__rows li span { color: var(--color-text-body); }
+:root:root body.lp .msc__body > .btn { margin-top: var(--space-5); }
+:root:root body.lp .msc__line { margin-top: calc(var(--space-1) * -1); }
+@media (prefers-reduced-motion: no-preference) {
+  /* the card itself no longer fades as one block: its parts do, in order */
+  :root:root body.lp .msc__grid.is-armed .msc { opacity: 1; transform: none; }
+  :root body.lp .msc__grid.is-armed .msc:nth-child(even) { --cd: 0.15s; }
+  :root body.lp .msc__grid.is-armed .msc__num { opacity: 0; transform: translateY(30%); transition: opacity 0.6s ease calc(var(--cd, 0s) + 0.55s), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--cd, 0s) + 0.55s); }
+  :root body.lp .msc__grid.is-armed .msc__pic img { transform: scale(1.1); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--cd, 0s) + 0.1s), opacity 0.5s ease; }
+  :root body.lp .msc__grid.is-armed :is(.msc__price, .msc__name, .msc__line, .msc__text, .msc__rows li, .msc__body > .btn) {
+    opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease var(--pd), transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) var(--pd); }
+  :root body.lp .msc__grid.is-armed .msc__price { --pd: calc(var(--cd, 0s) + 0.35s); }
+  :root body.lp .msc__grid.is-armed .msc__name { --pd: calc(var(--cd, 0s) + 0.45s); }
+  :root body.lp .msc__grid.is-armed .msc__line { --pd: calc(var(--cd, 0s) + 0.55s); }
+  :root body.lp .msc__grid.is-armed .msc__spec { position: relative; border-top-color: transparent; }
+  :root body.lp .msc__grid.is-armed .msc__spec::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--color-text);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--cd, 0s) + 0.6s); }
+  :root body.lp .msc__grid.is-armed .msc__spec > div { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :root body.lp .msc__grid.is-armed .msc__spec > div:nth-child(1) { transition-delay: calc(var(--cd, 0s) + 0.75s); }
+  :root body.lp .msc__grid.is-armed .msc__spec > div:nth-child(2) { transition-delay: calc(var(--cd, 0s) + 0.83s); }
+  :root body.lp .msc__grid.is-armed .msc__spec > div:nth-child(3) { transition-delay: calc(var(--cd, 0s) + 0.91s); }
+  :root body.lp .msc__grid.is-armed .msc__text { --pd: calc(var(--cd, 0s) + 0.95s); }
+  :root body.lp .msc__grid.is-armed .msc__rows li:nth-child(1) { --pd: calc(var(--cd, 0s) + 1.02s); }
+  :root body.lp .msc__grid.is-armed .msc__rows li:nth-child(2) { --pd: calc(var(--cd, 0s) + 1.08s); }
+  :root body.lp .msc__grid.is-armed .msc__rows li:nth-child(3) { --pd: calc(var(--cd, 0s) + 1.13s); }
+  :root body.lp .msc__grid.is-armed .msc__rows li:nth-child(4) { --pd: calc(var(--cd, 0s) + 1.17s); }
+  :root body.lp .msc__grid.is-armed .msc__body > .btn { --pd: calc(var(--cd, 0s) + 1.22s); }
+  :root body.lp .msc__grid.is-armed .msc.is-in :is(.msc__num, .msc__price, .msc__name, .msc__line, .msc__text, .msc__rows li, .msc__body > .btn, .msc__spec > div) { opacity: 1; transform: none; }
+  :root body.lp .msc__grid.is-armed .msc.is-in .msc__pic img.msc__a { transform: none; }
+  :root body.lp .msc__grid.is-armed .msc.is-in .msc__spec::before { transform: none; }
+}

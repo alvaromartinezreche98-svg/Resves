@@ -263,13 +263,13 @@ def ms_card(p, c, pid, k, extra_id=''):
     a, b = MS_PICS[k]
     price = f'{p["from_"] + " " if p["from_"] else ""}<b>{p["price"]}</b>{" " + p["per"] if p["per"] else ""}'
     rows = ''.join(f'<li><span>{x}</span><b>{y}</b></li>' for x, y in p['rows'])
-    tags = (f'<ul class="msc__rows">{rows}</ul>' if rows else '') + (f'<p class="msc__note">{p["note"]}</p>' if p['note'] else '')
+    tags = (f'<ul class="msc__rows">{rows}</ul>' if rows else '') + (f'<p class="msc__note">{p["note"]}</p>' if p['note'] and not p.get('spec') else '')
     pre = f'<span id="{extra_id}" class="mb__anchor" aria-hidden="true"></span>' if extra_id else ''
     return (f'\n        <article class="msc{" msc--featured" if p.get("featured") else ""}" id="{pid}" style="--k:{k}">{pre}'
             f'<figure class="msc__pic" aria-hidden="true">{_pic(a, "msc__a", "(min-width: 900px) 42vw, 100vw")}{_pic(b, "msc__b", "(min-width: 900px) 42vw, 100vw")}'
             f'<span class="msc__num">{k + 1:02d}</span></figure>'
             f'<div class="msc__body"><p class="msc__price">{price}</p><h3 class="msc__name">{p["name"]}</h3><p class="msc__line">{p["line"]}</p>'
-            + (('<dl class="msc__spec">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['spec']) + '</dl>') if p.get('spec') else '')
+            + (('<dl class="msc__spec">' + ''.join(f'<div><dt>{a}</dt><dd>{b}' + (f'<small>{p["note"]}</small>' if i == 0 and p['note'] else '') + '</dd></div>' for i, (a, b) in enumerate(p['spec'])) + '</dl>') if p.get('spec') else '')
             + f'<p class="msc__text">{p["text"]}</p>{tags}'
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
 
