@@ -5872,7 +5872,7 @@ body.nf--404 .nf__links a {
    drawer menu"). Desktop unchanged.
    ========================================================================== */
 .lp-burger { display: none; }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {   /* v399: the compact header + drawer up to 1199px (the links do not fit one row below that) */
   :root { --anchor-h: 0px; }
   :root:root body.lp .lp-header .lp-header__inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: var(--header-h); padding-block: var(--space-2); }
   :root:root body.lp .lp-header .site-logo { grid-column: 1; grid-row: 1; }
@@ -5910,7 +5910,7 @@ body.nf--404 .nf__links a {
   html.lp-menu-open, html.lp-menu-open body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-burger i { transition: none; } :root:root body.lp .lp-header.is-open .lp-nav { animation: none; } }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {   /* v399: the compact header + drawer up to 1199px (the links do not fit one row below that) */
   /* EN|PT in the drawer: a plain two-pill switch (no sliding indicator) */
   :root:root:root body.lp .lp-header.is-open .lp-nav .lang {
     position: static; display: inline-flex; align-items: center; gap: var(--space-1); justify-self: start; width: auto; height: auto; min-height: 0;
@@ -10145,3 +10145,26 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root body.lp :is(.mj--c .mj__title, .ah2__title) .heading-aside { margin-inline: 0.55em; }
 :root:root:root:root body.lp .mj--c .mj__s1 .heading-aside { margin-right: 0; }
 :root:root:root:root:root body.lp .ah2__title .ah2__l2 > .heading-aside:first-child { margin-left: 0; }
+
+/* v399 QA (Features + Memberships hand-over)
+   1 · Memberships hero on short screens (e.g. 1280×720): the sticker word and the film scale with the height too,
+       like the big lines, so the word is not cut or covered by TO A YEAR */
+@media (min-width: 768px) {
+  :root:root body.lp .mj--c .mj__w { font-size: clamp(2.4rem, min(1rem + 5vw, 9.5svh), 7rem); }
+  :root:root:root body.lp .mj--c .mj__slot { width: clamp(150px, min(17vw, 27svh), 300px); height: clamp(96px, min(11vw, 17svh), 190px); }
+  :root:root body.lp .mj--c .mj__mid { margin-block: 0; }
+}
+/* 2 · Features hero on tablets (600–899): the sub sits centred under the title, a larger title and scene fill the screen */
+@media (min-width: 600px) and (max-width: 899px) {
+  :root:root:root body.lp #hero-title.fh__title { font-size: min(10vw, 5.4rem); }
+  :root:root body.lp .fh__foot { align-items: center; }
+  :root:root body.lp .fh__sub { margin-inline: auto; text-align: center; justify-items: center; }
+  :root:root body.lp .fh__actions { width: 100%; }
+  :root:root body.lp .fh__scene { max-width: min(100%, 720px); }
+}
+
+/* 3 · v399: from 900 to 1199px the header is the compact one (logo · EN|PT · Book a visit · menu), the links in the drawer */
+@media (min-width: 900px) and (max-width: 1199px) {
+  :root:root:root:root body.lp .lp-header .lp-header__end { gap: var(--space-2); }
+  :root:root:root:root body.lp .lp-header .lp-header__end > .lang { display: inline-flex; transform: none; margin: 0; }
+}

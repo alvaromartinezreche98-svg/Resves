@@ -1710,7 +1710,7 @@
   const nav = header && header.querySelector('#lp-menu'), lang = header && header.querySelector('.lp-header__end > .lang, .lp-nav > .lang');
   if (!btn || !nav) return;
   const end = header.querySelector('.lp-header__end'), label = btn.querySelector('.visually-hidden');
-  const mq = matchMedia('(max-width: 899px)');
+  const mq = matchMedia('(max-width: 1199px)');   /* v399 */
   const place = () => { if (lang && lang.parentElement !== end) end.prepend(lang); };   /* v165: EN|PT stays in the header (compact) on phones too */
   const set = (open) => {
     header.classList.toggle('is-open', open);
@@ -2565,12 +2565,28 @@
   });
 })();
 
+/* v399 Features floors on touch screens (no hover): the card's video plays while the card is well in view, pauses
+   when it leaves; skipped on reduced motion or data saver */
+(() => {
+  if (matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const card = e.target, v = card.querySelector('[data-wk-vid]'); if (!v) return;
+    if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); card.classList.add('is-playing'); if (p) p.catch(() => card.classList.remove('is-playing')); }
+    else { card.classList.remove('is-playing'); v.pause(); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.wk__card').forEach((c) => io.observe(c));
+})();
+
 /* v370 Memberships hero: the last word turns every 2.4 s; the film sits on its slot in the first line and opens to the
    full screen as the pinned hero scrolls (the copy fades back); reduced motion: no film, the first word only. */
 (() => {
   const hero = document.querySelector('[data-mj]'); if (!hero) return;
   const ws = [...hero.querySelectorAll('.mj__w')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {   /* v399: the film's loop stops too (its poster stays) */
+    const fv = hero.querySelector('.mj__film video'); if (fv) { fv.removeAttribute('autoplay'); fv.pause(); }
+    return;
+  }
   let k = 0;
   setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
     k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);

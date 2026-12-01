@@ -108,7 +108,7 @@ PAGE = {
   crumb='O espaço', photos=['meeting-room', 'kitchen-coffee-corner', 'lounge-window-plants', 'plant-wall-art'],
   kicker='O espaço · Campo de Ourique, Lisboa',
   h1_a='Tudo <small class="heading-aside">o que precisas,</small>', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">dois pisos</span>',
-  sub='Secretárias, phone booths e uma sala de reuniões. Uma cozinha com <mark class="uh__mark">café e chá.</mark> Uma esplanada.',
+  sub='Secretárias, phone booths e uma sala de reuniões. Uma cozinha com <mark class="uh__mark">café e chá grátis.</mark> Uma esplanada.',
   facts=['<b>84</b> lugares', '<b>4</b> escritórios privados', '<b>24/7</b> com secretária ou escritório', '<b>5 min</b> do Rato'],
   b2=('Planos', '/pt/planos/'),
   intro=['Dois', 'pisos,', 'cada', 'um', 'com a sua função:', 'trabalho e pausa em cima,', 'escritórios em baixo.'],
@@ -984,6 +984,13 @@ def build(key, lang):
     head = re.sub(r'<title>.*?</title>', f'<title>{p["title"]}</title>', head)
     for prop, val in (('name="description"', p['desc']), ('property="og:title"', p['title']), ('property="og:description"', p['desc']), ('property="og:url"', SITE + url)):
         head = re.sub(rf'(<meta {prop} content=")[^"]*', lambda m: m.group(1) + val, head)
+    # v399: each page shares its own picture (was the private offices photo everywhere)
+    og = {'features': ('og-features.jpg', 'The lounge by the shop window at Resvés Cowork, Campo de Ourique, Lisbon', 'A sala lounge junto à montra do Resvés Cowork, em Campo de Ourique, Lisboa'),
+          'memberships': ('og-memberships.jpg', 'Members working at the shared desks at Resvés Cowork, Lisbon', 'Membros a trabalhar nas secretárias partilhadas do Resvés Cowork, em Lisboa')}.get(key)
+    if og:
+        head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + SITE + '/img/' + og[0], head)
+        head = re.sub(r'(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*', lambda m: m.group(1) + (og[1] if en else og[2]), head)
+        head = re.sub(r'(<meta (?:property|name)="twitter:image" content=")[^"]*', lambda m: m.group(1) + SITE + '/img/' + og[0], head)
     head = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{SITE}{url}">', head)
     for hl, u in (('en', url_en), ('pt-PT', url_pt), ('x-default', url_en)):
         head = re.sub(rf'(<link rel="alternate" hreflang="{hl}" href=")[^"]*', lambda m: m.group(1) + SITE + u, head)

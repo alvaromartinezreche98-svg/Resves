@@ -74,7 +74,7 @@ C = {
   vat='(Prices do not include taxes)',
   plans=[
    dict(name='Hot Desk', line='Ideal for individuals who need a flexible desk.', text='Access to the shared hot desks, lounge areas and phone booths.',
-        note='Monday – Friday 9h-18h<br>(Except on national holidays)', from_='Day Pass', price='25€', per='/ day',
+        note='Monday – Friday 9h–18h<br>(except on national holidays)', from_='Day Pass', price='25€', per='/ day',
         rows=[('Day Pass', '25€'), ('4-Day Pass', '88€'), ('8-Day Pass', '150€'), ('Monthly Hot Desk', '205€')], cta=('Book Now', PORTAL, 'ext')),
    dict(name='Dedicated Desk', line='Perfect for individuals ready for stability &amp; community.', text='A premium desk with an ergonomic chair to make it your own! Bring your monitor or rent one from us.',
         note='24/7 access', from_='From', price='255€', per='/ month', rows=[('Cosy Dedicated Desk', '255€'), ('Sunny Dedicated Desk', '295€')], cta=('Book a visit', '#visit', 'visit')),
@@ -90,7 +90,7 @@ C = {
   ],
   ft_label='Features', ft_title='Everything <small class="heading-aside">you</small> <span class="tw-hl">need.</span>',
   features=[('location', 'Central Location'), ('hours', '24/7 Access'), ('meeting-room', 'Meeting Room &amp; Phone Booths'), ('community', 'Community'), ('pet', 'Pet-friendly'),
-            ('table-chair', 'Ergonomic Chair &amp; Premium table'), ('coffee', 'Coffee &amp; Tea'), ('lounge', 'Lounge Areas'), ('staff', 'Happy Staff'), ('print', 'Printer &amp; Mail Services'),
+            ('table-chair', 'Ergonomic Chair &amp; Premium Table'), ('coffee', 'Coffee &amp; Tea'), ('lounge', 'Lounge Areas'), ('staff', 'Happy Staff'), ('print', 'Printer &amp; Mail Services'),
             ('internet', 'High Speed Internet'), ('locker', 'Locker'), ('wellbeing', 'Wellbeing Program'), ('art-culture', 'Art &amp; Local Culture'), ('cleaning', 'Cleaning &amp; Disinfection')],
   cm_label='Community', cm_title_a='Work', cm_title_b='independently,', cm_title_c='<small class="heading-aside">not</small> <span class="tw-hl">alone.</span>',
   cm_quote='“It’s all about the people”',
