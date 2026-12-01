@@ -10310,16 +10310,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root body.lp .fh__actions { align-items: center; gap: var(--space-6); flex-wrap: wrap; }
 @media (max-width: 899px) { :root:root:root body.lp .fh__actions { flex-wrap: wrap; justify-content: center; gap: var(--space-3); } :root:root:root body.lp .fh__actions .btn { flex: 1 1 100%; } }
 
-/* 2 · The statement: read left to right from a hanging label (an editorial column, not a centred block) */
-@media (min-width: 900px) {
-  :root:root:root body.lp .fs__wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--space-7); align-items: start; text-align: left; }
-  :root:root:root body.lp .fs__label { grid-column: 1; margin: 0; padding-top: 0.9em; border-top: 1.5px solid var(--color-text); padding-top: var(--space-3); }
-  :root:root:root body.lp .fs__text { grid-column: 2; margin: 0; max-width: 23ch; line-height: 1.1; text-wrap: pretty; }
-  :root:root:root body.lp .fs__stks { grid-column: 1 / -1; }
-  :root:root:root body.lp .fs__stk--1 { top: auto; bottom: 30%; left: 0; }
-  :root:root:root body.lp .fs__stk--3 { bottom: 12%; left: 6%; }
-}
-
 /* 3 · Floors: no boxes — each floor is its photo under the site's arch, then its name in display type, what is on it
    as plain words, and a text link. Ground floor (the shared floor) takes the larger column, Floor −1 sits lower:
    two different places, read as such. */
@@ -10347,27 +10337,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root:root:root body.lp #floors .wk__pic, :root:root:root:root:root:root body.lp #floors .wk__card:nth-child(2) .wk__pic { width: 100%; aspect-ratio: 4 / 4.2; }
 }
 
-/* 4 · Every feature: one straight line down (the drawn path keeps running, now a calm timeline), every amenity read
-   left to right — drawn icon, name, its line in plain text. The title block holds on the left while the list scrolls. */
-:root:root body.lp .fp__row { --tilt: 0deg !important; }
-:root:root:root:root body.lp .fp__row, :root:root:root:root body.lp .fp__row--r { --ic: 4.75rem; justify-self: stretch; grid-template-columns: var(--ic) minmax(0, 1fr); column-gap: var(--space-5); text-align: left; }
-:root:root:root:root body.lp .fp__row--r .fp__icon { order: 0; }
-:root:root:root:root body.lp :is(.fp__row, .fp__row--r) .fp__body { justify-items: start; gap: var(--space-2); padding-top: calc(var(--ic) * 0.18); }
-:root:root:root:root:root:root:root:root:root body.lp .fp .fp__title { font-size: clamp(1.45rem, 1rem + 1.1vw, 2.1rem); line-height: 1.1; }
-:root:root:root:root body.lp .fp__note { max-width: 46ch; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }
-:root:root:root:root body.lp .fp__list { gap: var(--space-6); }
-:root:root:root:root body.lp .fp__group { display: grid; grid-template-columns: var(--ic, 4.75rem) minmax(0, 1fr); --ic: 4.75rem; padding-top: var(--space-5); }
-:root:root:root:root body.lp .fp__group .fp__chip { justify-self: center; }
-:root:root:root:root body.lp .fp__group:first-child { padding-top: 0; }
-@media (min-width: 900px) {
-  :root:root:root body.lp .fp > .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); align-items: start; }
-  :root:root:root:root:root body.lp .fp .fp__head { position: sticky; top: calc(var(--header-h) + var(--space-8)); justify-items: start; text-align: left; margin: 0; }
-  :root:root:root:root:root body.lp .fp .fp__head :is(.hm, .fp__h2, .hm-lead) { text-align: left; margin-inline: 0; }
-}
-/* v408b: the held title block reads left-aligned; the group stops never wrap */
-@media (min-width: 900px) { :root:root:root:root:root:root:root:root:root:root body.lp #all-features :is(#fg-title, .hm-lead, .label) { text-align: left !important; margin-inline: 0 !important; } }
-:root:root:root:root body.lp .fp__chip { white-space: nowrap; }
-/* v408c: the separator ends a line instead of starting one; the timeline stops stay inside the gutter on phones */
+/* v408c: the floor list separator ends a line instead of starting one */
 :root:root:root:root:root:root body.lp #floors .wk__chips li + li::before { content: none; }
 :root:root:root:root:root:root body.lp #floors .wk__chips li:not(:last-child)::after { content: "·"; margin: 0 0.6em; color: var(--color-clay); }
-@media (max-width: 899px) { :root:root:root:root body.lp .fp__chip { padding: 0.5em 0.9em; font-size: var(--fs-eyebrow); } }
