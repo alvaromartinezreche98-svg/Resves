@@ -10193,3 +10193,8 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .mj__film:not(.is-open) .mj__otitle .mo-w__i { transition-duration: 0.35s; transition-delay: 0s; }
 :root body.lp .mj__film:not(.is-open) .mj__otext { transition-duration: 0.25s; transition-delay: 0s; }
 :root body.lp .mj__film.is-open .mj__otext { --n-delay: calc(0.35s + var(--n, 8) * 55ms); }
+/* v405 Features hero: "Free coffee & tea" sat in the air beside the title; it now lands on the end of the second line,
+   overlapping the last letters a little — the mirror of "Campo de Ourique" on the first word */
+@media (min-width: 768px) {
+  :root:root:root:root body.lp.ip--features .fh__stk--3 { top: auto; bottom: -18%; right: -4%; left: auto; }
+}

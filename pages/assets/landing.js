@@ -2654,3 +2654,22 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ey-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((el) => { el.classList.add('ey'); io.observe(el); });
 })();
+
+/* v405 Features hero: the "Free coffee & tea" sticker is where the lamp hangs from — its bottom sits on the top of
+   the lamp's cord at every width (the cord's place depends on the scene's size, so it is measured, not guessed) */
+(() => {
+  const stk = document.querySelector('.ip--features .fh__stk--3'), cord = document.querySelector('.ip--features .fh__scene .sc-hang line');
+  if (!stk || !cord) return;
+  const title = stk.offsetParent, wide = matchMedia('(min-width: 768px)');
+  const place = () => {
+    if (!wide.matches || !title) { stk.style.left = stk.style.top = stk.style.right = stk.style.bottom = ''; return; }
+    const t = title.getBoundingClientRect(), c = cord.getBoundingClientRect();
+    const x = c.left + c.width / 2 - t.left, y = c.top - t.top;
+    stk.style.right = 'auto'; stk.style.bottom = 'auto';
+    stk.style.left = `${(x - stk.offsetWidth * 0.62).toFixed(1)}px`;
+    stk.style.top = `${(y - stk.offsetHeight + 6).toFixed(1)}px`;   /* the cord tucks in under the sticker */
+  };
+  addEventListener('resize', place); addEventListener('load', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  place();
+})();
