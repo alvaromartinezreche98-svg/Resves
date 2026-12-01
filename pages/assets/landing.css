@@ -11210,3 +11210,12 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root body.lp .fh__sub { font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); }
   :root:root:root:root:root:root body.lp .fh { padding-bottom: var(--space-8); }
 }
+/* v474 Contact "getting here": each way is its own box (offices card style) instead of hairline rows */
+:root:root:root:root:root:root:root body.lp .fu__how { display: grid; gap: var(--space-3); border-top: 0; }
+:root:root:root:root:root:root:root body.lp .fu-go .fu__how::before { display: none; }
+:root:root:root:root:root:root:root body.lp .fu__row { padding: var(--space-5); background: var(--color-surface); border: 0; border-radius: 18px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 13%, transparent); align-items: center; }
+:root:root:root:root:root:root:root body.lp .fu-go .fu__row::after { display: none; }
+:root:root:root:root:root:root:root body.lp .fu__ic { margin-top: 0; }
+:root:root:root:root:root:root:root body.lp .fu__row dt { padding-top: 0; }
+:root:root:root:root:root:root:root body.lp .fu__chips .wl__row:not([aria-pressed="true"]) { background: var(--color-bg); }
