@@ -2309,7 +2309,7 @@
      speeds it up, scrolling up slows it (it never runs backwards). Rows come in as the line reaches their icon. */
   if (fp) {
     let drawn = 0, started = false, lastT = 0, lastY = scrollY, boost = 0;
-    const BASE = 520;                       /* v465: px of path per second (≈ one feature every 2 s) */
+    const BASE = 850;                       /* v465: px of path per second (a row ≈ 1600px of path → ≈ one feature every 2 s) */
     const loop = (t) => {
       if (!len) { requestAnimationFrame(loop); return; }
       const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
