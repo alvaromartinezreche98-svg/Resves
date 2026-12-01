@@ -339,7 +339,7 @@ def memberships(lang, c):
       <header class="mb__head">
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="mb__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
-        <p class="mb__vat">{vat}</p>
+        <p class="mb__vat"><span class="badge badge--soon">{vat}</span></p>
       </header>
       <div class="msc__grid">{cards}
       </div>

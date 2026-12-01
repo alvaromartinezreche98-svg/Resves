@@ -9842,7 +9842,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
    right the solutions stack as panels, filled and open in turn, joined by inverted corners (the filled panel's
    shape flows into the next). Each: drawn icon, index, name, text, a big price with its note, a round arrow CTA.
    ========================================================================== */
-:root:root:root:root body.lp main > .section.os:not([hidden]) { min-height: 0; padding-block: var(--space-10); }
 :root body.lp .os__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 var(--space-8); align-items: start; }
 :root body.lp .os__head { position: sticky; top: calc(var(--header-h) + var(--space-7)); display: grid; gap: var(--space-5); padding-top: var(--space-7); }
 :root body.lp .os__head .label { margin: 0; }
@@ -9896,7 +9895,6 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
    v376 Compare the plans, in the page's card language: one white ink-edged board, a column per plan — drawn icon,
    name (links to the plan), the price large, then access and desk; private offices marked in sun.
    ========================================================================== */
-:root:root:root:root body.lp main > .section.cmp:not([hidden]) { min-height: 0; padding-block: var(--space-10); }
 :root body.lp .cmp__head { text-align: center; margin-bottom: var(--space-7); }
 :root body.lp .cmx { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: hidden;
   background: var(--color-surface); border-radius: var(--radius-panel); box-shadow: 0 0 0 1.5px var(--color-text), 0 24px 48px -34px var(--color-shadow); }
@@ -10168,3 +10166,12 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root body.lp .lp-header .lp-header__end { gap: var(--space-2); }
   :root:root:root:root body.lp .lp-header .lp-header__end > .lang { display: inline-flex; transform: none; margin: 0; }
 }
+
+/* v400 Features + Memberships finished in the offices page's manner:
+   · the line under a section title is the offices' lead (regular weight, not bold)
+   · Other solutions and Compare take the same section spacing as every other section (their own 128/128 removed)
+   · the VAT note under "Pick your plan" is the offices' pill (like "Free from January 2027")
+   · the closing invite's visit line is regular weight, as on the offices page */
+:root:root body.lp .hm-lead { font-weight: 400; }
+:root:root body.lp .mb--page .mb__vat { margin: var(--space-4) 0 0; display: flex; justify-content: center; }
+:root:root:root body.lp .fe--clean .fe__desc.fe__desc--visit { font-weight: 400; }
