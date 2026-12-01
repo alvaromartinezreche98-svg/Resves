@@ -52,15 +52,15 @@ PAGE = {
  ),
  ('contact', 'pt'): dict(
   title='Contactos e Marcação de Visitas | Resvés Cowork',
-  desc='Marca uma visita ao Resvés Cowork em Campo de Ourique, Lisboa: Rua Saraiva de Carvalho 1C, a 5 minutos do metro do Rato. Ou fala connosco por WhatsApp, telefone +351 932 034 939 ou email.',
+  desc='Marque uma visita ao Resvés Cowork em Campo de Ourique, Lisboa: Rua Saraiva de Carvalho 1C, a 5 minutos do metro do Rato. Ou fale connosco por WhatsApp, telefone +351 932 034 939 ou email.',
   crumb='Contacto', photos=['lounge-window-plants', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room'],
   kicker='Contacto · Campo de Ourique, Lisboa',
-  h1_a='Passa <small class="heading-aside">por cá para</small>', h1_b='<small class="heading-aside">um</small> <span class="uh__hl">café.</span>',
-  sub='Mostramos-te o espaço.<br><mark class="uh__mark">Visitas de segunda a sexta, das 10h00 às 17h00.</mark>',
+  h1_a='Passe <small class="heading-aside">por cá para</small>', h1_b='<small class="heading-aside">um</small> <span class="uh__hl">café.</span>',
+  sub='Mostramos-lhe o espaço.<br><mark class="uh__mark">Visitas de segunda a sexta, das 10h00 às 17h00.</mark>',
   facts=['<b>5 min</b> do metro do Rato', 'Equipa no local <b>9h00–18h00</b>', '<b>WhatsApp</b>, telefone ou email', 'Campo de Ourique'],
   b2=('WhatsApp', 'https://wa.me/351932034939'),
-  intro=['Marca', 'uma', 'visita,', 'faz', 'uma pergunta', 'ou descobre', 'como chegar.'],
-  intro_text='Diz-nos que dia te dá jeito e o que procuras. Confirmamos a tua visita por email.',
+  intro=['Marque', 'uma', 'visita,', 'faça', 'uma pergunta', 'ou descubra', 'como chegar.'],
+  intro_text='Diga-nos que dia lhe dá jeito e o que procura. Confirmamos a sua visita por email.',
   thumb='kitchen-coffee-corner', caption=('Marcar visita', '#book'),
  ),
  ('memberships', 'en'): dict(
@@ -82,11 +82,11 @@ PAGE = {
   crumb='Planos', photos=['plant-wall-art', 'lounge-window-plants', 'kitchen-coffee-corner', 'meeting-room'],
   kicker='Planos · Campo de Ourique, Lisboa',
   h1_a='Coworking <small class="heading-aside">é</small>', h1_b='<span class="uh__hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
-  sub='Escolhe uma membership que se adequa a ti, e se não encontrares o que procuras, fala connosco.',
+  sub='Escolha uma membership que se adeque a si e, se não encontrar o que procura, fale connosco.',
   facts=['Passe diário <b>25€</b>', 'Mensal desde <b>205€</b>', 'Secretária própria desde <b>255€</b>', 'Preços sem IVA'],
   b2=('Escritórios privados', '/pt/escritorios-privados/'),
   intro=['Todos', 'os', 'planos', 'lado a lado,', 'com o preço,', 'de um só dia', 'a um ano.'],
-  intro_text='Passes e hot desk mensal para semanas flexíveis, uma secretária só tua, espaço para equipas de passagem e uma morada para a tua empresa. Os escritórios privados têm a sua própria página.',
+  intro_text='Passes e hot desk mensal para semanas flexíveis, uma secretária só sua, espaço para equipas de passagem e uma morada para a sua empresa. Os escritórios privados têm a sua própria página.',
   thumb='kitchen-coffee-corner', caption=('Comparar os planos', '#compare'),
  ),
  ('features', 'en'): dict(
@@ -107,7 +107,7 @@ PAGE = {
   desc='Sala de reuniões, phone booths, cadeiras ergonómicas, café e chá, zonas lounge, esplanada e acesso 24/7 com secretária. Coworking em Campo de Ourique, Lisboa.',
   crumb='O espaço', photos=['meeting-room', 'kitchen-coffee-corner', 'lounge-window-plants', 'plant-wall-art'],
   kicker='O espaço · Campo de Ourique, Lisboa',
-  h1_a='Tudo <small class="heading-aside">o que precisas,</small>', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">dois pisos</span>',
+  h1_a='Tudo <small class="heading-aside">o que precisa,</small>', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">dois pisos</span>',
   sub='Secretárias, phone booths e uma sala de reuniões. Uma cozinha com <mark class="uh__mark">café e chá grátis.</mark> Uma esplanada.',
   facts=['<b>84</b> lugares', '<b>4</b> escritórios privados', '<b>24/7</b> com secretária ou escritório', '<b>5 min</b> do Rato'],
   b2=('Planos', '/pt/planos/'),
@@ -172,7 +172,7 @@ MS = {   # v348 Memberships, after studiomodular.be's first sections: hero with 
             split_label='Every plan, from a single day to a year.', film_title='Every plan, <span class="tw-hl">from a single day to a year.</span>', vat='Prices are shown without VAT.', more='What’s in it', plans_title='Pick <small class="heading-aside">your</small> <span class="tw-hl">plan</span>'),
  'pt': dict(h1='Coworking é <span class="tw-hl">flexibilidade</span> acima de tudo.', cmp=('Comparar os planos', '#compare'),
             split=[('Todos os planos', 'private-office-whiteboard'), ('de um só dia', 'lounge-window-plants'), ('a um ano.', 'private-office-wood-door')],
-            split_label='Todos os planos, de um só dia a um ano.', film_title='Todos os planos, <span class="tw-hl">de um só dia a um ano.</span>', vat='Os preços não incluem IVA.', more='O que inclui', plans_title='Escolhe <small class="heading-aside">o teu</small> <span class="tw-hl">plano</span>'),
+            split_label='Todos os planos, de um só dia a um ano.', film_title='Todos os planos, <span class="tw-hl">de um só dia a um ano.</span>', vat='Os preços não incluem IVA.', more='O que inclui', plans_title='Escolha <small class="heading-aside">o seu</small> <span class="tw-hl">plano</span>'),
 }
 MS_PICS = [('community-coworking', 'kitchen-coffee-corner'), ('plant-wall-art', 'lounge-window-plants'),
            ('meeting-room', 'community-coworking'), ('private-office-wood-door', 'private-office-whiteboard')]
@@ -258,8 +258,8 @@ def other_solutions(lang, c, oid):
     ic = {0: 'wi-mail', 1: 'wi-meet', 2: 'wi-users'}
     lead = ('Not ready for a membership? Register your company at our address, book the meeting room by the hour, '
             'or bring your workshop to the Hall.' if en else
-            'Ainda não precisas de uma membership? Regista a tua empresa na nossa morada, reserva a sala de reuniões à hora '
-            'ou traz o teu workshop para o Hall.')
+            'Ainda não precisa de uma membership? Registe a sua empresa na nossa morada, reserve a sala de reuniões à hora '
+            'ou traga o seu workshop para o Hall.')
     rows = []
     for k, (aid, o) in enumerate(oid):
         paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[ic[k]]))
@@ -294,7 +294,7 @@ def memberships(lang, c):
     cards = ''.join(ms_card(p, c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))   # v348
     vo, ev = c['others']
     meeting = (dict(name='Meeting Room', text='The meeting room can also be booked by the hour if you are not a member.', price='20€', per='/ hour', note='Non-members', cta=('Contact Us', '#contact'))
-               if en else dict(name='Sala de Reuniões', text='A sala de reuniões também pode ser reservada à hora, mesmo sem seres membro.', price='20€', per='/ hora', note='Não membros', cta=('Contacta-nos', '#contact')))
+               if en else dict(name='Sala de Reuniões', text='A sala de reuniões também pode ser reservada à hora, mesmo sem ser membro.', price='20€', per='/ hora', note='Não membros', cta=('Contacte-nos', '#contact')))
     oid = [('virtual-office', vo), ('meeting-room', meeting), ('events', ev)] if en else [('escritorio-virtual', vo), ('sala-de-reunioes', meeting), ('eventos', ev)]
     others = ''.join(f'\n        <article class="mb__other" id="{i}"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'
                      f'<p class="mb__note">{o["note"]}</p><p class="mb__price"><b>{o["price"]}</b>{" <span>" + o["per"] + "</span>" if o["per"] else ""}</p>'
@@ -306,9 +306,9 @@ def memberships(lang, c):
              ('Team spaces', 'Upon request', 'Tailored to your team', 'Upon request'),
              ('Virtual office', '—', 'Company address, mail and packages', '540€ / year')] if en else
             [('Hot desk', 'Segunda a sexta, 9h–18h (exceto feriados nacionais)', 'Mesas partilhadas', '25€ / dia · 205€ / mês'),
-             ('Secretária dedicada', '24/7', 'Uma secretária só tua, com cadeira ergonómica', 'desde 255€ / mês'),
-             ('Escritório privado', '24/7', 'Um escritório mobilado para a tua equipa, até 20 pessoas', 'desde 1.100€ / mês'),
-             ('Team spaces', 'Sob pedido', 'À medida da tua equipa', 'Sob pedido'),
+             ('Secretária dedicada', '24/7', 'Uma secretária só sua, com cadeira ergonómica', 'desde 255€ / mês'),
+             ('Escritório privado', '24/7', 'Um escritório mobilado para a sua equipa, até 20 pessoas', 'desde 1.100€ / mês'),
+             ('Team spaces', 'Sob pedido', 'À medida da sua equipa', 'Sob pedido'),
              ('Escritório virtual', '—', 'Morada da empresa, correio e encomendas', '540€ / ano')])
     trs = ''.join(f'\n            <tr><th scope="row">{a}</th><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for a, b, d, e in rows)
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
@@ -401,14 +401,14 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
   ribbon='Trabalho independente, não sozinho',
   fl_label='Divisão a divisão', fl_lead='Trabalho e pausa no piso térreo, os escritórios privados um piso abaixo.', fl_title='Dois <span class="tw-hl">pisos</span>',
   fl_tags=['Secretárias · lounge · cozinha · esplanada', '4 escritórios privados'],
-  ft_label='Características', ft_lead='O que vais encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
-  qa_label='Bom saber', qa_lead='Respostas rápidas antes da tua visita.', qa_title='Coisas <small class="heading-aside">que podes</small> <span class="tw-hl">perguntar</span>',
-  qa_more='Outra dúvida? Pergunta-nos por WhatsApp',
+  ft_label='Características', ft_lead='O que vai encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
+  qa_label='Bom saber', qa_lead='Respostas rápidas antes da sua visita.', qa_title='Coisas <small class="heading-aside">que pode</small> <span class="tw-hl">perguntar</span>',
+  qa_more='Outra dúvida? Pergunte-nos por WhatsApp',
   qa=[('Posso trazer o meu cão?', 'Sim. O Resvés é pet-friendly.'),
       ('Quando posso entrar?', 'A qualquer hora com secretária dedicada ou escritório privado. Hot desk: segunda a sexta, 9h–18h.'),
       ('O café está incluído?', 'Sim. Café e chá numa cozinha totalmente equipada.'),
       ('Posso usar a sala de reuniões sem ser membro?', 'Sim. É para membros e, à hora, para quem não é membro (20€ / hora).'),
-      ('Tenho de trazer monitor?', 'Todas as secretárias dedicadas têm cadeira ergonómica e mesa premium. Traz o teu monitor ou aluga um connosco.'),
+      ('Tenho de trazer monitor?', 'Todas as secretárias dedicadas têm cadeira ergonómica e mesa premium. Traga o seu monitor ou alugue um connosco.'),
       ('Como chego lá?', 'Numa rua calma, a 5 minutos do Largo do Rato e do Jardim da Estrela.'),
       ('Há alguém para ajudar?', 'A equipa está no local de segunda a sexta, das 9h00 às 18h00.')],
  ),
@@ -418,7 +418,7 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
 FH = {   # v328 Features hero, after two26.studio's: a huge two-line title with tilted stickers, clay loops, a drawn scene
  'en': dict(l1='Everything <small class="heading-aside">you need,</small>', l2='<small class="heading-aside">on</small> <span class="fh__acc">two floors</span>', stickers=['Campo de Ourique', 'Free coffee &amp; tea'],
             art='A drawn coworking corner: a desk with a laptop on wifi, a coffee with steam, a plant, a 24/7 clock, a yellow office chair, lockers, and a lounge armchair under a lamp.'),
- 'pt': dict(l1='Tudo <small class="heading-aside">o que precisas,</small>', l2='<small class="heading-aside">em</small> <span class="fh__acc">dois pisos</span>', stickers=['Campo de Ourique', 'Café e chá grátis'],
+ 'pt': dict(l1='Tudo <small class="heading-aside">o que precisa,</small>', l2='<small class="heading-aside">em</small> <span class="fh__acc">dois pisos</span>', stickers=['Campo de Ourique', 'Café e chá grátis'],
             art='Um canto de coworking desenhado: secretária com portátil em wifi, café a fumegar, uma planta, relógio 24/7, cadeira amarela, cacifos e um cadeirão de lounge sob um candeeiro.'),
 }
 
@@ -499,16 +499,16 @@ def features_hero(lang, p, visit, t=None, scene=None):
 CH = {   # hero: the spec's main message ("Come by for a coffee and we'll show you around"), facts from PAGE contact
  'en': dict(l1='Come by', l2='<small class="heading-aside">for</small> <span class="fh__acc">a coffee.</span>', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
             art='A drawn shopfront at number 1C: an open door, a coffee board with steam, a plant, a chat bubble and a paper plane.'),
- 'pt': dict(l1='Passa por cá', l2='<small class="heading-aside">para</small> <span class="fh__acc">um café.</span>', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
+ 'pt': dict(l1='Passe por cá', l2='<small class="heading-aside">para</small> <span class="fh__acc">um café.</span>', stickers=['Campo de Ourique', 'Rua Saraiva de Carvalho 1C'],
             art='Uma fachada desenhada no número 1C: porta aberta, um quadro com café a fumegar, uma planta, um balão de conversa e um avião de papel.'),
 }
 CS = {   # statement: only facts the page already gives (visits, team hours, the ways to reach us, the walk)
  'en': dict(st_label='Visits', st=['Come by for a coffee and we’ll show you around.', 'Visits run Monday to Friday, 10:00–17:00,',
             'and the team is on site from 9:00 to 18:00.', 'Pick a day below, or write to us on WhatsApp.'],
             stickers=['5 min from Rato', 'WhatsApp', 'Mon–Fri', 'Free coffee &amp; tea'], ribbon='Come by for a coffee'),
- 'pt': dict(st_label='Visitas', st=['Passa por cá para um café e mostramos-te o espaço.', 'Visitas de segunda a sexta, das 10h00 às 17h00,',
-            'e a equipa está no local das 9h00 às 18h00.', 'Escolhe um dia abaixo, ou fala connosco por WhatsApp.'],
-            stickers=['5 min do Rato', 'WhatsApp', 'Seg–Sex', 'Café e chá grátis'], ribbon='Passa por cá para um café'),
+ 'pt': dict(st_label='Visitas', st=['Passe por cá para um café e mostramos-lhe o espaço.', 'Visitas de segunda a sexta, das 10h00 às 17h00,',
+            'e a equipa está no local das 9h00 às 18h00.', 'Escolha um dia abaixo, ou fale connosco por WhatsApp.'],
+            stickers=['5 min do Rato', 'WhatsApp', 'Seg–Sex', 'Café e chá grátis'], ribbon='Passe por cá para um café'),
 }
 
 _SCENE_CT = """<svg class="fh__scene" viewBox="0 0 640 440" role="img" aria-labelledby="fh-art-{lang}"><title id="fh-art-{lang}">{art}</title>
@@ -565,6 +565,26 @@ def statement_ribbon(t, lang, acf):
   </div>'''
 
 
+# v401: a line for the six features that had none (Features page only; the homepage bento keeps its own set).
+# Built only from facts the client gave: offices doc ("printer and scanner credits", "business address and mail
+# handling"), the FAQ ("Yes. Resvés is pet-friendly", "Can I bring my dog?") and the feature names themselves.
+# PT in the copy doc's formal register (o seu / a sua).
+FEAT_NOTE_MORE = {
+ 'en': {'internet': 'Fast, reliable wifi for calls, uploads and everything in between.',
+        'print': 'Print and scan when you need to, and get your post at our address.',
+        'locker': 'A locker to keep your things safe from one day to the next.',
+        'wellbeing': 'Moments to look after body and mind during the working week.',
+        'cleaning': 'Desks and shared areas kept clean and disinfected.',
+        'pet': 'Bring your dog along: four-legged coworkers are welcome.'},
+ 'pt': {'internet': 'Wi-Fi rápido e estável para chamadas, uploads e tudo o resto.',
+        'print': 'Imprima e digitalize quando precisar e receba a sua correspondência na nossa morada.',
+        'locker': 'Um cacifo para guardar as suas coisas em segurança de um dia para o outro.',
+        'wellbeing': 'Momentos para cuidar do corpo e da mente ao longo da semana de trabalho.',
+        'cleaning': 'Secretárias e espaços comuns sempre limpos e desinfetados.',
+        'pet': 'Traga o seu cão: os colegas de quatro patas são bem-vindos.'},
+}
+
+
 FP_IC = {'internet': 'wi-wifi', 'table-chair': 'wi-desk', 'meeting-room': 'wi-meet', 'print': 'wi-print', 'locker': 'wi-locker',
          'coffee': 'wi-coffee', 'lounge': 'wi-sofa', 'wellbeing': 'wi-calm', 'art-culture': 'wi-frame', 'location': 'wi-pin',
          'hours': 'wi-clock', 'pet': 'wi-dog', 'cleaning': 'wi-clean', 'staff': 'wi-smile', 'community': 'wi-users'}
@@ -612,7 +632,7 @@ def features(lang, c):
     fl = ''.join(f'''
         <article class="wk__card" style="--k:{i}">
           <a class="wk__link" href="{h}">
-            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}<span class="wk__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{"Hover to play" if en else "Passa o rato"}</span><video class="wk__vid" muted loop playsinline preload="none" aria-hidden="true" data-wk-vid><source src="/img/hero/{"hero-reception" if i == 0 else "hero-office-desks"}-640.mp4" type="video/mp4"></video></figure>
+            <figure class="wk__pic">{img(p, lang, "(min-width: 900px) 46vw, 100vw")}<span class="wk__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{"Hover to play" if en else "Passe o rato"}</span><video class="wk__vid" muted loop playsinline preload="none" aria-hidden="true" data-wk-vid><source src="/img/hero/{"hero-reception" if i == 0 else "hero-office-desks"}-640.mp4" type="video/mp4"></video></figure>
             <div class="wk__meta"><img class="wk__ic" src="/img/icons/{ic}.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
               <div><h3 class="wk__name">{n}</h3><ul class="wk__chips">{"".join(f"<li>{x.strip()}</li>" for x in t["fl_tags"][i].split("·"))}</ul></div>
               <span class="wk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
@@ -633,7 +653,7 @@ def features(lang, c):
     for gid, gname, keys in FEAT_GROUPS[lang]:
         rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
         for k in keys:
-            note = FEAT_NOTE[lang].get(k)
+            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k)
             rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"} fp__row--c{n % 5}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
                      f'{_fp_icon(k)}<div class="fp__body"><h3 class="fp__title">{names[k]}</h3>'
                      + (f'<p class="fp__note">{note}</p>' if note else '') + '</div></li>')
@@ -809,8 +829,8 @@ def about(lang, c, community):
 
 WALK = {'en': dict(label='How to get here', lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
                    list_label='Walks from Resvés', hint='Pick one to see the way'),
-        'pt': dict(label='Como chegar', lead='Passa por cá para um café e mostramos-te o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
-                   list_label='A pé desde o Resvés', hint='Escolhe um para ver o caminho')}
+        'pt': dict(label='Como chegar', lead='Passe por cá para um café e mostramos-lhe o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+                   list_label='A pé desde o Resvés', hint='Escolha um para ver o caminho')}
 WALK_IC = {'rato': 'wi-metro', 'estrela': 'wi-leaf', 'market': 'wi-pin'}
 
 
@@ -903,16 +923,16 @@ CT = {
    find_title='Find <small class="heading-aside">us</small> <span class="tw-hl">here</span>',
    find_lead='A 5-minute walk from Rato metro, with Jardim da Estrela round the corner. Parking options nearby.',
    directions='Get directions'),
- 'pt': dict(label='Marcar visita', title='Escolhe <small class="heading-aside">um</small> <span class="tw-hl">dia</span>',
-   lead='Diz-nos quando te dá jeito e o que procuras.', text='Confirmamos a tua visita por email. Para algo rápido, também podes falar connosco por WhatsApp, telefone ou email.',
+ 'pt': dict(label='Marcar visita', title='Escolha <small class="heading-aside">um</small> <span class="tw-hl">dia</span>',
+   lead='Diga-nos quando lhe dá jeito e o que procura.', text='Confirmamos a sua visita por email. Para algo rápido, também pode falar connosco por WhatsApp, telefone ou email.',
    sign='Até breve em Campo de Ourique.', alt_label='Outras formas de nos contactar',
-   f=dict(name='Nome', name_e='Indica o teu nome.', email='Email', email_e='Indica um email para te respondermos.',
-          need='O que procuras?', need_e='Escolhe uma opção.', size='Quantas pessoas?', size_opt='(opcional)',
-          day='Dia preferido', day_e='Escolhe um dia.', time='Hora preferida', time_e='Escolhe manhã ou tarde.',
+   f=dict(name='Nome', name_e='Indique o seu nome.', email='Email', email_e='Indique um email para lhe respondermos.',
+          need='O que procura?', need_e='Escolha uma opção.', size='Quantas pessoas?', size_opt='(opcional)',
+          day='Dia preferido', day_e='Escolha um dia.', time='Hora preferida', time_e='Escolha manhã ou tarde.',
           am='Manhã · 10h00–13h00', pm='Tarde · 14h00–17h00', msg='Algo que devamos saber?', opt='(opcional)',
-          ph_email='nome@empresa.pt', ph_msg='Perguntas, datas, o que tens em mente…',
+          ph_email='nome@empresa.pt', ph_msg='Perguntas, datas, o que tem em mente…',
           agree='Aceito a <a href="/politica-de-privacidade/">política de privacidade</a>.', agree_e='Aceita para enviar.', send='Marcar a minha visita',
-          done='Obrigado. Confirmamos a tua visita por email.', weekday='Visitas de segunda a sexta.'),
+          done='Obrigado. Confirmamos a sua visita por email.', weekday='Visitas de segunda a sexta.'),
    needs=[('private-office', 'Escritório privado'), ('dedicated-desk', 'Secretária dedicada'), ('hot-desk', 'Hot desk mensal'), ('day-pass', 'Passe diário'),
           ('team-space', 'Espaço para equipas'), ('virtual-office', 'Escritório virtual'), ('meeting-room', 'Sala de reunião ou evento'), ('not-sure', 'Ainda não sei')],
    find_title='Onde <small class="heading-aside">nos</small> <span class="tw-hl">encontrar</span>',
