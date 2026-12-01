@@ -2798,3 +2798,29 @@
   if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('fv-in'); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }   /* v438: letters one by one */
   if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); })).observe(sec);
 })();
+
+/* v440 Other solutions (after bakerstudio.nl): the track runs sideways with the scroll; the card nearest the centre opens */
+(() => {
+  const sec = document.querySelector('[data-osx]'); if (!sec) return;
+  const track = sec.querySelector('.osx__track'), panel = sec.querySelector('.osx__panel'), art = sec.querySelector('.osx__art');
+  const cards = [...sec.querySelectorAll('.osx__card')];
+  const live = () => matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  let q = false;
+  const tick = () => {
+    q = false;
+    if (!live()) { track.style.removeProperty('--osx-x'); cards.forEach((c) => c.classList.add('is-on')); return; }
+    const r = sec.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const pw = panel.clientWidth, last = cards[cards.length - 1];
+    const lastCentre = last.offsetLeft + last.offsetWidth / 2;
+    const max = Math.max(0, lastCentre - pw / 2);
+    const x = -max * p;
+    track.style.setProperty('--osx-x', `${x.toFixed(1)}px`);
+    art.style.setProperty('--osx-r', `${(p * 24 - 12).toFixed(2)}deg`); art.style.setProperty('--osx-z', (0.94 + Math.sin(p * Math.PI) * 0.1).toFixed(3));
+    let best = 0, bd = Infinity;
+    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 + x - pw / 2); if (d < bd) { bd = d; best = i; } });
+    cards.forEach((c, i) => c.classList.toggle('is-on', i === best));
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); addEventListener('load', tick); tick();
+})();

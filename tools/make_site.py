@@ -302,17 +302,25 @@ def other_solutions(lang, c, oid):
                   <a class="btn btn--outline os__btn" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></div></div></div>
             <span class="os__line" aria-hidden="true"></span>
           </article>""")
-    return f"""  <!-- ============================================ v374 other solutions (after edge.studio "Our focus") -->
-  <section class="section os" id="other-solutions" data-tone="paper" aria-labelledby="os-title">
-    <div class="container os__grid">
-      <div class="os__head">
-        <p class="label">{c["other_label"]}</p>
-        <h2 id="os-title" class="os__title" data-acf="other_title">{os_title}</h2>
-        <p class="os__lead" data-acf="other_subtitle">{lead}</p>
+    # v440 after bakerstudio.nl ("Waarom Baker Studio"), light: a pinned panel with a tab; the title and the solutions
+    # run sideways as you scroll; the card at the centre opens (arrow turns down, text shows), the arch photo turns behind
+    cards = ''.join(f"""
+          <article class="osx__card" id="{aid}" style="--k:{k}">
+            <span class="osx__arrow" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h34M28 12l12 12-12 12"/></svg></span>
+            <div class="osx__body"><h3 class="osx__name">{o["name"]}</h3>
+              <div class="osx__more"><div class="osx__in"><p class="osx__text">{o["text"]}</p>
+                <div class="osx__foot"><p class="osx__price"><b>{o["price"]}</b>{(" <span>" + o["per"] + "</span>") if o["per"] else ""}<small>{o["note"]}</small></p>
+                  <a class="btn btn--outline" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></div></div></div></div>
+          </article>""" for k, (aid, o) in enumerate(oid))
+    return f"""  <!-- ============================================ v440 other solutions (after bakerstudio.nl) -->
+  <section class="section osx" id="other-solutions" data-tone="paper" aria-labelledby="os-title" data-osx>
+    <div class="osx__pin"><div class="osx__panel">
+      <p class="label osx__tab">{c["other_label"]}</p>
+      <figure class="osx__art" aria-hidden="true"><img src="/img/plant-wall-art-1600.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></figure>
+      <div class="osx__track">
+        <div class="osx__head"><h2 id="os-title" class="osx__title" data-acf="other_title">{os_title}</h2><p class="osx__lead" data-acf="other_subtitle">{lead}</p></div>{cards}
       </div>
-      <div class="os__list">{"".join(rows)}
-      </div>
-    </div>
+    </div></div>
   </section>"""
 
 
