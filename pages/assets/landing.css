@@ -10544,3 +10544,30 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root body.lp .fh__scene--room .sc-wall { fill: var(--color-bg-alt); opacity: 0.8; }
 :root:root body.lp .fh__scene--room .sc-rugline { stroke-width: 2; opacity: 0.7; }
 @media (prefers-reduced-motion: no-preference) { :root:root:root body.lp .fh__scene--room > .sc-wall { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--sd) both; } }
+
+/* v416 Contact — one structure down to the footer: the map fills the whole left half (held on screen, edges fading
+   into the page), the right column carries everything: how to find us, then the visit form. No Map/Shopfront switch. */
+@media (min-width: 900px) {
+  :root:root:root:root:root:root body.lp main > .section.fu:not([hidden]) { padding: 0; min-height: 0; }
+  :root:root body.lp .fu__grid { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; align-items: stretch; }
+  :root:root:root:root body.lp .fu .fu__media { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); align-self: start; display: block; padding: 0; animation: none; }
+  :root:root:root:root:root body.lp .fu .nm { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; margin: 0; overflow: hidden; }
+  :root:root:root:root:root body.lp .fu .nm__shape { -webkit-mask-image: radial-gradient(ellipse 62% 58% at 52% 50%, var(--color-text) 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 62% 58% at 52% 50%, var(--color-text) 55%, transparent 100%); }
+  :root:root:root:root:root body.lp .fu .nm .nm__canvas { transform: translate(0, -50%); }
+  :root:root body.lp .fu__copy { padding: calc(var(--header-h) + var(--space-8)) var(--page-gutter) var(--space-10) clamp(var(--space-6), 4vw, var(--space-9)); max-width: 46rem; }
+}
+/* the form, as part of the column */
+:root body.lp .fu__book { display: grid; gap: var(--space-4); margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1.5px solid var(--color-text); background: none; }
+:root body.lp .fu__blabel { margin: 0; }
+:root:root:root:root:root:root body.lp .fu .fu__btitle { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sec); line-height: 1.04; letter-spacing: -0.02em; text-transform: none; color: var(--color-text); }
+:root body.lp .fu__blead { margin: 0 0 var(--space-3); font-size: var(--fs-lead); color: var(--color-text-body); }
+:root:root:root:root body.lp .fu__book .qm__form { width: 100%; max-width: none; margin: 0; }
+@media (max-width: 899px) {
+  :root:root:root body.lp .fu .fu__media { height: 70vw; max-height: 460px; }
+  :root:root:root:root body.lp .fu .nm { width: 100%; height: 100%; aspect-ratio: auto; overflow: hidden; }
+}
+@media (max-width: 899px) {   /* v416b: with the form in the column, the map leads on phones (otherwise it would land after the form) */
+  :root:root:root:root body.lp .fu .fu__media { order: 0; position: relative; top: auto; height: 78vw; max-height: 460px; margin: var(--space-4) calc(var(--page-gutter) * -1) 0; }
+  :root:root body.lp .fu__copy { order: 1; }
+}

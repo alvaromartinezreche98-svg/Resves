@@ -989,8 +989,7 @@ def find_us(after, lang):
     tog = (f'<div class="fu__tog" role="group" aria-label="{t["view"]}"><button type="button" class="fu__tab" data-fu-view="map" aria-pressed="true">{t["map"]}</button>'
            f'<button type="button" class="fu__tab" data-fu-view="shop" aria-pressed="false">{t["shop"]}</button></div>')
     shop = (f'<figure class="fu__shop" hidden><img src="/img/hero/hero-entrance.webp" width="1280" height="720" alt="{t["shop_alt"]}" decoding="async"></figure>')
-    mapblock = mapblock.replace('<div class="ct__map">', '<div class="ct__map fu__media" data-fu>' + shop, 1)
-    mapblock = mapblock[:mapblock.rindex('</div>')] + tog + '</div>'
+    mapblock = mapblock.replace('<div class="ct__map">', '<div class="ct__map fu__media" data-fu>', 1)   # v416: map only (no switch)
     rows = ''
     for k, (lab, txt) in enumerate(t['rows']):
         extra = walks.replace('class="wl__list"', 'class="wl__list fu__chips"') if k == 0 else ''
@@ -1168,6 +1167,16 @@ def build(key, lang):
         hero = about_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'contact':   # v414: the find-us screen (map / shopfront + how to get here) is the page's first screen
         hero, after = find_us(after, lang)
+        # v416: the form moves into the right column, under the ways to reach us; the map holds on the left all the way
+        t = CT[lang]
+        form = re.search(r'<div class="qm__form">.*?</form>\s*</div>', body, flags=re.S).group(0)
+        book = (f'\n        <div class="qm ct-book fu__book" id="book" aria-labelledby="book-title" data-acf="contact_book">'
+                f'<p class="label fu__blabel" data-acf="book_label">{t["label"]}</p>'
+                f'<h2 id="book-title" class="fu__btitle" data-acf="book_title">{t["title"]}</h2>'
+                f'<p class="fu__blead" data-acf="book_subtitle">{t["lead"]}</p>{form}</div>')
+        k = hero.rindex('</ul>') + len('</ul>')
+        hero = hero[:k] + book + hero[k:]
+        body = ''
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
         html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
