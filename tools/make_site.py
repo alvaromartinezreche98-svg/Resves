@@ -233,6 +233,23 @@ def ms_split(lang):
   </section>'''
 
 
+# v404: shorter card copy on the Memberships page (the homepage keeps the client's full lines). Every fact stays —
+# prices, access hours, 24/7, capacity, what's included — and the plan names keep the search terms; only the
+# wording is tightened. PT in the formal register.
+MS_SHORT = {
+ 'en': [dict(line='For individuals who need a flexible desk.', text='Shared hot desks, lounge areas and phone booths.',
+             note='Mon–Fri, 9h–18h (except national holidays)'),
+        dict(line='Your own desk, for stability &amp; community.', text='An ergonomic chair comes with it. Bring your monitor or rent one from us.'),
+        dict(line='For teams working on a project together.', text='Tailored space for remote or hybrid teams spending a few days or weeks in Lisbon.', note=''),
+        dict(line='Fewer distractions, more collaboration.', text='Furnished offices with ergonomic chairs and premium worktables, plus the meeting room, phone booths, events and coffee &amp; tea.')],
+ 'pt': [dict(line='Para profissionais que precisam de uma desk flexível.', text='Mesas partilhadas, zonas de lounge e phone booths.',
+             note='Seg–Sex, 9h–18h (exceto feriados nacionais)'),
+        dict(line='Uma desk só sua, com estabilidade e comunidade.', text='Inclui cadeira ergonómica. Traga o seu monitor ou alugue um connosco.'),
+        dict(line='Para equipas a trabalhar num projeto em conjunto.', text='Espaço à medida para equipas remotas ou híbridas que passam alguns dias ou semanas em Lisboa.', note=''),
+        dict(line='Menos distrações, mais colaboração.', text='Escritórios mobilados com cadeiras ergonómicas e mesas premium, mais a sala de reuniões, phone booths, eventos e café &amp; chá.')],
+}
+
+
 def ms_card(p, c, pid, k, extra_id=''):
     name, href, kind = p['cta']
     attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
@@ -291,7 +308,7 @@ def other_solutions(lang, c, oid):
 def memberships(lang, c):
     en = lang == 'en'
     ids = ['hot-desk', 'dedicated-desks', 'team-spaces', 'private-offices'] if en else ['hot-desk', 'secretarias-dedicadas', 'espacos-para-equipas', 'escritorios-privados']
-    cards = ''.join(ms_card(p, c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))   # v348
+    cards = ''.join(ms_card(dict(p, **MS_SHORT[lang][i]), c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))   # v348 · v404 short copy
     vo, ev = c['others']
     meeting = (dict(name='Meeting Room', text='The meeting room can also be booked by the hour if you are not a member.', price='20€', per='/ hour', note='Non-members', cta=('Contact Us', '#contact'))
                if en else dict(name='Sala de Reuniões', text='A sala de reuniões também pode ser reservada à hora, mesmo sem ser membro.', price='20€', per='/ hora', note='Não membros', cta=('Contacte-nos', '#contact')))
