@@ -990,6 +990,7 @@ def find_us(after, lang):
            f'<button type="button" class="fu__tab" data-fu-view="shop" aria-pressed="false">{t["shop"]}</button></div>')
     shop = (f'<figure class="fu__shop" hidden><img src="/img/hero/hero-entrance.webp" width="1280" height="720" alt="{t["shop_alt"]}" decoding="async"></figure>')
     mapblock = mapblock.replace('<div class="ct__map">', '<div class="ct__map fu__media" data-fu>', 1)   # v416: map only (no switch)
+    mapblock = mapblock.replace('/img/map-campo-de-ourique.svg', '/img/map-campo-de-ourique-strong.svg', 1)   # v418: clearer streets on Contact
     rows = ''
     for k, (lab, txt) in enumerate(t['rows']):
         extra = walks.replace('class="wl__list"', 'class="wl__list fu__chips"') if k == 0 else ''

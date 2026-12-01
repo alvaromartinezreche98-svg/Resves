@@ -10600,3 +10600,11 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root:root:root:root:root:root:root:root body.lp .fp.is-armed .fp__row.is-on:hover .fp__icon::before { transform: translate3d(-4px, -3px, 0) scale(1.15); transition-delay: 0ms; transition-duration: 450ms; }
 }
 @media (max-width: 899px) { :root:root:root:root:root:root:root:root body.lp .fp__row, :root:root:root:root:root:root:root:root body.lp .fp__row--r { --ic: 5.5rem; } }
+/* v418 Contact: the right column ends where the header ends (same container edge); the map reads clearer and fades
+   out on every side (no hard edge against the copy column) */
+@media (min-width: 900px) {
+  :root:root:root:root body.lp .fu__copy { max-width: none; padding-right: max(var(--page-gutter), (200% - var(--page-max)) / 2); }
+  :root:root:root:root:root:root body.lp .fu .nm__shape { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--color-text) 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--color-text) 62%, transparent 100%); }
+}
+:root:root:root:root body.lp .fu .nm__route { stroke-width: 3.2; }
