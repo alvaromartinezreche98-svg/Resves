@@ -506,7 +506,7 @@ def features_hero(lang, p, visit, t=None, scene=None):
       <div class="fh__art">{scene.replace("{lang}", lang).replace("{art}", t["art"])}</div>
       <div class="fh__foot">
         <p class="fh__sub" data-acf="hero_subtitle">{_sub2(p["sub"])}</p>
-        <div class="fh__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
+        <div class="fh__actions">{visit}<a class="fh__more" href="{p["b2"][1]}">{p["b2"][0]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
   </section>"""
