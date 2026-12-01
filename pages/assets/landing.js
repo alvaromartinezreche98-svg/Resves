@@ -2768,6 +2768,17 @@
 (() => {
   const sec = document.querySelector('[data-fv]'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const zoom = sec.querySelector('.fv__zoom'), shade = sec.querySelector('.fv__shade'), copy = sec.querySelector('.fv__copy'), vid = sec.querySelector('video');
+  /* v436: the line split into masked words (the accent <em>s kept) so it can rise in word by word */
+  const line = sec.querySelector('.fv__text'); let wi = 0, lastW = null;
+  if (line && !line.dataset.split) { line.dataset.split = '1'; line.setAttribute('aria-label', line.textContent.replace(/\s+/g, ' ').trim());
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w, k) => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; }
+          if (k === 0 && /^[,.;:!?]/.test(w) && lastW) { const p = w.match(/^[,.;:!?]+/)[0]; lastW.textContent += p; w = w.slice(p.length); if (!w) return; }   /* punctuation stays with its word */
+          const o = document.createElement('span'); o.className = 'mo-w'; o.setAttribute('aria-hidden', 'true');
+          const i = document.createElement('span'); i.className = 'mo-w__i'; i.style.setProperty('--i', wi++); i.textContent = w; o.append(i); f.append(o); lastW = i; });
+        n.replaceWith(f); } else if (n.nodeType === 1) walk(n); });
+    walk(line); }
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
   let q = false;
   const tick = () => {
@@ -2779,6 +2790,8 @@
     zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.5) / 0.12)).toFixed(3));
     const tt = ease(clamp((p - 0.62) / 0.16)).toFixed(3);   /* the line comes in */
     shade.style.setProperty('--fv-t', tt); copy.style.setProperty('--fv-t', tt);
+    if (tt > 0.45 && !copy.classList.contains('is-on')) copy.classList.add('is-on');
+    else if (tt < 0.15 && copy.classList.contains('is-on')) copy.classList.remove('is-on');
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();

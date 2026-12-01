@@ -632,8 +632,8 @@ def features(lang, c):
     stick = ''.join(f'<span class="fs__stk fs__stk--{i + 1}" aria-hidden="true">{x}</span>' for i, x in enumerate(t['stickers']))
     # v435 after edge.studio's second section: the RESVÉS wordmark cut out of the page, a video playing through the
     # letters; on scroll the letters open until the video fills the screen, then a short line about the space sits on it
-    short = ('A quiet street by Rato. Free coffee, lounges, a terrace and art in every corner.' if en else
-             'Uma rua calma junto ao Rato. Café grátis, lounges, esplanada e arte em cada canto.')
+    short = ('A <em>quiet street</em> by Rato. <em>Free coffee</em>, lounges, a terrace and <em>art</em> in every corner.' if en else
+             'Uma <em>rua calma</em> junto ao Rato. <em>Café grátis</em>, lounges, esplanada e <em>arte</em> em cada canto.')
     statement = f"""
   <!-- ============================================ v435 wordmark → video (after edge.studio) -->
   <section class="section fv" id="space" data-tone="paper" aria-labelledby="fv-label" data-acf="space_statement" data-fv>

@@ -10861,3 +10861,20 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
   :root body.lp .fv__pin { position: relative; height: 80svh; }
   :root body.lp .fv__cover { display: none; } :root body.lp .fv__shade, :root body.lp .fv__copy { opacity: 1; transform: none; }
 }
+/* v436 "The space": the video lives in the page's content box (gutters, under the header, rounded) like every other
+   section; the line is larger with its key words in sun; label in a light tone; the words rise in once the film is open */
+:root body.lp .fv__pin { --fv-box-t: calc(var(--header-h) + var(--space-4)); }
+:root:root body.lp :is(.fv__vid, .fv__shade) { inset: var(--fv-box-t) var(--page-gutter) var(--space-6); width: auto; height: auto; border-radius: var(--radius-lg); overflow: hidden; }
+:root:root body.lp .fv__vid { width: calc(100% - 2 * var(--page-gutter)); height: calc(100% - var(--fv-box-t) - var(--space-6)); }
+:root:root:root body.lp .fv__copy { padding-top: calc(var(--header-h) - var(--space-6)); }
+:root:root:root:root:root body.lp .fv__label, :root:root:root:root:root body.lp .fv .fv__label.ey { color: var(--sun-300) !important; }
+:root:root:root body.lp .fv__text { max-width: 22ch; font-size: min(clamp(2rem, 1rem + 3vw, 4.4rem), 7.4vh); line-height: 1.06; letter-spacing: -0.02em; }
+:root body.lp .fv__text em { font-style: normal; color: var(--sun-500); }
+:root body.lp .fv__text .mo-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .fv__text .mo-w__i { display: inline-block; transform: translateY(110%); transition: transform 0.35s ease; }
+  :root body.lp .fv__copy.is-on .fv__text .mo-w__i { transform: none; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms); }
+  :root body.lp .fv__label { transition: opacity 0.6s ease, letter-spacing 1s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  :root body.lp .fv__copy:not(.is-on) .fv__label { opacity: 0; letter-spacing: 0.34em; }
+}
+@media (max-width: 767px) { :root:root body.lp :is(.fv__vid, .fv__shade) { border-radius: var(--radius-md, 14px); } }
