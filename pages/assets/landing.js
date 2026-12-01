@@ -2317,7 +2317,7 @@
       boost = boost * 0.9 + (dy > 0 ? dy * 2.2 : 0);           /* scrolling down pushes it along */
       let mult = dy < 0 ? 0.35 : 1;                              /* scrolling up holds it back */
       const tip = track.getBoundingClientRect().top + (line.getPointAtLength(Math.min(drawn, len)).y || 0);
-      if (tip > innerHeight * 1.05) mult *= 0.25;                /* well ahead of the reader: ease off */
+      if (tip > innerHeight * 1.35) mult *= 0.4;                 /* well ahead of the reader: ease off */
       drawn = Math.min(len, drawn + (BASE * mult) * dt + boost * dt * 8);
       line.style.strokeDashoffset = (len - drawn).toFixed(1);
       rows.forEach((row, i) => { if (!row.classList.contains('is-on') && drawn >= (marks[i] ?? 0) - 8) row.classList.add('is-on'); });
