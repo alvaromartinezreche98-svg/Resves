@@ -11445,3 +11445,4 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root body.lp .osx__track { top: calc(var(--space-11) + var(--space-9)); padding-inline: clamp(var(--space-7), 4vw, var(--space-9)) 50vw; }
   :root:root:root:root:root:root body.lp .osx__art { top: var(--space-7); }
 }
+:root:root:root:root:root:root:root:root body.lp .fu__copy > .fu__foot { margin-top: var(--space-5); }   /* v486: channels closer to the getting-here boxes */
