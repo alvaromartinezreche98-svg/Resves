@@ -290,13 +290,16 @@ def other_solutions(lang, c, oid):
         icon = (f'<span class="os__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
                 f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>')
         price = '<span class="os__amt"><b>' + o["price"] + '</b>' + (f'<span>{o["per"]}</span>' if o['per'] else '') + '</span>'
+        # v429 after two26.studio/about "The office rules": stacked sticky cards — a label row, the big name left,
+        # the text, price and link right, and a line that draws as the next card arrives
         rows.append(f"""
-          <article class="os__item os__item--{"fill" if k % 2 == 0 else "open"}" id="{aid}" style="--k:{k}">
-            <span class="os__n" aria-hidden="true">{k + 1:02d}</span>
-            <div class="os__copy"><h3 class="os__name">{o["name"]}</h3>
-            <p class="os__text">{o["text"]}</p></div>
-            <div class="os__foot"><p class="os__price">{price}<small>{o["note"]}</small></p>
-              <a class="os__go" href="{o["cta"][1]}"><span>{o["cta"][0]}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <article class="os__item" id="{aid}" style="--k:{k}">
+            <p class="os__bar" aria-hidden="true"><span><b class="os__num">{k + 1:02d}</b> {re.sub("<[^>]+>", "", o["name"]).replace("&amp;", "&")}</span><span class="os__barp">{re.sub("<[^>]+>", "", o["price"])}{(" " + o["per"]) if o["per"] else ""}</span></p>
+            <div class="os__body"><h3 class="os__name">{o["name"]}</h3>
+              <div class="os__side"><p class="os__text">{o["text"]}</p>
+                <div class="os__foot"><p class="os__price">{price}<small>{o["note"]}</small></p>
+                  <a class="os__go" href="{o["cta"][1]}"><span>{o["cta"][0]}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div>
+            <span class="os__line" aria-hidden="true"></span>
           </article>""")
     return f"""  <!-- ============================================ v374 other solutions (after edge.studio "Our focus") -->
   <section class="section os" id="other-solutions" data-tone="paper" aria-labelledby="os-title">

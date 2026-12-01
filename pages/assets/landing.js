@@ -2744,3 +2744,21 @@
     io.observe(book);
   }
 })();
+
+/* v429 Other solutions (after two26.studio/about): the line under each stacked card draws as the next card arrives */
+(() => {
+  const sec = document.querySelector('#other-solutions'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...sec.querySelectorAll('.os__item')]; if (!items.length) return;
+  let q = false;
+  const tick = () => {
+    q = false; const vh = innerHeight;
+    items.forEach((it, i) => {
+      const r = it.getBoundingClientRect(), next = items[i + 1];
+      const target = next ? next.getBoundingClientRect().top : sec.getBoundingClientRect().bottom;
+      const p = Math.max(0, Math.min(1, 1 - (target - r.bottom) / (vh * 0.6)));
+      it.style.setProperty('--lp', p.toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); tick();
+})();

@@ -10778,3 +10778,46 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 }
 @media (max-width: 767px) { :root:root:root:root:root body.lp .mj--c .mj__slot { transform: none; } }
 :root:root:root:root body.lp .mj--c .mj__film { transform: none; }
+
+/* ==========================================================================
+   v429 Memberships "Other solutions" after two26.studio/about ("The office rules"): the head reads across the top
+   (title left, line right); then each solution is a card that sticks a step lower than the one before, so as you
+   scroll each new card slides up over the last and the earlier ones stay stacked like tabs; a rule under each card
+   draws as the next one arrives.
+   ========================================================================== */
+#other-solutions { --os-step: 76px; }
+:root:root:root:root:root:root body.lp #other-solutions .os__grid { display: block; }
+:root:root:root:root:root:root body.lp #other-solutions .os__head { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: var(--space-9); align-items: end;
+  padding: 0 0 var(--space-8); }
+:root:root:root:root:root:root body.lp #other-solutions .os__head .label { grid-column: 1 / -1; margin-bottom: var(--space-4); }
+:root:root:root:root:root:root:root body.lp #other-solutions .os .os__title, :root:root:root:root:root:root:root body.lp #other-solutions .os__title { padding: 0; border: 0; }
+:root:root:root:root:root:root body.lp #other-solutions .os__lead { margin: 0; justify-self: end; }
+:root:root:root:root:root:root body.lp #other-solutions .os__list { display: block; border-top: 0; }
+:root:root:root:root:root:root:root body.lp #other-solutions .os__item { position: sticky; top: calc(var(--header-h) + var(--k) * var(--os-step)); display: block; margin: 0;
+  min-height: min(26rem, 62svh); padding: 0 0 var(--space-8); background: var(--color-bg); border: 0; border-top: 1px solid var(--color-border); border-radius: 0; opacity: 1; transform: none; }
+:root:root:root:root:root:root body.lp #other-solutions .os__bar { display: flex; justify-content: space-between; align-items: center; height: var(--os-step); margin: 0;
+  font-family: var(--font-label); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text); }
+:root:root:root:root:root:root:root body.lp #other-solutions .os__n { -webkit-text-stroke: 0; color: var(--color-clay); font-size: inherit; font-family: inherit; opacity: 1; clip-path: none; grid-row: auto; }
+:root:root:root:root:root:root body.lp #other-solutions .os__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: var(--space-9); align-items: start; padding-top: var(--space-4); }
+:root:root:root:root:root:root:root:root body.lp #other-solutions .os__name { font-size: clamp(2.6rem, 1rem + 5vw, 6.4rem); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: var(--color-clay); }
+:root:root:root:root:root:root body.lp #other-solutions .os__side { display: grid; gap: var(--space-5); padding-top: var(--space-3); }
+:root:root:root:root:root:root body.lp #other-solutions .os__text { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--color-text); }
+:root:root:root:root:root:root:root body.lp #other-solutions .os__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); grid-column: auto; }
+:root body.lp #other-solutions .os__line { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--color-clay); transform: scaleX(var(--lp, 0)); transform-origin: 0 50%; }
+/* entrance: the label row, then the name rises, then the side copy */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root:root:root:root:root body.lp #other-solutions.is-armed .os__item { opacity: 1; transform: none; }
+  :root body.lp #other-solutions.is-armed .os__item :is(.os__bar, .os__name, .os__side) { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease var(--od), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--od); }
+  :root body.lp #other-solutions.is-armed .os__bar { --od: 0s; } :root body.lp #other-solutions.is-armed .os__name { --od: 0.12s; } :root body.lp #other-solutions.is-armed .os__side { --od: 0.28s; }
+  :root body.lp #other-solutions.is-armed .os__item.is-in :is(.os__bar, .os__name, .os__side) { opacity: 1; transform: none; }
+}
+@media (max-width: 899px) {
+  #other-solutions { --os-step: 56px; }
+  :root:root:root:root:root:root body.lp #other-solutions .os__head, :root:root:root:root:root:root body.lp #other-solutions .os__body { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+  :root:root:root:root:root:root body.lp #other-solutions .os__lead { justify-self: start; }
+  :root:root:root:root:root:root:root body.lp #other-solutions .os__item { min-height: 0; padding-bottom: var(--space-7); }
+}
+@media (max-width: 599px) { :root:root:root:root:root:root:root:root body.lp #other-solutions .os__item { position: relative; top: auto; } }
+:root body.lp #other-solutions .os__num { margin-right: var(--space-3); font-weight: 700; color: var(--color-clay); }
+:root body.lp #other-solutions .os__barp { color: var(--color-text-muted); letter-spacing: 0.08em; }
+:root:root:root:root:root:root:root body.lp #other-solutions .os__bar { max-width: none; width: 100%; }
