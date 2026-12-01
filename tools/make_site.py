@@ -1195,6 +1195,8 @@ def build(key, lang):
     if key == 'features':   # v328: its own hero (two26-style title + drawn scene) in place of the shared photo hero
         vb = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', hero, flags=re.S)
         hero = features_hero(lang, p, vb.group(0) if vb else '')
+        hero = re.sub(r'<span class="fh__stk[^"]*" aria-hidden="true">.*?</span>', '', hero)   # v450: no stickers on the Features hero
+        hero = re.sub(r'\s*<p class="visually-hidden">[^<]*</p>', '', hero, count=1)
     if key == 'memberships':   # v348: its own hero, after studiomodular.be
         hero = memberships_hero(lang, p, '<a class="btn btn--primary" href="' + c['contact'] + '" data-open-dialog="visit" data-plan="coworking">' + c['cta'] + ARROW + '</a>')
     if key == 'about':   # v345: its own hero, after wearebulletproof.com/us
