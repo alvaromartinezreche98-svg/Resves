@@ -2720,3 +2720,27 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { b.classList.add('is-in'); io.disconnect(); } }), { rootMargin: '0px 0px -10% 0px' });
   io.observe(b);
 })();
+
+/* v421 Contact load (after sondertattoolondon.com/find-the-shop): title words rise out of a mask, then the blocks in
+   order (CSS); the form part when it scrolls in */
+(() => {
+  const fu = document.querySelector('.fu'); if (!fu || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t = fu.querySelector('.fu__title');
+  if (t && !t.dataset.split) {
+    t.dataset.split = '1'; t.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim()); let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; }
+          const o = document.createElement('span'); o.className = 'mo-w'; o.setAttribute('aria-hidden', 'true');
+          const s = document.createElement('span'); s.className = 'mo-w__i'; s.style.setProperty('--i', i++); s.textContent = w; o.append(s); f.append(o); });
+        n.replaceWith(f); } else if (n.nodeType === 1) walk(n); });
+    walk(t);
+  }
+  fu.classList.add('fu-go');
+  const book = fu.querySelector('.fu__book');
+  if (book) {
+    book.querySelectorAll('.form-grid > *').forEach((e, k) => e.style.setProperty('--fi', k));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { book.classList.add('is-in'); io.disconnect(); } }), { rootMargin: '0px 0px -12% 0px' });
+    io.observe(book);
+  }
+})();

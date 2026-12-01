@@ -10627,3 +10627,52 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 :root:root:root:root body.lp .fu__title .fh__acc { color: var(--color-clay); }
 :root:root:root:root:root:root:root:root body.lp .fu #hero-title.fu__title { font-size: min(clamp(2.25rem, 1.2rem + 3.4vw, 4.6rem), 7.6vh); line-height: 1.12; letter-spacing: -0.02em; text-transform: none; font-weight: 700; }
 :root:root:root:root:root:root:root:root body.lp .fu #hero-title .heading-aside { opacity: 1; color: var(--color-text); font-size: inherit; font-weight: inherit; }
+
+/* ==========================================================================
+   v421 Contact, after sondertattoolondon.com/find-the-shop's load: the title rises out of a mask word by word, then
+   each block fades up in turn; every timetable row draws its hairline from the left before its content comes in.
+   The map keeps the arch but fades out at its edges. The form leaves its box and reads like the rest of the column.
+   ========================================================================== */
+/* map: arch with feathered edges (a blurred arch as the mask) */
+:root:root:root:root:root:root:root:root body.lp .fu .nm__shape { border-radius: 0; overflow: hidden; background: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='white' d='M8 122 V50 A42 42 0 0 1 92 50 V122 Z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='white' d='M8 122 V50 A42 42 0 0 1 92 50 V122 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* form: no box — fields sit on the page like the rows above; one green primary like every page CTA */
+:root:root:root:root:root:root body.lp .fu__book { padding: var(--space-7) 0 0; }
+:root:root:root:root:root:root body.lp .fu__book .qm__form { background: none; border-radius: 0; box-shadow: none; padding: 0; margin-top: var(--space-3); }
+:root:root:root:root:root:root body.lp .fu__btitle .tw-hl { color: var(--color-clay); }
+:root:root:root:root:root:root body.lp .fu__book .btn--primary { background: var(--color-primary); color: var(--color-text-on-dark); --btn-bg: var(--color-primary); --btn-fg: var(--color-text-on-dark); }
+:root:root:root:root:root:root body.lp .fu__book .form__foot { margin-top: var(--space-5); }
+:root:root:root:root:root:root body.lp .fu__book .field__label { color: var(--color-text); }
+/* load order (motion on) */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .fu__copy > * { animation: none; }
+  :root body.lp .fu-go .fu__title .mo-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  :root body.lp .fu-go .fu__title .mo-w__i { display: inline-block; transform: translateY(110%); animation: fu-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.15s + var(--i) * 60ms) both; }
+  :root body.lp .fu-go .fu__copy > :not(.fu__title, .fu__how, .fu__book) { opacity: 0; animation: fu-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.5s) both; }
+  :root body.lp .fu-go .fu__kicker { --d: 0.05s; } :root body.lp .fu-go .fu__lead { --d: 0.55s; } :root body.lp .fu-go .fu__status { --d: 0.65s; }
+  :root body.lp .fu-go .fu__addr { --d: 0.75s; } :root body.lp .fu-go .fu__actions { --d: 0.85s; } :root body.lp .fu-go .fu__foot { --d: 1.55s; }
+  /* the timetable: top rule draws, then each row's rule draws and its content rises */
+  :root:root body.lp .fu-go .fu__how { position: relative; border-top-color: transparent; }
+  :root body.lp .fu-go .fu__how::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--color-text); transform-origin: 0 50%; animation: fu-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.95s both; }
+  :root:root body.lp .fu-go .fu__row { position: relative; border-bottom-color: transparent; }
+  :root body.lp .fu-go .fu__row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-border); transform-origin: 0 50%; animation: fu-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(1.1s + var(--r) * 0.15s) both; }
+  :root body.lp .fu-go .fu__row > * { animation: fu-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1.15s + var(--r) * 0.15s) both; }
+  :root body.lp .fu-go .fu__row:nth-child(1) { --r: 0; } :root body.lp .fu-go .fu__row:nth-child(2) { --r: 1; } :root body.lp .fu-go .fu__row:nth-child(3) { --r: 2; }
+  :root body.lp .fu-go .fu__chips li { animation: fu-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1.3s + var(--k, 0) * 0.08s) both; }
+  /* the form part, when it scrolls in */
+  :root:root body.lp .fu__book.fu-armed { border-top-color: transparent; position: relative; }
+  :root body.lp .fu__book.fu-armed::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--color-text); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  :root body.lp .fu__book.fu-armed > *, :root body.lp .fu__book.fu-armed .form-grid > *, :root body.lp .fu__book.fu-armed :is(.check, .form__foot) { opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s ease var(--bd, 0s), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--bd, 0s); }
+  :root:root body.lp .fu__book.fu-armed > .qm__form { opacity: 1; transform: none; }
+  :root body.lp .fu__book.fu-armed > :nth-child(1) { --bd: 0.2s; } :root body.lp .fu__book.fu-armed > :nth-child(2) { --bd: 0.3s; } :root body.lp .fu__book.fu-armed > :nth-child(3) { --bd: 0.4s; }
+  :root body.lp .fu__book.fu-armed .form-grid > * { --bd: calc(0.5s + var(--fi, 0) * 0.07s); }
+  :root body.lp .fu__book.fu-armed .check { --bd: 1s; } :root body.lp .fu__book.fu-armed .form__foot { --bd: 1.08s; }
+  :root body.lp .fu__book.fu-armed.is-in::before { transform: none; }
+  :root body.lp .fu__book.fu-armed.is-in > *, :root body.lp .fu__book.fu-armed.is-in .form-grid > *, :root body.lp .fu__book.fu-armed.is-in :is(.check, .form__foot) { opacity: 1; transform: none; }
+}
+@keyframes fu-rise { to { transform: none; } }
+@keyframes fu-line { from { transform: scaleX(0); } to { transform: none; } }
+:root:root:root:root:root:root:root body.lp .fu__book .btn--primary :is(.btn__t, .btn__icon) { color: var(--color-text-on-dark); }
