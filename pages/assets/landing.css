@@ -11315,3 +11315,7 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) { :root:root body.lp .fx__card { transform: scale(0.94); opacity: 0.45; } }
 :root:root body.lp .fx__card { contain: layout paint; }
+/* v478 Contact address: no rule on the left, no postcode line, flush left with the column */
+:root:root:root:root:root:root body.lp .fu__addr { padding-left: 0; border-left: 0; }
+:root:root:root:root:root:root body.lp .fu__copy > .fu__more { margin: var(--space-5) 0 0; font-size: var(--fs-small); color: var(--color-text-body); }
+:root body.lp .fu__more a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-clay); text-underline-offset: 4px; }

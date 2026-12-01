@@ -1008,16 +1008,16 @@ CT = {
 FU = {   # v414 Contact "find us" screen, after sondertattoolondon.com/find-the-shop — only facts already on the site
  'en': dict(kicker='Contact · Campo de Ourique, Lisbon', lead='We’ll show you around. Visits Monday to Friday, 10:00–17:00.',
             now='Team on site now · until 18:00', off='Team on site Monday to Friday, 9:00–18:00',
-            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span><span class="fu__pc">1250-240 Lisboa · Campo de Ourique</span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
             book='Book a visit', dirs='Get directions', copy='Copy address', copied='Address copied',
             rows=[('On foot', 'Pick one to see the way on the map.'), ('By metro', 'Rato, on the yellow line, is a 5-minute walk.'), ('By car', 'Parking options nearby.')],
-            how='Getting here', wa_line='Message us', call='Call', view='View', map='Map', shop='Shopfront', shop_alt='The entrance of Resvés at Rua Saraiva de Carvalho 1C, Campo de Ourique'),
+            how='Getting here', more=('Not sure yet? See the <a href="/memberships/">memberships</a> or the <a href="/private-offices/">private offices</a>.'), wa_line='Message us', call='Call', view='View', map='Map', shop='Shopfront', shop_alt='The entrance of Resvés at Rua Saraiva de Carvalho 1C, Campo de Ourique'),
  'pt': dict(kicker='Contacto · Campo de Ourique, Lisboa', lead='Mostramos-lhe o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
             now='Equipa no local agora · até às 18h00', off='Equipa no local de segunda a sexta, das 9h00 às 18h00',
-            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span><span class="fu__pc">1250-240 Lisboa · Campo de Ourique</span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
+            addr='<span class="fu__street">Rua Saraiva de Carvalho, <b>1C</b></span>', addr_plain='Rua Saraiva de Carvalho, 1C, 1250-240 Lisboa',
             book='Marcar visita', dirs='Como chegar', copy='Copiar morada', copied='Morada copiada',
             rows=[('A pé', 'Escolha um para ver o caminho no mapa.'), ('De metro', 'O Rato, na linha amarela, fica a 5 minutos a pé.'), ('De carro', 'Opções de estacionamento nas imediações.')],
-            how='Como chegar', wa_line='Envie-nos uma mensagem', call='Ligar', view='Ver', map='Mapa', shop='Fachada', shop_alt='A entrada do Resvés na Rua Saraiva de Carvalho 1C, em Campo de Ourique'),
+            how='Como chegar', more=('Ainda não sabe? Veja os <a href="/pt/planos/">planos</a> ou os <a href="/pt/escritorios-privados/">escritórios privados</a>.'), wa_line='Envie-nos uma mensagem', call='Ligar', view='Ver', map='Mapa', shop='Fachada', shop_alt='A entrada do Resvés na Rua Saraiva de Carvalho 1C, em Campo de Ourique'),
 }
 
 
@@ -1231,7 +1231,7 @@ def build(key, lang):
                 f'<h2 id="book-title" class="fu__btitle" data-acf="book_title">{t["title"]}</h2>'
                 f'<p class="fu__blead" data-acf="book_subtitle">{t["lead"]}</p>{form}</div>')
         k = hero.rindex('</ul>') + len('</ul>')
-        hero = hero[:k] + book + hero[k:]
+        hero = hero[:k] + book + f'\n        <p class="fu__more" data-acf="contact_more">{FU[lang]["more"]}</p>' + hero[k:]   # v478: the spec's internal links
         body = ''
     html = head + rest[:hero_i] + hero + '\n' + body + '\n\n  ' + after[ct_i:]
     if key == 'contact':   # v325: the form is on this page — every "Book a visit" scrolls to it instead of opening the dialog
