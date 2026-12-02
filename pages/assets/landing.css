@@ -12719,3 +12719,9 @@ html:root:root:root:root:root:root body.lp.hp .mb__head--split .mb__vat { displa
   html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-self: end; align-content: end; max-width: none; padding-bottom: var(--space-2); }
   html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__text { max-width: 34ch; }
 }
+/* v554 Home concept steps: the story (photo) centred in the screen under the header — equal space above and below,
+   on the same middle line as the intro column */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story { top: calc(var(--header-h) + var(--space-8)) !important; bottom: var(--space-8) !important; align-items: center; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-self: end; }
+}
