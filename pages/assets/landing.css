@@ -12526,3 +12526,7 @@ html:root:root:root body.lp .apn__ic--fz svg { width: 100%; height: 100%; overfl
   :root body.lp .apn__ic--fz .fz-sun { transform-origin: 50% 50%; animation: sc-glow 3.6s ease-in-out infinite; }
   :root body.lp .apn__ic--fz .fz-hand { transform-origin: 0 100%; animation: sc-wag 0.6s ease-in-out infinite alternate; }
 }
+/* v532 About panels: no big number over the photo, no line under the title; the line under it at the site's section-description size */
+html:root:root:root body.lp .apn .apn__big { display: none !important; }
+html:root:root:root:root:root body.lp .apn .apn__card .apn__title::after { content: none !important; }
+html:root:root:root:root:root:root body.lp .apn .apn__card .apn__tag { font-size: var(--fs-sec-desc) !important; line-height: 1.45; }
