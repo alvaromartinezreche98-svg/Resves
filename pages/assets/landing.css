@@ -12308,3 +12308,27 @@ html body.lp main #floors#floors .wk__pic { aspect-ratio: 16 / 10 !important; he
 /* v520 Features room, calmer: a brighter neon on the arch */
 :root:root:root body.lp .fz .fz__scene .sc-neon { stroke-width: 2.4; fill: var(--sun-300); fill-opacity: 0.35; }
 :root:root:root body.lp .fz .fz__scene .sc-wall { opacity: 1; }
+/* v521 Features 'Two floors' in one screen: a compact head, tighter cards, the photo takes what is left of the screen.
+   Motion: the cards rise in one after the other, the photo opens and settles, chips and line follow, the arrow spins in. */
+@media (min-width: 900px) {
+  html body.lp main #floors#floors { padding-block: clamp(var(--space-6), 6vh, var(--space-9)) !important; min-height: 0 !important; }
+  html body.lp main #floors#floors .wk__head { gap: var(--space-2) !important; margin-bottom: clamp(var(--space-5), 3.5vh, var(--space-7)) !important; }
+  html body.lp main #floors#floors .wk__card { padding: clamp(var(--space-4), 2.4vh, var(--space-6)) clamp(var(--space-5), 2.4vw, var(--space-7)) !important; }
+  html body.lp main #floors#floors .wk__link { row-gap: clamp(var(--space-3), 2vh, var(--space-5)) !important; }
+  html body.lp main #floors#floors .wk__name { font-size: clamp(1.6rem, 0.9rem + 1.3vw, 2.3rem) !important; }
+  html body.lp main #floors#floors .wk__pic { aspect-ratio: auto !important; height: clamp(10rem, calc(100svh - var(--header-h) - 28.5rem), 26rem) !important; max-height: none !important; }
+  html body.lp main #floors#floors .wk__text { font-size: var(--fs-small) !important; line-height: 1.5; }
+  html body.lp main #floors#floors .wk__go { width: 44px !important; height: 44px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body.lp main #floors#floors.wk-armed .wk__card { opacity: 0; transform: translateY(48px); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html body.lp main #floors#floors.wk-armed .wk__card:nth-child(2) { transition-delay: 0.15s; }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in { opacity: 1; transform: none; }
+  html body.lp main #floors#floors.wk-armed .wk__chips li { opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__chips li { opacity: 1; transform: none; }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__chips li:nth-child(1) { transition-delay: 0.45s; } html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__chips li:nth-child(2) { transition-delay: 0.52s; }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__chips li:nth-child(3) { transition-delay: 0.59s; } html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__chips li:nth-child(4) { transition-delay: 0.66s; }
+  html body.lp main #floors#floors.wk-armed .wk__go { opacity: 0; transform: scale(0.4) rotate(-120deg); transition: opacity 0.4s ease 0.4s, transform 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 0.4s; }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__go { opacity: 1; transform: none; }
+  html body.lp main #floors#floors.wk-armed .wk__card.is-in:hover .wk__go { transform: rotate(45deg); }
+}
