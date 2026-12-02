@@ -13220,3 +13220,10 @@ html:root:root:root:root:root:root body.lp .aw .aw__text { font-size: var(--fs-s
 html:root:root:root:root:root body.lp .aw .aw__nw { white-space: nowrap; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u { position: relative !important; display: inline-block !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__nw { white-space: nowrap !important; display: inline-block !important; }
+/* v585 Who we are: the three values coloured instead of underlined (clay · amber · green), the colour arriving one after another */
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u::after { content: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u { color: var(--color-text); transition: color 0.9s var(--m-ease) calc(0.5s + var(--k, 0) * 0.22s); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__title .aw__u--0 { color: var(--color-clay); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__title .aw__u--1 { color: var(--sun-700); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__title .aw__u--2 { color: var(--green-600); }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u { transition: none; } }
