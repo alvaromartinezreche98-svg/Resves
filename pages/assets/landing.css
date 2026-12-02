@@ -12725,3 +12725,23 @@ html:root:root:root:root:root:root body.lp.hp .mb__head--split .mb__vat { displa
   html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story { top: calc(var(--header-h) + var(--space-8)) !important; bottom: var(--space-8) !important; align-items: center; }
   html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-self: end; }
 }
+/* v555 Home memberships: head + the four cards fit one screen — tighter cards (padding, gaps, rows, price, call) and a
+   tighter head; the small icons a size up */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__head--split { row-gap: var(--space-3) !important; margin-bottom: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__head--split :is(.mb__hmain, .mb__hside) { gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__grid { gap: var(--space-4) !important; align-items: stretch; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card { padding: var(--space-5) var(--space-5) var(--space-5) !important; gap: var(--space-2) !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__name { font-size: clamp(1.4rem, 1rem + 0.8vw, 1.75rem) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__name::after { margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__line { font-size: var(--fs-body) !important; line-height: 1.4 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__text { font-size: var(--fs-body) !important; line-height: 1.45 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__note { margin-top: var(--space-1) !important; align-items: center; gap: var(--space-2); }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows { margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows li { padding-block: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__price { margin-top: auto !important; padding-top: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__price b { font-size: clamp(1.5rem, 1.1rem + 0.8vw, 1.9rem) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card .btn { min-height: 0 !important; padding-block: var(--space-3) !important; margin-top: var(--space-3) !important; }
+}
+html:root:root:root:root:root:root:root:root:root body.lp #memberships .mb__ic { width: 2rem !important; height: 2rem !important; flex: none; }
