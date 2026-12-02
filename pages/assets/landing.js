@@ -3443,3 +3443,18 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
   io.observe(s);
 })();
+
+/* v588 every text block enters: any heading / line / call in main that has no entrance of its own (outside the
+   choreographed scenes) rises in when it reaches the screen; About · Who we are plays as one wave. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const SCENES = '.sf-hero,.wi,.cx,.qm,.ahs,.abs,.apn,.ax,.fz,.mj,.fh,.pk,.os,.ftr--row,.ah2,.fu,.hx,.oc,.wr,.ox,#floors,dialog,[aria-hidden="true"]';
+  const has = (el) => { for (let e = el; e && e.tagName !== 'MAIN'; e = e.parentElement) { if (e.hasAttribute('data-m') || e.hasAttribute('data-lr') || e.classList.contains('is-lr') || e.classList.contains('m-auto') || /__in\b|sf-in|reveal/.test(e.className)) return true; } return false; };
+  const els = [...document.querySelectorAll('main h2, main h3, main p, main li, main .btn, main a.link')]
+    .filter((el) => el.offsetParent && el.textContent.trim() && !el.closest(SCENES) && !has(el));
+  const aw = document.querySelector('.aw');
+  if (aw) aw.querySelectorAll('.aw__lab, .aw__title, .aw__purpose').forEach((el, i) => { el.classList.add('m-auto'); el.style.setProperty('--ma', i); });
+  els.forEach((el) => { el.classList.add('m-auto'); const sib = [...el.parentElement.children].filter((c) => c.classList.contains('m-auto')); el.style.setProperty('--ma', Math.min(5, sib.indexOf(el))); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('m-auto--in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.m-auto').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.88) el.classList.add('m-auto--in'); else io.observe(el); });
+})();

@@ -13280,3 +13280,9 @@ html:root:root:root:root:root:root:root body.lp .apn .apn__card--2 .apn__list li
 @media (hover: hover) and (pointer: fine) {
   html:root:root:root:root:root:root:root body.lp .apn .apn__card .apn__list li:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--color-border), 0 14px 26px -16px color-mix(in srgb, var(--color-text) 55%, transparent); }
 }
+/* v588 the fallback entrance (landing.js): rise + unblur on the site's curve, siblings 90ms apart */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js body.lp .m-auto:not(.m-auto--in) { opacity: 0; transform: translate3d(0, var(--m-shift, 24px), 0); filter: blur(4px); }
+  html.m-js body.lp .m-auto { transition: opacity var(--m-reveal) var(--m-ease) calc(var(--ma, 0) * 90ms), transform var(--m-reveal) var(--m-ease) calc(var(--ma, 0) * 90ms), filter var(--m-reveal) var(--m-ease) calc(var(--ma, 0) * 90ms); }
+  html.m-js body.lp .aw .m-auto { transition-delay: calc(var(--ma, 0) * 140ms); }
+}
