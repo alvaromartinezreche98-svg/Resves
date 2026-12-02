@@ -3191,7 +3191,7 @@
   const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (t) => t * t * (3 - 2 * t);
   /* the stack */
   const stack = () => {
-    if (!wide.matches || still.matches) { cards.forEach((c) => { c.style.removeProperty('--sc'); c.style.removeProperty('--dim'); }); return; }
+    if (true) {   /* v581: no stack — the cards simply scroll by, one after another */ cards.forEach((c) => { c.style.removeProperty('--sc'); c.style.removeProperty('--dim'); }); return; }
     cards.forEach((c, i) => {
       const n = cards[i + 1]; if (!n) { c.style.setProperty('--sc', '1'); c.style.setProperty('--dim', '0'); return; }
       const r = c.getBoundingClientRect(), nr = n.getBoundingClientRect();
@@ -3208,8 +3208,10 @@
     if (!now) return; let best = 0;
     cards.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * 0.55) best = i; });
     if (best === cur) return; cur = best; const c = cards[best];
-    now.classList.add('is-swap'); clearTimeout(tm);
-    tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text; now.classList.remove('is-swap'); }, 300);
+    /* v581: the old plan leaves upward, the new one rises in line by line (name · line · words) */
+    clearTimeout(tm); now.classList.remove('is-enter'); now.classList.add('is-leave');
+    tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text;
+      now.classList.remove('is-leave'); void now.offsetWidth; now.classList.add('is-enter'); }, 320);
   };
   let q = false;
   const tick = () => { q = false; stack(); pick(); };

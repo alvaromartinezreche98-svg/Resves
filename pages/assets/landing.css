@@ -13157,3 +13157,30 @@ html:root:root:root:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 26p
   html:root:root:root:root:root:root:root:root:root:root body.lp .os > .container { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.7fr) !important; column-gap: clamp(var(--space-6), 3vw, var(--space-8)) !important; }
 }
 html:root:root:root:root:root:root:root:root:root:root body.lp .osl__row { padding: clamp(var(--space-5), 2.2vw, var(--space-6)) !important; }
+/* ==========================================================================
+   v581 Pick your plan: the cards scroll by one after another (no stacking, scaling or dimming); the held column has no
+   rule, and the plan in view sits at its right edge, next to the cards; on each change the old plan leaves upward and
+   the new one rises in line by line from a blur, its name with a short clay underline that draws in.
+   ========================================================================== */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root body.lp .pk__card { position: relative !important; top: auto !important; transform: none !important; height: auto !important; max-height: none !important; }
+  html:root:root:root:root:root body.lp .pk__card > .pk__pic { flex: none !important; height: clamp(16rem, 34vh, 22rem) !important; }
+  html:root:root:root:root:root body.lp .pk__card::after { content: none !important; }
+  html:root:root:root:root:root body.lp .pk__cards { gap: var(--space-6) !important; padding-bottom: 0 !important; }
+  html:root:root:root:root:root body.lp .pk__side { top: calc(var(--header-h) + var(--space-6)) !important; min-height: calc(100svh - var(--header-h) - var(--space-10)) !important; }
+  html:root:root:root:root:root body.lp .pk__now { border-top: 0 !important; padding-top: 0 !important; margin-top: auto !important; align-self: flex-end; text-align: right; justify-items: end; max-width: 26rem; }
+}
+html:root:root:root:root:root body.lp .pk__now b { position: relative; padding-bottom: var(--space-2); }
+html:root:root:root:root:root body.lp .pk__now b::after { content: ""; position: absolute; right: 0; bottom: 0; width: 2.5rem; height: 3px; border-radius: var(--radius-pill); background: var(--color-clay); transform-origin: right; }
+html:root:root:root:root:root body.lp .pk__now.is-swap { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root body.lp .pk__now > * { transition: opacity 0.28s ease, transform 0.32s var(--m-ease), filter 0.28s ease; }
+  html:root:root:root:root:root body.lp .pk__now.is-leave > * { opacity: 0; transform: translate3d(0, -18px, 0); filter: blur(4px); }
+  html:root:root:root:root:root body.lp .pk__now.is-leave b::after { transform: scaleX(0); transition: transform 0.25s ease; }
+  html:root:root:root:root:root body.lp .pk__now.is-enter > * { animation: pk-rise var(--m-reveal) var(--m-ease) both; }
+  html:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(2) { animation-delay: 0.09s; }
+  html:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(3) { animation-delay: 0.18s; }
+  html:root:root:root:root:root body.lp .pk__now.is-enter b::after { animation: pk-line 0.7s var(--m-ease) 0.25s both; }
+}
+@keyframes pk-rise { from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pk-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
