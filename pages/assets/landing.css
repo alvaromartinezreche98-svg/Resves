@@ -12604,3 +12604,7 @@ html:root:root:root:root:root:root body.lp .abs.is-steps .abs__progress { displa
 html:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro { text-align: center; justify-items: center; }
 html:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro .eyebrow { justify-content: center; }
 html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro { justify-items: start; text-align: left; }
+/* v538 Home concept steps: the photos take the site's arch (round top), the wipe stays a straight edge */
+html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story .abs__pic { border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 32% 32% var(--radius-lg) var(--radius-lg) !important; overflow: hidden; clip-path: inset(0 0 0 100%) !important; }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__pic { clip-path: inset(0 0 0 0) !important; }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-past .abs__pic { clip-path: inset(0 100% 0 0) !important; }
