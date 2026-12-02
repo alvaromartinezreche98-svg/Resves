@@ -12530,3 +12530,6 @@ html:root:root:root body.lp .apn__ic--fz svg { width: 100%; height: 100%; overfl
 html:root:root:root body.lp .apn .apn__big { display: none !important; }
 html:root:root:root:root:root body.lp .apn .apn__card .apn__title::after { content: none !important; }
 html:root:root:root:root:root:root body.lp .apn .apn__card .apn__tag { font-size: var(--fs-sec-desc) !important; line-height: 1.45; }
+/* v533 Home intro: the call keeps its own width (the offices' full-width grid came with the v506 copy) */
+html:root:root:root:root body.lp.hp .sf-hero .un .actions { display: flex !important; flex-wrap: wrap; width: auto !important; justify-content: flex-start; }
+html:root:root:root:root body.lp.hp .sf-hero .un .actions .btn { width: auto !important; flex: 0 0 auto; min-width: 0; }
