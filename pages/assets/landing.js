@@ -2344,10 +2344,21 @@
     .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm:not(.ct-book)') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);
   if (!TONES.length) return;
   const toned = TONES.map(([el]) => el), fpEl = document.querySelector('.fp');
+  /* v498 About panels: while the three held panels pass, the page ground walks their own soft tones (blending over the
+     last part of each step), so the ground stays one seamless colour with the sections around */
+  const apx = document.querySelector('[data-apx]'), apxRow = apx && TONES.find(([el]) => el === apx);
+  const APX = ['--linho-50', '--sage-100', '--linho-100'].map(rgbOf);
+  const apxLive = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let last = '', queued = false;
   const render = () => {
     queued = false;
+    if (apxRow && apxLive.matches) {
+      const span = Math.max(1, apx.offsetHeight - innerHeight), u = clamp(-apx.getBoundingClientRect().top / span) * APX.length;
+      const k = Math.min(APX.length - 1, Math.floor(u)), f = u - k, b = 0.22;
+      const t = k < APX.length - 1 ? smooth(clamp((f - (1 - b)) / b)) : 0, nx = APX[Math.min(APX.length - 1, k + 1)];
+      apxRow[1] = APX[k].map((c, n) => Math.round(c + (nx[n] - c) * t));
+    }
     let col = TONES[0][1];
     for (let i = 0; i < TONES.length; i++) {
       const next = TONES[i + 1];
@@ -2414,8 +2425,11 @@
   if (apn) {
     apn.classList.add('is-armed');
     apn.querySelectorAll('.apn__list').forEach((ul) => [...ul.children].forEach((li, n) => li.style.setProperty('--n', n)));
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' });
-    apn.querySelectorAll('.apn__card').forEach((c) => io.observe(c));
+    /* v498: on wider screens the panels are held in one screen and switched by the scroll (below); here only phones */
+    if (!matchMedia('(min-width: 768px)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' });
+      apn.querySelectorAll('.apn__card').forEach((c) => io.observe(c));
+    }
   }
   if (word) {
     word.classList.add('is-armed');
@@ -2974,4 +2988,27 @@
   sec.classList.add('is-armed');
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
   io.observe(sec);
+})();
+
+
+/* v498 About panels (Light · Work · People): held in one screen on wider screens — the scroll picks the panel (one
+   equal step each); the panel's copy, icon, title letters, tags and photo play in, the one leaving fades away. After the
+   third, the page scrolls on as usual. Phones / reduced motion: the panels simply follow one another. */
+(() => {
+  const sec = document.querySelector('[data-apx]'); if (!sec) return;
+  const cards = [...sec.querySelectorAll('.apn__card')];
+  const live = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+  let cur = -2, q = false;
+  const set = (i) => { if (i === cur) return; cur = i; sec.dataset.step = String(Math.max(0, i));
+    cards.forEach((c, k) => { c.classList.toggle('is-in', k === i); c.toggleAttribute('inert', i >= 0 && k !== i); }); };
+  const tick = () => {
+    q = false;
+    if (!live.matches) { cards.forEach((c) => c.removeAttribute('inert')); cur = -2; return; }
+    const r = sec.getBoundingClientRect(), span = Math.max(1, sec.offsetHeight - innerHeight);
+    if (r.top > innerHeight * 0.8) { set(-1); return; }   /* not reached yet: the first panel plays in as the section arrives */
+    const p = Math.max(0, Math.min(0.9999, -r.top / span));
+    set(Math.floor(p * cards.length));
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); live.addEventListener('change', tick); tick();
 })();

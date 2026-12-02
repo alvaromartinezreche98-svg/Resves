@@ -850,7 +850,7 @@ def about(lang, c, community):
       </article>''')
     panels = f'''
   <!-- ============================================ v345 stacked panels -->
-  <section class="section apn" id="values" data-tone="paper" aria-label="{t["pn_label"]}" data-acf="about_panels">
+  <section class="section apn" id="values" data-tone="paper" aria-label="{t["pn_label"]}" data-acf="about_panels" data-apx>
     <div class="container apn__stack">{"".join(cards)}
     </div>
   </section>'''

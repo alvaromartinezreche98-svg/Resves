@@ -11660,3 +11660,59 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root:root:root body.lp main > .section.ax:not([hidden]) { min-height: 0; padding-bottom: var(--section-y); }
   :root:root body.lp .ax__wrap { min-height: 0; }
 }
+/* ==========================================================================
+   v498 About panels (Light · Work · People) — no boxes. Wider screens: the section holds one full screen while
+   its three panels pass, one equal scroll step each; the page ground walks their soft tones (landing.js tone
+   hook), the panel's copy rises, its title letters / tags / icon play in, the photo opens from the bottom; the one
+   leaving fades and lifts away. After the third, the page scrolls on. Phones: the panels one under another.
+   ========================================================================== */
+:root:root:root:root:root body.lp .apn__card, :root:root:root:root:root body.lp .apn__card--1, :root:root:root:root:root body.lp .apn__card--2 {
+  background: none; box-shadow: none; border-radius: 0; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root:root body.lp main > .section.apn[data-apx]:not([hidden]) { display: block; height: 330svh; min-height: 0; padding: 0; }
+  :root:root:root body.lp .apn[data-apx] .apn__stack { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    gap: 0; padding-top: calc(var(--header-h) + var(--space-4)); padding-bottom: var(--space-6); box-sizing: border-box; overflow: hidden; }
+  :root:root:root body.lp .apn[data-apx] .apn__card { grid-area: 1 / 1; position: relative; top: auto; min-height: 0; height: 100%; padding: 0;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: var(--space-8);
+    visibility: hidden; transition: visibility 0s linear 0.6s; }
+  :root:root:root body.lp .apn[data-apx] .apn__card.is-in { visibility: visible; transition: visibility 0s; z-index: 1; }
+  :root:root:root body.lp .apn[data-apx] .apn__copy { gap: clamp(var(--space-3), 2.2vh, var(--space-5)); }
+  :root:root:root body.lp .apn[data-apx] .apn__ic { width: min(clamp(88px, 7vw, 112px), 11vh); }
+  :root:root:root body.lp .apn[data-apx] .apn__title { font-size: min(clamp(3rem, 1rem + 6.4vw, 8rem), 14vh); }
+  :root:root:root body.lp .apn[data-apx] .apn__pic { justify-self: end; align-self: center; height: min(100%, 44rem); width: auto; max-width: 100%; aspect-ratio: 4 / 5; min-height: 0; }
+  /* the copy: rises in, leaves fading upwards */
+  :root body.lp .apn[data-apx] .apn__card :is(.apn__head, .apn__tag, .apn__note) { opacity: 0; transform: translateY(26px); transition: opacity 0.35s ease, transform 0.45s ease; }
+  :root body.lp .apn[data-apx] .apn__card.is-in :is(.apn__head, .apn__tag, .apn__note) { opacity: 1; transform: none; transition: opacity 0.7s ease var(--d, 0s), transform 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s); }
+  :root body.lp .apn[data-apx] .apn__card.is-in .apn__head { --d: 0.1s; }
+  :root body.lp .apn[data-apx] .apn__card.is-in .apn__tag { --d: 0.35s; }
+  :root body.lp .apn[data-apx] .apn__card.is-in .apn__note { --d: 0.7s; }
+  :root body.lp .apn[data-apx] .apn__card:not(.is-in) .apn__title .lt { transition-duration: 0.35s; transition-delay: 0s; }
+  :root body.lp .apn[data-apx] .apn__card:not(.is-in) .apn__list li { transition-delay: 0s; }
+  :root:root body.lp .apn[data-apx] .apn__title::after { transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  :root:root body.lp .apn[data-apx] .apn__card.is-in .apn__title::after { transform: none; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.45s; }
+  /* the photo: opens from the bottom (the arch keeps its shape), the image settles; leaving, it lifts and fades */
+  :root body.lp .apn[data-apx] .apn__pic { clip-path: inset(100% 0 0 0); opacity: 1; transform: translateY(0); transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1), transform 0.5s ease, opacity 0.4s ease; }
+  :root body.lp .apn[data-apx] .apn__card.is-in .apn__pic { clip-path: inset(0 0 0 0); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+  :root body.lp .apn[data-apx] .apn__card:not(.is-in) .apn__pic { clip-path: inset(0 0 100% 0); transform: translateY(-30px); opacity: 0; }
+  :root body.lp .apn[data-apx] .apn__big { opacity: 0; transform: translateY(30%); transition: opacity 0.3s ease, transform 0.3s ease; }
+  :root body.lp .apn[data-apx] .apn__card.is-in .apn__big { opacity: 1; transform: none; transition: opacity 0.8s ease 0.8s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root body.lp .apn[data-apx] .apn__card { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--space-6); }
+  :root:root:root body.lp .apn[data-apx] .apn__pic { height: auto; width: 100%; }
+}
+/* phones (and reduced motion): one under another, divided by a rule instead of boxes */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  :root:root:root:root body.lp .apn__card { padding-inline: 0; }
+  :root:root:root:root body.lp .apn__card + .apn__card { border-top: 1.5px solid var(--color-text); padding-top: var(--space-7); }
+}
+/* v498b: short screens (laptops ~720px): the longest panel (PT "Pessoas") must still fit one screen */
+@media (min-width: 768px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root body.lp .apn[data-apx] .apn__copy { gap: 1.6vh; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__ic { width: 9vh; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__title { font-size: 12vh; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__title::after { margin-top: 1.4vh; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__tag { font-size: max(0.95rem, 2.2vh); line-height: 1.45; max-width: 52ch; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__list li { padding: 0.35em 0.9em; }
+  :root:root:root:root body.lp .apn[data-apx] .apn__note { padding: var(--space-3) var(--space-4); font-size: var(--fs-small); }
+}
