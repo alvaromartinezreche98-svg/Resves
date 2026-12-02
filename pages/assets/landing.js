@@ -3339,3 +3339,39 @@
   rows.forEach((r) => { r.addEventListener('pointerenter', () => open(r)); r.addEventListener('focusin', () => open(r)); });
   list.addEventListener('pointerleave', () => open(null));   /* v561: rows stay open; hover only lights the name */
 })();
+
+/* v566 Home: the photo slot in the Other solutions title — line → frame on arrival; then, while the Community section
+   comes up, the photo leaves the slot and grows into that section's picture (its small framed card), which then opens
+   as before (home.js). Scroll-driven, reversible; wider screens with motion. */
+(() => {
+  const os = document.querySelector('[data-os]'), slot = os && os.querySelector('[data-os-slot]'), cx = document.querySelector('[data-cx]');
+  if (!slot) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { os.classList.add('is-slot'); setTimeout(() => os.classList.add('is-slot2'), 650); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    io.observe(slot);
+  } else os.classList.add('is-slot', 'is-slot2');
+  const media = cx && cx.querySelector('[data-cx-media]'); if (!media) return;
+  const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let flyer = null, q = false;
+  const off = () => { if (flyer) flyer.style.display = 'none'; slot.classList.remove('is-away'); media.style.visibility = ''; };
+  const render = () => {
+    q = false;
+    if (!live.matches || !os.classList.contains('is-slot2')) { off(); return; }
+    const C = cx.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth;
+    const sTop = slot.getBoundingClientRect().top + scrollY, cTop = C.top + scrollY;
+    const s0 = sTop - vh * 0.42, s1 = cTop;        /* 0: the slot sits a little above the middle → 1: Community pins */
+    const t = clamp((scrollY - s0) / Math.max(1, s1 - s0));
+    if (t <= 0 || t >= 1) { off(); return; }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'os-flyer'; flyer.setAttribute('aria-hidden', 'true');
+      const im = document.createElement('img'); im.src = media.querySelector('img').currentSrc || media.querySelector('img').src; flyer.append(im); document.body.append(flyer); }
+    const A = slot.getBoundingClientRect();
+    const B = { left: vw * 0.27, top: C.top + vh * 0.17, width: vw * 0.46, height: vh * 0.66 };   /* the card Community opens from (home.css --cx-tx / --cx-ty) */
+    const e = ease(t), r = lerp(parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 6, 24, e);
+    Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`, width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`, borderRadius: `${r}px` });
+    slot.classList.add('is-away'); media.style.visibility = 'hidden';
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
+  addEventListener('resize', render); live.addEventListener('change', render); render();
+})();

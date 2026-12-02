@@ -424,6 +424,10 @@ def build(lang):
                 f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}'
                 f'<div class="mb__foot">{price}<a class="{cls}" {attrs}>{name}{ARROW}</a></div></article>')   # v556: price and call on one row
     cards = ''.join(plan(dict(p, **c['mb_short'][i])) for i, p in enumerate(c['plans']))   # v504: the homepage cards in short copy
+    # v566: a photo slot in the title, before the accent: a line that opens into a small frame; on the way to the next
+    #   section (#connection) the same photo flies and grows into that section's picture (landing.js)
+    OS_SLOT = ('<span class="os__slot" data-os-slot aria-hidden="true"><img src="/img/community-coworking-800.webp" width="800" height="533" alt="" '
+               'loading="lazy" decoding="async"></span>')
     # v559: one index instead of two cards — each service a row on a hairline (number, big name, price); the row in
     #   focus opens: its line, note and call, and the drawn object from the Features room (mailbox · table and talk)
     import fz_scene
@@ -464,7 +468,7 @@ def build(lang):
   <section class="section os" id="other-solutions" data-tone="linen" aria-labelledby="os-title" data-os>
     <div class="container">
       <header class="os__head"><p class="label">{c["other_label"]}</p>
-        <h2 id="os-title" class="os__title">{re.sub(r'</?small[^>]*>', '', c["other_title"])}</h2></header>
+        <h2 id="os-title" class="os__title">{re.sub(r'</?small[^>]*>', '', c["other_title"]).replace('<span class="tw-hl">', OS_SLOT + ' <span class="tw-hl">', 1)}</h2></header>
       <div class="os__desk">{os_items}
       </div>
     </div>
