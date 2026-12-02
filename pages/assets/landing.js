@@ -3277,7 +3277,8 @@
     if (t >= 1) { if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; return; }
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); shown = -1; swapPic(); }
     const e = ease(t), r0 = rad(box), tr = lerp(r0, P.width / 2, e), br = lerp(r0, Math.min(rad(pic) || r0, 40), e);
-    Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, P.left, e)}px`, top: `${lerp(A.top, P.top, e)}px`, width: `${lerp(A.width, P.width, e)}px`, height: `${lerp(A.height, P.height, e)}px`,
+    const A0top = A.top + scrollY;   /* v583: start from where the box sat on screen (as if held), not from the box scrolling away under the header */
+    Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, P.left, e)}px`, top: `${lerp(A0top, P.top, e)}px`, width: `${lerp(A.width, P.width, e)}px`, height: `${lerp(A.height, P.height, e)}px`,
       borderRadius: `${tr}px ${tr}px ${br}px ${br}px / ${tr}px ${tr}px ${br}px ${br}px` });
     pic.style.visibility = 'hidden';
   };
