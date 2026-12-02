@@ -12594,3 +12594,13 @@ html:root:root:root:root:root body.lp.hp .sf-hero .un__side > * { margin: 0 !imp
 html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { font-size: var(--fs-sec-desc) !important; line-height: 1.5 !important; max-width: 40ch; }
 html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side .un__text { color: var(--color-text-body); }
 html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side .un__lead { color: var(--color-text); }
+/* v537 Home concept steps: the global entrance (data-m) leaves this scene alone (it showed the last photo on the way
+   in); no count / line at the foot; the intro reads centred while it is alone, left once it is held on the left */
+html:root:root:root:root:root:root body.lp .abs.is-steps [data-m], html:root:root:root:root:root:root body.lp .abs.is-steps [data-m] img { animation: none !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story .abs__pic { clip-path: inset(0 0 0 100% round var(--radius-lg)) !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__pic { clip-path: inset(0 0 0 0 round var(--radius-lg)) !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-past .abs__pic { clip-path: inset(0 100% 0 0 round var(--radius-lg)) !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__progress { display: none !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro { text-align: center; justify-items: center; }
+html:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro .eyebrow { justify-content: center; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro { justify-items: start; text-align: left; }
