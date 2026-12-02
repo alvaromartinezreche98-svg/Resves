@@ -12853,3 +12853,24 @@ html:root:root:root:root:root:root:root body.lp .os .os__title { width: auto !im
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp main .os .os__head > h2.os__title { justify-self: center !important; margin-left: auto !important; margin-right: auto !important; max-width: 24ch !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp main .os .os__head { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp main .os .os__head > * { grid-column: 1 / -1 !important; grid-row: auto !important; grid-area: auto !important; }
+/* v558 Home postcard + ticket cleaned up: they rest straight (a tilt blurred the type), share one height, the ticket
+   is one piece — notches only at the tear line, the stub stays attached (it only nudges on hover) */
+html:root:root:root:root:root:root body.lp .os__desk { align-items: stretch; }
+html:root:root:root:root:root:root body.lp .os :is(.pc, .tk) { --tilt: 0deg; }
+html:root:root:root:root:root:root body.lp .os.is-in .tk__stub { animation: none !important; }
+html:root:root:root:root:root:root body.lp .tk { min-height: 0; filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--color-text) 14%, transparent)); }
+html:root:root:root:root:root:root body.lp .tk__main {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  -webkit-mask: radial-gradient(circle 14px at 100% 0, transparent 98%, var(--ink)) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 98%, var(--ink)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 14px at 100% 0, transparent 98%, var(--ink)) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 98%, var(--ink)) bottom / 100% 51% no-repeat;
+}
+html:root:root:root:root:root:root body.lp .tk__stub {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 98%, var(--ink)) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 98%, var(--ink)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 14px at 0 0, transparent 98%, var(--ink)) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 98%, var(--ink)) bottom / 100% 51% no-repeat;
+}
+html:root:root:root:root:root:root body.lp .tk__stub::before { top: 20px; bottom: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root body.lp .os.is-in :is(.pc, .tk):hover { transform: translateY(-6px); }
+  html:root:root:root:root:root:root body.lp .os.is-in .tk:hover .tk__stub { transform: translateX(6px) rotate(2deg); }
+}
