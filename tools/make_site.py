@@ -783,6 +783,7 @@ def features(lang, c):
   <section class="section fz" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fz>
     <div class="fz__pin">
       <div class="fz__art" data-acf="features_illustration">{fz_objects.room(lang)}</div>
+      <div class="fz__arch" aria-hidden="true"></div>
       <header class="fz__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fz__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p>
         <p class="fz__count" aria-hidden="true"><b data-fz-n>01</b> / {len(STEPS):02d}</p></header>
       <div class="fz__sets">{sets}

@@ -12332,3 +12332,16 @@ html body.lp main #floors#floors .wk__pic { aspect-ratio: 16 / 10 !important; he
   html body.lp main #floors#floors.wk-armed .wk__card.is-in .wk__go { opacity: 1; transform: none; }
   html body.lp main #floors#floors.wk-armed .wk__card.is-in:hover .wk__go { transform: rotate(45deg); }
 }
+/* v522 the drawing's arch wall, carried: it leaves the room and settles behind the title, where it stays (and gives a
+   soft pulse each time the features change) */
+:root body.lp .fz__arch { display: none; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root body.lp .fz.is-live .fz-p.is-arch { visibility: hidden; }
+  :root body.lp .fz.is-live .fz__arch { display: block; position: absolute; z-index: 1; pointer-events: none; background: var(--color-bg-alt);
+    border-top-left-radius: 50% 40%; border-top-right-radius: 50% 40%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; transform-origin: 50% 60%; }
+  :root body.lp .fz.is-live:not(.is-seen) .fz__arch { opacity: 0; }
+  :root body.lp .fz.is-seen .fz__arch { animation: sc-pop 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) 0.1s both; }
+  :root body.lp .fz.is-sets .fz__arch { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; transition: border-radius 0.6s ease; }
+  :root body.lp .fz .fz__arch.is-pulse { animation: fz-arch 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
+}
+@keyframes fz-arch { 0% { transform: scale(1); } 35% { transform: scale(1.035); } 100% { transform: scale(1); } }

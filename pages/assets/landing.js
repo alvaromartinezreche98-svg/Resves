@@ -3060,13 +3060,22 @@
   const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
   const pin = sec.querySelector('.fz__pin'), art = sec.querySelector('.fz__art'), head = sec.querySelector('.fz__head'), nEl = sec.querySelector('[data-fz-n]');
   const sets = [...sec.querySelectorAll('[data-fz-set]')];
-  const ps = [...sec.querySelectorAll('.fz__art .fz-p:not(.is-feat), .fz__art .iso-p:not(.is-feat)')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
+  const ps = [...sec.querySelectorAll('.fz__art .fz-p:not(.is-feat):not(.is-arch), .fz__art .iso-p:not(.is-feat)')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
   const fl = [...sets[0].querySelectorAll('[data-fz-from]')].map((it, n) => ({ n, obj: it.querySelector('.fz__obj'), g: it.querySelector('.fz__g'),
     piece: sec.querySelector(`[data-fz-piece="${it.dataset.fzFrom}"]`), dx: 0, dy: 0, sc: 1 }));
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
   let hyMax = 0, cur = -2, q = false;
+  /* v522 the arch wall is carried: from its place in the drawing to behind the title (and it stays there) */
+  const archEl = sec.querySelector('.fz__arch'), archSrc = sec.querySelector('[data-fz-arch]');
+  let AA = null, AB = null;
   const measure = () => {
     ps.forEach((p) => { p.el.style.transform = ''; });
+    if (archEl && archSrc) {
+      const P = pin.getBoundingClientRect(), a = archSrc.getBoundingClientRect();
+      AA = { l: a.left - P.left, t: a.top - P.top, w: a.width, h: a.height };
+      const hw = head.offsetWidth, hh = head.offsetHeight, w = Math.min(P.width * 0.46, hw + 150), h = hh + 190;
+      AB = { l: (P.width - w) / 2, t: P.height / 2 - hh / 2 - 120, w, h };
+    }
     fl.forEach((f) => { f.obj.style.transform = ''; });
     hyMax = Math.max(0, art.offsetTop + art.offsetHeight + 64 - (pin.clientHeight / 2 - head.offsetHeight / 2));
     fl.forEach((f) => {
@@ -3080,9 +3089,10 @@
   };
   const show = (i, words) => {
     sec.classList.toggle('is-sets', words);
-    if (i !== cur) { cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); }); nEl.textContent = String(i + 1).padStart(2, '0'); }
+    if (i !== cur) { const had = cur >= 0; cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); }); nEl.textContent = String(i + 1).padStart(2, '0');
+      if (had && archEl && words) { archEl.classList.remove('is-pulse'); void archEl.offsetWidth; archEl.classList.add('is-pulse'); } }
   };
-  const reset = () => { sec.classList.remove('is-live', 'is-sets'); ps.forEach((p) => { p.el.style.transform = ''; p.el.style.opacity = ''; });
+  const reset = () => { if (archEl) archEl.style.cssText = ''; sec.classList.remove('is-live', 'is-sets'); ps.forEach((p) => { p.el.style.transform = ''; p.el.style.opacity = ''; });
     fl.forEach((f) => { f.obj.style.transform = ''; f.obj.style.transformOrigin = ''; }); head.style.removeProperty('--hy');
     sets.forEach((s) => { s.classList.add('is-on'); s.removeAttribute('inert'); }); cur = -2; };
   const tick = () => {
@@ -3103,6 +3113,10 @@
       f.obj.style.transform = `translate(${(f.dx * (1 - k)).toFixed(1)}px, ${(f.dy * (1 - k) - Math.sin(t * Math.PI) * 40).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${lerp(f.sc, 1, back).toFixed(4)})`;
     });
     head.style.setProperty('--hy', `${((1 - s) * hyMax).toFixed(1)}px`);
+    if (archEl && AA && AB) {
+      const e = ease(clamp(s / 0.9));
+      archEl.style.cssText = `left:${lerp(AA.l, AB.l, e).toFixed(1)}px;top:${lerp(AA.t, AB.t, e).toFixed(1)}px;width:${lerp(AA.w, AB.w, e).toFixed(1)}px;height:${lerp(AA.h, AB.h, e).toFixed(1)}px`;
+    }
     show(s < 0.97 ? 0 : p < 0.52 ? 0 : p < 0.77 ? 1 : 2, s >= 0.97);
   };
   const re = () => { if (!live.matches) { reset(); return; } measure(); cur = -2; tick(); };

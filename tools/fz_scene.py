@@ -174,7 +174,7 @@ def room(lang):
              + _frame(432, 146, 'sc-fill-sun', 0.82, 2) + _vine(512, 80, 0.9, 2))
     grain = ''.join(f'<path class="sc-grain" fill="none" d="M{x} 292 C{x + 8} 330, {x - 8} 370, {x + 4} 414"/>' for x in (-20, 18, 56, 94, 132))
     p = [
-        _piece('wall', '<path class="sc-wall" d="M196 420 V196 A194 152 0 0 1 584 196 V420 Z"/>', 0, 0, 0, -300, 0, 0.1),
+        _piece('wall', '<path class="sc-wall" d="M196 420 V196 A194 152 0 0 1 584 196 V420 Z"/>', 0, 0, 0, 0, 0, 0.1).replace('class="fz-p fz-p--wall"', 'class="fz-p fz-p--wall is-arch" data-fz-arch', 1),
         _piece('duct', '<line class="sc-ink sc-thin" x1="20" y1="0" x2="20" y2="14"/><line class="sc-ink sc-thin" x1="270" y1="0" x2="270" y2="14"/><line class="sc-ink sc-thin" x1="520" y1="0" x2="520" y2="14"/>'
                '<rect class="sc-dr sc-fill-sun sc-ink" pathLength="1" x="-60" y="16" width="770" height="14" rx="7"/>', 0, 0, 0, -40, -2, 0.15),
         _piece('neon', '<text class="sc-neon" x="390" y="104" text-anchor="middle">foi por um triz</text>', 0, 0, 120, -60, 6, 0.9),
