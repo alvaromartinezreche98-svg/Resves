@@ -3145,40 +3145,7 @@
       c.style.setProperty('--sc', (1 - 0.06 * k).toFixed(4)); c.style.setProperty('--dim', (0.12 * k).toFixed(3));
     });
   };
-  /* the film into the title */
-  const slot = sec.querySelector('[data-pk-slot]'), film = document.querySelector('[data-mj-film]');
-  const sv = slot && slot.querySelector('video'), fv = film && film.querySelector('video');
-  let flyer = null, flying = false;
-  const fly = () => {
-    if (!slot) return;
-    if (!film || !wide.matches || still.matches) { slot.style.removeProperty('--tg'); slot.style.removeProperty('--slot-o'); if (flyer) flyer.style.display = 'none'; if (film) film.style.visibility = ''; return; }
-    const vh = innerHeight, t = clamp((vh * 0.95 - sec.getBoundingClientRect().top) / (vh * 0.85));   /* by the section's arrival (the title itself is held) */
-    const g = smooth(clamp((t - 0.7) / 0.3));
-    slot.style.setProperty('--tg', g.toFixed(3)); slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
-    const on = t > 0 && t < 1;
-    if (!on) {
-      if (flyer) flyer.style.display = 'none'; film.style.visibility = '';
-      if (flying && t >= 1 && sv) { try { sv.currentTime = flyer.firstChild.currentTime % (sv.duration || 1e9); } catch (e) {} }
-      flying = false;
-      if (sv) { if (t >= 1) { sv.preload = 'auto'; const p = sv.play(); if (p) p.catch(() => {}); } else sv.pause(); }
-      return;
-    }
-    if (!flyer) {
-      flyer = document.createElement('div'); flyer.className = 'pk-flyer'; flyer.setAttribute('aria-hidden', 'true');
-      const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
-      v.poster = '/img/hero/hero-office-desks.webp'; v.src = (fv && (fv.currentSrc || (fv.querySelector('source') || {}).src)) || '/img/hero/hero-office-desks-640.mp4';
-      flyer.append(v); document.body.append(flyer);
-    }
-    const v = flyer.firstChild;
-    if (!flying) { flying = true; try { if (fv) v.currentTime = fv.currentTime; } catch (e) {} const p = v.play(); if (p) p.catch(() => {}); }
-    const A = film.getBoundingClientRect(), B = slot.getBoundingClientRect(), e0 = clamp(t / 0.7), e = e0 * e0 * (3 - 2 * e0);
-    const L = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
-    const rB = parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 8, rA = parseFloat(getComputedStyle(film).borderTopLeftRadius) || 20;
-    const q = t < 0.7 ? { l: lerp(A.left, L.left, e), t: lerp(A.top, L.top, e), w: lerp(A.width, L.width, e), h: lerp(A.height, L.height, e), r: lerp(rA, 2, e) }
-                      : { l: Math.min(B.left, L.left), t: B.top, w: Math.max(3, B.width), h: B.height, r: lerp(2, rB, g) };
-    Object.assign(flyer.style, { display: 'block', left: `${q.l}px`, top: `${q.t}px`, width: `${q.w}px`, height: `${q.h}px`, borderRadius: `${q.r}px` });
-    film.style.visibility = 'hidden';
-  };
+  /* (v514: no film flight into the title — removed on request) */
   /* the plan on top shows in the held column */
   const now = sec.querySelector('.pk__now');
   const nEl = now && now.querySelector('[data-pk-name]'), lEl = now && now.querySelector('[data-pk-line]'), tEl = now && now.querySelector('[data-pk-text]');
@@ -3191,7 +3158,7 @@
     tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text; now.classList.remove('is-swap'); }, 300);
   };
   let q = false;
-  const tick = () => { q = false; stack(); fly(); pick(); };
+  const tick = () => { q = false; stack(); pick(); };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); wide.addEventListener('change', tick); tick();
 })();
