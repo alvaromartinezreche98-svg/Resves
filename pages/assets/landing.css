@@ -12706,3 +12706,5 @@ html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__
   html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__text { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.55; max-width: 46ch; }
   html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__step { font-size: var(--fs-small); }
 }
+/* v552 Home memberships head: no separate VAT line (on request) */
+html:root:root:root:root:root:root body.lp.hp .mb__head--split .mb__vat { display: none !important; }
