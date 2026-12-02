@@ -13227,3 +13227,40 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__ti
 html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__title .aw__u--1 { color: var(--sun-700); }
 html:root:root:root:root:root:root:root:root:root:root body.lp .aw.is-in .aw__title .aw__u--2 { color: var(--green-600); }
 @media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u { transition: none; } }
+/* ==========================================================================
+   v586 ABOUT · The space numbers as four cards: a drawn icon on a coloured circle, the number (counts up), its label;
+   the rating card carries five stars. Cards rise one after another, the icon lines draw; a soft lift on hover.
+   ========================================================================== */
+html:root:root:root:root:root:root body.lp .ax .ax__stats { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: var(--space-4) !important; margin-top: var(--space-7) !important; }
+html:root:root:root:root:root:root body.lp .ax .ax__stats::before { content: none !important; }
+html:root:root:root:root:root:root body.lp .ax .ax__stat {
+  position: relative; display: grid !important; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: var(--space-4); row-gap: var(--space-1);
+  padding: var(--space-5) !important; border: 0 !important; border-radius: var(--radius-lg); background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-border), 0 20px 44px -30px color-mix(in srgb, var(--color-text) 40%, transparent);
+  transition: transform 0.5s var(--m-ease), box-shadow 0.5s var(--m-ease);
+}
+html:root:root:root:root:root:root body.lp .ax .ax__ic { grid-row: 1 / span 2; position: relative; isolation: isolate; display: grid; place-items: center; width: 3.6rem; aspect-ratio: 1; color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .ax .ax__ic::before { content: ""; position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; right: -14%; bottom: -10%; border-radius: 50%; background: var(--sun-300); }
+html:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(2) .ax__ic::before { background: var(--clay-300); }
+html:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(3) .ax__ic::before { background: var(--sage-300); }
+html:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(4) .ax__ic::before { background: var(--color-accent); }
+html:root:root:root:root:root:root body.lp .ax .ax__ic svg { width: 100%; height: 100%; overflow: visible; }
+html:root:root:root:root:root:root body.lp .ax .ax__n { grid-column: 2; align-self: end; font-size: clamp(2rem, 1.2rem + 1.8vw, 3rem) !important; line-height: 1 !important; }
+html:root:root:root:root:root:root body.lp .ax .ax__l { grid-column: 2; align-self: start; }
+html:root:root:root:root:root:root body.lp .ax .ax__stars { position: absolute; top: var(--space-4); right: var(--space-4); display: flex; gap: 2px; color: var(--color-accent); }
+html:root:root:root:root:root:root body.lp .ax .ax__stars svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root body.lp .ax .ax__stat:hover { transform: translateY(-5px); box-shadow: 0 1px 0 var(--color-border), 0 28px 50px -30px color-mix(in srgb, var(--color-text) 50%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js body.lp .ax.is-armed:not(.is-in) .ax__stat { opacity: 0 !important; transform: translate3d(0, 34px, 0) !important; }
+  html.m-js body.lp .ax.is-in .ax__stat { opacity: 1 !important; transform: none; transition: opacity var(--m-reveal) var(--m-ease) calc(0.8s + var(--k) * 0.12s), transform var(--m-reveal) var(--m-ease) calc(0.8s + var(--k) * 0.12s), box-shadow 0.5s var(--m-ease) !important; }
+  html.m-js body.lp .ax .ax__ic path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.m-js body.lp .ax.is-in .ax__ic path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s var(--m-ease) calc(1.1s + var(--k, 0) * 0.12s + var(--pj, 0) * 0.1s); }
+}
+@media (max-width: 1023px) { html:root:root:root:root:root:root body.lp .ax .ax__stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 479px) {
+  html:root:root:root:root:root:root body.lp .ax .ax__stat { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: var(--space-4) !important; row-gap: var(--space-2); }
+  html:root:root:root:root:root:root body.lp .ax .ax__ic { grid-row: auto; width: 2.8rem; }
+  html:root:root:root:root:root:root body.lp .ax .ax__n, html:root:root:root:root:root:root body.lp .ax .ax__l { grid-column: 1; }
+}

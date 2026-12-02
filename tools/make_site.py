@@ -904,7 +904,14 @@ def about(lang, c, community):
     # 1 · v497 one screen: who we are + our purpose, the big word filled with a photo of the space (letters rise one by
     #   one as the section comes in, the photo drifts slowly inside them), and the numbers (count up) as its footing
     word, _ = _letters(t['word'].upper())
-    nums = ''.join(f'<li class="ax__stat" style="--k:{k}"><span class="ax__n anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="ax__l">{l}</span></li>'
+    from features import ICONS as _IC   # v586: each number on its own card with the offices' drawn icon
+    def _ic(key):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(_IC[key]))
+        return (f'<span class="ax__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+                f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+    stars = '<span class="ax__stars" aria-hidden="true">' + '<svg><use href="#i-star"/></svg>' * 5 + '</span>'
+    nums = ''.join(f'<li class="ax__stat" style="--k:{k}">{_ic(("wi-calendar", "wi-smile", "wi-desk", "wi-layout")[k])}'
+                   f'<span class="ax__n anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="ax__l">{l}</span>{stars if k == 1 else ""}</li>'
                    for k, (n, l, d) in enumerate(t['stats']))
     # v526 two sections: (a) who we are — label, the claim as the title, our purpose as its line, a photo in an arch;
     #   (b) the space — label, the photo-filled word as the title, one line, the numbers (count up) as its footing
