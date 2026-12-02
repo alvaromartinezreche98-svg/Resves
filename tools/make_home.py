@@ -457,7 +457,7 @@ def build(lang):
     def ficon(k):
         if k.startswith('#'): return f'<svg class="ft-ic" aria-hidden="true"><use href="{k}"/></svg>'
         return f'<img class="ft-ic" src="{up}img/icons/{k}.webp" width="64" height="64" alt="" loading="lazy" decoding="async">'
-    HOME_FEATS = ('location', 'hours', 'meeting-room', 'pet', 'coffee', 'lounge', 'art-culture')
+    HOME_FEATS = ('location', 'hours', 'meeting-room', 'coffee', 'lounge', 'art-culture')   # v542: pet-friendly only on Features (no line of its own)
     # v145: a bento — Central Location large (2×2), 24/7 Access and Art & Local Culture wide (2×1), the rest single;
     # the large and wide blocks carry the client's own line about the feature (FEAT_NOTE, shared with /features/)
     # v212: an asymmetric bento (landing.css v212 places each card by its key): three photo cards — the entrance
