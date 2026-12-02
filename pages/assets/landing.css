@@ -12538,3 +12538,52 @@ html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title, htm
 @media (max-width: 767px) {
   html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title .uh__l1 { font-size: min(1em, 15vw); white-space: nowrap; }
 }
+/* ==========================================================================
+   v535 HOMEPAGE ABOUT · held scene in steps (≥900px with motion, .is-steps; landing.js). The intro is centred on the
+   first step (plays in), then glides left and stays; on its right one story at a time — photo beside its text — and
+   each scroll step wipes the next photo in and lifts its text, the previous one leaving upward.
+   ========================================================================== */
+html:root:root:root:root body.lp .abs.is-steps { --g: max(var(--page-gutter), (100vw - var(--page-max)) / 2); --iw: min(34vw, 31rem); --gap: clamp(var(--space-7), 5vw, var(--space-10)); }
+html:root:root:root:root body.lp .abs.is-steps .abs__run { height: 440svh; }
+html:root:root:root:root body.lp .abs.is-steps .abs__pin { position: sticky; top: 0; height: 100svh; padding: 0; display: block; overflow: hidden; }
+html:root:root:root:root body.lp .abs.is-steps .abs__track { position: relative; display: block; width: auto; height: 100%; padding: 0; gap: 0; transform: none !important; }
+html:root:root:root:root body.lp .abs.is-steps .abs__panel { position: absolute; opacity: 1; height: auto; width: auto; flex: none; }
+/* the intro: a plain column (no card) */
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro {
+  left: var(--g); top: calc(50% + var(--header-h) / 2); width: var(--iw); padding: 0; min-height: 0; background: none !important; border: 0 !important; box-shadow: none !important;
+  display: grid; gap: var(--space-5); align-content: center; transform: translate3d(0, -50%, 0);
+  transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro::before, html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro::after { content: none !important; }
+html:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro { transform: translate3d(var(--ix, 0px), -50%, 0); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__lead { font-size: var(--fs-sec-desc); line-height: 1.5; max-width: 42ch; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root body.lp .abs.is-steps:not(.is-seen) .abs__panel--intro > * { opacity: 0; transform: translate3d(0, 28px, 0); }
+  html:root:root:root:root:root body.lp .abs.is-steps.is-seen .abs__panel--intro > * { transition: opacity 0.8s ease var(--d, 0s), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s); }
+  html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro > :nth-child(2) { --d: 0.12s; }
+  html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro > :nth-child(3) { --d: 0.26s; }
+}
+/* the stories on the right: photo beside its text */
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story {
+  left: calc(var(--g) + var(--iw) + var(--gap)); right: var(--g); top: calc(var(--header-h) + var(--space-6)); bottom: var(--space-10);
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: clamp(var(--space-5), 3vw, var(--space-8)); align-items: center;
+  pointer-events: none;
+}
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current { pointer-events: auto; }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__pic { height: min(100%, 40rem); aspect-ratio: auto; margin: 0; outline: 0; border-radius: var(--radius-lg);
+  clip-path: inset(0 0 0 100% round var(--radius-lg)); transition: clip-path 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease; }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__pic img { transform: scale(1.14); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__pic { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__pic img { transform: scale(1); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-past .abs__pic { clip-path: inset(0 100% 0 0 round var(--radius-lg)); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-content: center; gap: var(--space-4); opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity 0.45s ease, transform 0.6s ease; }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-past .abs__cap { transform: translate3d(0, -40px, 0); }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__cap { opacity: 1; transform: none; transition: opacity 0.8s ease 0.45s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s; }
+html:root:root:root:root:root body.lp .abs.is-steps .abs__text { font-size: var(--fs-body); line-height: 1.6; max-width: 36ch; }
+/* the count + line along the foot */
+html:root:root:root:root:root body.lp .abs.is-steps .abs__progress { position: absolute; left: 0; right: 0; bottom: var(--space-6); }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current { z-index: 2; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story::before, html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story::after { content: none !important; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__progress { display: flex !important; align-items: center; gap: var(--space-5); z-index: 3; }
+html:root:root:root:root:root:root body.lp .abs.is-steps .abs__line { flex: 1; }
