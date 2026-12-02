@@ -12256,3 +12256,13 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__me
 :root:root:root:root:root:root:root:root:root body.lp .pk__title .pk__slot { position: relative; width: calc(1.7em * var(--tg, 1)); height: 0.8em; margin: 0 calc(0.16em * var(--tg, 1)) 0 0; opacity: var(--slot-o, 1);
   border-radius: 0.18em; overflow: hidden; transform: none; }
 html:root:root:root:root:root:root:root:root:root body.lp .pk__title .pk__slot { display: inline-block !important; vertical-align: -0.06em !important; }
+/* v515 Pick your plan stack: every card the same height (the photo takes up the difference) so the next one covers
+   the one behind completely; they hold in the middle of the screen (between the header and the bottom) */
+@media (min-width: 1024px) {
+  :root body.lp .pk { --pkh: min(calc(100svh - var(--header-h) - var(--space-8)), 42rem); }
+  html:root:root:root:root body.lp .pk__card { display: flex; flex-direction: column; height: var(--pkh); max-height: none; overflow: hidden;
+    top: calc(var(--header-h) + (100svh - var(--header-h) - var(--pkh)) / 2); }
+  html:root:root:root:root body.lp .pk__card > .pk__top, html:root:root:root:root body.lp .pk__card > .pk__foot { flex: none; }
+  html:root:root:root:root body.lp .pk__card > .pk__pic { flex: 1 1 auto; height: auto; min-height: 7rem; }
+  html:root:root:root:root body.lp .pk__side { top: calc(var(--header-h) + (100svh - var(--header-h) - var(--pkh)) / 2); min-height: var(--pkh); }
+}
