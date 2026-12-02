@@ -12500,3 +12500,5 @@ html:root:root:root body.lp .ahs .ahs__ghost:hover { background: var(--color-tex
 }
 html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost { color: var(--color-text-on-dark) !important; border-color: color-mix(in srgb, var(--color-text-on-dark) 55%, transparent) !important; background: color-mix(in srgb, var(--color-scrim) 20%, transparent) !important; }
 html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:hover { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; border-color: var(--color-text-on-dark) !important; }
+/* v529 About hero: the top label is plain text (no pill box) */
+html:root:root:root body.lp .ahs .ahs__kicker { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

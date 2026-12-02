@@ -3196,7 +3196,7 @@
     now.textContent = String(cur + 1).padStart(2, '0');
   };
   cards.forEach((c, i) => c.addEventListener('click', () => go(i)));
-  box.addEventListener('pointerenter', () => { hold = true; }); box.addEventListener('pointerleave', () => { hold = false; start = performance.now() - (parseFloat(bar.style.getPropertyValue('--ap')) || 0) * DUR; });
+  /* v529: no pause on hover — the slides always run */
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 }).observe(box);
   const loop = (t) => {
     if (!reduce && !hold && !flying && visible && !document.hidden) {
