@@ -48,7 +48,11 @@ class H(BaseHTTPRequestHandler):
     def handle_any(self, head_only):
         path = unquote(urlsplit(self.path).path)
         q = urlsplit(self.path).query
-        for r in CONF.get('redirects', []):
+        try:   # re-read on every request: a new stage's redirects apply without a restart
+            conf = json.loads((ROOT / 'vercel.json').read_text())
+        except (OSError, ValueError):
+            conf = CONF
+        for r in conf.get('redirects', []):
             src = r['source'].rstrip('/') or '/'
             if (path.rstrip('/') or '/') == src:
                 self.send_response(308 if r.get('permanent') else 307); self.send_header('Location', r['destination']); self.send_header('Content-Length', '0'); self.end_headers(); return
