@@ -3,3 +3,7 @@
 media-from-site/
 screenshots/
 tools/node_modules/
+
+# python caches (cleared 2026-12-02)
+__pycache__/
+*.pyc
