@@ -3320,3 +3320,13 @@
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 150); };
   addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
 })();
+
+/* v557 Home other solutions: the postcard and the ticket arrive once */
+(() => {
+  const s = document.querySelector('[data-os]'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  io.observe(s.querySelector('.os__desk'));
+  const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); io2.disconnect(); } }, { threshold: 0.05 });
+  io2.observe(s.querySelector('.os__head'));
+})();

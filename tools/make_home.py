@@ -424,6 +424,35 @@ def build(lang):
                 f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}'
                 f'<div class="mb__foot">{price}<a class="{cls}" {attrs}>{name}{ARROW}</a></div></article>')   # v556: price and call on one row
     cards = ''.join(plan(dict(p, **c['mb_short'][i])) for i, p in enumerate(c['plans']))   # v504: the homepage cards in short copy
+    vo, ws = c['others'][0], c['others'][1]
+    addr = c['ct_addr'].split('<br>')
+    os_items = f'''
+        <article class="pc" aria-labelledby="os-vo">
+          <div class="pc__side">
+            <h3 id="os-vo" class="pc__name">{vo["name"]}</h3>
+            <p class="pc__text">{vo["text"]}</p>
+            <p class="pc__note">{vo["note"]}</p>
+            <a class="link pc__go" href="{vo["cta"][1]}">{vo["cta"][0]}{ARROW}</a>
+          </div>
+          <div class="pc__back" aria-hidden="true">
+            <span class="pc__stamp"><b>{vo["price"]}</b><span>{vo["per"]}</span></span>
+            <svg class="pc__mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none"/><circle cx="60" cy="60" r="34" fill="none"/>
+              <path d="M2 50 q10 -7 20 0 t20 0 M2 62 q10 -7 20 0 t20 0 M2 74 q10 -7 20 0 t20 0" fill="none"/>
+              <text x="60" y="56" text-anchor="middle">LISBOA</text><text x="60" y="74" text-anchor="middle">RESVÉS</text></svg>
+            <span class="pc__lines"><span>Resvés Cowork</span><span>{addr[0]}</span><span>{addr[1] if len(addr) > 1 else ""}</span></span>
+          </div>
+        </article>
+        <article class="tk" aria-labelledby="os-ws">
+          <div class="tk__main">
+            <h3 id="os-ws" class="tk__name">{ws["name"]}</h3>
+            <p class="tk__text">{ws["text"]}</p>
+            <p class="tk__note">{ws["note"]}</p>
+          </div>
+          <div class="tk__stub">
+            <b class="tk__price">{ws["price"]}</b>
+            <a class="link tk__go" href="{ws["cta"][1]}">{ws["cta"][0]}{ARROW}</a>
+          </div>
+        </article>'''
     others = ''.join(f'\n        <article class="mb__other"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'
                      f'<p class="mb__note">{o["note"]}</p><p class="mb__price"><b>{o["price"]}</b>{" <span>" + o["per"] + "</span>" if o["per"] else ""}</p>'
                      f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
@@ -442,14 +471,13 @@ def build(lang):
       </div>
     </div>
   </section>
-  <!-- v127: the other solutions on a screen of their own (same green ground) -->
-  <section class="section mb mb--home mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
+  <!-- v557: the other solutions as the things they are — the virtual office a postcard (the real address, the price as
+       its stamp, a postmark that lands), workshops & events a ticket (its stub carries the price and the call) -->
+  <section class="section os" id="other-solutions" data-tone="linen" aria-labelledby="os-title" data-os>
     <div class="container">
-      <div class="mb__more">
-        <div class="mb__more-head"><h3 class="label" id="mb-more-title">{c["other_label"]}</h3>
-        <p class="mb__more-title">{c["other_title"]}</p></div>
-        <div class="mb__more-list">{others}
-        </div>
+      <header class="os__head"><p class="label">{c["other_label"]}</p>
+        <h2 id="os-title" class="os__title">{re.sub(r'</?small[^>]*>', '', c["other_title"])}</h2></header>
+      <div class="os__desk">{os_items}
       </div>
     </div>
   </section>'''

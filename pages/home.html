@@ -311,16 +311,39 @@
       </div>
     </div>
   </section>
-  <!-- v127: the other solutions on a screen of their own (same green ground) -->
-  <section class="section mb mb--home mb--others" id="other-solutions" data-tone="linen" aria-labelledby="mb-more-title">
+  <!-- v557: the other solutions as the things they are — the virtual office a postcard (the real address, the price as
+       its stamp, a postmark that lands), workshops & events a ticket (its stub carries the price and the call) -->
+  <section class="section os" id="other-solutions" data-tone="linen" aria-labelledby="os-title" data-os>
     <div class="container">
-      <div class="mb__more">
-        <div class="mb__more-head"><h3 class="label" id="mb-more-title">Other Solutions</h3>
-        <p class="mb__more-title">Elegant solutions <small class="heading-aside">to support your</small> business <small class="heading-aside">and</small> <span class="tw-hl">personal growth.</span></p></div>
-        <div class="mb__more-list">
-        <article class="mb__other"><h3 class="mb__name">Virtual Office</h3><p class="mb__text">Receive your mail &amp; packages, and have your company registered at our desirable address.</p><p class="mb__note">One time payment (valid for 12 months)</p><p class="mb__price"><b>540€</b> <span>/ year</span></p><a class="link" href="#contact">Contact Us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-        <article class="mb__other"><h3 class="mb__name">Workshops &amp; Events</h3><p class="mb__text">Host your workshop with Resvés. The space comes equipped with a whiteboard, coffee, water, wifi and a projector.</p><p class="mb__note">Up to 20 people.</p><p class="mb__price"><b>Upon request</b></p><a class="link" href="#contact">Contact Us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-        </div>
+      <header class="os__head"><p class="label">Other Solutions</p>
+        <h2 id="os-title" class="os__title">Elegant solutions to support your business and <span class="tw-hl">personal growth.</span></h2></header>
+      <div class="os__desk">
+        <article class="pc" aria-labelledby="os-vo">
+          <div class="pc__side">
+            <h3 id="os-vo" class="pc__name">Virtual Office</h3>
+            <p class="pc__text">Receive your mail &amp; packages, and have your company registered at our desirable address.</p>
+            <p class="pc__note">One time payment (valid for 12 months)</p>
+            <a class="link pc__go" href="#contact">Contact Us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="pc__back" aria-hidden="true">
+            <span class="pc__stamp"><b>540€</b><span>/ year</span></span>
+            <svg class="pc__mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none"/><circle cx="60" cy="60" r="34" fill="none"/>
+              <path d="M2 50 q10 -7 20 0 t20 0 M2 62 q10 -7 20 0 t20 0 M2 74 q10 -7 20 0 t20 0" fill="none"/>
+              <text x="60" y="56" text-anchor="middle">LISBOA</text><text x="60" y="74" text-anchor="middle">RESVÉS</text></svg>
+            <span class="pc__lines"><span>Resvés Cowork</span><span>Rua Saraiva de Carvalho, 1C</span><span>Campo de Ourique, Lisbon</span></span>
+          </div>
+        </article>
+        <article class="tk" aria-labelledby="os-ws">
+          <div class="tk__main">
+            <h3 id="os-ws" class="tk__name">Workshops &amp; Events</h3>
+            <p class="tk__text">Host your workshop with Resvés. The space comes equipped with a whiteboard, coffee, water, wifi and a projector.</p>
+            <p class="tk__note">Up to 20 people.</p>
+          </div>
+          <div class="tk__stub">
+            <b class="tk__price">Upon request</b>
+            <a class="link tk__go" href="#contact">Contact Us<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>

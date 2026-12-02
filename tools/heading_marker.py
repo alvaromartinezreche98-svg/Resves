@@ -65,7 +65,7 @@ def apply(html, dest):
 # v502 homepage: the section titles (not the hero / intro, not the footer) like the offices' — one size, sentence
 # case, marker reveal. Their build-time word reveal (motion.py data-m-words) is taken off so the two don't stack.
 HOME = ('index.html', 'pt/index.html')
-HOME_IDS = ('about-title', 'ftr-title', 'mb-title', 'cx-title', 'lgs-title', 'community-title', 'ct-title')
+HOME_IDS = ('about-title', 'ftr-title', 'mb-title', 'cx-title', 'lgs-title', 'community-title', 'ct-title', 'os-title')
 
 
 def home(html, dest):
