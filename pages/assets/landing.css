@@ -12688,3 +12688,9 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .abs .abs__panel-
   html:root:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { margin-top: calc(var(--sec-gap) - var(--pull-t, 0px)) !important; margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp main > .abs.is-steps { margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
 }
+/* v550 Home memberships head: one centred column — label, title, line, VAT note, link */
+html:root:root:root:root:root:root:root:root:root body.lp .mb__head.mb__head--split { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-items: center !important; text-align: center !important; row-gap: var(--space-4) !important; column-gap: 0 !important; max-width: 46rem; margin-inline: auto !important; }
+html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split :is(.mb__hmain, .mb__hside) { display: grid !important; justify-items: center !important; text-align: center !important; gap: var(--space-3) !important; grid-column: auto !important; grid-row: auto !important; width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split :is(.mb__hmain, .mb__hside) > * { margin: 0 !important; justify-self: center !important; text-align: center !important; }
+html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .eyebrow { justify-content: center; }
+html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__lead { max-width: 40ch; }
