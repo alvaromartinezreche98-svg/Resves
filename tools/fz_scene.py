@@ -180,7 +180,8 @@ def room(lang):
         _piece('neon', '<text class="sc-neon" x="390" y="104" text-anchor="middle">foi por um triz</text>', 0, 0, 120, -60, 6, 0.9),
         _piece('floor', '<line class="sc-ink sc-floor" x1="-64" y1="420" x2="744" y2="420"/>'
                + ''.join(f'<ellipse class="sc-shadow" cx="{x}" cy="422" rx="{r}" ry="6"/>' for x, r in ((62, 120), (246, 60), (350, 44), (440, 92), (610, 56), (690, 30))), 0, 0, 0, 30, 0, 0.2),
-        _piece('rug', '<ellipse class="sc-fill-rug" cx="430" cy="420" rx="150" ry="14"/><ellipse class="sc-rugline" cx="430" cy="420" rx="112" ry="10" fill="none"/>', 0, 0, 0, 30, 0, 0.3),
+        # v527 rug removed (read as a broken line)
+#        _piece('rug', '<ellipse class="sc-fill-rug" cx="430" cy="420" rx="150" ry="14"/><ellipse class="sc-rugline" cx="430" cy="420" rx="112" ry="10" fill="none"/>', 0, 0, 0, 30, 0, 0.3),
         _piece('counter', f'<rect class="sc-fill-pine sc-ink" x="-44" y="286" width="214" height="134"/>{grain}<rect class="sc-dr sc-fill-wood sc-ink" pathLength="1" x="-54" y="272" width="234" height="15" rx="3"/>',
                0, 0, -520, 120, -12, 0.4),
         _piece('plant', '<path class="sc-fill-clay sc-ink" d="M664 380 h44 l-6 40 h-32 Z"/><g class="sc-crown"><path class="sc-fill-leaf sc-ink sc-thin" d="M684 380 C668 340 672 312 686 290 C698 316 698 346 690 380 Z"/>'
