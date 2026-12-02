@@ -12587,3 +12587,10 @@ html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-c
 html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story::before, html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story::after { content: none !important; }
 html:root:root:root:root:root:root body.lp .abs.is-steps .abs__progress { display: flex !important; align-items: center; gap: var(--space-5); z-index: 3; }
 html:root:root:root:root:root:root body.lp .abs.is-steps .abs__line { flex: 1; }
+/* v536 Home intro: one even, tighter rhythm (title · line · text · price · call) and the two lines at one size */
+html:root:root:root:root:root body.lp.hp .sf-hero .un__copy { gap: var(--space-5) !important; }
+html:root:root:root:root:root body.lp.hp .sf-hero .un__side { display: grid !important; gap: var(--space-5) !important; }
+html:root:root:root:root:root body.lp.hp .sf-hero .un__side > * { margin: 0 !important; }
+html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { font-size: var(--fs-sec-desc) !important; line-height: 1.5 !important; max-width: 40ch; }
+html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side .un__text { color: var(--color-text-body); }
+html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side .un__lead { color: var(--color-text); }
