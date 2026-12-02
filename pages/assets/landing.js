@@ -3395,13 +3395,13 @@
 (() => {
   const main = document.querySelector('main'); if (!main) return;
   const wide = matchMedia('(min-width: 900px)');
-  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg.fh__scene,.osl__row,.pk__card,.mb__card,.tm__card,.fr';
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"]';
   const top = (el, root) => { let y = 0, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; if (e && !root.contains(e)) return null; } return e === root ? y : null; };
   const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky') || null;
   const span = (stage) => {
     let lo = Infinity, hi = -Infinity;
     stage.querySelectorAll(SEL).forEach((el) => {
-      if (!el.offsetParent || el.closest('[aria-hidden="true"]:not(svg)')) return;
+      if (!el.offsetParent) return;   /* v580: decorative pictures and films count too: they fill the screen */
       const cs = getComputedStyle(el); if (cs.display === 'none') return;
       const y = top(el, stage); if (y == null || el.offsetHeight < 4) return;
       lo = Math.min(lo, y); hi = Math.max(hi, y + el.offsetHeight);
@@ -3418,10 +3418,10 @@
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       if (!trail && !lead) continue;
       const g = parseFloat(getComputedStyle(kids[i]).marginTop) || gap;
-      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24, g) - trail - lead)}px`, 'important');
+      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24, g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
-    if (foot && info[lastI] && info[lastI].trail) { kids[lastI].style.setProperty('margin-bottom', `${Math.round(gap - info[lastI].trail)}px`, 'important'); }
+    if (foot && info[lastI] && info[lastI].trail) { kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(24, gap - info[lastI].trail))}px`, 'important'); }
   };
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 200); };
   addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
