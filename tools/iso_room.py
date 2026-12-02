@@ -113,3 +113,57 @@ def room(lang):
     return (f'<svg class="iso" viewBox="-300 -215 600 545" role="img" aria-labelledby="iso-t-{lang}">'
             f'<title id="iso-t-{lang}">{"A drawing of the Resvés room: white walls, an arched window, a long desk with yellow chairs, a green sofa and hanging plants." if lang == "en" else "Um desenho da sala do Resvés: paredes brancas, uma janela em arco, uma mesa comprida com cadeiras amarelas, um sofá verde e plantas suspensas."}</title>'
             + ''.join(p) + '</svg>')
+
+
+def features_room(lang):
+    """v508 Features 'every feature': a second isometric room in the About hero's style — the kitchen-and-meeting corner
+    (coffee counter, lockers, printer, meeting table, plant, the dog's bed). Pieces carry scatter vectors: on scroll the
+    room comes apart (left pieces fly left, right pieces right) and the features take their places."""
+    p = []
+    p.append(piece('floor', boxes(box(-0.4, -0.4, -0.5, 12.4, 12.4, 0.5, 'floor')), 0, 260, 4, 0.2))
+    p.append(piece('wall-l', boxes(box(-0.4, 0, 0, 0.4, 12, 7, 'wall')), -560, -60, -16, 0.6))
+    p.append(piece('wall-b', boxes(box(0, -0.4, 0, 12, 0.4, 7, 'wall')), 520, -220, 14, 0.6))
+    p.append(piece('rug', boxes(box(3.4, 8.0, 0, 5.0, 3.2, 0.06, 'rug')), -200, 260, -10, 0.4))
+    p.append(piece('wins', wall_window(1.0, 3.4, 2.6, 5.4), -260, -420, -20, 0.9))
+    frame = (f'<polygon class="iso-poster" points="{pts((4.4, 0.02, 4.4), (5.4, 0.02, 4.4), (5.4, 0.02, 5.8), (4.4, 0.02, 5.8))}"/>'
+             f'<polygon class="iso-poster iso-poster--b" points="{pts((5.8, 0.02, 4.8), (6.4, 0.02, 4.8), (6.4, 0.02, 5.8), (5.8, 0.02, 5.8))}"/>')
+    p.append(piece('posters', frame, 200, -520, 24, 1.0))
+    p.append(piece('vines', hanging(2.2, 6.6), -320, -560, -18, 1.1))
+    # the coffee counter along the back wall (right), the machine and two mugs with steam
+    counter = boxes(box(7.0, 0.1, 0, 4.8, 1.5, 2.6, 'wood'), box(6.9, 0.0, 2.6, 5.0, 1.7, 0.16, 'ink'))
+    ma, mb = P(9.2, 0.7, 4.1)
+    machine = boxes(box(8.6, 0.25, 2.76, 1.1, 0.9, 1.3, 'ink'), box(8.75, 0.95, 2.76, 0.8, 0.25, 0.12, 'clay'),
+                    box(10.4, 0.6, 2.76, 0.35, 0.35, 0.42, 'sun'), box(11.0, 0.7, 2.76, 0.35, 0.35, 0.42, 'clay'))
+    steam = ''.join(f'<path class="iso-steam" style="--i:{i}" d="M{ma + i * 6 - 6:.1f} {mb - 4:.1f} c -4 -6 4 -10 0 -16 s 4 -10 0 -16"/>' for i in range(3))
+    p.append(piece('counter', counter, 600, -160, 22, 1.0))
+    p.append(piece('coffee', machine + steam, 640, -360, 36, 1.6))
+    # lockers on the left wall
+    lk = boxes(box(0.0, 1.0, 0, 1.0, 3.2, 4.2, 'sage'))
+    lk += ''.join(f'<polyline class="iso-line" points="{pts((1.0, y, 0.15), (1.0, y, 4.05))}"/>' for y in (2.07, 3.13))
+    lk += ''.join(f'<polyline class="iso-line" points="{pts((1.0, y + 0.75, 2.0), (1.0, y + 0.75, 2.4))}"/>' for y in (1.0, 2.07, 3.13))
+    p.append(piece('lockers', lk, -640, -200, -26, 1.2))
+    # the printer on its low cabinet (left, front)
+    pr = boxes(box(0.3, 5.6, 0, 1.7, 1.7, 1.7, 'wood'), box(0.45, 5.8, 1.7, 1.4, 1.3, 0.62, 'ink'), box(0.6, 6.0, 2.32, 0.9, 0.9, 0.05, 'wall'))
+    p.append(piece('printer', pr, -660, 60, -34, 1.4))
+    # the meeting table with two yellow chairs (centre)
+    table = boxes(*[box(x, y, 0, 0.18, 0.18, 2.4, 'ink') for x in (4.2, 7.4) for y in (5.4, 7.6)], box(4.0, 5.2, 2.4, 3.8, 2.8, 0.24, 'wood'))
+    lap = boxes(box(5.0, 5.8, 2.64, 1.5, 1.0, 0.08, 'ink'), box(5.0, 5.7, 2.72, 1.5, 0.1, 1.0, 'ink'))
+    def chair(x, y):
+        return boxes(box(x + 0.1, y + 0.1, 0, 0.12, 0.12, 1.5, 'ink'), box(x + 1.0, y + 0.1, 0, 0.12, 0.12, 1.5, 'ink'),
+                     box(x + 0.1, y + 1.0, 0, 0.12, 0.12, 1.5, 'ink'), box(x + 1.0, y + 1.0, 0, 0.12, 0.12, 1.5, 'ink'),
+                     box(x, y, 1.5, 1.25, 1.25, 0.22, 'sun'), box(x, y + 1.1, 1.72, 1.25, 0.18, 1.5, 'sun'))
+    p.append(piece('table', table, -80, -300, 12, 1.5))
+    p.append(piece('laptop', lap, 140, -440, -30, 1.8))
+    p.append(piece('chair-a', chair(4.3, 8.4), -560, 160, -32, 2.0))
+    p.append(piece('chair-b', chair(6.5, 8.4), 560, 180, 36, 2.0))
+    # the plant (right) and the dog's bed with its ball (right, front)
+    pot = boxes(box(10.4, 4.2, 0, 1.1, 1.1, 1.1, 'clay')) + '<g class="iso-sway">' + leaves(10.95, 4.75, 1.1, 5, 34) + '</g>'
+    p.append(piece('plant', pot, 680, -40, 28, 1.2))
+    bed = boxes(box(8.8, 9.0, 0, 2.6, 2.0, 0.35, 'clay'), box(9.05, 9.25, 0.35, 2.1, 1.5, 0.08, 'sun'))
+    ba, bb = P(8.2, 10.6, 0.25)
+    bed += f'<circle class="iso-ball" cx="{ba:.1f}" cy="{bb:.1f}" r="6"/>'
+    p.append(piece('bed', bed, 620, 220, 24, 1.3))
+    title = ('A drawing of a corner of Resvés: the coffee counter, lockers, the printer, a meeting table with yellow chairs, a plant and a dog bed.'
+             if lang == 'en' else 'Um desenho de um canto do Resvés: o balcão do café, os cacifos, a impressora, uma mesa de reuniões com cadeiras amarelas, uma planta e uma cama de cão.')
+    return (f'<svg class="iso iso--fz" viewBox="-300 -215 600 545" role="img" aria-labelledby="isofz-t-{lang}">'
+            f'<title id="isofz-t-{lang}">{title}</title>' + ''.join(p) + '</svg>')

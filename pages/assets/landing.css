@@ -12017,3 +12017,61 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__me
   html body.lp main #contact.fu--home .fu__copy { justify-items: start !important; align-items: flex-start !important; text-align: left !important; }
   html body.lp main #contact.fu--home .fu__copy > :is(.label, h2, p, address, .fu__actions, .fu__status) { text-align: left !important; justify-content: flex-start !important; justify-self: start !important; align-self: flex-start !important; margin-left: 0 !important; margin-right: 0 !important; }
 }
+/* ==========================================================================
+   v508 Features — every feature, out of the room. Held for ~3 screens: an isometric corner of Resvés over the title;
+   the room comes apart with the scroll (each piece along its own vector) while the title settles in the middle and
+   holds; then a set of features on each side (drawn icon on its offset disc · name · line), swapped by the next
+   scroll steps. Narrow screens / reduced motion: the room, the title, the list.
+   ========================================================================== */
+:root:root:root:root:root body.lp main > .section.fz:not([hidden]) { display: block; position: relative; height: 420svh; min-height: 0; padding: 0; }
+:root body.lp .fz__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+:root body.lp .fz__art { position: absolute; left: 50%; top: calc(var(--header-h) + 1vh); width: min(46vw, 62vh); height: 50vh; transform: translateX(-50%); pointer-events: none; }
+:root:root body.lp .fz__art .iso { width: 100%; height: 100%; max-width: none; }
+:root body.lp .fz__head { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(34rem, 38vw); display: grid; justify-items: center; gap: var(--space-3); text-align: center;
+  transform: translate(-50%, calc(-50% + var(--hy, 0px))); }
+:root body.lp .fz__head .hm-lead { margin: 0; }
+:root body.lp .fz__count { margin: var(--space-2) 0 0; font-family: var(--font-display); color: var(--color-text-muted); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.5s ease; }
+:root body.lp .fz__count b { color: var(--color-text); }
+:root body.lp .fz.is-sets .fz__count { opacity: 1; }
+:root body.lp .fz__sets { position: absolute; inset: calc(var(--header-h) + var(--space-4)) 0 var(--space-6); }
+:root body.lp .fz__set { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) min(34rem, 38vw) minmax(0, 1fr); align-items: center;
+  column-gap: var(--space-7); padding-inline: max(var(--page-gutter), (100% - var(--page-max)) / 2); pointer-events: none; }
+:root body.lp .fz__set.is-on { pointer-events: auto; }
+:root body.lp .fz__col { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(var(--space-5), 4.5vh, var(--space-8)); }
+:root body.lp .fz__col--l { grid-column: 1; }
+:root body.lp .fz__col--r { grid-column: 3; }
+:root body.lp .fz__it { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-4); }
+:root body.lp .fz__it--l { grid-template-columns: minmax(0, 1fr) auto; text-align: right; }
+:root body.lp .fz__it--l .fp__icon { order: 2; }
+:root:root body.lp .fz__it .fp__icon { --ic: clamp(3.6rem, 5vw, 4.6rem); width: var(--ic); height: var(--ic); }
+:root:root body.lp .fz__it .fp__icon::after { content: none; }
+:root body.lp .fz__c1 .fp__icon::before { background: var(--sage-300); } :root body.lp .fz__c2 .fp__icon::before { background: var(--sun-500); }
+:root body.lp .fz__c3 .fp__icon::before { background: var(--sage-200); } :root body.lp .fz__c4 .fp__icon::before { background: var(--sun-300); }
+:root:root:root:root body.lp .fz__name { margin: 0 0 var(--space-1); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lead); line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--color-text); }
+:root body.lp .fz__txt { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-body); max-width: 30ch; }
+:root body.lp .fz__it--l .fz__txt { margin-left: auto; }
+/* the set swap: in from the outside, one after another; out fast */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root body.lp .fz__it { opacity: 0; transform: translateX(-36px); transition: opacity 0.3s ease, transform 0.35s ease; }
+  :root body.lp .fz__it--r { transform: translateX(36px); }
+  :root body.lp .fz__set.is-on .fz__it { opacity: 1; transform: none; transition: opacity 0.6s ease calc(0.08s + var(--n) * 0.12s), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.08s + var(--n) * 0.12s); }
+  :root body.lp .fz__set.is-on .fz__it--r { transition-delay: calc(0.14s + var(--n) * 0.12s); }
+  :root body.lp .fz__it .fp__draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease; }
+  :root body.lp .fz__set.is-on .fz__it .fp__draw path { stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1) calc(0.3s + var(--n) * 0.12s + var(--pj, 0) * 0.14s); }
+  :root body.lp .fz__it .fp__icon::before { transform: scale(0.4); opacity: 0; transition: transform 0.3s ease, opacity 0.25s ease; }
+  :root body.lp .fz__set.is-on .fz__it .fp__icon::before { transform: none; opacity: 1; transition: transform 0.9s var(--ease-out) calc(0.5s + var(--n) * 0.12s), opacity 0.5s ease calc(0.5s + var(--n) * 0.12s); }
+}
+/* narrow screens / reduced motion: no hold */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root body.lp main > .section.fz:not([hidden]) { height: auto; padding-block: var(--section-y); }
+  :root body.lp .fz__pin { position: relative; height: auto; overflow: visible; display: grid; gap: var(--space-6); }
+  :root body.lp .fz__art { position: relative; left: auto; top: auto; transform: none; width: min(100% - 2 * var(--page-gutter), 30rem); height: auto; aspect-ratio: 600 / 545; margin-inline: auto; }
+  :root body.lp .fz__head { position: relative; left: auto; top: auto; transform: none; width: min(100% - 2 * var(--page-gutter), 34rem); margin-inline: auto; }
+  :root body.lp .fz__count { display: none; }
+  :root body.lp .fz__sets { position: relative; inset: auto; width: min(100% - 2 * var(--page-gutter), 40rem); margin-inline: auto; display: grid; gap: var(--space-5); }
+  :root body.lp .fz__set { position: relative; inset: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: 0; pointer-events: auto; }
+  :root body.lp .fz__col { grid-column: 1 !important; gap: var(--space-5); }
+  :root body.lp .fz__it, :root body.lp .fz__it--l { grid-template-columns: auto minmax(0, 1fr); text-align: left; }
+  :root body.lp .fz__it--l .fp__icon { order: 0; }
+  :root body.lp .fz__it--l .fz__txt { margin-left: 0; }
+}

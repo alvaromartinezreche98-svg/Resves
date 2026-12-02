@@ -1990,7 +1990,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax, .fz')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2002,7 +2002,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax, .fz') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -3049,4 +3049,41 @@
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
   addEventListener('resize', render); live.addEventListener('change', render); render();
+})();
+
+/* v508 Features 'every feature, out of the room': while the section holds, the room comes apart with the scroll (each
+   piece along its own vector), the title glides from under the room to the middle; then the scroll picks the set of
+   features shown either side. Narrow screens / reduced motion: everything simply listed. */
+(() => {
+  const sec = document.querySelector('[data-fz]'); if (!sec) return;
+  const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  const art = sec.querySelector('.fz__art'), head = sec.querySelector('.fz__head'), nEl = sec.querySelector('[data-fz-n]');
+  const sets = [...sec.querySelectorAll('[data-fz-set]')];
+  const ps = [...sec.querySelectorAll('.iso-p')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
+  let hyMax = 0, cur = -2, q = false;
+  const pin = sec.querySelector('.fz__pin');
+  const measure = () => { hyMax = Math.max(0, art.offsetTop + art.offsetHeight + 40 - (pin.clientHeight / 2 - head.offsetHeight / 2)); };   /* in the pinned frame's own coordinates */
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
+  const show = (i) => { if (i === cur) return; cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); });
+    sec.classList.toggle('is-sets', i >= 0); nEl.parentElement.style.visibility = i >= 0 ? 'visible' : 'hidden'; if (i >= 0) nEl.textContent = String(i + 1).padStart(2, '0'); };
+  const reset = () => { ps.forEach((q) => { q.el.style.transform = ''; q.el.style.opacity = ''; }); head.style.removeProperty('--hy'); nEl.parentElement.style.visibility = '';
+    sets.forEach((s) => { s.classList.add('is-on'); s.removeAttribute('inert'); }); cur = -2; };
+  const tick = () => {
+    q = false;
+    if (!live.matches) { reset(); return; }
+    const run = Math.max(1, sec.offsetHeight - innerHeight), p = clamp(-sec.getBoundingClientRect().top / run);
+    const s = ease(clamp((p - 0.03) / 0.22));
+    ps.forEach((q) => {
+      const k = ease(clamp((s - (q.i % 4) * 0.04) / 0.88));
+      q.el.style.transform = `translate(${(q.dx * k).toFixed(1)}px, ${(q.dy * k).toFixed(1)}px) rotate(${(q.r * k).toFixed(1)}deg)`;
+      q.el.style.opacity = (1 - clamp((k - 0.25) / 0.6)).toFixed(3);
+    });
+    head.style.setProperty('--hy', `${((1 - s) * hyMax).toFixed(1)}px`);
+    show(s < 0.75 ? -1 : p < 0.52 ? 0 : p < 0.77 ? 1 : 2);
+  };
+  measure();
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', () => { measure(); cur = -2; tick(); }); live.addEventListener('change', () => { measure(); tick(); });
+  if (live.matches) { sets.forEach((s) => s.classList.remove('is-on')); } tick();
 })();

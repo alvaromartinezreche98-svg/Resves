@@ -698,28 +698,36 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · every feature on a path drawn by the scroll (two26 "This is our thing")
-    rows = ''; n = 0
-    for gid, gname, keys in FEAT_GROUPS[lang]:
-        rows += f'\n        <li class="fp__group" id="{gid}"><span class="fp__chip">{gname}</span></li>'
-        for k in keys:
-            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k)
-            rows += (f'\n        <li class="fp__row fp__row--{"l" if n % 2 == 0 else "r"} fp__row--c{n % 5}" style="--tilt:{(-3, 2.5, -2, 3)[n % 4]}deg">'
-                     f'{_fp_icon(k)}<div class="fp__body"><h3 class="fp__title">{names[k]}</h3>'
-                     + (f'<p class="fp__note">{note}</p>' if note else '') + '</div></li>')
-            n += 1
-    path = f'''
-  <!-- ============================================ v327 every feature, on a drawn path -->
-  <section class="section fp" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features">
-    <div class="container">
-      <header class="fp__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fp__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p></header>
-      <div class="fp__track">
-        <svg class="fp__svg" aria-hidden="true" focusable="false"><path class="fp__line" d=""/></svg>
-        <ul class="fp__list" data-fp>{rows}
-        </ul>
+    # 4 · v508 every feature, out of the room: an isometric drawing of a corner of Resvés sits over the title; the section
+    #   holds while the room comes apart on scroll (its pieces fly out) and the features take their places — a set on
+    #   each side of the title, which stays centred; the next scroll steps swap the set. 15 features → 3 × 5
+    #   (3 left · 2 right); more features fill the sides up to 6 per step. Phones / reduced motion: the room, the
+    #   title, then the list. (v327 path: git 6aa3845)
+    from iso_room import features_room
+    keys = [k for gid, gname, ks in FEAT_GROUPS[lang] for k in ks]
+    steps = 3; per = -(-len(keys) // steps)
+    sets = ''
+    for si in range(steps):
+        chunk = keys[si * per:(si + 1) * per]; half = -(-len(chunk) // 2)
+        def item(n, k, side):
+            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
+            return (f'<li class="fz__it fz__it--{side} fz__c{(si * per + n) % 5}" style="--n:{n}">{_fp_icon(k)}'
+                    f'<div class="fz__body"><h3 class="fz__name">{names[k]}</h3>' + (f'<p class="fz__txt">{note}</p>' if note else '') + '</div></li>')
+        left = ''.join(item(n, k, 'l') for n, k in enumerate(chunk[:half]))
+        right = ''.join(item(n, k, 'r') for n, k in enumerate(chunk[half:]))
+        sets += (f'\n        <div class="fz__set{" is-on" if si == 0 else ""}" data-fz-set="{si}">'
+                 f'<ul class="fz__col fz__col--l">{left}</ul><ul class="fz__col fz__col--r">{right}</ul></div>')
+    path = f"""
+  <!-- ============================================ v508 every feature, out of the room -->
+  <section class="section fz" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fz>
+    <div class="fz__pin">
+      <div class="fz__art" data-acf="features_illustration">{features_room(lang)}</div>
+      <header class="fz__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fz__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p>
+        <p class="fz__count" aria-hidden="true"><b data-fz-n>01</b> / {steps:02d}</p></header>
+      <div class="fz__sets">{sets}
       </div>
     </div>
-  </section>'''
+  </section>"""
     # 5 · questions as a chat (two26 FAQ): one answer open at a time
     qa = ''.join(f'''
           <li class="qa__item">
