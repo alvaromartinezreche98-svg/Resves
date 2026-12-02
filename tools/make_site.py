@@ -1230,7 +1230,40 @@ def build(key, lang):
 
 ROUTES = {f'{u.strip("/")}/index.html': (f'{k}.html' if u == URLS[k][0] else f'pt/{k}.html') for k in URLS for u in URLS[k]}
 
+HF = {'en': dict(label='Contact us', t1='Get in', t2='touch', lead='Come by for a coffee and we’ll show you around. Visits Monday to Friday, 10:00–17:00.',
+                 more='Questions first? See <a href="/contact/">all the ways to reach us</a>.'),
+      'pt': dict(label='Contacto', t1='Entre em', t2='contacto', lead='Passe por cá para um café e mostramos-lhe o espaço. Visitas de segunda a sexta, das 10h00 às 17h00.',
+                 more='Tem perguntas? Veja <a href="/pt/contacto/">todas as formas de nos contactar</a>.')}
+
+
+def home_find_us(lang):
+    """v503 homepage: the contact section in the Contact page's new design (v414+: map on the left, how to get here on
+    the right — live status, address with directions / copy, on foot · metro · car, the channels) — no form: Book a
+    visit opens the visit dialog. Rewrites the built home page (make_home.py writes it first)."""
+    path = PAGES / ('home.html' if lang == 'en' else 'pt/home.html')
+    html = path.read_text()
+    if 'class="section ct ct--walk fu' in html:
+        return path
+    t = HF[lang]
+    old = re.search(r'<section class="section ct" id="contact".*?</section>', html, flags=re.S).group(0)
+    act = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', old, flags=re.S).group(0)
+    sec, _ = find_us(walk_contact(old, lang), lang)
+    sec = sec.replace('aria-labelledby="hero-title" data-acf="find_us"', 'aria-labelledby="ct-title" data-acf="find_us"', 1).replace('data-tone="paper"', 'data-tone="linen"', 1)
+    sec = re.sub(r'<p class="label fu__kicker">[^<]*</p>', f'<p class="label fu__kicker">{t["label"]}</p>', sec, count=1)
+    sec = re.sub(r'<h1 id="hero-title" class="fu__title"[^>]*>.*?</h1>',
+                 f'<h2 id="ct-title" class="fu__title" data-acf="contact_heading">{t["t1"]} <span class="tw-hl">{t["t2"]}</span></h2>', sec, count=1, flags=re.S)
+    sec = re.sub(r'<p class="fu__lead"[^>]*>.*?</p>', f'<p class="fu__lead" data-acf="contact_subtitle">{t["lead"]}</p>', sec, count=1, flags=re.S)
+    sec = re.sub(r'<a class="btn btn--primary" href="#book">.*?</a>', act, sec, count=1, flags=re.S)
+    k = sec.rindex('</ul>') + len('</ul>')
+    sec = sec[:k] + f'\n        <p class="fu__more" data-acf="contact_more">{t["more"]}</p>' + sec[k:]
+    sec = sec.replace('<section class="section ct ct--walk fu"', '<section class="section ct ct--walk fu fu--home"', 1)
+    path.write_text(html.replace(old, sec, 1))
+    return path
+
+
 if __name__ == '__main__':
     for k in URLS:
         for l in ('en', 'pt'):
             print('wrote', build(k, l).relative_to(ROOT))
+    for l in ('en', 'pt'):
+        print('wrote', home_find_us(l).relative_to(ROOT))

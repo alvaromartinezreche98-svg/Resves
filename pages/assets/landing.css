@@ -11734,3 +11734,7 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
 /* v501b: the line opens the side group (it follows its place at every width); the title on three lines like the offices' */
 :root:root:root body.lp.hp .un__side > .un__lead { margin: 0 0 var(--space-5); }
 @media (min-width: 768px) { :root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t1 { display: block; } }
+/* v503 Home contact in the Contact page's design: the title at the homepage's section-title size; Book a visit
+   stays on phones too (here it opens the visit dialog — there is no form below) */
+:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__title { font-size: var(--fs-hm) !important; line-height: 1.04 !important; }
+@media (max-width: 767px) { :root:root:root:root:root:root:root:root body.lp .fu--home .fu__actions > .btn { display: inline-flex; } }
