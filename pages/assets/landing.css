@@ -12502,3 +12502,8 @@ html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost { col
 html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:hover { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; border-color: var(--color-text-on-dark) !important; }
 /* v529 About hero: the top label is plain text (no pill box) */
 html:root:root:root body.lp .ahs .ahs__kicker { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* v530 Who we are: the copy column sits in the vertical middle of the photo */
+@media (min-width: 900px) {
+  html:root:root:root body.lp .aw .aw__wrap { align-items: center; }
+  html:root:root:root body.lp .aw .aw__copy { align-content: center; }
+}
