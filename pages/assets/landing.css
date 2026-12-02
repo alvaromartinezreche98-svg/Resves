@@ -11738,3 +11738,19 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
    stays on phones too (here it opens the visit dialog — there is no form below) */
 :root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__title { font-size: var(--fs-hm) !important; line-height: 1.04 !important; }
 @media (max-width: 767px) { :root:root:root:root:root:root:root:root body.lp .fu--home .fu__actions > .btn { display: inline-flex; } }
+/* v504 Home memberships head: label + title as one block on the left, the short line + VAT note + link on the right,
+   both standing on the same foot line */
+html:root:root:root:root:root:root:root:root body.lp .mb--home .mb__head--split { display: flex !important; flex-wrap: wrap; align-items: flex-end !important; justify-content: space-between !important;
+  gap: var(--space-5) var(--space-10) !important; grid-template-columns: none !important; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hmain { flex: 1 1 28rem; min-width: 0; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hmain > .label { margin: 0 0 var(--space-3) !important; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__title { margin: 0 !important; max-inline-size: none; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside { flex: 0 1 30rem; min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside > * { margin: 0 !important; grid-column: auto !important; grid-row: auto !important; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside > .link { margin-top: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside > .link { justify-self: start !important; text-align: left; }
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root body.lp .mb__head--split { justify-content: center !important; text-align: center; }
+  html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside { justify-items: center; text-align: center; }
+  html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside > .link { justify-self: center !important; }
+}

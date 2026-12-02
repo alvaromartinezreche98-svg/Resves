@@ -72,6 +72,11 @@ C = {
   about_link='See the features', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
   mb_label='Memberships', mb_title='Coworking <small class="heading-aside">is all about</small><br><span class="tw-hl">flexibility.</span>',
   mb_lead='Choose a membership that <mark class="mk">best fits your needs</mark> and if you don’t find what you’re looking for, contact us.',
+  mb_lead_short='Pick the membership that fits you. Looking for something else? Contact us.',
+  mb_short=[dict(line='For individuals who need a flexible desk.', text='Shared desks, lounge areas and phone booths.', note='Mon–Fri, 9h–18h, except holidays'),
+            dict(line='Your own desk, for stability &amp; community.', text='Ergonomic chair included. Bring a monitor or rent one.', note='24/7 access'),
+            dict(line='For teams working on a project together.', text='Tailored space for remote or hybrid teams.', note='For a few days or weeks'),
+            dict(line='Fewer distractions, more collaboration.', text='Furnished offices with the meeting room, phone booths, events and coffee &amp; tea.', note='24/7 access · Up to 20 people')],
   vat='(Prices do not include taxes)',
   plans=[
    dict(name='Hot Desk', line='Ideal for individuals who need a flexible desk.', text='Access to the shared hot desks, lounge areas and phone booths.',
@@ -149,6 +154,11 @@ C = {
   about_link='Ver características', fruit_tbc='To confirm with the client: answer B says coffee and tea only',
   mb_label='Memberships', mb_title='Coworking <small class="heading-aside">é</small><br><span class="tw-hl">flexibilidade</span> <small class="heading-aside">acima de tudo.</small>',
   mb_lead='Escolha uma membership que <mark class="mk">se adeque a si</mark> e, se não encontrar o que procura, fale connosco.',
+  mb_lead_short='Escolha a membership que mais lhe convém. Procura outra coisa? Fale connosco.',
+  mb_short=[dict(line='Para quem precisa de uma desk flexível.', text='Mesas partilhadas, zonas de lounge e phone booths.', note='Seg–Sex, 9h–18h, exceto feriados'),
+            dict(line='Uma desk só sua, com estabilidade e comunidade.', text='Inclui cadeira ergonómica. Traga o seu monitor ou alugue um.', note='Acesso 24/7'),
+            dict(line='Para equipas a trabalhar num projeto em conjunto.', text='Espaço à medida para equipas remotas ou híbridas.', note='Por alguns dias ou semanas'),
+            dict(line='Menos distrações, mais colaboração.', text='Escritórios mobilados, com sala de reuniões, phone booths, eventos e café &amp; chá.', note='Acesso 24/7 · Até 20 pessoas')],
   vat='(Os preços não incluem IVA)',
   plans=[
    dict(name='Hot Desk', line='Ideal para profissionais individuais que precisam de uma desk flexível.', text='Acesso a uma mesa partilhada, assim como às nossas zonas de lounge e phone booths.',
@@ -404,13 +414,13 @@ def build(lang):
                  'anchor': f'href="{href}"', 'page': f'href="{href}"'}[kind]
         cls = 'btn btn--primary' if p.get('featured') else 'btn btn--outline'
         # v216: a hairline icon leads each card's practical note (hours / access / team / size)
-        ic = '<svg class="mb__ic" aria-hidden="true"><use href="#' + ('wi-clock', 'wi-clock', 'wi-desk', 'wi-users')[min(c['plans'].index(p), 3)] + '"/></svg>'
+        ic = '<svg class="mb__ic" aria-hidden="true"><use href="#' + ('wi-clock', 'wi-clock', 'wi-desk', 'wi-users')[min([q['name'] for q in c['plans']].index(p['name']), 3)] + '"/></svg>'
         price = f'<p class="mb__price">{"<span>" + p["from_"] + "</span> " if p["from_"] else ""}<b>{p["price"]}</b>{" <span>" + p["per"] + "</span>" if p["per"] else ""}</p>'
         return (f'\n        <article class="mb__card{" mb__card--featured" if p.get("featured") else ""}">'
                 f'<h3 class="mb__name">{p["name"]}</h3><p class="mb__line">{p["line"]}</p><p class="mb__text">{p["text"]}</p>'
                 f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}{price}'
                 f'<a class="{cls}" {attrs}>{name}{ARROW}</a></article>')
-    cards = ''.join(plan(p) for p in c['plans'])
+    cards = ''.join(plan(dict(p, **c['mb_short'][i])) for i, p in enumerate(c['plans']))   # v504: the homepage cards in short copy
     others = ''.join(f'\n        <article class="mb__other"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'
                      f'<p class="mb__note">{o["note"]}</p><p class="mb__price"><b>{o["price"]}</b>{" <span>" + o["per"] + "</span>" if o["per"] else ""}</p>'
                      f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
@@ -418,12 +428,12 @@ def build(lang):
   <!-- ============================================ 04 · Memberships & Offices (homepage copy; prices as corrected by the client) -->
   <section class="section mb mb--home" id="memberships" data-tone="paper" aria-labelledby="mb-title">
     <div class="container">
-      <header class="mb__head">
-        <p class="label">{c["mb_label"]}</p>
-        <h2 id="mb-title" class="mb__title">{c["mb_title"]}</h2>
-        <p class="mb__lead">{c["mb_lead"]}</p>
+      <header class="mb__head mb__head--split">
+        <div class="mb__hmain"><p class="label">{c["mb_label"]}</p>
+        <h2 id="mb-title" class="mb__title">{c["mb_title"]}</h2></div>
+        <div class="mb__hside"><p class="mb__lead">{c["mb_lead_short"]}</p>
         <p class="mb__vat">{c["vat"]}</p>
-        <a class="link" href="{c["plans_page"]}">{c["all_plans"]}{ARROW}</a>
+        <a class="link" href="{c["plans_page"]}">{c["all_plans"]}{ARROW}</a></div>
       </header>
       <div class="mb__grid">{cards}
       </div>
