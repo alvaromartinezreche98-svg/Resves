@@ -892,6 +892,13 @@ def about_hero(lang, p, visit):
   </section>"""
 
 
+def AW_U(text):
+    """v584: the three values in the Who we are title, each with a hand-drawn underline (k = its colour / order)"""
+    for k, w in enumerate(('collaboration', 'authenticity', 'creativity', 'colaboração', 'autenticidade', 'criatividade')):
+        text = re.sub(rf'\b({w})\b([,.]?)', rf'<span class="aw__nw"><span class="aw__u aw__u--{k % 3}">\1</span>\2</span>', text, count=1)
+    return text
+
+
 def about(lang, c, community):
     en = lang == 'en'; t = AB[lang]; v = c['values']; ab = c['about']
     # 1 · v497 one screen: who we are + our purpose, the big word filled with a photo of the space (letters rise one by
@@ -909,8 +916,8 @@ def about(lang, c, community):
     <div class="container aw__wrap">
       <div class="aw__copy">
         <p class="label aw__lab">{"Who we are" if en else "Quem somos"}</p>
-        <h2 id="aw-title" class="aw__title hm" data-hm data-acf="intro_claim">{t["claim"]}</h2>
-        <div class="aw__purpose"><p class="aw__sub">{"Our purpose" if en else "O nosso objetivo"}</p>
+        <h2 id="aw-title" class="aw__title hm" data-hm data-m-words data-acf="intro_claim">{AW_U(t["claim"])}</h2>
+        <div class="aw__purpose"><p class="aw__sub"><i class="aw__sun" aria-hidden="true"></i>{"Our purpose" if en else "O nosso objetivo"}</p>
           <p class="aw__text" data-acf="intro_text">{v[0]}</p></div>
       </div>
       <figure class="aw__pic">{img("lounge-window-plants", lang, "(min-width: 900px) 40vw, 100vw")}</figure>

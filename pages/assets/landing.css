@@ -13192,3 +13192,31 @@ html:root:root:root:root:root body.lp .pk__now.is-swap { opacity: 1; transform: 
   html:root:root:root:root:root:root body.lp .pk__side { justify-content: flex-start !important; }
   html:root:root:root:root:root:root body.lp .pk__cards { gap: clamp(var(--space-8), 8vh, var(--space-10)) !important; }
 }
+/* ==========================================================================
+   v584 ABOUT · Who we are, with character: the three values in the title each get a hand-drawn underline in a brand
+   colour, drawing in one after another; "Our purpose" reads as a quote — a sage bar beside it, a small sun mark.
+   ========================================================================== */
+html:root:root:root:root:root body.lp .aw .aw__u { position: relative; white-space: nowrap; }
+html:root:root:root:root:root body.lp .aw .aw__u::after {
+  content: ""; position: absolute; left: -0.04em; right: -0.04em; bottom: -0.08em; height: 0.2em; z-index: -1; pointer-events: none;
+  background: var(--u, var(--color-clay));
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'><path d='M3 11 C 40 4, 80 4, 120 8 S 180 13, 197 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'><path d='M3 11 C 40 4, 80 4, 120 8 S 180 13, 197 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path 0.9s var(--m-ease) calc(0.6s + var(--k, 0) * 0.22s);
+}
+html:root:root:root:root:root body.lp .aw .aw__title { position: relative; z-index: 0; }
+html:root:root:root:root:root body.lp .aw .aw__u--0 { --u: var(--color-clay); --k: 0; }
+html:root:root:root:root:root body.lp .aw .aw__u--1 { --u: var(--color-accent); --k: 1; }
+html:root:root:root:root:root body.lp .aw .aw__u--2 { --u: var(--sage-400); --k: 2; }
+html:root:root:root:root:root body.lp .aw.is-in .aw__u::after { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root body.lp .aw .aw__u::after { clip-path: none; transition: none; } }
+/* purpose as a quote */
+html:root:root:root:root:root:root body.lp .aw .aw__purpose { border-top: 0 !important; margin-top: var(--space-5) !important; padding: var(--space-1) 0 var(--space-1) var(--space-6) !important; position: relative; }
+html:root:root:root:root:root:root body.lp .aw .aw__purpose::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: var(--radius-pill); background: var(--sage-400); transform-origin: top; transform: scaleY(var(--pb, 1)); transition: transform 1s var(--m-ease) 0.3s; }
+html:root:root:root:root:root:root body.lp .aw:not(.is-in) .aw__purpose { --pb: 0; }
+html:root:root:root:root:root:root body.lp .aw .aw__sub { display: inline-flex; align-items: center; gap: var(--space-2); }
+html:root:root:root:root:root:root body.lp .aw .aw__sun { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+html:root:root:root:root:root:root body.lp .aw .aw__text { font-size: var(--fs-sec-desc); line-height: 1.5; color: var(--color-text); max-width: 38ch; }
+html:root:root:root:root:root body.lp .aw .aw__nw { white-space: nowrap; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__u { position: relative !important; display: inline-block !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__title .aw__nw { white-space: nowrap !important; display: inline-block !important; }

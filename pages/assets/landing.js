@@ -1976,7 +1976,7 @@
     'main p.label', 'main .eyebrow', 'footer .fe__label',   /* v318: the small top titles rise too — first in their block */
   ].join(',');
   const SKIP = 'svg, img, picture, button, .visually-hidden, [aria-hidden="true"], .lw, .tbc';
-  const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader') && el.textContent.trim());
+  const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader, .aw__title') && el.textContent.trim());
   if (!els.length) return;
   const split = (el) => {
     /* build-time word masks (v228 .mw / .mw__i) are reused as they are */
@@ -2030,7 +2030,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .cx, .fu, .hx, .oc, .wr, .ax, .fz, #floors')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .cx, .aw, .fu, .hx, .oc, .wr, .ax, .fz, #floors')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2042,7 +2042,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .cx, .fu, .hx, .oc, .wr, .ax, .fz, #floors') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .cx, .aw, .fu, .hx, .oc, .wr, .ax, .fz, #floors') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -3435,3 +3435,11 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-open-dialog="visit"][data-plan]'); if (!t) return;
   const r = document.querySelector(`#visit input[name="need"][value="${t.dataset.plan}"]`); if (r) r.checked = true;
 }, true);
+
+/* v584 About · Who we are plays in once (underlines draw, the purpose bar grows) */
+(() => {
+  const s = document.querySelector('.aw'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  io.observe(s);
+})();
