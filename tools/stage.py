@@ -117,6 +117,7 @@ def main(out):
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
         html = features.apply(html, dest)                # v260: What's included = 3 × 5 features, line icons on cream circles
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
+        html = heading_marker.home(html, dest)           # v502: the homepage's section titles the same way
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family

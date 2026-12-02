@@ -60,3 +60,24 @@ def apply(html, dest):
         tag = re.sub(r'class="([^"]*)"', lambda c: f'class="{c.group(1)} hm"', tag, count=1) if 'class="' in tag else tag.replace('<h2', '<h2 class="hm"', 1)
         return tag[:-1] + (' data-hm>' if key in MARKER else '>')
     return re.sub(r'<h2\b[^>]*data-acf="[^"]+"[^>]*>', mark, html)
+
+
+# v502 homepage: the section titles (not the hero / intro, not the footer) like the offices' — one size, sentence
+# case, marker reveal. Their build-time word reveal (motion.py data-m-words) is taken off so the two don't stack.
+HOME = ('index.html', 'pt/index.html')
+HOME_IDS = ('about-title', 'ftr-title', 'mb-title', 'cx-title', 'lgs-title', 'community-title', 'ct-title')
+
+
+def home(html, dest):
+    if dest not in HOME:
+        return html
+    def flat(m):
+        tag, inner = m.group(1), m.group(2)
+        tag = re.sub(r'\s(data-m="[^"]*"|data-m-k="[^"]*"|data-m-words)', '', tag)
+        tag = re.sub(r'class="([^"]*)"', lambda c: f'class="{c.group(1)} hm"', tag, count=1)
+        inner = re.sub(r'<span class="mw(?: mw--acc)?"><span class="mw__i"[^>]*>(.*?)</span></span>', r'\1', inner, flags=re.S)
+        inner = re.sub(r'\s*<br\s*/?>\s*', ' ', inner)
+        return tag[:-1] + ' data-hm>' + inner + '</h2>'
+    ids = '|'.join(HOME_IDS)
+    return re.sub(r'(<h2\b[^>]*\bid="(?:' + ids + r')"[^>]*>)(.*?)</h2>', flat, html, flags=re.S)
+
