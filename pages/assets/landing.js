@@ -3257,3 +3257,11 @@
   cards.forEach((c) => c.addEventListener('click', () => { shown = -1; }));
   render();
 })();
+
+/* v541 Home features row: plays in once (circles pop, lines draw, names rise, one feature after another) */
+(() => {
+  const row = document.querySelector('[data-fr]'); if (!row) return;
+  if (!('IntersectionObserver' in window)) { row.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+  io.observe(row);
+})();

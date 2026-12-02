@@ -477,14 +477,26 @@ def build(lang):
         # v221: the paper cards use the client's own icon family (img/icons, as on the offices page), shown plain
         line = '' if k in PHOTO else f'<span class="bn__mark" aria-hidden="true">{ficon(k)}</span>'
         return f'\n        <li class="bn {cls} bn--{k}">{pic}{line}<div class="bn__copy"><h3 class="bn__name">{t}</h3>{note}</div></li>'
-    feats = ''.join(bento(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k)
+    # v541: the features in one row, each with the offices' drawn icon (line over a coloured circle), name and line;
+    #   the head centred (label, title, the link to all features)
+    from features import ICONS
+    FIC = {'location': 'wi-pin', 'hours': 'wi-clock', 'meeting-room': 'wi-meet', 'pet': 'wi-dog', 'coffee': 'wi-coffee', 'lounge': 'wi-sofa', 'art-culture': 'wi-frame'}
+    def ficon_line(k):
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FIC[k]]))
+        return (f'<span class="fr__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+                f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+    def frow(n, k, t):
+        note = f'<p class="fr__note">{notes[k]}</p>' if k in notes else ''
+        return f'\n        <li class="fr fr--{k}" style="--k:{n}">{ficon_line(k)}<h3 class="fr__name">{t}</h3>{note}</li>'
+    order = [(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k]
+    feats = ''.join(frow(n, k, t) for n, (k, t) in enumerate(order))
     features = f'''
-  <!-- ============================================ 05 · Features (the homepage list, the client's icon set) -->
-  <section class="section ftr" id="features" data-tone="sage" aria-labelledby="ftr-title">
+  <!-- ============================================ 05 · Features (v541: one row, the offices' drawn icons) -->
+  <section class="section ftr ftr--row" id="features" data-tone="sage" aria-labelledby="ftr-title">
     <div class="container">
-      <header class="ftr__head ftr__head--mag"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2>
+      <header class="ftr__head ftr__head--c"><p class="label">{c["ft_label"]}</p><h2 id="ftr-title" class="ftr__title">{c["ft_title"]}</h2>
         <a class="link ftr__all" href="{c["features_page"]}">{c["all_features"]}{ARROW}</a></header>
-      <ul class="ftr__bento">{feats}
+      <ul class="ftr__row" data-fr>{feats}
       </ul>
     </div>
   </section>'''
