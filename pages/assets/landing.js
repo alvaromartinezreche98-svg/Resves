@@ -3051,39 +3051,62 @@
   addEventListener('resize', render); live.addEventListener('change', render); render();
 })();
 
-/* v508 Features 'every feature, out of the room': while the section holds, the room comes apart with the scroll (each
-   piece along its own vector), the title glides from under the room to the middle; then the scroll picks the set of
-   features shown either side. Narrow screens / reduced motion: everything simply listed. */
+/* v509 Features 'every feature, out of the room': while the section holds, the room comes apart with the scroll; six of
+   its own pieces fly out (position + scale, measured: room piece → place in the ring) and become the first step's
+   features, the title glides from under the room to the middle; the next scroll steps swap in the other sets.
+   Narrow screens / reduced motion: everything simply listed. */
 (() => {
   const sec = document.querySelector('[data-fz]'); if (!sec) return;
   const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-  const art = sec.querySelector('.fz__art'), head = sec.querySelector('.fz__head'), nEl = sec.querySelector('[data-fz-n]');
+  const pin = sec.querySelector('.fz__pin'), art = sec.querySelector('.fz__art'), head = sec.querySelector('.fz__head'), nEl = sec.querySelector('[data-fz-n]');
   const sets = [...sec.querySelectorAll('[data-fz-set]')];
-  const ps = [...sec.querySelectorAll('.iso-p')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
-  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
+  const ps = [...sec.querySelectorAll('.fz__art .iso-p:not(.is-feat)')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
+  const fl = [...sets[0].querySelectorAll('[data-fz-from]')].map((it, n) => ({ n, obj: it.querySelector('.fz__obj'), g: it.querySelector('.fz__g'),
+    piece: sec.querySelector(`[data-fz-piece="${it.dataset.fzFrom}"]`), dx: 0, dy: 0, sc: 1 }));
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
   let hyMax = 0, cur = -2, q = false;
-  const pin = sec.querySelector('.fz__pin');
-  const measure = () => { hyMax = Math.max(0, art.offsetTop + art.offsetHeight + 40 - (pin.clientHeight / 2 - head.offsetHeight / 2)); };   /* in the pinned frame's own coordinates */
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
-  const show = (i) => { if (i === cur) return; cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); });
-    sec.classList.toggle('is-sets', i >= 0); nEl.parentElement.style.visibility = i >= 0 ? 'visible' : 'hidden'; if (i >= 0) nEl.textContent = String(i + 1).padStart(2, '0'); };
-  const reset = () => { ps.forEach((q) => { q.el.style.transform = ''; q.el.style.opacity = ''; }); head.style.removeProperty('--hy'); nEl.parentElement.style.visibility = '';
+  const measure = () => {
+    ps.forEach((p) => { p.el.style.transform = ''; });
+    fl.forEach((f) => { f.obj.style.transform = ''; });
+    hyMax = Math.max(0, art.offsetTop + art.offsetHeight + 64 - (pin.clientHeight / 2 - head.offsetHeight / 2));
+    fl.forEach((f) => {
+      if (!f.piece || !f.g) return;
+      const A = f.piece.getBoundingClientRect(), B = f.g.getBoundingClientRect(), O = f.obj.getBoundingClientRect();
+      if (!B.width) return;
+      f.sc = A.width / B.width;
+      f.dx = (A.left + A.width / 2) - (B.left + B.width / 2); f.dy = (A.top + A.height / 2) - (B.top + B.height / 2);
+      f.obj.style.transformOrigin = `${(B.left + B.width / 2 - O.left).toFixed(1)}px ${(B.top + B.height / 2 - O.top).toFixed(1)}px`;
+    });
+  };
+  const show = (i, words) => {
+    sec.classList.toggle('is-sets', words);
+    if (i !== cur) { cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); }); nEl.textContent = String(i + 1).padStart(2, '0'); }
+  };
+  const reset = () => { sec.classList.remove('is-live', 'is-sets'); ps.forEach((p) => { p.el.style.transform = ''; p.el.style.opacity = ''; });
+    fl.forEach((f) => { f.obj.style.transform = ''; f.obj.style.transformOrigin = ''; }); head.style.removeProperty('--hy');
     sets.forEach((s) => { s.classList.add('is-on'); s.removeAttribute('inert'); }); cur = -2; };
   const tick = () => {
     q = false;
     if (!live.matches) { reset(); return; }
+    sec.classList.add('is-live');
     const run = Math.max(1, sec.offsetHeight - innerHeight), p = clamp(-sec.getBoundingClientRect().top / run);
-    const s = ease(clamp((p - 0.03) / 0.22));
+    const s = ease(clamp((p - 0.03) / 0.24));
     ps.forEach((q) => {
-      const k = ease(clamp((s - (q.i % 4) * 0.04) / 0.88));
+      const k = ease(clamp((s - (q.i % 4) * 0.04) / 0.8));
       q.el.style.transform = `translate(${(q.dx * k).toFixed(1)}px, ${(q.dy * k).toFixed(1)}px) rotate(${(q.r * k).toFixed(1)}deg)`;
-      q.el.style.opacity = (1 - clamp((k - 0.25) / 0.6)).toFixed(3);
+      q.el.style.opacity = (1 - clamp((k - 0.2) / 0.55)).toFixed(3);
+    });
+    fl.forEach((f) => {
+      const k = ease(clamp((s - f.n * 0.035) / 0.82));
+      f.obj.style.transform = `translate(${(f.dx * (1 - k)).toFixed(1)}px, ${(f.dy * (1 - k)).toFixed(1)}px) scale(${lerp(f.sc, 1, k).toFixed(4)})`;
     });
     head.style.setProperty('--hy', `${((1 - s) * hyMax).toFixed(1)}px`);
-    show(s < 0.75 ? -1 : p < 0.52 ? 0 : p < 0.77 ? 1 : 2);
+    show(s < 0.97 ? 0 : p < 0.52 ? 0 : p < 0.77 ? 1 : 2, s >= 0.97);
   };
-  measure();
+  const re = () => { if (!live.matches) { reset(); return; } measure(); cur = -2; tick(); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', () => { measure(); cur = -2; tick(); }); live.addEventListener('change', () => { measure(); tick(); });
-  if (live.matches) { sets.forEach((s) => s.classList.remove('is-on')); } tick();
+  addEventListener('resize', re); live.addEventListener('change', re);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
+  re();
 })();

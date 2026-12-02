@@ -698,32 +698,45 @@ def features(lang, c):
       </div>
     </div>
   </section>'''
-    # 4 · v508 every feature, out of the room: an isometric drawing of a corner of Resvés sits over the title; the section
-    #   holds while the room comes apart on scroll (its pieces fly out) and the features take their places — a set on
-    #   each side of the title, which stays centred; the next scroll steps swap the set. 15 features → 3 × 5
-    #   (3 left · 2 right); more features fill the sides up to 6 per step. Phones / reduced motion: the room, the
-    #   title, then the list. (v327 path: git 6aa3845)
-    from iso_room import features_room
-    keys = [k for gid, gname, ks in FEAT_GROUPS[lang] for k in ks]
-    steps = 3; per = -(-len(keys) // steps)
+    # 4 · v509 every feature, out of the room: an isometric corner of Resvés over the title; on scroll the room comes
+    #   apart and six of its own pieces fly to their places around the title (which holds in the middle) and become
+    #   features, their name and line under them; the next two scroll steps bring six new objects each (drop in).
+    #   18 features: the client's 15, with three combined ones split (meeting room / phone booths, printer / mail,
+    #   lounge / terrace) — no new claims. Narrow screens / reduced motion: the room, the title, then the list.
+    #   (v508 icons: git 752cfc1 · v327 path: git 6aa3845)
+    import fz_objects
+    en = lang == 'en'
+    note = lambda k: FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
+    own = {   # the split ones (from the client's own lines)
+        'meeting': ('Meeting Room', 'For members, and by the hour for non-members (20€ / hour).') if en else ('Sala de Reuniões', 'Para membros e, à hora, para quem não é membro (20€ / hora).'),
+        'booths': ('Phone Booths', 'A quiet booth when a call needs privacy.') if en else ('Phone Booths', 'Um espaço reservado quando uma chamada pede privacidade.'),
+        'print': ('Printer &amp; Scanner', 'Print and scan when you need to.') if en else ('Impressora e Scanner', 'Imprima e digitalize quando precisar.'),
+        'mail': ('Mail Services', 'Get your post at our address.') if en else ('Serviços de Correio', 'Receba a sua correspondência na nossa morada.'),
+        'lounge': ('Lounge Areas', 'Lounge areas indoors for a proper break.') if en else ('Zonas Lounge', 'Zonas de lounge interiores para uma pausa a sério.'),
+        'terrace': ('Outdoor Terrace', 'A terrace for a breath of fresh air.') if en else ('Esplanada Exterior', 'Uma esplanada para apanhar ar fresco.'),
+    }
+    def F(k):
+        return own[k] if k in own else (names[k], note(k))
+    STEPS = [[('internet', 'laptop'), ('table-chair', 'chair-a'), ('locker', 'lockers'), ('meeting', 'table'), ('print', 'printer'), ('coffee', 'coffee')],
+             [('booths', 'booth'), ('lounge', 'sofa'), ('terrace', 'terrace'), ('wellbeing', 'mat'), ('art-culture', 'art'), ('mail', 'mail')],
+             [('location', 'pin'), ('hours', 'clock'), ('pet', 'bed'), ('cleaning', 'cleaning'), ('staff', 'desk'), ('community', 'together')]]
+    SLOTS = [('20%', '20%'), ('9.5%', '51%'), ('20%', '82%'), ('80%', '20%'), ('90.5%', '51%'), ('80%', '82%')]   # a ring around the title
     sets = ''
-    for si in range(steps):
-        chunk = keys[si * per:(si + 1) * per]; half = -(-len(chunk) // 2)
-        def item(n, k, side):
-            note = FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
-            return (f'<li class="fz__it fz__it--{side} fz__c{(si * per + n) % 5}" style="--n:{n}">{_fp_icon(k)}'
-                    f'<div class="fz__body"><h3 class="fz__name">{names[k]}</h3>' + (f'<p class="fz__txt">{note}</p>' if note else '') + '</div></li>')
-        left = ''.join(item(n, k, 'l') for n, k in enumerate(chunk[:half]))
-        right = ''.join(item(n, k, 'r') for n, k in enumerate(chunk[half:]))
-        sets += (f'\n        <div class="fz__set{" is-on" if si == 0 else ""}" data-fz-set="{si}">'
-                 f'<ul class="fz__col fz__col--l">{left}</ul><ul class="fz__col fz__col--r">{right}</ul></div>')
+    for si, step in enumerate(STEPS):
+        lis = ''
+        for n, (k, obj) in enumerate(step):
+            name, line = F(k); x, y = SLOTS[n]
+            src = f' data-fz-from="{obj}"' if si == 0 else ''
+            lis += (f'<li class="fz__it" style="--x:{x};--y:{y};--n:{n}"{src}><span class="fz__obj">{fz_objects.svg(obj)}</span>'
+                    f'<h3 class="fz__name">{name}</h3>' + (f'<p class="fz__txt">{line}</p>' if line else '') + '</li>')
+        sets += f'\n        <ul class="fz__set{" is-on" if si == 0 else ""}" data-fz-set="{si}">{lis}</ul>'
     path = f"""
-  <!-- ============================================ v508 every feature, out of the room -->
+  <!-- ============================================ v509 every feature, out of the room -->
   <section class="section fz" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fz>
     <div class="fz__pin">
-      <div class="fz__art" data-acf="features_illustration">{features_room(lang)}</div>
+      <div class="fz__art" data-acf="features_illustration">{fz_objects.room(lang)}</div>
       <header class="fz__head"><p class="label">{t["ft_label"]}</p><h2 id="fg-title" class="fz__h2" data-acf="features_title">{t["ft_title"]}</h2><p class="hm-lead" data-acf="features_subtitle">{t["ft_lead"]}</p>
-        <p class="fz__count" aria-hidden="true"><b data-fz-n>01</b> / {steps:02d}</p></header>
+        <p class="fz__count" aria-hidden="true"><b data-fz-n>01</b> / {len(STEPS):02d}</p></header>
       <div class="fz__sets">{sets}
       </div>
     </div>
