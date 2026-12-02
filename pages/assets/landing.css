@@ -12683,3 +12683,8 @@ html:root:root:root:root:root:root body.lp .ftr--row .ftr__head--c { margin-bott
 html:root:root:root:root:root:root:root:root:root:root body.lp .abs .abs__panel--intro .fw { display: inline-block !important; }
 /* v548 Home features row: a little more room between the features */
 @media (min-width: 1200px) { html:root:root:root:root:root:root:root body.lp .ftr--row .ftr__row { max-width: 84rem; gap: var(--space-6) var(--space-7); } }
+/* v549 the visible gap around the held home scenes = the standard gap (landing.js measures their inner empty space) */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { margin-top: calc(var(--sec-gap) - var(--pull-t, 0px)) !important; margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp main > .abs.is-steps { margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
+}

@@ -3292,3 +3292,31 @@
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(row);
 })();
+
+/* v549 Home: the held full-screen scenes (concept steps, features row) carry empty space inside their screen — above /
+   below their content. Pull the neighbours in by that much so the gap you SEE between sections is the standard one. */
+(() => {
+  const wide = matchMedia('(min-width: 900px)');
+  const lowest = (root) => Math.max(...[...root.querySelectorAll('h2,h3,p,li,figure,a')].map((x) => { const r = x.getBoundingClientRect(); return r.height ? r.bottom : -1e9; }));
+  const fit = () => {
+    const ftr = document.querySelector('.ftr--row'), abs = document.querySelector('.abs.is-steps');
+    [ftr, abs].forEach((s) => { if (s) { s.style.removeProperty('--pull-t'); s.style.removeProperty('--pull-b'); } });
+    if (!wide.matches) return;
+    if (ftr) {
+      const c = ftr.querySelector(':scope > .container'), head = c.firstElementChild, row = c.lastElementChild;   /* layout boxes, not the entrance transforms */
+      ftr.style.setProperty('--pull-t', Math.max(0, head.offsetTop).toFixed(0) + 'px');
+      ftr.style.setProperty('--pull-b', Math.max(0, c.clientHeight - row.offsetTop - row.offsetHeight).toFixed(0) + 'px');
+    }
+    if (abs) {
+      const pin = abs.querySelector('.abs__pin'), P = pin.getBoundingClientRect();
+      const story = abs.querySelector('.abs__panel--story'), intro = abs.querySelector('.abs__panel--intro');
+      const bot = Math.max(story ? story.getBoundingClientRect().bottom : 0, intro ? lowest(intro) : 0);
+      const pb = Math.max(0, P.bottom - bot);
+      const nx = abs.nextElementSibling;   /* two negative margins don't add up (they collapse): the section after takes it */
+      if (nx && nx === ftr) ftr.style.setProperty('--pull-t', (parseFloat(ftr.style.getPropertyValue('--pull-t')) + pb).toFixed(0) + 'px');
+      else abs.style.setProperty('--pull-b', pb.toFixed(0) + 'px');
+    }
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 150); };
+  addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
+})();
