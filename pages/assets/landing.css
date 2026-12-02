@@ -12681,3 +12681,5 @@ html:root:root:root:root:root:root body.lp .ftr--row .fr__icon { width: clamp(5.
 html:root:root:root:root:root:root body.lp .ftr--row .ftr__head--c { margin-bottom: clamp(var(--space-7), 4.5vw, var(--space-9)) !important; }
 /* v547 the title's words glide too (another rule had set its spans inline, where a transform does nothing) */
 html:root:root:root:root:root:root:root:root:root:root body.lp .abs .abs__panel--intro .fw { display: inline-block !important; }
+/* v548 Home features row: a little more room between the features */
+@media (min-width: 1200px) { html:root:root:root:root:root:root:root body.lp .ftr--row .ftr__row { max-width: 84rem; gap: var(--space-6) var(--space-7); } }
