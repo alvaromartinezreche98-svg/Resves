@@ -48,6 +48,7 @@ C = {
   kicker='Coworking · Campo de Ourique, Lisbon',
   h1_a='Your <small class="heading-aside">best</small> coworking', h1_b='<small class="heading-aside">space in</small> <span class="uh__hl">Lisbon</span>',
   sub='Work independently,<br><mark class="uh__mark">not alone.</mark>',
+  hero_sub='Desks and offices in Campo de Ourique.<br>Five minutes from Rato.',
   facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
   hero_b2='Memberships &amp; Offices',
   hd_title='For those <small class="heading-aside">who value</small> collaboration, authenticity <small class="heading-aside">and</small> <span class="tw-hl">creativity.</span>',
@@ -130,6 +131,7 @@ C = {
   kicker='Coworking · Campo de Ourique, Lisboa',
   h1_a='O seu <small class="heading-aside">espaço de</small> coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',
   sub='Trabalho independente,<br><mark class="uh__mark">não sozinho.</mark>',
+  hero_sub='Secretárias e escritórios em Campo de Ourique.<br>A cinco minutos do Rato.',
   facts=['<b>4,9</b> no Google', 'Desde <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
   hero_b2='Memberships',
   hd_title='Pensado <small class="heading-aside">para quem valoriza a</small> colaboração, autenticidade <small class="heading-aside">e</small> <span class="tw-hl">criatividade.</span>',
@@ -290,11 +292,12 @@ def build(lang):
     hero = re.sub(r'<h1 id="hero-title".*?</h1>', (
         f'<h1 id="hero-title" class="uh__title"><span class="uh__l1 sf-hero__half sf-hero__half--a"><span class="ln"><span>{c["h1_a"]}</span></span></span> '
         f'<span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em>{c["h1_b"]}</em></span></span></h1>'), hero, flags=re.S)
-    hero = re.sub(r'\s*<p class="uh__sub"[^>]*>.*?</p>', '', hero, count=1, flags=re.S)
+    hero = re.sub(r'(<p class="uh__sub"[^>]*>).*?</p>', lambda m: m.group(1) + c['hero_sub'] + '</p>', hero, count=1, flags=re.S)   # v506: a two-line subline like the offices'
     # v123: the tagline sits under the centred headline (the offices hero keeps it in its bottom group)
     # v149: the hero speaks with its eyebrow and title only (the tagline lives in the footer's brand column)
     facts = ''.join(f'<li>{f}</li>' for f in c['facts'])
-    hero = re.sub(r'<p class="uh__price".*?</p>', f'<ul class="uh__facts">{facts}</ul>', hero, flags=re.S)
+    hero = re.sub(r'\s*<p class="uh__price".*?</p>', '', hero, flags=re.S)
+    hero = re.sub(r'(<div class="uh__actions">.*?</div>)', lambda m: m.group(1) + f'\n              <ul class="uh__facts">{facts}</ul>', hero, count=1, flags=re.S)   # v506: the spec's key facts, a quiet row under the calls
     hero = re.sub(r'<div class="uh__actions">.*?</div>', (
         f'<div class="uh__actions">\n                <a class="btn btn--primary" href="{c["contact"]}" data-open-dialog="visit" data-plan="coworking">{c["cta"]}{ARROW}</a>\n'
         f'                <a class="btn btn--on-dark" href="#memberships">{c["hero_b2"]}{ARROW}</a>\n              </div>'), hero, count=1, flags=re.S)

@@ -78,6 +78,7 @@ def home(html, dest):
         inner = re.sub(r'<span class="mw(?: mw--acc)?"><span class="mw__i"[^>]*>(.*?)</span></span>', r'\1', inner, flags=re.S)
         inner = re.sub(r'\s*<br\s*/?>\s*', ' ', inner)
         return tag[:-1] + ' data-hm>' + inner + '</h2>'
+    html = re.sub(r'(<p class="uh__sub"[^>]*>)(.*?)</p>', split_sub, html, count=1, flags=re.S)   # v506: the hero subline word by word, as on the offices
     ids = '|'.join(HOME_IDS)
     return re.sub(r'(<h2\b[^>]*\bid="(?:' + ids + r')"[^>]*>)(.*?)</h2>', flat, html, flags=re.S)
 
