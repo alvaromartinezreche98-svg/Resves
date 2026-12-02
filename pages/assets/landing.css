@@ -12929,3 +12929,6 @@ html:root:root:root:root body.lp .osl .fh__scene :is(.fz-dot, .fz-bubble, .fz-en
   html:root:root:root:root body.lp .osl__art { grid-column: 2; justify-self: start; width: 8rem; padding-bottom: var(--space-6); }
 }
 @media (max-width: 767px) { html:root:root:root:root:root body.lp .osl__row.is-on .osl__name { color: var(--color-text); transform: none; } }
+/* v560 Home plan cards: the call a little taller and level with the price (bottoms aligned) */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot { align-items: flex-end !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot a.btn { align-self: flex-end !important; min-height: 2.9rem !important; padding: 0.8rem 1.15rem !important; display: inline-flex; align-items: center; }
