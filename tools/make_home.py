@@ -528,11 +528,14 @@ def build(lang):
     cm = cm.replace(' tm--dark', ' tm--dark tm--light', 1).replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"', 1).replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"', 1)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
-        f'<img src="{up}img/kitchen-coffee-corner-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '
+        f'<img src="{up}img/community-coworking-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '
         f'<span class="sx__l2"><span>{c["cm_title_home"][2]}</span></span></h2>'), cm, flags=re.S)
     energy = c['values'][1][c['values'][1].index('We often' if lang == 'en' else 'Ouvimos'):]   # the client's own line about the people
     vals = f'<p>{energy}</p>'
-    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p class="tm__quote">{c["cm_quote"]}</p>{vals}<a class="link" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>' + r'\g<2>', cm, count=1, flags=re.S)
+    # v567: one short line, as on the offices page (the quote and the link are gone; About carries them)
+    short = ('Members tell us the energy here feels special. We say it’s the people.' if lang == 'en' else
+             'Os membros dizem-nos que a energia do espaço é especial. Nós dizemos que são as pessoas.')
+    cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + f'<p>{short}</p>' + r'\g<2>', cm, count=1, flags=re.S)
     # ---------- contact: visit block + the drawn map
     # v135: the map as an interactive piece — landmark buttons (tip with the walk + a dashed route to Resvés),
     # a pulsing Resvés pin, and the address card as the one link to Google Maps. Positions = % of the 600×900
@@ -616,7 +619,7 @@ def build(lang):
   </section>'''
     partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
 
-    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n' + partners + '\n  ' + cm + '\n' + contact + '\n</main>\n')
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n  ' + cm + '\n' + partners + '\n' + contact + '\n</main>\n')
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)

@@ -13042,3 +13042,6 @@ html:root:root:root:root:root body.lp .os__slot.is-away img { visibility: hidden
 html:root:root:root:root:root:root:root:root:root:root body.lp .os .os__title .os__slot { display: inline-block !important; position: relative !important; width: calc(3px + (1.5em - 3px) * var(--og, 0)) !important; height: 0.8em !important; transform: scaleY(var(--ol, 0)) !important; opacity: 1 !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .os.is-slot .os__title .os__slot { --ol: 1; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .os.is-slot.is-slot2 .os__title .os__slot { --og: 1; }
+/* v567 the probe = the Community scene's open box (its own insets); the reviews slot waits empty while the photo flies */
+.cx__probe { position: absolute; inset: var(--cx-bt) var(--cx-bx) var(--cx-bb); border-radius: var(--radius-lg); pointer-events: none; visibility: hidden; }
+html:root:root:root:root body.lp.hp #community .tm__slot.is-wait img { visibility: hidden; }
