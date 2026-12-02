@@ -378,7 +378,7 @@ def build(lang):
         <article class="abs__panel abs__panel--story" aria-labelledby="abs-p{n}">
           <figure class="abs__pic">{img(pic, alt, '(min-width: 900px) 52vw, 92vw')}</figure>
           <div class="abs__cap">
-            <p class="abs__step"><b>0{n + 1}</b> {step}</p>
+            <p class="abs__step"><b>{n:02d}</b> {step}</p>
             <h3 id="abs-p{n}" class="abs__h">{title}</h3>
             <p class="abs__text">{text}</p>
             {link}
