@@ -12675,3 +12675,7 @@ html:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-swap .abs_
   }
 }
 @media (min-width: 900px) and (min-height: 640px) { html:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { display: block !important; } }
+/* v546 Home features row: bigger icons, the features closer together (the row a little narrower), less air under the head */
+html:root:root:root:root:root:root body.lp .ftr--row .fr__icon { width: clamp(5.5rem, 8vw, 8rem); margin-bottom: var(--space-2); }
+@media (min-width: 1200px) { html:root:root:root:root:root:root body.lp .ftr--row .ftr__row { max-width: 76rem; margin-inline: auto; gap: var(--space-6) var(--space-4); } }
+html:root:root:root:root:root:root body.lp .ftr--row .ftr__head--c { margin-bottom: clamp(var(--space-7), 4.5vw, var(--space-9)) !important; }
