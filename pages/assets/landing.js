@@ -3012,3 +3012,41 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); live.addEventListener('change', tick); tick();
 })();
+/* v500 About: as on the offices page — the last panel's photo (People) shrinks into the small frame in the reviews
+   title while the page moves on from the held panels (scroll-driven, reversible): first it flies and narrows into a
+   thin line between "Our" and "members", then the line opens while the words part (--tg on the slot, 0 → 1) */
+(() => {
+  const sec = document.querySelector('[data-apx]'), slot = document.querySelector('.ip--about [data-tm-slot]');
+  if (!sec || !slot) return;
+  const cards = [...sec.querySelectorAll('.apn__card')], last = cards[cards.length - 1], pic = last && last.querySelector('.apn__pic'), img = pic && pic.querySelector('img');
+  if (!pic || !img) return;
+  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, inOut = (t) => t * t * (3 - 2 * t);
+  const live = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+  const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  let flyer = null, q = false;
+  const off = () => { slot.style.removeProperty('--tg'); slot.style.removeProperty('--slot-o'); pic.style.visibility = ''; if (flyer) flyer.style.display = 'none'; };
+  const render = () => {
+    q = false;
+    if (!live.matches) { off(); return; }
+    const vh = innerHeight, t = clamp((vh * 1.2 - slot.getBoundingClientRect().top) / vh);
+    const g = inOut(clamp((t - 0.65) / 0.35));
+    slot.style.setProperty('--tg', g.toFixed(3));
+    slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
+    const flying = t > 0 && t < 1 && last.classList.contains('is-in');
+    if (!flying) { pic.style.visibility = ''; if (flyer) flyer.style.display = 'none'; if (t > 0 && t < 1) slot.style.setProperty('--slot-o', '1'); return; }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
+    const fi = flyer.firstChild;
+    if (fi.getAttribute('src') !== img.getAttribute('src')) { fi.srcset = img.getAttribute('srcset') || ''; fi.sizes = '30vw'; fi.src = img.getAttribute('src'); }
+    pic.style.visibility = 'visible';
+    const A = pic.getBoundingClientRect(), B = slot.getBoundingClientRect(), e0 = clamp(t / 0.65), e = e0 * e0 * (3 - 2 * e0);
+    const Ln = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
+    const r0 = Math.min(rad(pic), A.width / 2);
+    const p = t < 0.65
+      ? { left: lerp(A.left, Ln.left, e), top: lerp(A.top, Ln.top, e), width: lerp(A.width, Ln.width, e), height: lerp(A.height, Ln.height, e), r: lerp(r0, 2, e) }
+      : { left: Math.min(B.left, Ln.left), top: B.top, width: Math.max(3, B.width), height: B.height, r: lerp(2, rad(slot) || 8, g) };
+    Object.assign(flyer.style, { display: 'block', left: `${p.left}px`, top: `${p.top}px`, width: `${p.width}px`, height: `${p.height}px`, borderRadius: `${p.r}px` });
+    pic.style.visibility = 'hidden';
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
+  addEventListener('resize', render); live.addEventListener('change', render); render();
+})();

@@ -859,8 +859,8 @@ def about(lang, c, community):
     cm = re.sub(r'class="section tm[^"]*"', 'class="section tm tm--dark tm--light"', cm, count=1)   # v359: the offices page's reviews layout
     cm = re.sub(r'id="community" data-tone="[a-z]+"', 'id="community" data-tone="sage"', cm, count=1)
     # v499: title and lead as on the offices page — a photo slot inside a two-line title, one short line under it
-    slot = ('<span class="tm__slot" data-tm-slot aria-hidden="true"><img src="img/community-coworking-800.webp" srcset="img/community-coworking-800.webp 800w, '
-            'img/community-coworking-1600.webp 1600w" sizes="12rem" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>')
+    slot = ('<span class="tm__slot" data-tm-slot aria-hidden="true"><img src="img/kitchen-coffee-corner-800.webp" srcset="img/kitchen-coffee-corner-800.webp 800w, '
+            'img/kitchen-coffee-corner-1600.webp 1600w" sizes="12rem" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>')
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
         '<h2 id="community-title" class="tm__title" data-acf="community_title"><span class="sx__l1"><span>' + ('Our ' if en else 'Os nossos ') + slot +
         ('members,' if en else 'membros,') + '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') +
