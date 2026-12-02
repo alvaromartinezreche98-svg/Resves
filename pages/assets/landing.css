@@ -12280,3 +12280,7 @@ html:root:root:root:root:root:root:root:root:root body.lp .pk__title .pk__slot {
   html:root:root:root:root:root:root:root body.lp .fz__name { white-space: nowrap; font-size: clamp(1.2rem, 0.75rem + 0.95vw, 1.75rem); }
   html:root:root:root:root body.lp .fz__txt { max-width: 22ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+/* v518: the flush middle pair keeps its edge but centres its own content, like the others */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root body.lp .fz__it:is(:nth-child(2), :nth-child(5)) { justify-items: center; text-align: center; }
+}
