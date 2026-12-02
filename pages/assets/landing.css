@@ -12708,3 +12708,14 @@ html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__
 }
 /* v552 Home memberships head: no separate VAT line (on request) */
 html:root:root:root:root:root:root body.lp.hp .mb__head--split .mb__vat { display: none !important; }
+/* v553 Home concept steps: photo and text side by side again; the text sits at the foot of its own column (level with
+   the photo's bottom), keeping the larger sizes */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; row-gap: 0; column-gap: clamp(var(--space-6), 3vw, var(--space-8));
+    align-items: end; justify-items: stretch; top: calc(var(--header-h) + var(--space-6)); bottom: var(--space-10);
+  }
+  html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__pic { height: min(100%, 40rem) !important; width: 100%; aspect-ratio: auto; align-self: center; }
+  html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-self: end; align-content: end; max-width: none; padding-bottom: var(--space-2); }
+  html:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__text { max-width: 34ch; }
+}
