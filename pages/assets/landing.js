@@ -3337,4 +3337,5 @@
   const rows = [...list.children];
   const open = (r) => rows.forEach((x) => x.classList.toggle('is-on', x === r));
   rows.forEach((r) => { r.addEventListener('pointerenter', () => open(r)); r.addEventListener('focusin', () => open(r)); });
+  list.addEventListener('pointerleave', () => open(null));   /* v561: rows stay open; hover only lights the name */
 })();

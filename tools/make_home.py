@@ -430,7 +430,7 @@ def build(lang):
     def orow(n, o, art):
         per = f' <span>{o["per"]}</span>' if o['per'] else ''
         return (f'''
-        <li class="osl__row{" is-on" if n == 0 else ""}" style="--k:{n}">
+        <li class="osl__row" style="--k:{n}">
           <div class="osl__top"><span class="osl__n">{n + 1:02d}</span><h3 class="osl__name">{o["name"]}</h3><p class="osl__price"><b>{o["price"]}</b>{per}</p></div>
           <div class="osl__more"><div class="osl__body">
             <div class="osl__copy"><p class="osl__text">{o["text"]}</p><p class="osl__note">{o["note"]}</p>
