@@ -12662,3 +12662,6 @@ html:root:root:root:root body.lp .ftr--row .fr__note { margin: 0; font-size: var
 /* v542 Home features: six in the row (pet-friendly stays on the Features page) */
 @media (min-width: 1200px) { html:root:root:root:root:root body.lp .ftr--row .ftr__row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); } }
 @media (min-width: 768px) and (max-width: 1199px) { html:root:root:root:root:root body.lp .ftr--row .ftr__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* v543 Home concept steps: words as inline-blocks for the word-by-word glide; the old fade swap is off */
+html:root:root:root:root:root:root:root body.lp .abs .fw { display: inline-block; }
+html:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-swap .abs__panel--intro > * { animation: none !important; }

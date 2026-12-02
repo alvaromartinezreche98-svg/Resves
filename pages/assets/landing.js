@@ -1568,17 +1568,44 @@
   const run = sec.querySelector('[data-abs-run]'), track = sec.querySelector('[data-abs-track]');
   const bar = sec.querySelector('[data-abs-bar]'), now = sec.querySelector('[data-abs-now]');
   const panels = [...track.children], intro = panels[0], n = panels.length;
+  /* v543: each word of the intro in its own inline-block (text nodes only; the markup stays) for the FLIP */
+  const words = [];
+  intro.querySelectorAll('.eyebrow__title, .abs__title, .abs__lead').forEach((root) => {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) if (walk.currentNode.nodeValue.trim()) nodes.push(walk.currentNode);
+    nodes.forEach((t) => {
+      const frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = part; frag.append(sp); words.push(sp);
+      });
+      t.replaceWith(frag);
+    });
+  });
   const rm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 900px)');
   let raf = 0, live = false, last = -1, on = false, swapT = 0, swapE = 0;
   const set = (i) => {
     if (i === last) return; last = i;
     now.textContent = String(i + 1).padStart(2, '0');
     const was0 = sec.classList.contains('is-s0');
-    sec.classList.toggle('is-s0', i === 0);
-    if (live && was0 !== (i === 0) && sec.classList.contains('is-seen')) {   /* v539: the lines fade up and re-settle while the column glides; alignment swaps unseen */
-      clearTimeout(swapT); clearTimeout(swapE); sec.classList.remove('is-swap'); void sec.offsetWidth; sec.classList.add('is-swap');
-      swapT = setTimeout(() => sec.classList.toggle('is-c', i === 0), 380); swapE = setTimeout(() => sec.classList.remove('is-swap'), 1100);
-    } else sec.classList.toggle('is-c', i === 0);
+    if (live && was0 !== (i === 0) && sec.classList.contains('is-seen') && words.length) {
+      /* v543: FLIP, word by word — every word travels from its place in the centred block to its place in the left
+         column (and back), in a soft wave; the column itself jumps, the words carry the motion */
+      const first = words.map((w) => w.getBoundingClientRect());
+      words.forEach((w) => w.getAnimations().forEach((a) => a.cancel()));
+      intro.style.transition = 'none';
+      sec.classList.toggle('is-s0', i === 0); sec.classList.toggle('is-c', i === 0);
+      void intro.offsetWidth;
+      const lastR = words.map((w) => w.getBoundingClientRect());
+      words.forEach((w, k) => {
+        const dx = first[k].left - lastR[k].left, dy = first[k].top - lastR[k].top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+        w.animate([{ transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }, { transform: 'none' }],
+          { duration: 1100, delay: Math.min(k * 9, 380), easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'backwards' });
+      });
+      requestAnimationFrame(() => { intro.style.transition = ''; });
+    } else { sec.classList.toggle('is-s0', i === 0); sec.classList.toggle('is-c', i === 0); }
     panels.forEach((el, k) => { el.classList.toggle('is-current', k === i); el.classList.toggle('is-past', k > 0 && k < i); el.toggleAttribute('inert', live && k > 0 && k !== i); });
   };
   const frame = () => {
@@ -1598,10 +1625,10 @@
     sec.classList.toggle('is-steps', live);
     sec.classList.remove('is-pinned');
     if (live) {
-      intro.style.transform = 'none';
-      const T = track.getBoundingClientRect(), I = intro.getBoundingClientRect();
-      intro.style.transform = '';
-      sec.style.setProperty('--ix', ((T.width - I.width) / 2 - (I.left - T.left)).toFixed(1) + 'px');
+      intro.style.transition = 'none'; intro.style.transform = 'none';
+      const I = intro.getBoundingClientRect(), mid = document.documentElement.clientWidth / 2;   /* v543: the screen's own middle */
+      intro.style.transform = ''; void intro.offsetWidth; intro.style.transition = '';
+      sec.style.setProperty('--ix', (mid - (I.left + I.width / 2)).toFixed(1) + 'px');
     } else { panels.forEach((el) => { el.classList.add('is-current'); el.classList.remove('is-past'); el.removeAttribute('inert'); }); }
     last = -1; frame();
   };
@@ -1611,7 +1638,7 @@
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
   wide.addEventListener('change', measure); rm.addEventListener('change', measure);
-  addEventListener('load', measure);
+  addEventListener('load', measure); if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();
 
