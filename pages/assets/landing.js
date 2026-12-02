@@ -1990,7 +1990,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax, .fz, #floors')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .fu, .hx, .oc, .wr, .ax, .fz, #floors')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2002,7 +2002,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax, .fz, #floors') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .ahs, .fu, .hx, .oc, .wr, .ax, .fz, #floors') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -3175,4 +3175,72 @@
   const tick = () => { q = false; stack(); pick(); };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); wide.addEventListener('change', tick); tick();
+})();
+
+/* v528 About hero: the photo slider (autoplay with a progress line, the cards pick a slide; pauses on hover, off
+   screen, hidden tab) and, on wider screens, the flight — while the page scrolls to "Who we are", the photo in view
+   leaves the box, shrinks and takes the arch, landing as that section's photo (reversible, scroll-driven). */
+(() => {
+  const sec = document.querySelector('[data-ahs]'); if (!sec) return;
+  const box = sec.querySelector('.ahs__box'), slides = [...sec.querySelectorAll('.ahs__slide')], cards = [...sec.querySelectorAll('.ahs__card')];
+  const track = sec.querySelector('.ahs__track'), bar = sec.querySelector('.ahs__bar i'), now = sec.querySelector('.ahs__now');
+  const copy = sec.querySelector('.ahs__copy'), nav = sec.querySelector('.ahs__nav'), slidesEl = sec.querySelector('.ahs__slides'), shade = sec.querySelector('.ahs__shade');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, n = slides.length, DUR = 6500;
+  let cur = 0, start = performance.now(), hold = false, flying = false, visible = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('is-in')));
+  const go = (k) => {
+    cur = (k + n) % n; start = performance.now();
+    slides.forEach((s, i) => s.classList.toggle('is-on', i === cur));
+    cards.forEach((c, i) => { c.classList.toggle('is-on', i === cur); c.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    track.style.setProperty('--at', String(Math.min(cur, Math.max(0, n - 2))));
+    now.textContent = String(cur + 1).padStart(2, '0');
+  };
+  cards.forEach((c, i) => c.addEventListener('click', () => go(i)));
+  box.addEventListener('pointerenter', () => { hold = true; }); box.addEventListener('pointerleave', () => { hold = false; start = performance.now() - (parseFloat(bar.style.getPropertyValue('--ap')) || 0) * DUR; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 }).observe(box);
+  const loop = (t) => {
+    if (!reduce && !hold && !flying && visible && !document.hidden) {
+      const f = (t - start) / DUR;
+      if (f >= 1) go(cur + 1); else bar.style.setProperty('--ap', f.toFixed(4));
+    } else if (hold || flying || !visible || document.hidden) { start = t - (parseFloat(bar.style.getPropertyValue('--ap')) || 0) * DUR; }
+    requestAnimationFrame(loop);
+  };
+  go(0); requestAnimationFrame(loop);
+
+  /* the flight */
+  const pic = document.querySelector('.aw__pic'), pimg = pic && pic.querySelector('img'); if (!pic || !pimg) return;
+  const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  let flyer = null, q = false, shown = -1;
+  const swapPic = () => {   /* the arch shows the photo that flew in */
+    const si = slides[cur].querySelector('img');
+    if (shown === cur) return; shown = cur;
+    pimg.srcset = si.getAttribute('srcset') || ''; pimg.src = si.getAttribute('src'); pimg.alt = si.alt;
+    if (flyer) { const fi = flyer.firstChild; fi.srcset = pimg.srcset; fi.sizes = '60vw'; fi.src = pimg.src; }
+  };
+  const rest = () => { flying = false; if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; slidesEl.style.visibility = ''; shade.style.visibility = ''; box.style.background = '';
+    copy.style.removeProperty('--ahs-o'); copy.style.opacity = ''; nav.style.opacity = ''; };
+  const render = () => {
+    q = false;
+    if (!live.matches) { rest(); return; }
+    const P = pic.getBoundingClientRect(), A = box.getBoundingClientRect();
+    const D = Math.max(1, P.top + scrollY - (innerHeight - P.height) / 2);
+    const t = clamp(scrollY / D);
+    if (t <= 0) { rest(); return; }
+    if (!flying) { flying = true; swapPic(); }
+    const o = String(clamp(1 - t * 4).toFixed(3));
+    copy.style.opacity = o; nav.style.opacity = o;
+    slidesEl.style.visibility = 'hidden'; shade.style.visibility = 'hidden'; box.style.background = 'transparent';
+    if (t >= 1) { if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; return; }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); shown = -1; swapPic(); }
+    const e = ease(t), r0 = rad(box), tr = lerp(r0, P.width / 2, e), br = lerp(r0, Math.min(rad(pic) || r0, 40), e);
+    Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, P.left, e)}px`, top: `${lerp(A.top, P.top, e)}px`, width: `${lerp(A.width, P.width, e)}px`, height: `${lerp(A.height, P.height, e)}px`,
+      borderRadius: `${tr}px ${tr}px ${br}px ${br}px / ${tr}px ${tr}px ${br}px ${br}px` });
+    pic.style.visibility = 'hidden';
+  };
+  const ask = () => { if (!q) { q = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); live.addEventListener('change', ask);
+  cards.forEach((c) => c.addEventListener('click', () => { shown = -1; }));
+  render();
 })();

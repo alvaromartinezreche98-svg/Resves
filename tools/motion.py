@@ -15,7 +15,7 @@ an entrance class (*__in, sf-in, reveal, sf-reveal).
 import re
 from html.parser import HTMLParser
 
-EXCLUDE_ANCESTOR = {'sf-hero', 'wi', 'st', 'cx', 'tm', 'fq', 'qm', 'og', 'po2', 'modal', 'preloader', 'quote-bar', 'faq__a', 'lg__doc', 'uh', 'un'}
+EXCLUDE_ANCESTOR = {'sf-hero', 'wi', 'st', 'cx', 'tm', 'fq', 'qm', 'og', 'po2', 'modal', 'preloader', 'quote-bar', 'faq__a', 'lg__doc', 'uh', 'un', 'ahs'}
 OWN_ENTRANCE = re.compile(r'(__in\b|\bsf-in\b|\breveal\b|\bsf-reveal\b|\bw\b)')
 BLOCK = re.compile(r'(__head\b|__copy\b|\bmb__more-head\b)')                  # a heading block: its children enter as one sequence
 STAGGER = re.compile(r'(__grid\b|__list\b|\bmb__more-list\b|\bftr__bento\b|\blgs__grid\b)')

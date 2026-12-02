@@ -850,25 +850,43 @@ def _stamp(t, lang):
             f'<svg class="ast__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{paths}</svg></div>')
 
 
+AHS = {'en': [('lounge-window-plants', 'Lounge'), ('plant-wall-art', 'Plant wall'), ('meeting-room', 'Meeting room'),
+               ('kitchen-coffee-corner', 'Kitchen'), ('private-office-wood-door', 'Private offices')],
+       'pt': [('lounge-window-plants', 'Sala de estar'), ('plant-wall-art', 'Parede verde'), ('meeting-room', 'Sala de reuniões'),
+               ('kitchen-coffee-corner', 'Cozinha'), ('private-office-wood-door', 'Escritórios privados')]}
+
+
 def about_hero(lang, p, visit):
-    """v362: after mkvision.studio — an isometric drawing of the room on top, the headline under it. On load the room
-    assembles; it floats while idle and follows the pointer a little; on scroll (pinned) it comes apart."""
-    from iso_room import room
+    """v528: after leftcoast.refractweb.com — a photo slider in a box as wide as the content, the copy left and centred
+    on it (pill label, title, line, calls), the count with a progress line and the slide cards bottom right. On scroll
+    the photo in view shrinks, takes the arch and lands in the next section (Who we are), as on the home/offices pages."""
     en = lang == 'en'
     sub = re.sub(r'<br>|</?mark[^>]*>', ' ', p['sub']).replace('  ', ' ').strip()
-    # v397: the offices' hero type (big caps, light small words, one accent in clay)
     h1_label = 'It’s all about the people.' if en else 'É tudo sobre as pessoas.'
-    h1 = ('It’s all<small class="heading-aside">about</small><span class="ah2__l2"><small class="heading-aside">the</small><span class="fh__acc">people.</span></span>' if en else
-          'É tudo<small class="heading-aside">sobre</small><span class="ah2__l2"><small class="heading-aside">as</small><span class="fh__acc">pessoas.</span></span>')
-    badge = 'Since 2019 · Campo de Ourique' if en else 'Desde 2019 · Campo de Ourique'
-    return f"""<section class="ah2" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-ah2>
-    <div class="ah2__pin">
-      <div class="ah2__art" data-acf="hero_illustration">{room(lang)}</div>
-      <div class="container ah2__copy">
-        <p class="label ah2__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
-        <h1 id="hero-title" class="ah2__title" aria-label="{h1_label}" data-acf="hero_title">{h1}</h1>
-        <p class="ah2__sub" data-acf="hero_subtitle">{sub}</p>
-        <div class="ah2__actions">{visit}<a class="btn btn--outline" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
+    h1 = ('It’s all about the <span class="ahs__acc">people.</span>' if en else 'É tudo sobre as <span class="ahs__acc">pessoas.</span>')
+    sl = AHS[lang]; n = len(sl); where = 'Campo de Ourique, Lisboa'
+    slides = ''.join(f'\n        <figure class="ahs__slide{" is-on" if k == 0 else ""}" data-k="{k}">{img(name, lang, "(min-width: 1440px) 1380px, 96vw", lazy=k > 0)}</figure>'
+                     for k, (name, _) in enumerate(sl))
+    cards = ''.join(f'\n            <li><button class="ahs__card{" is-on" if k == 0 else ""}" type="button" data-k="{k}" aria-label="{t} ({k + 1} / {n})">'
+                    f'<img src="/img/{name}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">'
+                    f'<span class="ahs__cn"><b>{t}</b><span>{where}</span></span></button></li>' for k, (name, t) in enumerate(sl))
+    return f"""<section class="ahs" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-ahs>
+    <div class="container ahs__wrap">
+      <div class="ahs__box">
+        <div class="ahs__slides" data-acf="hero_slides">{slides}
+        </div>
+        <div class="ahs__shade" aria-hidden="true"></div>
+        <div class="ahs__copy">
+          <p class="ahs__kicker" data-acf="hero_kicker">{p["kicker"]}</p>
+          <h1 id="hero-title" class="ahs__title" aria-label="{h1_label}" data-acf="hero_title">{h1}</h1>
+          <p class="ahs__sub" data-acf="hero_subtitle">{sub}</p>
+          <div class="ahs__actions">{visit}<a class="btn btn--outline ahs__ghost" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
+        </div>
+        <div class="ahs__nav">
+          <p class="ahs__count" aria-hidden="true"><span class="ahs__now">01</span><span class="ahs__bar"><i></i></span><span>{n:02d}</span></p>
+          <div class="ahs__cards"><ul class="ahs__track" aria-label="{"Photos of the space" if en else "Fotografias do espaço"}">{cards}
+          </ul></div>
+        </div>
       </div>
     </div>
   </section>"""

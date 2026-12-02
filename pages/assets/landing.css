@@ -12416,3 +12416,87 @@ html:root:root body.lp .ax .ax__stats { margin-top: var(--space-6); }
   :root body.lp .ax.is-armed .ax__lab { opacity: 0; transform: translateY(18px); }
   :root body.lp .ax.is-in .ax__lab { opacity: 1; transform: none; transition: opacity 0.7s ease 0.1s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s; }
 }
+/* ==========================================================================
+   v528 ABOUT HERO · photo slider in a box (after leftcoast.refractweb.com). The box is as wide as the content and
+   fills the screen under the header; the copy sits left and centred on the photo; bottom right the count with the
+   progress line and the slide cards. On scroll the photo in view flies into the arch of "Who we are" (landing.js).
+   ========================================================================== */
+:root:root body.lp .ahs { position: relative; padding: calc(var(--header-h) + var(--space-3)) 0 0; }
+:root:root body.lp .ahs__box {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-lg);
+  height: max(34rem, calc(100svh - var(--header-h) - var(--space-3) - var(--space-5))); background: var(--color-surface-darkest);
+}
+:root:root body.lp .ahs__slides, :root:root body.lp .ahs__slide { position: absolute; inset: 0; margin: 0; }
+:root:root body.lp .ahs__slide { opacity: 0; transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1); }
+:root:root body.lp .ahs__slide.is-on { opacity: 1; z-index: 1; }
+:root:root body.lp .ahs__slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
+:root:root body.lp .ahs__slide.is-on img { transform: scale(1); }
+:root:root body.lp .ahs__shade {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-scrim) 72%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 30%, transparent) 50%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 75%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 0%, transparent) 35%);
+}
+:root:root body.lp .ahs__copy {
+  position: absolute; z-index: 3; left: clamp(var(--space-5), 3.4vw, var(--space-8)); top: 50%; transform: translateY(-50%);
+  width: min(46rem, 62%); display: grid; justify-items: start; gap: var(--space-5); color: var(--color-text-on-dark);
+}
+:root:root body.lp .ahs__kicker {
+  margin: 0; padding: var(--space-2) var(--space-4); border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 35%, transparent); border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-scrim) 25%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-on-dark);
+}
+html:root:root:root:root:root:root body.lp .ahs__title {
+  margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.03em;
+  color: var(--color-text-on-dark); text-transform: none; max-width: 12ch; text-wrap: balance;
+}
+:root:root body.lp .ahs__acc { color: var(--color-accent-text-on-dark); }
+:root:root body.lp .ahs__sub { margin: 0; max-width: 40ch; font-size: var(--fs-lead); line-height: 1.45; color: color-mix(in srgb, var(--color-text-on-dark) 88%, transparent); }
+:root:root body.lp .ahs__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+html:root:root:root body.lp .ahs .ahs__ghost { color: var(--color-text-on-dark); border-color: color-mix(in srgb, var(--color-text-on-dark) 45%, transparent); background: color-mix(in srgb, var(--color-scrim) 20%, transparent); }
+html:root:root:root body.lp .ahs .ahs__ghost:hover { background: var(--color-text-on-dark); color: var(--color-text); border-color: var(--color-text-on-dark); }
+:root:root body.lp .ahs__nav { position: absolute; z-index: 3; right: 0; bottom: clamp(var(--space-4), 2.4vw, var(--space-6)); width: min(40rem, 44%); display: grid; gap: var(--space-4); }
+:root:root body.lp .ahs__count {
+  margin: 0; margin-right: clamp(var(--space-4), 2.4vw, var(--space-6)); display: flex; align-items: center; gap: var(--space-4);
+  font-family: var(--font-label); font-size: var(--fs-small); font-weight: 700; color: var(--color-text-on-dark); font-variant-numeric: tabular-nums;
+}
+:root:root body.lp .ahs__bar { position: relative; flex: 1; height: 2px; background: color-mix(in srgb, var(--color-text-on-dark) 30%, transparent); overflow: hidden; }
+:root:root body.lp .ahs__bar i { position: absolute; inset: 0; background: var(--color-text-on-dark); transform-origin: left; transform: scaleX(var(--ap, 0)); }
+:root:root body.lp .ahs__cards { overflow: hidden; }
+:root:root body.lp .ahs__track { --cw: 17rem; display: flex; gap: var(--space-3); margin: 0; padding: 0; list-style: none; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); transform: translateX(calc(var(--at, 0) * (var(--cw) + var(--space-3)) * -1)); }
+:root:root body.lp .ahs__track li { flex: 0 0 var(--cw); }
+:root:root body.lp .ahs__card {
+  width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); text-align: left; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 22%, transparent); border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text-on-dark) 14%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--color-text-on-dark); opacity: 0.7; transition: opacity 0.4s ease, background-color 0.4s ease;
+}
+:root:root body.lp .ahs__card.is-on, :root:root body.lp .ahs__card:hover { opacity: 1; background: color-mix(in srgb, var(--color-text-on-dark) 22%, transparent); }
+:root:root body.lp .ahs__card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+:root:root body.lp .ahs__card img { width: 5rem; height: 4rem; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
+:root:root body.lp .ahs__cn { display: grid; gap: 2px; min-width: 0; }
+:root:root body.lp .ahs__cn b { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); line-height: 1.2; }
+:root:root body.lp .ahs__cn span { font-size: var(--fs-small); color: color-mix(in srgb, var(--color-text-on-dark) 75%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* entrance */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .ahs:not(.is-in) :is(.ahs__kicker, .ahs__title, .ahs__sub, .ahs__actions, .ahs__nav) { opacity: 0; transform: translateY(22px); }
+  :root:root body.lp .ahs.is-in :is(.ahs__kicker, .ahs__title, .ahs__sub, .ahs__actions, .ahs__nav) { transition: opacity 0.8s ease var(--d, 0s), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s); }
+  :root:root body.lp .ahs__title { --d: 0.1s; } :root:root body.lp .ahs__sub { --d: 0.22s; } :root:root body.lp .ahs__actions { --d: 0.32s; } :root:root body.lp .ahs__nav { --d: 0.5s; }
+  :root:root body.lp .ahs:not(.is-in) .ahs__box { clip-path: inset(6% 4% 6% 4% round var(--radius-lg)); }
+  :root:root body.lp .ahs.is-in .ahs__box { clip-path: inset(0 0 0 0 round var(--radius-lg)); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  :root:root body.lp .ahs .ahs__copy { opacity: var(--ahs-o, 1); }
+}
+/* the flight into "Who we are" */
+.ahs-flyer { position: fixed; z-index: calc(var(--z-header) - 1); overflow: hidden; pointer-events: none; display: none; will-change: left, top, width, height; }
+.ahs-flyer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 899px) {
+  :root:root body.lp .ahs__box { height: max(36rem, calc(100svh - var(--header-h) - var(--space-3) - var(--space-4))); }
+  :root:root body.lp .ahs__copy { top: auto; bottom: calc(var(--space-6) + 2.5rem); transform: none; width: auto; right: var(--space-5); left: var(--space-5); gap: var(--space-4); }
+  :root:root body.lp .ahs__shade { background: linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 80%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 35%, transparent) 60%, color-mix(in srgb, var(--color-scrim) 10%, transparent) 100%); }
+  :root:root body.lp .ahs__nav { left: var(--space-5); right: var(--space-5); width: auto; bottom: var(--space-5); }
+  :root:root body.lp .ahs__count { margin-right: 0; }
+  :root:root body.lp .ahs__cards { display: none; }
+  :root:root body.lp .ahs__actions .btn { flex: 1 1 auto; justify-content: center; }
+}
+html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost { color: var(--color-text-on-dark) !important; border-color: color-mix(in srgb, var(--color-text-on-dark) 55%, transparent) !important; background: color-mix(in srgb, var(--color-scrim) 20%, transparent) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:hover { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; border-color: var(--color-text-on-dark) !important; }
