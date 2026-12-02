@@ -280,6 +280,28 @@ def ms_card(p, c, pid, k, extra_id=''):
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div></article>')
 
 
+def pk_card(p, c, pid, k, extra_id=''):
+    """v511 Memberships 'Pick your plan' after the Features floors: a white card — the plan's name, its facts as a
+    chip line and the round arrow on top, a large photo, then price, price list and the call."""
+    name, href, kind = p['cta']
+    attrs = {'ext': f'href="{href}" rel="noopener"', 'visit': f'href="{c["contact"]}" data-open-dialog="visit" data-plan="dedicated-desk"',
+             'anchor': 'href="#contact"', 'page': f'href="{href}"'}[kind]
+    a, _ = MS_PICS[k]
+    price = f'{"<span>" + p["from_"] + "</span> " if p["from_"] else ""}<b>{p["price"]}</b>{" <span>" + p["per"] + "</span>" if p["per"] else ""}'
+    rows = ''.join(f'<li><span>{x}</span><b>{y}</b></li>' for x, y in p['rows'])
+    chips = ''.join(f'<li>{v}</li>' for _, v in p.get('spec', []))
+    pre = f'<span id="{extra_id}" class="mb__anchor" aria-hidden="true"></span>' if extra_id else ''
+    note = f'<p class="pk__note">{p["note"]}</p>' if p.get('note') else ''
+    return (f'\n        <article class="pk__card{" pk__card--featured" if p.get("featured") else ""}" id="{pid}" style="--k:{k}" data-pk-card '
+            f'data-line="{re.sub("<[^>]+>", "", p["line"]).replace(chr(34), "&quot;")}" data-text="{re.sub("<[^>]+>", "", p["text"]).replace(chr(34), "&quot;")}">{pre}'
+            f'<div class="pk__top"><div><h3 class="pk__name">{p["name"]}</h3><ul class="pk__chips">{chips}</ul></div>'
+            f'<span class="pk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>'
+            f'<figure class="pk__pic" aria-hidden="true">{_pic(a, "pk__img", "(min-width: 1024px) 46vw, 100vw")}<span class="pk__num">{k + 1:02d}</span></figure>'
+            f'<div class="pk__foot"><div class="pk__buy"><p class="pk__price">{price}</p>'
+            f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div>'
+            + (f'<ul class="pk__rows">{rows}</ul>' if rows else '') + note + '</div></article>')
+
+
 def other_solutions(lang, c, oid):
     """v374 after edge.studio "Our focus": the title + lead stick on the left; on the right the three solutions stack as
     panels — filled and open in turn, joined by inverted corners — each with its drawn icon, a big price and a CTA."""
@@ -337,7 +359,8 @@ def other_solutions(lang, c, oid):
 def memberships(lang, c):
     en = lang == 'en'
     ids = ['hot-desk', 'dedicated-desks', 'team-spaces', 'private-offices'] if en else ['hot-desk', 'secretarias-dedicadas', 'espacos-para-equipas', 'escritorios-privados']
-    cards = ''.join(ms_card(dict(p, **MS_SHORT[lang][i]), c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(c['plans']))   # v348 · v404 short copy
+    plans = [dict(p, **MS_SHORT[lang][i]) for i, p in enumerate(c['plans'])]   # v348 · v404 short copy
+    cards = ''.join(pk_card(p, c, ids[i], i, 'passes' if i == 0 else '') for i, p in enumerate(plans))   # v511 floors-style cards
     vo, ev = c['others']
     meeting = (dict(name='Meeting Room', text='The meeting room can also be booked by the hour if you are not a member.', price='20€', per='/ hour', note='Non-members', cta=('Contact Us', '#contact'))
                if en else dict(name='Sala de Reuniões', text='A sala de reuniões também pode ser reservada à hora, mesmo sem ser membro.', price='20€', per='/ hora', note='Não membros', cta=('Contacte-nos', '#contact')))
@@ -380,14 +403,15 @@ def memberships(lang, c):
       </ul>'''
     return f'''
   <!-- ============================================ Plans: the homepage cards, one anchor per plan -->
-  <section class="section mb mb--page" id="plans" data-tone="linen" aria-labelledby="mb-title">
-    <div class="container">
-      <header class="mb__head"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
+  <section class="section pk" id="plans" data-tone="linen" aria-labelledby="mb-title" data-pk-sec>
+    <div class="container pk__grid">
+      <header class="pk__side"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
         <p class="label">{c["mb_label"]}</p>
-        <h2 id="mb-title" class="mb__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
-        <p class="mb__vat hm-lead">{vat}</p>
+        <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
+        <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
+        <div class="pk__now" aria-hidden="true"><b data-pk-name>{plans[0]["name"]}</b><span data-pk-line>{re.sub("<[^>]+>", "", plans[0]["line"])}</span><small data-pk-text>{re.sub("<[^>]+>", "", plans[0]["text"])}</small></div>
       </header>
-      <div class="msc__grid">{cards}
+      <div class="pk__cards">{cards}
       </div>
     </div>
   </section>

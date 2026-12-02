@@ -12095,3 +12095,66 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__me
   :root:root:root:root body.lp .fz__it { width: min(18vw, 14rem); }
 }
 @media (max-width: 899px) { :root:root:root:root:root:root:root body.lp .fz__name { font-size: clamp(1.15rem, 0.9rem + 1vw, 1.4rem); } :root:root:root:root body.lp .fz__txt { font-size: var(--fs-small); } }
+/* ==========================================================================
+   v511 Memberships 'Pick your plan' — after the Features floors: the head holds on the left (label, title, line, a
+   rule, then the plan in view: its name in clay, its line and words, swapping as you scroll); on the right the four
+   plans as white cards — name, facts as a chip line, the round arrow, a large photo, then price, call and price list.
+   Phones: no hold, the cards one under another.
+   ========================================================================== */
+:root:root:root:root:root body.lp main > .section.pk:not([hidden]) { display: block; min-height: 0; padding-block: var(--section-y); }
+:root body.lp .pk__grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); column-gap: clamp(var(--space-7), 6vw, var(--space-11)); align-items: start; }
+:root body.lp .pk__side { position: sticky; top: calc(var(--header-h) + var(--space-5)); min-height: calc(100svh - var(--header-h) - var(--space-8)); display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); }
+:root body.lp .pk__side .label { margin: 0; }
+:root:root:root body.lp .pk__title { margin: 0; }
+:root body.lp .pk__lead { margin: 0; max-width: 30ch; }
+:root body.lp .pk__vat { display: block; margin-top: var(--space-2); font-size: var(--fs-small); color: var(--color-text-muted); }
+:root body.lp .pk__now { display: grid; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-6); border-top: 1.5px solid var(--color-text); max-width: 34ch; transition: opacity 0.3s ease, transform 0.35s ease; }
+:root body.lp .pk__now.is-swap { opacity: 0; transform: translateY(10px); }
+:root body.lp .pk__now b { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 1.4vw, 2.3rem); line-height: 1.1; color: var(--color-clay); }
+:root body.lp .pk__now span { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lead); line-height: 1.35; color: var(--color-text); }
+:root body.lp .pk__now small { font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-body); }
+:root body.lp .pk__cards { display: grid; gap: clamp(var(--space-8), 14vh, var(--space-11)); }
+:root body.lp .pk__card { position: relative; display: grid; gap: var(--space-5); padding: clamp(var(--space-5), 3vw, var(--space-7)); border-radius: 32px; background: var(--color-surface);
+  box-shadow: 0 1px 2px var(--color-shadow-soft, transparent), 0 30px 60px -40px var(--color-shadow); }
+:root body.lp .pk__card--featured { background: var(--color-bg-sage); }
+:root body.lp .pk__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-4); }
+:root:root:root:root body.lp .pk__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.2rem + 1.7vw, 3rem); line-height: 1; letter-spacing: -0.02em; text-transform: none; color: var(--color-text); }
+:root body.lp .pk__chips { display: flex; flex-wrap: wrap; gap: var(--space-1) 0; margin: var(--space-3) 0 0; padding: 0; list-style: none; font-family: var(--font-label); font-size: var(--fs-eyebrow);
+  font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+:root body.lp .pk__chips li + li::before { content: "·"; margin: 0 0.7em; color: var(--color-clay); }
+:root body.lp .pk__go { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-clay); color: var(--color-text-on-dark);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s ease; }
+:root body.lp .pk__go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
+:root body.lp .pk__card:hover .pk__go { transform: rotate(-45deg); }
+:root body.lp .pk__pic { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; }
+:root body.lp .pk__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+:root body.lp .pk__card:hover .pk__pic img { transform: scale(1.04); }
+:root body.lp .pk__num { position: absolute; right: var(--space-4); bottom: var(--space-3); font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 3vw, 5.5rem); line-height: 0.8;
+  color: transparent; -webkit-text-stroke: 1.5px var(--color-text-on-dark); }
+:root body.lp .pk__foot { display: grid; gap: var(--space-4); }
+:root body.lp .pk__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+:root body.lp .pk__price { margin: 0; display: flex; align-items: baseline; gap: var(--space-2); color: var(--color-text-body); }
+:root body.lp .pk__price b { font-family: var(--font-display); font-size: clamp(1.8rem, 1.2rem + 1.2vw, 2.4rem); line-height: 1; color: var(--color-text); }
+:root body.lp .pk__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); margin: 0; padding: 0; list-style: none; }
+:root body.lp .pk__rows li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--color-border); font-size: var(--fs-small); }
+:root body.lp .pk__rows b { color: var(--color-clay); }
+:root body.lp .pk__note { margin: 0; font-size: var(--fs-small); color: var(--color-text-muted); }
+/* each card comes in as it reaches the screen: the photo opens from the bottom, the words rise */
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .pk.is-armed .pk__card :is(.pk__top, .pk__foot) { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :root body.lp .pk.is-armed .pk__card .pk__pic { clip-path: inset(100% 0 0 0 round 20px); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
+  :root body.lp .pk.is-armed .pk__card.is-in :is(.pk__top, .pk__foot) { opacity: 1; transform: none; }
+  :root body.lp .pk.is-armed .pk__card.is-in .pk__foot { transition-delay: 0.35s; }
+  :root body.lp .pk.is-armed .pk__card.is-in .pk__pic { clip-path: inset(0 0 0 0 round 20px); }
+}
+@media (max-width: 1023px) {
+  :root body.lp .pk__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  :root body.lp .pk__side { position: relative; top: auto; min-height: 0; }
+  :root body.lp .pk__now { display: none; }
+  :root body.lp .pk__cards { gap: var(--space-6); }
+}
+@media (max-width: 599px) {
+  :root body.lp .pk__rows { grid-template-columns: minmax(0, 1fr); }
+  :root body.lp .pk__card { border-radius: 24px; }
+  :root body.lp .pk__go { width: 46px; height: 46px; }
+}

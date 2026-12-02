@@ -3110,3 +3110,30 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
   re();
 })();
+
+/* v511 Memberships 'Pick your plan': each card comes in as it reaches the screen; the held column shows the plan in
+   view (name · line · words), swapping as you scroll (as the Features floors) */
+(() => {
+  const sec = document.querySelector('[data-pk-sec]'); if (!sec) return;
+  const cards = [...sec.querySelectorAll('[data-pk-card]')], now = sec.querySelector('.pk__now');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sec.classList.add('is-armed');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+    cards.forEach((c) => io.observe(c));
+  }
+  if (!now) return;
+  const nEl = now.querySelector('[data-pk-name]'), lEl = now.querySelector('[data-pk-line]'), tEl = now.querySelector('[data-pk-text]');
+  let cur = 0, q = false, tm = 0;
+  const show = (i) => {
+    if (i === cur) return; cur = i; const c = cards[i];
+    now.classList.add('is-swap'); clearTimeout(tm);
+    tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text; now.classList.remove('is-swap'); }, 300);
+  };
+  const tick = () => {
+    q = false; const mid = innerHeight / 2; let best = 0, bd = Infinity;
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    show(best);
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+  tick();
+})();
