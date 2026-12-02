@@ -326,6 +326,7 @@
   --color-bg:             #F7F2EA;            /* paper (hex: landing.js reads it for the scroll tone) */
   --color-bg-alt:         #EFE6D7;            /* linen */
   --color-bg-sage:        #E7ECDF;            /* sage */
+  --color-bg-moss:        #D5DECA;            /* v525 deeper sage (sage-200): Features 'every feature' ground under the light arch */
   --color-bg-deep:        #1E3A2C;            /* dark band */
   /* surfaces */
   --color-surface:        var(--white);       /* cards, boxes, form card */
@@ -489,7 +490,7 @@
    ========================================================================== */
 @media not all /* v172: no automatic dark theme — the site is light (was: prefers-color-scheme: dark) */ {
   :root:not([data-theme="light"]) {
-    --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-deep: #0B140F;
+    --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-moss: #1F3A2D; --color-bg-deep: #0B140F;
     --color-surface: #1B3126; --color-surface-raised: #213A2D; --color-surface-hover: #213A2D;
     --color-surface-dark: #0B140F; --color-surface-darkest: #070D0A; --color-brand-green: #0B140F;
     --color-text: var(--cream-100); --color-text-body: #DCD8CE; --color-text-muted: var(--sage-300);
@@ -507,7 +508,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-deep: #0B140F;
+  --color-bg: #101D16; --color-bg-alt: #162A20; --color-bg-sage: #1A3126; --color-bg-moss: #1F3A2D; --color-bg-deep: #0B140F;
   --color-surface: #1B3126; --color-surface-raised: #213A2D; --color-surface-hover: #213A2D;
   --color-surface-dark: #0B140F; --color-surface-darkest: #070D0A; --color-brand-green: #0B140F;
   --color-text: var(--cream-100); --color-text-body: #DCD8CE; --color-text-muted: var(--sage-300);

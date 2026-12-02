@@ -286,7 +286,7 @@
   const tokenHex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   /* every top-level section names its ground in data-tone (paper · linen · sage · dark); the
      scroll tone walks those grounds in page order, on every page */
-  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim', deep: '--color-surface-darkest' };   /* deep: the offices Community band (v104) */
+  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', moss: '--color-bg-moss', dark: '--color-scrim', deep: '--color-surface-darkest' };   /* deep: the offices Community band (v104) */
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
     ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
@@ -2338,7 +2338,7 @@
   const clamp = (v) => Math.max(0, Math.min(1, v)), smooth = (t) => t * t * (3 - 2 * t);
   const hex = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const rgbOf = (tok) => { const h = hex(tok); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
-  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', dark: '--color-scrim', deep: '--color-surface-darkest' };
+  const TONE_TOKEN = { paper: '--color-bg', linen: '--color-bg-alt', sage: '--color-bg-sage', moss: '--color-bg-moss', dark: '--color-scrim', deep: '--color-surface-darkest' };
   const TONES = [...document.querySelectorAll('main > [data-tone], footer[data-tone]')]
     .filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)))
     .map((el) => [el, rgbOf(el.matches('.fe--clean, .tm--dark:not(.tm--light), .mb--dark, .qm:not(.ct-book)') ? '--color-surface-darkest' : (TONE_TOKEN[el.dataset.tone] || '--color-bg'))]);
@@ -3073,7 +3073,7 @@
     if (archEl && archSrc) {
       const P = pin.getBoundingClientRect(), a = archSrc.getBoundingClientRect();
       AA = { l: a.left - P.left, t: a.top - P.top, w: a.width, h: a.height };
-      const hw = head.offsetWidth, hh = head.offsetHeight, w = Math.min(P.width * 0.46, hw + 150), h = hh + 190;
+      const hw = head.offsetWidth, hh = head.offsetHeight, w = Math.min(P.width * 0.36, hw + 90), h = hh + 190;   /* v525: a narrower arch */
       AB = { l: (P.width - w) / 2, t: P.height / 2 - hh / 2 - 120, w, h };
     }
     fl.forEach((f) => { f.obj.style.transform = ''; });

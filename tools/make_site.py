@@ -780,7 +780,7 @@ def features(lang, c):
         sets += f'\n        <ul class="fz__set{" is-on" if si == 0 else ""}" data-fz-set="{si}">{lis}</ul>'
     path = f"""
   <!-- ============================================ v509 every feature, out of the room -->
-  <section class="section fz" id="all-features" data-tone="sage" aria-labelledby="fg-title" data-acf="features" data-fz>
+  <section class="section fz" id="all-features" data-tone="moss" aria-labelledby="fg-title" data-acf="features" data-fz>
     <div class="fz__pin">
       <div class="fz__art" data-acf="features_illustration">{fz_objects.room(lang)}</div>
       <div class="fz__arch" aria-hidden="true"></div>

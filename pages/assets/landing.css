@@ -12372,3 +12372,14 @@ html:root:root:root:root:root:root:root:root body.lp main > .qm:not(:first-child
   html:root:root:root body.lp.hp .sf-hero.is-pinned .un__side { display: grid; gap: var(--space-5); justify-content: start; }
   html:root:root:root body.lp.hp .sf-hero.is-pinned .un__text { max-width: 46ch; }
 }
+/* ==========================================================================
+   v525 Features 'every feature': a deeper sage ground (moss) so the arch behind the title reads clearly; the arch
+   itself is the brightest cream with a soft lift, a little narrower (landing.js), and its edge a fine warm line.
+   ========================================================================== */
+:root:root body.lp main > :is(.section, .qm)[data-tone="moss"] { --own: var(--color-bg-moss); }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .fz.is-live .fz__arch {
+    background: var(--cream-50);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cream-400) 70%, transparent), 0 24px 60px -28px color-mix(in srgb, var(--green-900) 35%, transparent);
+  }
+}
