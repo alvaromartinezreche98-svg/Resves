@@ -12345,3 +12345,14 @@ html body.lp main #floors#floors .wk__pic { aspect-ratio: 16 / 10 !important; he
   :root body.lp .fz .fz__arch.is-pulse { animation: fz-arch 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
 }
 @keyframes fz-arch { 0% { transform: scale(1); } 35% { transform: scale(1.035); } 100% { transform: scale(1); } }
+/* ==========================================================================
+   v523 ONE SECTION RHYTHM, every page: the same, larger gap between all top-level sections (--sec-gap). Flow sections
+   drop their own vertical padding (and any full-screen minimum) so the gap is the only space between them; pinned and
+   hero sections keep their inner layout and get the same gap around them. The footer sits one gap below the last.
+   ========================================================================== */
+:root { --sec-gap: clamp(4.5rem, 2rem + 8vw, 11rem); }
+html body.lp main > :is(section, .wi, .cx, .qm, .mj, .fh, .ah2):not(:first-child) { margin-top: var(--sec-gap) !important; }
+html body.lp main > :is(section, .wi, .cx, .qm, .mj, .fh, .ah2):last-child { margin-bottom: var(--sec-gap) !important; }
+html:root:root:root:root:root:root:root:root body.lp main > section:not(:first-child):not(.abs, .cx, .wi, .mj, .ah2, .osx, .fv, .fz, .apn, .fh, .sf-hero, .fu:not(.fu--home)),
+html:root:root:root:root:root:root:root:root body.lp main > .qm:not(:first-child) {
+  padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
