@@ -1569,11 +1569,16 @@
   const bar = sec.querySelector('[data-abs-bar]'), now = sec.querySelector('[data-abs-now]');
   const panels = [...track.children], intro = panels[0], n = panels.length;
   const rm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 900px)');
-  let raf = 0, live = false, last = -1, on = false;
+  let raf = 0, live = false, last = -1, on = false, swapT = 0, swapE = 0;
   const set = (i) => {
     if (i === last) return; last = i;
     now.textContent = String(i + 1).padStart(2, '0');
+    const was0 = sec.classList.contains('is-s0');
     sec.classList.toggle('is-s0', i === 0);
+    if (live && was0 !== (i === 0) && sec.classList.contains('is-seen')) {   /* v539: the lines fade up and re-settle while the column glides; alignment swaps unseen */
+      clearTimeout(swapT); clearTimeout(swapE); sec.classList.remove('is-swap'); void sec.offsetWidth; sec.classList.add('is-swap');
+      swapT = setTimeout(() => sec.classList.toggle('is-c', i === 0), 380); swapE = setTimeout(() => sec.classList.remove('is-swap'), 1100);
+    } else sec.classList.toggle('is-c', i === 0);
     panels.forEach((el, k) => { el.classList.toggle('is-current', k === i); el.classList.toggle('is-past', k > 0 && k < i); el.toggleAttribute('inert', live && k > 0 && k !== i); });
   };
   const frame = () => {
@@ -1581,6 +1586,10 @@
     if (!live) return;
     const r = run.getBoundingClientRect(), len = r.height - innerHeight;
     const p = len > 0 ? Math.min(1, Math.max(0, -r.top / len)) : 0;
+    /* v539: on the way in the intro rides up with the page (no empty screen before it), and plays in once half the
+       section above has gone */
+    intro.style.setProperty('--pre', (r.top > 0 ? -Math.min(r.top, innerHeight) * 0.62 : 0).toFixed(1) + 'px');
+    if (r.top < innerHeight * 0.55) sec.classList.add('is-seen');
     set(Math.min(n - 1, Math.floor(p * n * 0.999)));
     bar.style.setProperty('--p', p.toFixed(4));
   };
@@ -1597,7 +1606,7 @@
     last = -1; frame();
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { sec.classList.add('is-seen'); q(); } }, { rootMargin: '0px 0px -20% 0px' }).observe(run);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q(); }, { rootMargin: '0px 0px 10% 0px' }).observe(run);   /* v539 */
   addEventListener('scroll', () => { if (on && live) q(); }, { passive: true });
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });

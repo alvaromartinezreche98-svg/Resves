@@ -12608,3 +12608,21 @@ html:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro { ju
 html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story .abs__pic { border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 32% 32% var(--radius-lg) var(--radius-lg) !important; overflow: hidden; clip-path: inset(0 0 0 100%) !important; }
 html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-current .abs__pic { clip-path: inset(0 0 0 0) !important; }
 html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story.is-past .abs__pic { clip-path: inset(0 100% 0 0) !important; }
+/* v539 Home concept steps: the intro rides up with the page on the way in (translate --pre, no lag), plays in once the
+   section above is half gone; centred ↔ left is a soft staggered fade-and-lift (the alignment swaps while unseen) */
+html:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--intro { translate: 0 var(--pre, 0px); }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps.is-c .abs__panel--intro { text-align: center; justify-items: center; }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-c) .abs__panel--intro { text-align: left; justify-items: start; }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps.is-c .abs__panel--intro .eyebrow { justify-content: center; }
+html:root:root:root:root:root:root:root body.lp .abs.is-steps.is-s0:not(.is-c) .abs__panel--intro, html:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-s0).is-c .abs__panel--intro { text-align: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-seen) .abs__panel--intro > * { opacity: 0; transform: translate3d(0, 70px, 0); }
+  html:root:root:root:root:root:root:root body.lp .abs.is-steps.is-seen .abs__panel--intro > * { transition: opacity 0.9s ease var(--d, 0s), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+  html:root:root:root:root:root:root:root body.lp .abs.is-steps.is-swap .abs__panel--intro > * { animation: abs-swap 1s cubic-bezier(0.45, 0, 0.2, 1) both; animation-delay: calc(var(--d, 0s) * 0.5); }
+}
+@keyframes abs-swap {
+  0% { opacity: 1; transform: none; filter: blur(0); }
+  36% { opacity: 0; transform: translate3d(0, -16px, 0); filter: blur(4px); }
+  44% { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(4px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
