@@ -1990,7 +1990,7 @@
   let hdrB = 0, hdrT = 0;
   const hdrBottom = () => { const now = performance.now(); if (now - hdrT > 500) { hdrT = now; hdrB = hdrEl ? Math.max(0, hdrEl.getBoundingClientRect().bottom) : 72; } return hdrB; };
   const gone = (el) => {
-    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
+    if (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax')) return false;   /* pinned scenes / page heroes: a line near the top must stay (v473) */
     const r = el.getBoundingClientRect();
     const hb = hdrBottom();   /* v324: a line leaves only as it reaches the header's edge (it used to go at 28% of the screen) */
     return !!r.width && (r.bottom < hb + 8 || r.top > innerHeight * 0.96);
@@ -2002,7 +2002,7 @@
       const on = el.classList.contains('is-lr');
       const ogp = el.closest('.og__one') || (innerWidth < 900 && el.closest('[data-lr-gate]'));   /* v287 Location / v300 phone pricing follow their own switch */
       if (ogp) { const go = ogp.classList.contains(ogp.matches('.og__one') ? 'og-go' : 'gate-go'); if (go && !on) { if (pending.has(el)) { lines(el); pending.delete(el); } el.classList.remove('is-lr-out'); el.classList.add('is-lr'); } else if (!go && on) el.classList.remove('is-lr'); return; }
-      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
+      if (!on && seen(el) && (el.closest('.wi, .sf-hero, .fh, .mj, .ah2, .fu, .hx, .oc, .wr, .ax') || el.getBoundingClientRect().bottom > hdrBottom() + 48)) {
         if (pending.has(el)) { lines(el); pending.delete(el); }
         clearTimeout(out.get(el)); el.classList.remove('is-lr-out'); el.classList.add('is-lr');
       } else if (on && gone(el)) leave(el);
@@ -2949,4 +2949,29 @@
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', () => { cur = -1; world.style.width = ''; place(); tick(); }); tick(); pos = target; place();
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
+})();
+
+/* v497 About intro: the big word is fitted to the full width (capped by the screen height so the section fits one
+   screen), each letter learns its x so the one photo runs through all of them, and the section plays in once */
+(() => {
+  const sec = document.querySelector('[data-ax]'); if (!sec) return;
+  const word = sec.querySelector('[data-ax-word]'), lts = [...word.querySelectorAll('.lt')], wrap = sec.querySelector('.ax__wrap');
+  const fit = () => {
+    word.style.fontSize = '100px';
+    const nat = word.getBoundingClientRect().width, cw = wrap.clientWidth;
+    const cap = innerWidth < 768 ? Infinity : innerHeight * 0.3;
+    const fs = Math.max(40, Math.min(cw / nat * 100 * 0.995, cap));
+    word.style.fontSize = fs.toFixed(1) + 'px';
+    const left = word.getBoundingClientRect().left;
+    word.style.setProperty('--ww', word.getBoundingClientRect().width.toFixed(1) + 'px');
+    lts.forEach((l) => l.style.setProperty('--x', (l.getBoundingClientRect().left - left).toFixed(1) + 'px'));
+    word.classList.add('is-photo');
+  };
+  const go = () => { fit(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  go(); addEventListener('resize', go);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  sec.classList.add('is-armed');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
+  io.observe(sec);
 })();

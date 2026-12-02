@@ -806,25 +806,24 @@ def about_hero(lang, p, visit):
 
 def about(lang, c, community):
     en = lang == 'en'; t = AB[lang]; v = c['values']; ab = c['about']
-    # 1 · claim + the big word, its letters rise with the scroll (bulletproof's "DISRUPTION")
+    # 1 · v497 one screen: who we are + our purpose, the big word filled with a photo of the space (letters rise one by
+    #   one as the section comes in, the photo drifts slowly inside them), and the numbers (count up) as its footing
     word, _ = _letters(t['word'].upper())
+    nums = ''.join(f'<li class="ax__stat" style="--k:{k}"><span class="ax__n anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="ax__l">{l}</span></li>'
+                   for k, (n, l, d) in enumerate(t['stats']))
     intro = f'''
-  <!-- ============================================ v345 intro: claim + letter-split word -->
-  <section class="section ai" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro">
-    <div class="container ai__wrap">
-      <div class="ai__col ai__col--claim"><p class="label ai__lab">{"Who we are" if en else "Quem somos"}</p>
-        <p class="ai__claim" data-acf="intro_claim">{t["claim"]}</p></div>
-      <div class="ai__col ai__col--purpose"><p class="label ai__lab">{"Our purpose" if en else "O nosso objetivo"}</p>
-        <p class="ai__purpose" data-acf="intro_text">{v[0]}</p></div>
-      <h2 id="ai-title" class="ai__title" aria-label="{re.sub("&amp;", "&", t["pre"])} {t["word"].lower()}."><span class="ai__pre" aria-hidden="true">{t["pre"]}</span>
-        <span class="ai__word" aria-hidden="true" data-ai-word>{word}</span></h2>
+  <!-- ============================================ v497 intro: claim · purpose · the photo word · numbers — one screen -->
+  <section class="section ax" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro" data-ax>
+    <div class="container ax__wrap">
+      <div class="ax__col ax__col--claim"><p class="label ax__lab">{"Who we are" if en else "Quem somos"}</p>
+        <p class="ax__claim" data-acf="intro_claim">{t["claim"]}</p></div>
+      <div class="ax__col ax__col--purpose"><p class="label ax__lab">{"Our purpose" if en else "O nosso objetivo"}</p>
+        <p class="ax__purpose" data-acf="intro_text">{v[0]}</p></div>
+      <h2 id="ai-title" class="ax__title" aria-label="{re.sub("&amp;", "&", t["pre"])} {t["word"].lower()}."><span class="ax__pre" aria-hidden="true">{t["pre"]}</span>
+        <span class="ax__word" aria-hidden="true" data-ax-word style="--img:url(/img/community-coworking-1600.webp)">{word}</span></h2>
+      <ul class="ax__stats" aria-label="{t["stats_label"]}" data-acf="about_numbers">{nums}</ul>
     </div>
   </section>'''
-    # 1b · numbers that count up (bulletproof's "25 years" claim, as a band): all facts from the hero / homepage
-    nums = ''.join(f'<li class="anum__i" style="--k:{k}"><span class="anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="anum__l">{l}</span></li>'
-                   for k, (n, l, d) in enumerate(t['stats']))
-    intro += f'''
-  <section class="anum" aria-label="{t["stats_label"]}" data-acf="about_numbers"><div class="container"><ul class="anum__list">{nums}</ul></div></section>'''
     # 2 · three stacked panels (bulletproof's "What we deliver"): each sticks, the next slides over it
     tag = {0: ab[0], 1: ab[1], 2: v[1]}
     n = len(t['panels']); cards = []

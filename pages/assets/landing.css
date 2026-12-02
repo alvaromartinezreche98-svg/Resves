@@ -11597,3 +11597,66 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root body.lp .wr__room { padding: var(--space-5); }
   :root:root:root body.lp .wr__ic { --ic: 3.2rem; }
 }
+/* ==========================================================================
+   v497 About intro — one screen, one section: "Who we are" + "Our purpose" on two ruled columns, then the line
+   "Natural light, thoughtful details & a" and the big word, fitted to the full width, its letters filled with a
+   photo of the space (drifting slowly inside them) and rising one by one as the section comes in; the four
+   numbers (count up) stand on a rule underneath. Phones: stacked, numbers 2 × 2.
+   ========================================================================== */
+@property --ax-pan { syntax: "<length>"; inherits: true; initial-value: 0px; }
+:root:root:root:root:root body.lp main > .section.ax:not([hidden]) { display: block; min-height: 100svh; padding: calc(var(--header-h) + var(--space-5)) 0 var(--space-6); box-sizing: border-box; }
+:root body.lp .ax__wrap { min-height: calc(100svh - var(--header-h) - var(--space-5) - var(--space-6)); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto; gap: var(--space-5) var(--space-10); }
+:root body.lp .ax__col { position: relative; display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); }
+:root body.lp .ax__col::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--color-text); transform-origin: left; }
+:root body.lp .ax__lab { margin: 0; }
+:root body.lp .ax__lab::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border-radius: 50%; background: var(--color-clay); vertical-align: 0.1em; }
+:root body.lp .ax__col--purpose .ax__lab::before { background: var(--leaf-600); }
+:root:root:root body.lp .ax__claim { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 0.9rem + 1.45vw, 2.4rem); line-height: 1.16; letter-spacing: -0.02em; color: var(--color-text); max-width: 30ch; text-wrap: balance; }
+:root:root:root body.lp .ax__purpose { margin: 0; font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text-body); max-width: 40ch; }
+:root:root:root:root body.lp .ax__title { grid-column: 1 / -1; align-self: end; display: grid; gap: var(--space-1); margin: 0; font-size: inherit; text-transform: none; }
+:root:root:root:root body.lp .ax__pre { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 0.8rem + 1.3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-text); text-transform: none !important; }
+:root:root:root:root body.lp .ax__word { display: block; width: max-content; max-width: none; overflow: hidden; padding-bottom: 0.03em; margin-left: -0.03em; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(3rem, 15vw, 15rem); line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; color: var(--color-clay); }
+:root body.lp .ax__word .lt { display: inline-block; }
+/* the photo inside the letters (the script sets each letter's x and the word's width) */
+:root body.lp .ax__word.is-photo .lt { color: transparent; background-image: var(--img); background-repeat: no-repeat; background-size: calc(var(--ww) * 1.14) auto;
+  background-position: calc(var(--ax-pan) - var(--x, 0px)) 46%; -webkit-background-clip: text; background-clip: text; }
+:root body.lp .ax__stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; position: relative; }
+:root body.lp .ax__stats::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--color-text); transform-origin: left; }
+:root body.lp .ax__stat { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; border-left: 1px solid var(--color-border); }
+:root body.lp .ax__stat:first-child { padding-left: 0; border-left: 0; }
+:root:root:root body.lp .ax__n { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 1.1rem + 1.9vw, 3.1rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-clay); font-variant-numeric: tabular-nums; }
+:root:root:root body.lp .ax__l { font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .ax.is-armed .ax__word .lt { transform: translateY(108%); }
+  :root body.lp .ax.is-armed .ax__col::before, :root body.lp .ax.is-armed .ax__stats::before { transform: scaleX(0); }
+  :root body.lp .ax.is-armed :is(.ax__lab, .ax__claim, .ax__purpose, .ax__pre, .ax__stat) { opacity: 0; transform: translateY(18px); }
+  :root body.lp .ax.is-in .ax__word .lt { transform: none; transition: transform 1.1s cubic-bezier(0.2, 0.85, 0.2, 1) calc(0.45s + var(--i) * 0.065s); }
+  :root body.lp .ax.is-in .ax__col::before, :root body.lp .ax.is-in .ax__stats::before { transform: none; transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  :root body.lp .ax.is-in :is(.ax__lab, .ax__claim, .ax__purpose, .ax__pre, .ax__stat) { opacity: 1; transform: none; transition: opacity 0.7s ease var(--d, 0s), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s); }
+  :root body.lp .ax.is-in .ax__lab { --d: 0.1s; } :root body.lp .ax.is-in .ax__claim { --d: 0.18s; }
+  :root body.lp .ax.is-in .ax__col--purpose .ax__lab { --d: 0.24s; } :root body.lp .ax.is-in .ax__purpose { --d: 0.32s; }
+  :root body.lp .ax.is-in .ax__pre { --d: 0.4s; }
+  :root body.lp .ax.is-in .ax__stat { --d: calc(1s + var(--k) * 0.09s); }
+  :root body.lp .ax__word.is-photo { animation: ax-pan 22s ease-in-out infinite alternate; }
+}
+@keyframes ax-pan { from { --ax-pan: 0px; } to { --ax-pan: calc(var(--ww) * -0.14); } }
+@media (max-width: 1023px) { :root body.lp .ax__wrap { column-gap: var(--space-7); } }
+@media (max-width: 767px) {
+  :root:root:root:root:root body.lp main > .section.ax:not([hidden]) { min-height: 0; padding-block: calc(var(--header-h) + var(--space-4)) var(--section-y); }
+  :root body.lp .ax__wrap { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-6); }
+  :root body.lp .ax__title { margin-top: var(--space-3); }
+  :root body.lp .ax__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root body.lp .ax__stat { flex-direction: column; gap: var(--space-1); padding: var(--space-4) 0 var(--space-4) var(--space-4); }
+  :root body.lp .ax__stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  :root body.lp .ax__stat:nth-child(n+3) { border-top: 1px solid var(--color-border); }
+}
+/* v497b: no empty band in the middle — the block sits centred in the screen with one even rhythm; portrait tablets
+   don't force a full screen */
+:root:root body.lp .ax__wrap { grid-template-rows: auto auto auto; align-content: center; row-gap: var(--space-5); }
+:root:root:root:root:root body.lp .ax__title { margin-top: clamp(var(--space-6), 6vh, var(--space-9)); }
+@media (max-width: 1023px) and (orientation: portrait) {
+  :root:root:root:root:root:root body.lp main > .section.ax:not([hidden]) { min-height: 0; padding-bottom: var(--section-y); }
+  :root:root body.lp .ax__wrap { min-height: 0; }
+}
