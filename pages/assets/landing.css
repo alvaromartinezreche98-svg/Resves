@@ -13015,3 +13015,9 @@ html:root:root:root:root:root:root:root:root:root body.lp .osl__copy { align-sel
 html:root:root:root:root:root:root:root:root:root body.lp .osl__copy .osl__go { margin-top: auto; }
 html:root:root:root:root:root:root:root:root:root body.lp .osl__copy .osl__note { margin-bottom: var(--space-4); }
 @media (max-width: 899px) { html:root:root:root:root:root:root:root:root:root body.lp .osl__top { grid-template-columns: auto minmax(0, 1fr) !important; grid-template-areas: "n price" "name name" !important; } }
+/* v565 Home other solutions: less air under the head, more between the two boxes */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .os .os__head { margin-bottom: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .osl { gap: clamp(var(--space-6), 3vw, var(--space-8)) !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .os .os__head { padding-bottom: 0 !important; margin-bottom: var(--space-7) !important; }
