@@ -728,7 +728,7 @@ def features(lang, c):
     #   18 features: the client's 15, with three combined ones split (meeting room / phone booths, printer / mail,
     #   lounge / terrace) — no new claims. Narrow screens / reduced motion: the room, the title, then the list.
     #   (v508 icons: git 752cfc1 · v327 path: git 6aa3845)
-    import fz_objects
+    import fz_scene as fz_objects   # v512: the hero's drawing language
     en = lang == 'en'
     note = lambda k: FEAT_NOTE[lang].get(k) or FEAT_NOTE_MORE[lang].get(k) or ''
     own = {   # the split ones (from the client's own lines)
@@ -741,7 +741,7 @@ def features(lang, c):
     }
     def F(k):
         return own[k] if k in own else (names[k], note(k))
-    STEPS = [[('internet', 'laptop'), ('table-chair', 'chair-a'), ('locker', 'lockers'), ('meeting', 'table'), ('print', 'printer'), ('coffee', 'coffee')],
+    STEPS = [[('internet', 'laptop'), ('table-chair', 'chair'), ('locker', 'lockers'), ('meeting', 'table'), ('print', 'printer'), ('coffee', 'coffee')],
              [('booths', 'booth'), ('lounge', 'sofa'), ('terrace', 'terrace'), ('wellbeing', 'mat'), ('art-culture', 'art'), ('mail', 'mail')],
              [('location', 'pin'), ('hours', 'clock'), ('pet', 'bed'), ('cleaning', 'cleaning'), ('staff', 'desk'), ('community', 'together')]]
     SLOTS = [('20%', '20%'), ('9.5%', '51%'), ('20%', '82%'), ('80%', '20%'), ('90.5%', '51%'), ('80%', '82%')]   # a ring around the title

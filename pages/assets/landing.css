@@ -12158,3 +12158,60 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__me
   :root body.lp .pk__card { border-radius: 24px; }
   :root body.lp .pk__go { width: 46px; height: 46px; }
 }
+/* ==========================================================================
+   v512 Features 'every feature' in the hero's drawing language (tools/fz_scene.py): ink outlines, the office's colours,
+   small loops on every object. The room builds itself as the section arrives (pieces pop in on their --sd); the six
+   features fly out with a tilt and land with a bounce; landed objects float gently; hover gives a little jiggle.
+   ========================================================================== */
+:root:root:root body.lp .fz .fh__scene { width: 100%; height: 100%; max-width: none; overflow: visible; }
+:root:root:root body.lp .fz .fh__scene > g { animation: none; }
+:root:root:root body.lp .fz .fh__scene .sc-dr { animation: none; }
+:root body.lp .fz .fz-24 { font-family: var(--font-display); font-weight: 700; font-size: 20px; fill: var(--color-clay); }   /* check-tokens: allow — SVG user units */
+:root body.lp .fz .fh__scene :is(.fz-in, .fz-wifi, .fz-dot, .fz-bubble, .fz-page, .fz-led, .fz-call, .fz-parasol, .fz-zen, .fz-sway, .fz-sun, .fz-env, .fz-flag, .fz-pin, .fz-pinshadow, .fz-spark, .fz-bub, .fz-hand, .fz-key, .fz-wave) { transform-box: fill-box; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root body.lp .fz.is-live .fz-p.is-feat { visibility: hidden; }
+  /* the room builds as it arrives */
+  :root body.lp .fz.is-live:not(.is-seen) .fz__art .fz-in { opacity: 0; }
+  :root body.lp .fz.is-seen .fz__art .fz-in { transform-origin: 50% 100%; animation: sc-pop 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) var(--sd, 0s) both; }
+  :root body.lp .fz.is-seen .fz__art .sc-dr { animation: sc-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+  :root body.lp .fz.is-seen .fz__art .fz-p--neon .fz-in { animation: sc-neon-on 1.4s steps(1, end) var(--sd) both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root body.lp .fz .fz-wifi { animation: sc-wave 2.2s ease-in-out infinite; } :root body.lp .fz .fz-wifi--2 { animation-delay: 0.35s; }
+  :root body.lp .fz .fz-dot { animation: sc-dots 1.4s ease-in-out infinite; } :root body.lp .fz .fz-dot--2 { animation-delay: 0.18s; } :root body.lp .fz .fz-dot--3 { animation-delay: 0.36s; }
+  :root body.lp .fz .fz-bubble { transform-origin: 30% 100%; animation: fz-bob 3.2s ease-in-out infinite alternate; } :root body.lp .fz .fz-bubble--2 { animation-delay: -1.4s; }
+  :root body.lp .fz .fz-page { animation: fz-print 3.4s ease-in-out infinite; }
+  :root body.lp .fz .fz-led { animation: sc-blink 1.6s steps(1) infinite; }
+  :root body.lp .fz .fz-call { animation: sc-wave 1.8s ease-in-out infinite; } :root body.lp .fz .fz-call--2 { animation-delay: 0.3s; }
+  :root body.lp .fz .fz-parasol { transform-origin: 50% 100%; animation: sc-swing 4.4s ease-in-out infinite alternate; }
+  :root body.lp .fz .fz-zen { animation: sc-wave 3s ease-in-out infinite; }
+  :root body.lp .fz .fz-sway { transform-origin: 50% 100%; animation: sc-picsway 5s ease-in-out infinite alternate; }
+  :root body.lp .fz .fz-sun { transform-origin: 50% 50%; animation: sc-glow 3.6s ease-in-out infinite; }
+  :root body.lp .fz .fz-env { animation: fz-peek 3s ease-in-out infinite; }
+  :root body.lp .fz .fz-flag { transform-origin: 0 100%; animation: fz-flag 3s ease-in-out infinite; }
+  :root body.lp .fz .fz-pin { transform-origin: 50% 100%; animation: fz-hop 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+  :root body.lp .fz .fz-pinshadow { transform-origin: 50% 50%; animation: fz-shadow 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+  :root body.lp .fz .fz-spark { transform-origin: 50% 50%; animation: fz-twinkle 1.6s ease-in-out infinite; } :root body.lp .fz .fz-spark--2 { animation-delay: 0.5s; }
+  :root body.lp .fz .fz-bub { animation: fz-rise 2.6s ease-in infinite; } :root body.lp .fz .fz-bub--2 { animation-delay: 1.1s; }
+  :root body.lp .fz .fz-hand { transform-origin: 0 100%; animation: sc-wag 0.6s ease-in-out infinite alternate; }
+  :root body.lp .fz .fz-key { transform-origin: 50% 0; animation: sc-swing 2.2s ease-in-out infinite alternate; }
+  /* landed objects float gently; hover jiggles */
+  :root body.lp .fz.is-sets .fz__set.is-on .fz__mini { animation: fz-float 4.2s ease-in-out calc(1s + var(--n) * -0.7s) infinite alternate; }
+  :root body.lp .fz__it:hover .fz__mini { animation: fz-jiggle 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) both !important; }
+}
+@keyframes fz-bob { from { transform: translateY(0); } to { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes fz-print { 0%, 15% { transform: translateY(26px); } 55%, 80% { transform: translateY(0); } 100% { transform: translateY(26px); } }
+@keyframes fz-peek { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px) rotate(-4deg); } }
+@keyframes fz-flag { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-80deg); } 90% { transform: rotate(-80deg); } }
+@keyframes fz-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+@keyframes fz-shadow { 0%, 100% { transform: scale(1); opacity: 0.12; } 40% { transform: scale(0.65); opacity: 0.05; } }
+@keyframes fz-twinkle { 0%, 100% { transform: scale(0.4) rotate(0); opacity: 0; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes fz-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+@keyframes fz-float { from { transform: translateY(0) rotate(0); } to { transform: translateY(-7px) rotate(-1.2deg); } }
+@keyframes fz-jiggle { 0% { transform: scale(1); } 30% { transform: scale(1.08) rotate(-4deg); } 60% { transform: scale(0.97) rotate(3deg); } 100% { transform: scale(1); } }
+/* v512b: the room drawn wide (the hero's proportions) — larger over the title */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root:root body.lp .fz__art { width: min(68vw, 100vh); height: 52vh; top: calc(var(--header-h) + 2vh); }
+}
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { :root:root body.lp .fz__art { aspect-ratio: 820 / 450; width: min(100% - 2 * var(--page-gutter), 40rem); } }
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { html:root:root:root:root body.lp .fz__it { width: auto; } html:root:root:root:root body.lp .fz__obj { height: 7.5rem; } }

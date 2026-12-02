@@ -3060,7 +3060,7 @@
   const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
   const pin = sec.querySelector('.fz__pin'), art = sec.querySelector('.fz__art'), head = sec.querySelector('.fz__head'), nEl = sec.querySelector('[data-fz-n]');
   const sets = [...sec.querySelectorAll('[data-fz-set]')];
-  const ps = [...sec.querySelectorAll('.fz__art .iso-p:not(.is-feat)')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
+  const ps = [...sec.querySelectorAll('.fz__art .fz-p:not(.is-feat), .fz__art .iso-p:not(.is-feat)')].map((el, i) => ({ el, i, dx: +el.dataset.dx, dy: +el.dataset.dy, r: +el.dataset.r }));
   const fl = [...sets[0].querySelectorAll('[data-fz-from]')].map((it, n) => ({ n, obj: it.querySelector('.fz__obj'), g: it.querySelector('.fz__g'),
     piece: sec.querySelector(`[data-fz-piece="${it.dataset.fzFrom}"]`), dx: 0, dy: 0, sc: 1 }));
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
@@ -3094,17 +3094,19 @@
     ps.forEach((q) => {
       const k = ease(clamp((s - (q.i % 4) * 0.04) / 0.8));
       q.el.style.transform = `translate(${(q.dx * k).toFixed(1)}px, ${(q.dy * k).toFixed(1)}px) rotate(${(q.r * k).toFixed(1)}deg)`;
-      q.el.style.opacity = (1 - clamp((k - 0.2) / 0.55)).toFixed(3);
+      q.el.style.opacity = (1 - clamp((k - 0.02) / (q.dy > 0 ? 0.3 : 0.38))).toFixed(3);   /* pieces heading down fade at once (they would cross the title) */
     });
     fl.forEach((f) => {
-      const k = ease(clamp((s - f.n * 0.035) / 0.82));
-      f.obj.style.transform = `translate(${(f.dx * (1 - k)).toFixed(1)}px, ${(f.dy * (1 - k)).toFixed(1)}px) scale(${lerp(f.sc, 1, k).toFixed(4)})`;
+      const t = clamp((s - f.n * 0.035) / 0.82), k = ease(t);
+      const back = 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);                   /* ease-out-back: a little overshoot on landing */
+      const tilt = Math.sin(t * Math.PI) * (f.n % 2 ? 14 : -14);                               /* tumbles a little in flight */
+      f.obj.style.transform = `translate(${(f.dx * (1 - k)).toFixed(1)}px, ${(f.dy * (1 - k) - Math.sin(t * Math.PI) * 40).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${lerp(f.sc, 1, back).toFixed(4)})`;
     });
     head.style.setProperty('--hy', `${((1 - s) * hyMax).toFixed(1)}px`);
     show(s < 0.97 ? 0 : p < 0.52 ? 0 : p < 0.77 ? 1 : 2, s >= 0.97);
   };
   const re = () => { if (!live.matches) { reset(); return; } measure(); cur = -2; tick(); };
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); io.disconnect(); } }), { threshold: 0.02 }); io.observe(sec); }
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); sec.querySelectorAll('[data-lr]').forEach((l) => l.classList.add('is-lr')); sec.classList.add('is-seen'); io.disconnect(); } }), { threshold: 0.15 }); io.observe(sec); }
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', re); live.addEventListener('change', re);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
