@@ -13152,3 +13152,8 @@ html:root:root:root:root:root:root body.lp main > .cx { background: none !import
 @media (max-width: 599px) { :root:root:root:root body.lp .modal .pill span { min-height: 44px; } }
 /* v578 footer contact icons: white line icons straight on the footer ground (no chip, no tint shape) */
 html:root:root:root:root:root:root:root:root body.lp .fe .bi.fe__ic { width: 26px; height: 26px; padding: 0; border-radius: 0; background: none; color: var(--color-text-on-dark); --bi-acc: transparent; }
+/* v579 Home other solutions boxes: less inner padding, the boxes a little wider (narrower head column) */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .os > .container { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.7fr) !important; column-gap: clamp(var(--space-6), 3vw, var(--space-8)) !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root body.lp .osl__row { padding: clamp(var(--space-5), 2.2vw, var(--space-6)) !important; }
