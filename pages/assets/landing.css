@@ -12084,3 +12084,14 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__me
   :root:root body.lp .fz__txt { font-size: var(--fs-eyebrow); line-height: 1.4; max-width: 24ch; }
   :root:root body.lp .fz__it { width: min(16vw, 13rem); }
 }
+/* v510 Features ring: bigger, two-tone names (the last word in clay, as the site's titles) and a larger line */
+:root:root:root:root:root:root body.lp .fz__name { font-size: clamp(1.35rem, 0.85rem + 1vw, 1.9rem); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+:root:root:root:root:root:root body.lp .fz__name .fz__acc { color: var(--color-clay); }
+:root:root:root body.lp .fz__txt { font-size: var(--fs-body); line-height: 1.45; max-width: 28ch; margin-top: var(--space-1); }
+:root:root:root body.lp .fz__it { width: min(19vw, 17rem); }
+@media (min-width: 900px) and (max-height: 820px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root:root:root:root body.lp .fz__name { font-size: clamp(1.1rem, 0.7rem + 0.8vw, 1.4rem); }
+  :root:root:root:root body.lp .fz__txt { font-size: var(--fs-small); max-width: 26ch; }
+  :root:root:root:root body.lp .fz__it { width: min(18vw, 14rem); }
+}
+@media (max-width: 899px) { :root:root:root:root:root:root:root body.lp .fz__name { font-size: clamp(1.15rem, 0.9rem + 1vw, 1.4rem); } :root:root:root:root body.lp .fz__txt { font-size: var(--fs-small); } }

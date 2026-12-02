@@ -721,6 +721,9 @@ def features(lang, c):
              [('booths', 'booth'), ('lounge', 'sofa'), ('terrace', 'terrace'), ('wellbeing', 'mat'), ('art-culture', 'art'), ('mail', 'mail')],
              [('location', 'pin'), ('hours', 'clock'), ('pet', 'bed'), ('cleaning', 'cleaning'), ('staff', 'desk'), ('community', 'together')]]
     SLOTS = [('20%', '20%'), ('9.5%', '51%'), ('20%', '82%'), ('80%', '20%'), ('90.5%', '51%'), ('80%', '82%')]   # a ring around the title
+    def two_tone(name):   # v510: the site's two-tone rule — the last word in clay
+        head, _, last = name.rpartition(' ')
+        return f'{head} <span class="fz__acc">{last}</span>' if head else f'<span class="fz__acc">{name}</span>'
     sets = ''
     for si, step in enumerate(STEPS):
         lis = ''
@@ -728,7 +731,7 @@ def features(lang, c):
             name, line = F(k); x, y = SLOTS[n]
             src = f' data-fz-from="{obj}"' if si == 0 else ''
             lis += (f'<li class="fz__it" style="--x:{x};--y:{y};--n:{n}"{src}><span class="fz__obj">{fz_objects.svg(obj)}</span>'
-                    f'<h3 class="fz__name">{name}</h3>' + (f'<p class="fz__txt">{line}</p>' if line else '') + '</li>')
+                    f'<h3 class="fz__name">{two_tone(name)}</h3>' + (f'<p class="fz__txt">{line}</p>' if line else '') + '</li>')
         sets += f'\n        <ul class="fz__set{" is-on" if si == 0 else ""}" data-fz-set="{si}">{lis}</ul>'
     path = f"""
   <!-- ============================================ v509 every feature, out of the room -->
