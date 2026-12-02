@@ -12745,3 +12745,18 @@ html:root:root:root:root:root:root body.lp.hp .mb__head--split .mb__vat { displa
   html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card .btn { min-height: 0 !important; padding-block: var(--space-3) !important; margin-top: var(--space-3) !important; }
 }
 html:root:root:root:root:root:root:root:root:root body.lp #memberships .mb__ic { width: 2rem !important; height: 2rem !important; flex: none; }
+/* v556 Home plan cards: the price and the call share the foot row — price left, a compact call on the right */
+html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot { margin-top: auto; padding-top: var(--space-4); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--color-border); }
+html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price { margin: 0 !important; padding: 0 !important; border: 0 !important; display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: var(--space-1); min-width: 0; }
+html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price > span:first-child:not(:only-child):has(+ b) { grid-column: 1 / -1; font-size: var(--fs-small); line-height: 1.2; }
+html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price b { font-size: clamp(1.4rem, 1rem + 0.7vw, 1.75rem) !important; line-height: 1; }
+html:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .btn { flex: none; width: auto !important; margin: 0 !important; padding: var(--space-2) var(--space-4) !important; min-height: 2.6rem !important; font-size: var(--fs-small); white-space: nowrap; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card { display: flex !important; flex-direction: column !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__card > .mb__foot { margin-top: auto !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price { display: flex !important; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-1); row-gap: 2px; flex: 1 1 auto; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price > span:first-child:has(+ b) { flex-basis: 100%; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .btn { font-size: 0.75rem !important; letter-spacing: 0.08em !important; padding: 0.6rem 1rem !important; min-height: 0 !important; gap: var(--space-2); }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .btn .btn__icon { width: 0.9em; height: 0.9em; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot a.btn { padding: 0.6rem 1rem !important; min-height: 0 !important; height: auto !important; line-height: 1.2 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot .mb__price b:only-child { font-size: clamp(1.15rem, 0.95rem + 0.4vw, 1.35rem) !important; line-height: 1.2; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__foot a.btn { align-self: center !important; }

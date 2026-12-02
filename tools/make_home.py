@@ -421,8 +421,8 @@ def build(lang):
         price = f'<p class="mb__price">{"<span>" + p["from_"] + "</span> " if p["from_"] else ""}<b>{p["price"]}</b>{" <span>" + p["per"] + "</span>" if p["per"] else ""}</p>'
         return (f'\n        <article class="mb__card{" mb__card--featured" if p.get("featured") else ""}">'
                 f'<h3 class="mb__name">{p["name"]}</h3><p class="mb__line">{p["line"]}</p><p class="mb__text">{p["text"]}</p>'
-                f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}{price}'
-                f'<a class="{cls}" {attrs}>{name}{ARROW}</a></article>')
+                f'{"<p class=\"mb__note\">" + ic + "<span>" + p["note"] + "</span></p>" if p["note"] else ""}{rows}'
+                f'<div class="mb__foot">{price}<a class="{cls}" {attrs}>{name}{ARROW}</a></div></article>')   # v556: price and call on one row
     cards = ''.join(plan(dict(p, **c['mb_short'][i])) for i, p in enumerate(c['plans']))   # v504: the homepage cards in short copy
     others = ''.join(f'\n        <article class="mb__other"><h3 class="mb__name">{o["name"]}</h3><p class="mb__text">{o["text"]}</p>'
                      f'<p class="mb__note">{o["note"]}</p><p class="mb__price"><b>{o["price"]}</b>{" <span>" + o["per"] + "</span>" if o["per"] else ""}</p>'
