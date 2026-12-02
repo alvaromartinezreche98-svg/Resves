@@ -12266,3 +12266,5 @@ html:root:root:root:root:root:root:root:root:root body.lp .pk__title .pk__slot {
   html:root:root:root:root body.lp .pk__card > .pk__pic { flex: 1 1 auto; height: auto; min-height: 7rem; }
   html:root:root:root:root body.lp .pk__side { top: calc(var(--header-h) + (100svh - var(--header-h) - var(--pkh)) / 2); min-height: var(--pkh); }
 }
+/* v516 Memberships hero: once the film is open it holds for one more scroll, then the page moves on */
+:root:root body.lp .mj.is-armed { height: 290svh; }

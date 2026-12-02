@@ -2648,7 +2648,7 @@
   const tick = () => {
     q = false;
     const pr = pin.getBoundingClientRect(), sr = slot.getBoundingClientRect();
-    const p = ease(clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight) * 1.15));
+    const p = ease(clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight * 2) * 1.15));   /* v516: opens over the first stretch, then holds one more screen */
     /* v371: it opens to the page's content box (container width, under the header), not the whole screen */
     const wr = wrap.getBoundingClientRect(), hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 72;
     const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
