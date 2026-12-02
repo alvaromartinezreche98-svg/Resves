@@ -3348,29 +3348,29 @@
   if (!slot) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reduce.matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { os.classList.add('is-slot'); setTimeout(() => os.classList.add('is-slot2'), 650); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { os.classList.add('is-slot'); setTimeout(() => { os.classList.add('is-slot2'); setTimeout(() => { os.classList.add('is-slot3'); dispatchEvent(new Event('scroll')); }, 950); }, 650); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
     io.observe(slot);
-  } else os.classList.add('is-slot', 'is-slot2');
+  } else os.classList.add('is-slot', 'is-slot2', 'is-slot3');
   const media = cx && cx.querySelector('[data-cx-media]'); if (!media) return;
   const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
   const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let flyer = null, q = false;
-  const off = () => { if (flyer) flyer.style.display = 'none'; slot.classList.remove('is-away'); media.style.visibility = ''; };
+  const off = (wait) => { if (flyer) flyer.style.display = 'none'; slot.classList.remove('is-away'); media.classList.toggle('is-os-wait', !!wait); };
   const render = () => {
     q = false;
-    if (!live.matches || !os.classList.contains('is-slot2')) { off(); return; }
+    if (!live.matches) { off(false); return; }
     const C = cx.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth;
     const sTop = slot.getBoundingClientRect().top + scrollY, cTop = C.top + scrollY;
     const s0 = sTop - vh * 0.42, s1 = cTop;        /* 0: the slot sits a little above the middle → 1: Community pins */
     const t = clamp((scrollY - s0) / Math.max(1, s1 - s0));
-    if (t <= 0 || t >= 1) { off(); return; }
+    if (t <= 0 || t >= 1 || !os.classList.contains('is-slot3')) { off(t < 1); return; }   /* until it leaves, the photo is the title's: Community's card waits empty */
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'os-flyer'; flyer.setAttribute('aria-hidden', 'true');
-      const im = document.createElement('img'); im.src = media.querySelector('img').currentSrc || media.querySelector('img').src; flyer.append(im); document.body.append(flyer); }
+      const im = document.createElement('img'); const mi = media.querySelector('img'); im.src = slot.querySelector('img').currentSrc || slot.querySelector('img').src; mi.loading = 'eager'; im.addEventListener('load', () => {}, { once: true }); if (mi.complete && mi.naturalWidth) im.src = mi.currentSrc || mi.src; else mi.addEventListener('load', () => { im.src = mi.currentSrc || mi.src; }, { once: true }); flyer.append(im); document.body.append(flyer); }   /* v573: start from the slot's loaded photo, swap to the large one when ready */
     const A = slot.getBoundingClientRect();
     const B = { left: vw * 0.27, top: C.top + vh * 0.17, width: vw * 0.46, height: vh * 0.66 };   /* the card Community opens from (home.css --cx-tx / --cx-ty) */
     const e = ease(t), r = lerp(parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 6, 24, e);
     Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`, width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`, borderRadius: `${r}px` });
-    slot.classList.add('is-away'); media.style.visibility = 'hidden';
+    slot.classList.add('is-away'); media.classList.add('is-os-wait');
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
   addEventListener('resize', render); live.addEventListener('change', render); render();

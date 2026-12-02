@@ -13084,3 +13084,21 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--lean .fu__ro
   html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un__copy { max-width: min(44rem, 46vw); }
   html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { max-width: 44ch !important; }
 }
+/* ==========================================================================
+   v573 HOME OTHER SOLUTIONS: label + title on the left, the two boxes beside them on the right. The photo that leaves
+   the title for Community passes BEHIND the boxes (they sit above the flyer).
+   ========================================================================== */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root body.lp .os > .container { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr); column-gap: clamp(var(--space-7), 4vw, var(--space-9)); align-items: center; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .os .os__head { justify-items: start !important; text-align: left !important; margin: 0 !important; max-width: none; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .os .os__head > * { justify-self: start !important; text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp main .os .os__head > h2.os__title { max-width: 14ch !important; justify-self: start !important; margin-left: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .os .os__desk { max-width: none; margin: 0; }
+  html:root:root:root:root:root:root:root:root:root body.lp .os .osl { gap: var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .os .osl__name { font-size: clamp(1.6rem, 0.9rem + 1.3vw, 2.4rem); }
+  html:root:root:root:root:root:root:root:root:root body.lp .os .osl__body { grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem); }
+}
+html:root:root:root:root:root:root:root:root:root body.lp .osl__row { z-index: 2; }
+html:root:root:root:root:root:root:root:root:root body.lp .os .os__head .eyebrow { justify-content: flex-start; }
+.os-flyer { z-index: 1 !important; }
+.cx__media.is-os-wait { visibility: hidden !important; }

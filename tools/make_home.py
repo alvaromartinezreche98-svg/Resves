@@ -427,7 +427,7 @@ def build(lang):
     # v566: a photo slot in the title, before the accent: a line that opens into a small frame; on the way to the next
     #   section (#connection) the same photo flies and grows into that section's picture (landing.js)
     OS_SLOT = ('<span class="os__slot" data-os-slot aria-hidden="true"><img src="/img/community-coworking-800.webp" width="800" height="533" alt="" '
-               'loading="lazy" decoding="async"></span>')
+               'decoding="async"></span>')   # v573: not lazy (it shows the moment the frame opens)
     # v559: one index instead of two cards — each service a row on a hairline (number, big name, price); the row in
     #   focus opens: its line, note and call, and the drawn object from the Features room (mailbox · table and talk)
     import fz_scene
