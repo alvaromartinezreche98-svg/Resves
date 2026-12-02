@@ -12969,3 +12969,7 @@ html:root:root:root:root:root:root:root:root body.lp .cx.is-live .cx__copy .cx__
   html:root:root:root:root:root:root body.lp .cx .cx__copy { top: auto; bottom: calc(var(--cx-bb) + var(--space-6)); transform: none; width: auto; right: calc(var(--cx-bx) + var(--cx-pad)); }
   html:root:root:root body.lp .cx .cx__veil { background: linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 82%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 30%, transparent) 60%, color-mix(in srgb, var(--color-scrim) 8%, transparent) 100%) !important; }
 }
+/* v563 Home plan cards: one rule above the price row — the price list drops its own bottom line */
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows { border-bottom: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows li:last-child { border-bottom: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows::after, html:root:root:root:root:root:root:root:root:root:root body.lp.hp #memberships .mb__rows li:last-child::after { content: none !important; }
