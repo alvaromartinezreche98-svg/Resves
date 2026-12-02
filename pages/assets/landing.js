@@ -3376,32 +3376,38 @@
   addEventListener('resize', render); live.addEventListener('change', render); render();
 })();
 
-/* v567 Home: as the Community scene (#connection) lets go, its photo — the box — shrinks and flies into the frame in
-   the reviews title ("Our ▢ members, in their words"), as on the offices page. Scroll-driven, reversible; wider
-   screens with motion. The box's rect is measured with a probe that uses the scene's own insets. */
+/* v567/v570 Home: the Community scene's photo flies into the reviews title's frame exactly as on the offices page —
+   driven by the title itself (over a whole screen of scroll): the first 65% the photo travels and narrows into a thin
+   line between "Our" and "members", then the line opens while the words part (--tg 0 → 1 on the slot); the frame
+   shows its own photo once it has landed (--slot-o). Reversible; wider screens with motion. */
 (() => {
   const cx = document.querySelector('[data-cx]'), tm = document.querySelector('body.hp #community'), slot = tm && tm.querySelector('[data-tm-slot]');
   if (!cx || !slot) return;
-  const media = cx.querySelector('[data-cx-media]'), stage = cx.querySelector('.cx__stage'), copy = cx.querySelector('.cx__copy');
-  const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const media = cx.querySelector('[data-cx-media]'), stage = cx.querySelector('.cx__stage'), src = media.querySelector('img');
+  const live = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
   const probe = document.createElement('i'); probe.className = 'cx__probe'; probe.setAttribute('aria-hidden', 'true'); stage.append(probe);
   let flyer = null, q = false;
-  const off = () => { if (flyer) flyer.style.display = 'none'; slot.classList.remove('is-wait'); media.style.removeProperty('opacity'); copy.style.removeProperty('opacity'); };
+  const off = () => { slot.style.removeProperty('--tg'); slot.style.removeProperty('--slot-o'); media.style.removeProperty('visibility'); if (flyer) flyer.style.display = 'none'; };
   const render = () => {
     q = false;
     if (!live.matches || !cx.classList.contains('is-live')) { off(); return; }
-    const vh = innerHeight, C = cx.getBoundingClientRect();
-    const s0 = C.bottom + scrollY - vh, s1 = slot.getBoundingClientRect().top + scrollY - vh * 0.42;
-    const t = clamp((scrollY - s0) / Math.max(1, s1 - s0));
-    if (t <= 0) { off(); return; }
-    if (t >= 1) { if (flyer) flyer.style.display = 'none'; slot.classList.remove('is-wait'); media.style.opacity = '0'; copy.style.opacity = '0'; return; }
-    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'os-flyer'; flyer.setAttribute('aria-hidden', 'true');
-      const im = document.createElement('img'); const src = media.querySelector('img'); im.src = src.currentSrc || src.src; flyer.append(im); document.body.append(flyer); }
-    const A = probe.getBoundingClientRect(), B = slot.getBoundingClientRect(), e = ease(t);
-    const rA = parseFloat(getComputedStyle(probe).borderTopLeftRadius) || 24, rB = parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 6;
-    Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, B.left, e)}px`, top: `${lerp(A.top, B.top, e)}px`, width: `${lerp(A.width, B.width, e)}px`, height: `${lerp(A.height, B.height, e)}px`, borderRadius: `${lerp(rA, rB, e)}px` });
-    media.style.opacity = '0'; copy.style.opacity = String(clamp(1 - t * 3).toFixed(3)); slot.classList.add('is-wait');
+    const vh = innerHeight, t = clamp((vh * 1.2 - slot.getBoundingClientRect().top) / vh);
+    const g = inOut(clamp((t - 0.65) / 0.35));
+    slot.style.setProperty('--tg', g.toFixed(3));
+    slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
+    const flying = t > 0 && t < 1;
+    if (!flying) { media.style.removeProperty('visibility'); if (flyer) flyer.style.display = 'none'; return; }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
+    const fi = flyer.firstChild; if (!fi.src) { fi.srcset = src.getAttribute('srcset') || ''; fi.sizes = '60vw'; fi.src = src.getAttribute('src'); }
+    const A = probe.getBoundingClientRect(), B = slot.getBoundingClientRect(), e0 = clamp(t / 0.65), e = e0 * e0 * (3 - 2 * e0);
+    const Ln = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
+    const p = t < 0.65
+      ? { left: lerp(A.left, Ln.left, e), top: lerp(A.top, Ln.top, e), width: lerp(A.width, Ln.width, e), height: lerp(A.height, Ln.height, e), r: lerp(rad(probe), 2, e) }
+      : { left: Math.min(B.left, Ln.left), top: B.top, width: Math.max(3, B.width), height: B.height, r: lerp(2, rad(slot) || 8, g) };
+    Object.assign(flyer.style, { display: 'block', left: `${p.left}px`, top: `${p.top}px`, width: `${p.width}px`, height: `${p.height}px`, borderRadius: `${p.r}px` });
+    media.style.visibility = 'hidden';
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
   addEventListener('resize', render); live.addEventListener('change', render); render();
