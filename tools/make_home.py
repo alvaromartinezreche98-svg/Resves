@@ -613,7 +613,7 @@ def build(lang):
         <p class="label cx__in" style="--k:0">{c["cx_label"]}</p>
         <h2 id="cx-title" class="cx__title cx__in" style="--k:1">{c["cx_title"]}</h2>
         <p class="cx__text cx__in" style="--k:2">{c["values"][0].replace('embraced and safe', '<mark class="mk">embraced and safe</mark>').replace('se sentem acolhidas', '<mark class="mk">se sentem acolhidas</mark>')}</p>
-        <a class="link cx__in" style="--k:3" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>
+        <a class="btn btn--primary cx__in cx__go" style="--k:3" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>
       </div>
     </div>
   </section>'''

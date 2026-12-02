@@ -112,6 +112,7 @@
     cx.style.setProperty('--cx-z', z.toFixed(4));
     cx.style.setProperty('--cx-v', v.toFixed(3));
     cx.style.setProperty('--cx-c', c.toFixed(3));
+    cx.classList.toggle('is-copy', g > 0.96);   /* v569: the copy plays in on its own once the picture is full */
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(render); };
   const setMode = () => {

@@ -13055,3 +13055,11 @@ html:root:root:root:root body.lp.hp #community .tm__slot.is-wait img { visibilit
   html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { max-width: 52ch !important; }
 }
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title * { line-height: 1.04 !important; } }
+/* v569 Home community: "Not alone." on its own line; the call a real button (the site's primary); the copy no longer
+   follows the scroll — once the picture has opened it plays in on its own (staggered rise + unblur), and leaves together */
+html:root:root:root:root:root:root body.lp .cx .cx__title .tw-hl { display: block; }
+html:root:root:root:root:root:root body.lp .cx .cx__go { margin-top: var(--space-3); justify-self: start; }
+html:root:root:root:root:root:root:root:root:root body.lp .cx.is-live .cx__copy .cx__in { opacity: 0 !important; transform: translate3d(0, 40px, 0) !important; filter: blur(6px); transition: opacity 0.35s ease, transform 0.45s ease, filter 0.35s ease; }
+html:root:root:root:root:root:root:root:root:root body.lp .cx.is-live.is-copy .cx__copy .cx__in { opacity: 1 !important; transform: none !important; filter: none;
+  transition: opacity 0.8s ease calc(var(--k, 0) * 0.12s), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--k, 0) * 0.12s), filter 0.8s ease calc(var(--k, 0) * 0.12s); }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .cx #cx-title > .tw-hl { display: block !important; }
