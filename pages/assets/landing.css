@@ -12694,3 +12694,15 @@ html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split :is(.
 html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split :is(.mb__hmain, .mb__hside) > * { margin: 0 !important; justify-self: center !important; text-align: center !important; }
 html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .eyebrow { justify-content: center; }
 html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__lead { max-width: 40ch; }
+/* v551 Home concept steps: each story's text sits under its photo (photo above, text below, left edges aligned), a size up */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story {
+    grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--space-5); align-items: stretch; justify-items: start;
+    top: calc(var(--header-h) + var(--space-5)); bottom: var(--space-7);
+  }
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__pic { height: 100% !important; width: auto; max-width: 100%; aspect-ratio: 5 / 4; min-height: 0; }
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-content: start; gap: var(--space-3); max-width: 40rem; }
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__h { font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1.1; }
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__text { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.55; max-width: 46ch; }
+  html:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__step { font-size: var(--fs-small); }
+}
