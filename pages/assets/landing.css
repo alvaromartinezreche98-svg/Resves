@@ -13102,3 +13102,8 @@ html:root:root:root:root:root:root:root:root:root body.lp .osl__row { z-index: 2
 html:root:root:root:root:root:root:root:root:root body.lp .os .os__head .eyebrow { justify-content: flex-start; }
 .os-flyer { z-index: 1 !important; }
 .cx__media.is-os-wait { visibility: hidden !important; }
+/* v575 Home intro title: "Locally-owned / coworking in Lisbon." */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t1 > .w:first-child { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t3 { display: inline !important; }
+}

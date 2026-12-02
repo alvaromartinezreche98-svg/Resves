@@ -1347,6 +1347,10 @@ def home_find_us(lang):
         return path
     t = HF[lang]
     old = re.search(r'<section class="section ct" id="contact".*?</section>', html, flags=re.S).group(0)
+    # v574: the homepage has no contact section any more — the footer carries the address, hours, directions and
+    #   Book a visit (an empty #contact anchor stays for the old /#contact links)
+    path.write_text(html.replace(old, '<span id="contact" class="anchor-only" aria-hidden="true"></span>', 1))
+    return path
     act = re.search(r'<a class="btn btn--primary"[^>]*data-open-dialog="visit"[^>]*>.*?</a>', old, flags=re.S).group(0)
     sec, _ = find_us(walk_contact(old, lang), lang)
     sec = sec.replace('aria-labelledby="hero-title" data-acf="find_us"', 'aria-labelledby="ct-title" data-acf="find_us"', 1).replace('data-tone="paper"', 'data-tone="linen"', 1)
