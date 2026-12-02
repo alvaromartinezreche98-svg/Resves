@@ -12356,3 +12356,19 @@ html body.lp main > :is(section, .wi, .cx, .qm, .mj, .fh, .ah2):last-child { mar
 html:root:root:root:root:root:root:root:root body.lp main > section:not(:first-child):not(.abs, .cx, .wi, .mj, .ah2, .osx, .fv, .fz, .apn, .fh, .sf-hero, .fu:not(.fu--home)),
 html:root:root:root:root:root:root:root:root body.lp main > .qm:not(:first-child) {
   padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
+/* ==========================================================================
+   v524 HOME INTRO back to its own two columns (v156): the copy block on the left, the arch on the right —
+   the v506 offices hero copy had pulled the offices' three-column intro (arch in the middle) onto the homepage.
+   The hero's photo shrinks into the arch, so it now lands on the right again.
+   ========================================================================== */
+@media (min-width: 900px) {
+  html body.lp.hp .sf-hero.is-pinned .sf-next.un.un { --un-fw: min(calc((100vw - 2 * var(--un-g)) * 0.46), 44rem); }
+  html:root:root:root body.lp.hp .sf-hero.is-pinned .un__frame { left: auto; right: var(--un-g); width: var(--un-fw); top: var(--un-top); bottom: var(--un-bot); }
+  html:root:root:root body.lp.hp .sf-hero.is-pinned .un__copy {
+    position: absolute; z-index: 2; left: var(--un-g); right: calc(var(--un-g) + var(--un-fw) + var(--un-gap) * 1.5);
+    top: var(--un-top); bottom: var(--un-bot); display: flex; flex-direction: column; justify-content: center; gap: var(--space-7);
+  }
+  html:root:root:root body.lp.hp .sf-hero.is-pinned .un__copy > :is(.un__title, .un__side) { position: static; left: auto; right: auto; top: auto; bottom: auto; width: auto; }
+  html:root:root:root body.lp.hp .sf-hero.is-pinned .un__side { display: grid; gap: var(--space-5); justify-content: start; }
+  html:root:root:root body.lp.hp .sf-hero.is-pinned .un__text { max-width: 46ch; }
+}
