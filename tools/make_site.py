@@ -739,8 +739,29 @@ def features(lang, c):
         'lounge': ('Lounge Areas', 'Lounge areas indoors for a proper break.') if en else ('Zonas Lounge', 'Zonas de lounge interiores para uma pausa a sério.'),
         'terrace': ('Outdoor Terrace', 'A terrace for a breath of fresh air.') if en else ('Esplanada Exterior', 'Uma esplanada para apanhar ar fresco.'),
     }
+    # v517: one-line names, lines of two at most — the shortest true version of each
+    SHORT = {'en': {'internet': (None, 'Fast, reliable wifi for calls and uploads.'), 'table-chair': ('Ergonomic Chair &amp; Desk', 'On every desk. Bring a monitor or rent one.'),
+                    'locker': (None, 'Keep your things safe, day to day.'), 'meeting': (None, 'For members, or 20€ / hour for non-members.'),
+                    'print': (None, 'Print and scan whenever you need.'), 'coffee': (None, 'Free coffee and tea in a full kitchen.'),
+                    'booths': (None, 'A quiet booth for private calls.'), 'lounge': (None, 'Indoor lounges for a proper break.'),
+                    'terrace': (None, 'An outdoor terrace for fresh air.'), 'wellbeing': (None, 'Moments for body and mind at work.'),
+                    'art-culture': (None, 'Quirky art and small details everywhere.'), 'mail': (None, 'Get your post at our address.'),
+                    'location': (None, 'A quiet street, 5 minutes from Rato.'), 'hours': (None, '24/7 with a desk or office. Hot desks 9h–18h.'),
+                    'pet': (None, 'Four-legged coworkers are welcome.'), 'cleaning': (None, 'Desks and shared areas kept clean.'),
+                    'staff': (None, 'On site Monday to Friday, 9:00–18:00.'), 'community': (None, 'Activities that bring people together.')},
+             'pt': {'internet': (None, 'Wi-Fi rápido e estável para chamadas.'), 'table-chair': ('Cadeira e Mesa Ergonómicas', 'Em cada secretária. Traga ou alugue um monitor.'),
+                    'locker': (None, 'Guarde as suas coisas em segurança.'), 'meeting': (None, 'Para membros, ou 20€ / hora para não membros.'),
+                    'print': (None, 'Imprima e digitalize quando precisar.'), 'coffee': (None, 'Café e chá grátis numa cozinha equipada.'),
+                    'booths': (None, 'Um espaço reservado para chamadas.'), 'lounge': (None, 'Zonas lounge para uma pausa a sério.'),
+                    'terrace': (None, 'Uma esplanada para apanhar ar fresco.'), 'wellbeing': (None, 'Momentos para o corpo e a mente.'),
+                    'art-culture': (None, 'Arte original e detalhes em cada canto.'), 'mail': (None, 'Receba a sua correspondência aqui.'),
+                    'location': (None, 'Uma rua calma, a 5 minutos do Rato.'), 'hours': (None, '24/7 com secretária ou escritório. Hot desk 9h–18h.'),
+                    'pet': (None, 'Colegas de quatro patas são bem-vindos.'), 'cleaning': (None, 'Secretárias e zonas comuns sempre limpas.'),
+                    'staff': (None, 'No local de segunda a sexta, 9h00–18h00.'), 'community': (None, 'Atividades que aproximam as pessoas.')}}[lang]
     def F(k):
-        return own[k] if k in own else (names[k], note(k))
+        n, l = own[k] if k in own else (names[k], note(k))
+        sn, sl = SHORT.get(k, (None, None))
+        return (sn or n, sl or l)
     STEPS = [[('internet', 'laptop'), ('table-chair', 'chair'), ('locker', 'lockers'), ('meeting', 'table'), ('print', 'printer'), ('coffee', 'coffee')],
              [('booths', 'booth'), ('lounge', 'sofa'), ('terrace', 'terrace'), ('wellbeing', 'mat'), ('art-culture', 'art'), ('mail', 'mail')],
              [('location', 'pin'), ('hours', 'clock'), ('pet', 'bed'), ('cleaning', 'cleaning'), ('staff', 'desk'), ('community', 'together')]]

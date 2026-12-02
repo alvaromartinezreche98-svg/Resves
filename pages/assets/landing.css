@@ -12268,3 +12268,15 @@ html:root:root:root:root:root:root:root:root:root body.lp .pk__title .pk__slot {
 }
 /* v516 Memberships hero: once the film is open it holds for one more scroll, then the page moves on */
 :root:root body.lp .mj.is-armed { height: 290svh; }
+/* v517 Features ring: the middle pair stands flush with the header's edges (logo · Book a visit); names on one line,
+   lines of two at most */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root body.lp .fz__it:nth-child(2) { left: 0; transform: translate(0, -50%); justify-items: start; text-align: left; }
+  html:root:root:root:root body.lp .fz__it:nth-child(5) { left: 100%; transform: translate(-100%, -50%); justify-items: end; text-align: right; }
+  html:root:root:root:root body.lp .fz__it:nth-child(2) .fz__obj, html:root:root:root:root body.lp .fz__it:nth-child(5) .fz__obj { width: auto; aspect-ratio: auto; }
+  html:root:root:root:root body.lp .fz__it:nth-child(2) .fz__obj .fz__mini { width: auto; height: 100%; }
+  html:root:root:root:root body.lp .fz__it:nth-child(5) .fz__obj .fz__mini { width: auto; height: 100%; }
+  html:root:root:root:root body.lp .fz__it { width: max-content; max-width: 22rem; }
+  html:root:root:root:root:root:root:root body.lp .fz__name { white-space: nowrap; font-size: clamp(1.2rem, 0.75rem + 0.95vw, 1.75rem); }
+  html:root:root:root:root body.lp .fz__txt { max-width: 22ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
