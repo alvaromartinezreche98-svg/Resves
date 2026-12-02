@@ -1254,8 +1254,7 @@ def home_find_us(lang):
                  f'<h2 id="ct-title" class="fu__title" data-acf="contact_heading">{t["t1"]} <span class="tw-hl">{t["t2"]}</span></h2>', sec, count=1, flags=re.S)
     sec = re.sub(r'<p class="fu__lead"[^>]*>.*?</p>', f'<p class="fu__lead" data-acf="contact_subtitle">{t["lead"]}</p>', sec, count=1, flags=re.S)
     sec = re.sub(r'<a class="btn btn--primary" href="#book">.*?</a>', act, sec, count=1, flags=re.S)
-    k = sec.rindex('</ul>') + len('</ul>')
-    sec = sec[:k] + f'\n        <p class="fu__more" data-acf="contact_more">{t["more"]}</p>' + sec[k:]
+    sec = re.sub(r'\s*<ul class="fu__foot".*?</ul>', '', sec, count=1, flags=re.S)   # v505: the channels are in the footer (and the WhatsApp button) already
     sec = sec.replace('<section class="section ct ct--walk fu"', '<section class="section ct ct--walk fu fu--home"', 1)
     path.write_text(html.replace(old, sec, 1))
     return path
