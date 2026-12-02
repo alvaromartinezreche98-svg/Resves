@@ -114,8 +114,8 @@ def tag(name, role, drift=False):
 HERO = {
     'index.html': 'chair', 'pt/index.html': 'chair',
     'private-offices/index.html': 'chair', 'pt/escritorios-privados/index.html': 'chair',
-    'memberships/index.html': 'laptop', 'pt/planos/index.html': 'laptop',
-    'features/index.html': 'lamp', 'pt/o-espaco/index.html': 'lamp',
+    'membership/index.html': 'laptop', 'pt/planos/index.html': 'laptop',
+    'the-space/index.html': 'lamp', 'pt/o-espaco/index.html': 'lamp',
     'about/index.html': 'books', 'pt/sobre-nos/index.html': 'books',
 }
 

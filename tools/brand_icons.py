@@ -29,7 +29,7 @@ def sprite():
     out = []
     for sid, (acc, poly, paths) in SYMBOLS.items():
         lines = ''.join(f'<path d="{d}"/>' for d in paths)
-        out.append(f'<symbol id="{sid}" viewBox="0 0 48 48"><path d="{poly}" style="fill:{A[acc]};stroke:none"/>'
+        out.append(f'<symbol id="{sid}" viewBox="0 0 48 48"><path d="{poly}" style="fill:var(--bi-acc, {A[acc]});stroke:none"/>'
                    f'<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{lines}</g></symbol>')
     return '<svg class="bi-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + ''.join(out) + '</svg>'
 

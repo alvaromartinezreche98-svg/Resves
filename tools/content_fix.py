@@ -10,8 +10,8 @@ late(html, dest): the head — one og:title = <title>, page meta descriptions wi
 Every replacement that finds nothing is reported, so a copy change upstream can't silently undo a fix."""
 import json, re, sys
 
-PAGES = {'index.html': 'home', 'pt/index.html': 'home', 'memberships/index.html': 'mb', 'pt/planos/index.html': 'mb',
-         'features/index.html': 'ft', 'pt/o-espaco/index.html': 'ft', 'about/index.html': 'ab', 'pt/sobre-nos/index.html': 'ab',
+PAGES = {'index.html': 'home', 'pt/index.html': 'home', 'membership/index.html': 'mb', 'pt/planos/index.html': 'mb',
+         'the-space/index.html': 'ft', 'pt/o-espaco/index.html': 'ft', 'about/index.html': 'ab', 'pt/sobre-nos/index.html': 'ab',
          'contact/index.html': 'ct', 'pt/contacto/index.html': 'ct'}
 
 # (page keys or '*', old, new, optional) — EN and PT side by side; optional = no warning when absent on a page
@@ -154,7 +154,7 @@ PT = [
 META = {   # (title, description) — None keeps the page's own
     'home': {'en': (None, None), 'pt': (None, None)},
     'mb': {'en': (None, None), 'pt': (None, None)},
-    'ft': {'en': (None, 'Meeting room, phone booths, free coffee, a terrace and 24/7 access with a desk. Pet-friendly coworking in Campo de Ourique, Lisbon. Book a visit.'),
+    'ft': {'en': ('The Space: Coworking in Campo de Ourique | Resvés Cowork', 'Meeting room, phone booths, free coffee, a terrace and 24/7 access with a desk. Pet-friendly coworking in Campo de Ourique, Lisbon. Book a visit.'),
            'pt': (None, 'Sala de reuniões, phone booths, café grátis, esplanada e acesso 24/7 com secretária. Coworking pet-friendly em Campo de Ourique, Lisboa. Marque uma visita.')},
     'ab': {'en': ('About Us: Community Coworking in Lisbon | Resvés Cowork', 'Resvés is a locally-owned coworking space in Campo de Ourique, Lisbon, since 2019. Meet our community, read what members say and book a visit.'),
            'pt': ('Sobre Nós: Coworking em Campo de Ourique | Resvés Cowork', 'O Resvés é um coworking local em Campo de Ourique, Lisboa, desde 2019. Conheça a comunidade, leia o que dizem os membros e marque uma visita.')},
@@ -216,6 +216,10 @@ def _ld(html, dest, page, lang):
 def late(html, dest):
     page = PAGES.get(dest)
     html = html.replace('>Team in now<', '>Team on site now<')   # footer live status, every page
+    # v578: the visit pop-up asks exactly what the Contact page form asks (BOOKING_ARCHITECTURE), every page
+    import make_site
+    html = re.sub(r'(<dialog class="modal" id="visit".*?<form class="form"[^>]*>).*?(</form>)',
+                  lambda m: m.group(1) + make_site.visit_fields(_lang(dest)) + m.group(2), html, count=1, flags=re.S)
     if not page:
         return html
     lang = _lang(dest)

@@ -37,12 +37,12 @@ FEAT_NOTE = {   # only what the live site or the client's answers say
 
 C = {
  'en': dict(
-  lang='en', up='', home='/', other='/pt/', plans_page='/memberships/', features_page='/features/', about_page='/about/', offices='/private-offices/', contact='/#contact',
+  lang='en', up='', home='/', other='/pt/', plans_page='/membership/', features_page='/the-space/', about_page='/about/', offices='/private-offices/', contact='/#contact',
   title='Coworking Space in Lisbon, Campo de Ourique | Resvés Cowork',
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
-  nav=[('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community'), ('/contact/', 'Contact')],
-  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/memberships/', 'Memberships'), ('/features/', 'Features'), ('/about/', 'About &amp; community'), ('/contact/', 'Contact')],
+  nav=[('/private-offices/', 'Private offices'), ('/membership/', 'Memberships'), ('/the-space/', 'The space'), ('/about/', 'About')],   # v578: the header as in PROPOSED_SITEMAP §2
+  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/membership/', 'Memberships'), ('/the-space/', 'The space'), ('/about/', 'About and community'), ('/contact/', 'Contact')],
   more_about='More about us', all_plans='Compare all plans', all_features='All features',
   nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
@@ -110,7 +110,7 @@ C = {
           'We do this by designing a clean but warm environment, by curating activities that bring people together in meaningful ways, and by simply being good and doing good. We often hear from our members that the energy here feels special. We say it’s because of the people.',
           'If you value collaboration, respect, honesty, creativity, growth, and a good laugh — you will be welcomed here!'],
   ct_label='Contact Us', ct_title='Get <small class="heading-aside">in</small> <span class="tw-hl">touch</span>',
-  ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around.<br>Visits Monday to Friday, 10:00–17:00.',
+  ct_lead='Come by for <mark class="mk">a coffee</mark> and we’ll show you around.<br>Visits Monday to Friday, 9:00–18:00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisbon', ct_hours='Team on site Monday to Friday, 9:00–18:00',
   map_lms=(('rato', 'metro', 'M', 'Rato', 'Rato metro', '5 min walk'), ('market', 'place', '', 'Campo de Ourique Market', 'Campo de Ourique Market', '~12 min walk'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min walk')),
   map_open='Open in Google Maps', ct_find='Find us here', map_market='Campo de Ourique Market', map_walk='5 min walk', osm='© OpenStreetMap contributors',
@@ -124,7 +124,7 @@ C = {
   title='Coworking em Lisboa, Campo de Ourique | Resvés Cowork',
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marque uma visita.',
   og_title='O seu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
-  nav=[('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/contacto/', 'Contacto')],
+  nav=[('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós')],   # v578
   foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/contacto/', 'Contacto')],
   more_about='Mais sobre nós', all_plans='Comparar todos os planos', all_features='Todas as características',
   nav_label='Principal', cta='Marque uma visita',
@@ -193,7 +193,7 @@ C = {
           'Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite. Ouvimos bastantes vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.',
           'Se para si colaboração, respeito, honestidade, criatividade, crescimento e uma boa gargalhada são coisas valiosas - será muito bem-vindo aqui!'],
   ct_label='Contacto', ct_title='Entre <small class="heading-aside">em</small> <span class="tw-hl">contacto</span>',
-  ct_lead='Passe por cá para <mark class="mk">um café</mark> e mostramos-lhe o espaço.<br>Visitas de segunda a sexta, das 10h00 às 17h00.',
+  ct_lead='Passe por cá para <mark class="mk">um café</mark> e mostramos-lhe o espaço.<br>Visitas de segunda a sexta, das 9h00 às 18h00.',
   ct_addr='Rua Saraiva de Carvalho, 1C<br>Campo de Ourique, Lisboa', ct_hours='Equipa no local de segunda a sexta, das 9h00 às 18h00',
   map_lms=(('rato', 'metro', 'M', 'Rato', 'Metro do Rato', '5 min a pé'), ('market', 'place', '', 'Mercado de Campo de Ourique', 'Mercado de Campo de Ourique', '~12 min a pé'), ('estrela', 'park', '', 'Jardim da Estrela', 'Jardim da Estrela', '5 min a pé')),
   map_open='Abrir no Google Maps', ct_find='Visite-nos', map_market='Mercado de Campo de Ourique', map_walk='5 min a pé', osm='© colaboradores do OpenStreetMap',

@@ -35,7 +35,7 @@ def mark_current(block, path):
 
 
 def lang_of(dest):
-    return 'pt' if dest.startswith('pt/') or dest in ('politica-de-privacidade/index.html',) or '/obrigado/' in '/' + dest else 'en'
+    return 'pt' if dest.startswith('pt/') or dest in ('pt/politica-de-privacidade/index.html',) or '/obrigado/' in '/' + dest else 'en'
 
 
 BURGER = ('<button class="lp-burger" type="button" aria-expanded="false" aria-controls="lp-menu" data-lp-burger>'

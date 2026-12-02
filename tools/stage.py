@@ -147,21 +147,21 @@ def main(out):
         'trailingSlash': True,
         # old addresses → new pages (content map "نقشه‌ی ریدایرکت"; 301 = permanent)
         'redirects': [{'source': a, 'destination': b, 'permanent': False} for a, b in landing_only.REDIRECTS] if only else [{'source': a, 'destination': b, 'permanent': True} for a, b in (
-            ('/homepage-pt/', '/pt/'), ('/membership/', '/memberships/'), ('/membership-google/', '/memberships/'),
-            ('/promo-google-direct-discount/', '/memberships/'), ('/promo-google-3-for-2-test/', '/memberships/'),
-            ('/promo-meta-direct-discount/', '/memberships/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
+            ('/homepage-pt/', '/pt/'), ('/memberships/', '/membership/'), ('/membership-google/', '/membership/'), ('/features/', '/the-space/'),
+            ('/promo-google-direct-discount/', '/membership/'), ('/promo-google-3-for-2-test/', '/membership/'),
+            ('/promo-meta-direct-discount/', '/membership/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
             ('/you-are-scheduled/', '/thank-you/visit/'), ('/wordpress-resources-at-siteground/', '/'), ('/category/uncategorized/', '/'),
-            ('/pt/politica-de-privacidade/', '/politica-de-privacidade/'))],
+            ('/politica-de-privacidade/', '/pt/politica-de-privacidade/'))],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(private-offices|memberships|features|about|contact|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/(private-offices|membership|the-space|about|contact|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
                     {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=86400'}]}],
     }, indent=2) + '\n')
     (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
     def alt(en, pt):
         return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
-    pairs = [('/private-offices/', '/pt/escritorios-privados/')] if only else [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/memberships/', '/pt/planos/'), ('/features/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/privacy-policy/', '/politica-de-privacidade/')]
+    pairs = [('/private-offices/', '/pt/escritorios-privados/')] if only else [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/membership/', '/pt/planos/'), ('/the-space/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/contact/', '/pt/contacto/'), ('/privacy-policy/', '/pt/politica-de-privacidade/')]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + ''.join(f'<url><loc>https://resvescowork.pt{u}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod>{alt(en, pt)}</url>\n' for en, pt in pairs for u in (en, pt))
         + '</urlset>\n')

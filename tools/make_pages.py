@@ -76,12 +76,12 @@ def privacy(lang):
     en = lang == 'en'
     txt = (ROOT / 'content' / 'legal' / f'privacy-{"en" if en else "pt"}.txt').read_text()
     title = 'Privacy Policy' if en else 'Política de Privacidade'
-    url = '/privacy-policy/' if en else '/politica-de-privacidade/'
+    url = '/privacy-policy/' if en else '/pt/politica-de-privacidade/'
     main = (f'<main class="lg" id="main">\n  <article class="lg__doc">\n    <p class="label">Resvés Cowork</p>\n    <h1 class="lg__title">{title}</h1>\n'
             + legal_html(txt, lang) + f'\n    <p class="lg__back"><a class="link" href="{"/" if en else "/pt/"}">{"Back to the homepage" if en else "Voltar ao início"}{ARROW}</a></p>\n  </article>\n</main>\n')
     desc = ('How Resvés Cowork collects, uses and protects your information when you visit the website or use our services.' if en else
             'Como a Resvés Cowork recolhe, utiliza e protege as suas informações quando visita o site ou utiliza os nossos serviços.')
-    return page('en' if en else 'pt-PT', 'lg-page', f'{title} | Resvés Cowork', desc, url, '/privacy-policy/', '/politica-de-privacidade/', main)
+    return page('en' if en else 'pt-PT', 'lg-page', f'{title} | Resvés Cowork', desc, url, '/privacy-policy/', '/pt/politica-de-privacidade/', main)
 
 
 THANKS = {
@@ -114,7 +114,7 @@ OUT = {
 }
 # where stage.py publishes each one
 ROUTES = {
-    'privacy-policy/index.html': 'privacy-policy.html', 'politica-de-privacidade/index.html': 'pt/politica-de-privacidade.html',
+    'privacy-policy/index.html': 'privacy-policy.html', 'pt/politica-de-privacidade/index.html': 'pt/politica-de-privacidade.html',
     'thank-you/visit/index.html': 'thank-you-visit.html', 'thank-you/quote/index.html': 'thank-you-quote.html',
     'pt/obrigado/visita/index.html': 'pt/obrigado-visita.html', 'pt/obrigado/proposta/index.html': 'pt/obrigado-proposta.html',
 }

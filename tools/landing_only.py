@@ -9,14 +9,14 @@ links to, and the 404 are published. On those pages nothing links to a page that
 import re
 
 KEEP = {'private-offices/index.html', 'pt/escritorios-privados/index.html',
-        'privacy-policy/index.html', 'politica-de-privacidade/index.html', '404.html'}
+        'privacy-policy/index.html', 'pt/politica-de-privacidade/index.html', '404.html'}
 REDIRECTS = [('/', '/private-offices/'), ('/pt/', '/pt/escritorios-privados/')] + [
-    (p, '/private-offices/') for p in ('/memberships/', '/features/', '/about/', '/homepage-pt/', '/membership/', '/membership-google/',
+    (p, '/private-offices/') for p in ('/membership/', '/the-space/', '/about/', '/homepage-pt/', '/membership/', '/membership-google/',
                                        '/promo-google-direct-discount/', '/promo-google-3-for-2-test/', '/promo-meta-direct-discount/',
                                        '/thank-you-page-google-direct-discount/', '/you-are-scheduled/', '/wordpress-resources-at-siteground/',
                                        '/category/uncategorized/', '/contact/', '/thank-you/quote/', '/thank-you/visit/')] + [
     (p, '/pt/escritorios-privados/') for p in ('/pt/planos/', '/pt/o-espaco/', '/pt/sobre-nos/', '/pt/contacto/', '/pt/obrigado/proposta/', '/pt/obrigado/visita/')] + [
-    ('/pt/politica-de-privacidade/', '/politica-de-privacidade/')]
+    ('/politica-de-privacidade/', '/pt/politica-de-privacidade/')]
 
 
 EXPLORE = {'en': [('offices', 'Private offices'), ('included', "What's included"), ('location', 'Location'), ('quote', 'Get a quote')],
@@ -47,7 +47,7 @@ def apply(html, dest=''):
     # the footer's Explore column: this landing's own sections (v319; it was removed in v304)
     html = explore(html, dest)
     # any other link to a page that isn't published goes to the landing in its language
-    pub = ('/private-offices/', '/pt/escritorios-privados/', '/privacy-policy/', '/politica-de-privacidade/')
+    pub = ('/private-offices/', '/pt/escritorios-privados/', '/privacy-policy/', '/pt/politica-de-privacidade/')
     def remap(m):
         u = m.group(1)
         if u.startswith(('/img/', '/assets/', '/fonts/', '/design-system/')) or u.split('#')[0] in pub or u.startswith('#'):

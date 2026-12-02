@@ -3426,3 +3426,9 @@
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 200); };
   addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
 })();
+
+/* v578 the visit pop-up: a "Book a visit" that names a plan (data-plan) preselects it in "What are you looking for?" */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-open-dialog="visit"][data-plan]'); if (!t) return;
+  const r = document.querySelector(`#visit input[name="need"][value="${t.dataset.plan}"]`); if (r) r.checked = true;
+}, true);
