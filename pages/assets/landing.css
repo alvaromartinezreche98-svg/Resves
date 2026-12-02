@@ -12311,12 +12311,12 @@ html body.lp main #floors#floors .wk__pic { aspect-ratio: 16 / 10 !important; he
 /* v521 Features 'Two floors' in one screen: a compact head, tighter cards, the photo takes what is left of the screen.
    Motion: the cards rise in one after the other, the photo opens and settles, chips and line follow, the arrow spins in. */
 @media (min-width: 900px) {
-  html body.lp main #floors#floors { padding-block: clamp(var(--space-6), 6vh, var(--space-9)) !important; min-height: 0 !important; }
+  html body.lp main #floors#floors { padding-block: clamp(var(--space-4), 3vh, var(--space-7)) !important; min-height: 0 !important; }
   html body.lp main #floors#floors .wk__head { gap: var(--space-2) !important; margin-bottom: clamp(var(--space-5), 3.5vh, var(--space-7)) !important; }
   html body.lp main #floors#floors .wk__card { padding: clamp(var(--space-4), 2.4vh, var(--space-6)) clamp(var(--space-5), 2.4vw, var(--space-7)) !important; }
   html body.lp main #floors#floors .wk__link { row-gap: clamp(var(--space-3), 2vh, var(--space-5)) !important; }
   html body.lp main #floors#floors .wk__name { font-size: clamp(1.6rem, 0.9rem + 1.3vw, 2.3rem) !important; }
-  html body.lp main #floors#floors .wk__pic { aspect-ratio: auto !important; height: clamp(10rem, calc(100svh - var(--header-h) - 28.5rem), 26rem) !important; max-height: none !important; }
+  html body.lp main #floors#floors .wk__pic { aspect-ratio: auto !important; height: clamp(10rem, calc(100svh - var(--header-h) - 30rem), 26rem) !important; max-height: none !important; }
   html body.lp main #floors#floors .wk__text { font-size: var(--fs-small) !important; line-height: 1.5; }
   html body.lp main #floors#floors .wk__go { width: 44px !important; height: 44px !important; }
 }
