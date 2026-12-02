@@ -407,7 +407,7 @@ def memberships(lang, c):
     <div class="container pk__grid">
       <header class="pk__side"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
         <p class="label">{c["mb_label"]}</p>
-        <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
+        <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"].replace('<span class="tw-hl">', '<span class="pk__slot" data-pk-slot aria-hidden="true"><video muted loop playsinline preload="none" poster="/img/hero/hero-office-desks.webp" tabindex="-1"><source src="/img/hero/hero-office-desks-640.mp4" type="video/mp4"></video></span><span class="tw-hl">', 1)}</h2>
         <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
         <div class="pk__now" aria-hidden="true"><b data-pk-name>{plans[0]["name"]}</b><span data-pk-line>{re.sub("<[^>]+>", "", plans[0]["line"])}</span><small data-pk-text>{re.sub("<[^>]+>", "", plans[0]["text"])}</small></div>
       </header>

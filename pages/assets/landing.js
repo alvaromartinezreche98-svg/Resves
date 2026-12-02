@@ -3123,19 +3123,75 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
     cards.forEach((c) => io.observe(c));
   }
-  if (!now) return;
-  const nEl = now.querySelector('[data-pk-name]'), lEl = now.querySelector('[data-pk-line]'), tEl = now.querySelector('[data-pk-text]');
-  let cur = 0, q = false, tm = 0;
-  const show = (i) => {
-    if (i === cur) return; cur = i; const c = cards[i];
+  /* (v513: the held column's plan is picked by the stack script below) */
+})();
+
+/* v513 Pick your plan: the cards stack (the one behind settles back and dims a little as the next slides over it),
+   the plan on top shows in the held column, and the hero's film shrinks into the title's frame and plays on there
+   (first into a thin line between "your" and "plan", then the words part and it opens — the offices' move). */
+(() => {
+  const sec = document.querySelector('[data-pk-sec]'); if (!sec) return;
+  const cards = [...sec.querySelectorAll('[data-pk-card]')];
+  cards.forEach((c) => c.querySelectorAll('.pk__rows li').forEach((li, i) => li.style.setProperty('--r', i)));
+  const wide = matchMedia('(min-width: 1024px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (t) => t * t * (3 - 2 * t);
+  /* the stack */
+  const stack = () => {
+    if (!wide.matches || still.matches) { cards.forEach((c) => { c.style.removeProperty('--sc'); c.style.removeProperty('--dim'); }); return; }
+    cards.forEach((c, i) => {
+      const n = cards[i + 1]; if (!n) { c.style.setProperty('--sc', '1'); c.style.setProperty('--dim', '0'); return; }
+      const r = c.getBoundingClientRect(), nr = n.getBoundingClientRect();
+      const k = clamp((r.top + r.height - nr.top) / Math.max(1, r.height));
+      c.style.setProperty('--sc', (1 - 0.06 * k).toFixed(4)); c.style.setProperty('--dim', (0.12 * k).toFixed(3));
+    });
+  };
+  /* the film into the title */
+  const slot = sec.querySelector('[data-pk-slot]'), film = document.querySelector('[data-mj-film]');
+  const sv = slot && slot.querySelector('video'), fv = film && film.querySelector('video');
+  let flyer = null, flying = false;
+  const fly = () => {
+    if (!slot) return;
+    if (!film || !wide.matches || still.matches) { slot.style.removeProperty('--tg'); slot.style.removeProperty('--slot-o'); if (flyer) flyer.style.display = 'none'; if (film) film.style.visibility = ''; return; }
+    const vh = innerHeight, t = clamp((vh * 0.95 - sec.getBoundingClientRect().top) / (vh * 0.85));   /* by the section's arrival (the title itself is held) */
+    const g = smooth(clamp((t - 0.7) / 0.3));
+    slot.style.setProperty('--tg', g.toFixed(3)); slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
+    const on = t > 0 && t < 1;
+    if (!on) {
+      if (flyer) flyer.style.display = 'none'; film.style.visibility = '';
+      if (flying && t >= 1 && sv) { try { sv.currentTime = flyer.firstChild.currentTime % (sv.duration || 1e9); } catch (e) {} }
+      flying = false;
+      if (sv) { if (t >= 1) { sv.preload = 'auto'; const p = sv.play(); if (p) p.catch(() => {}); } else sv.pause(); }
+      return;
+    }
+    if (!flyer) {
+      flyer = document.createElement('div'); flyer.className = 'pk-flyer'; flyer.setAttribute('aria-hidden', 'true');
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      v.poster = '/img/hero/hero-office-desks.webp'; v.src = (fv && (fv.currentSrc || (fv.querySelector('source') || {}).src)) || '/img/hero/hero-office-desks-640.mp4';
+      flyer.append(v); document.body.append(flyer);
+    }
+    const v = flyer.firstChild;
+    if (!flying) { flying = true; try { if (fv) v.currentTime = fv.currentTime; } catch (e) {} const p = v.play(); if (p) p.catch(() => {}); }
+    const A = film.getBoundingClientRect(), B = slot.getBoundingClientRect(), e0 = clamp(t / 0.7), e = e0 * e0 * (3 - 2 * e0);
+    const L = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
+    const rB = parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 8, rA = parseFloat(getComputedStyle(film).borderTopLeftRadius) || 20;
+    const q = t < 0.7 ? { l: lerp(A.left, L.left, e), t: lerp(A.top, L.top, e), w: lerp(A.width, L.width, e), h: lerp(A.height, L.height, e), r: lerp(rA, 2, e) }
+                      : { l: Math.min(B.left, L.left), t: B.top, w: Math.max(3, B.width), h: B.height, r: lerp(2, rB, g) };
+    Object.assign(flyer.style, { display: 'block', left: `${q.l}px`, top: `${q.t}px`, width: `${q.w}px`, height: `${q.h}px`, borderRadius: `${q.r}px` });
+    film.style.visibility = 'hidden';
+  };
+  /* the plan on top shows in the held column */
+  const now = sec.querySelector('.pk__now');
+  const nEl = now && now.querySelector('[data-pk-name]'), lEl = now && now.querySelector('[data-pk-line]'), tEl = now && now.querySelector('[data-pk-text]');
+  let cur = 0, tm = 0;
+  const pick = () => {
+    if (!now) return; let best = 0;
+    cards.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * 0.55) best = i; });
+    if (best === cur) return; cur = best; const c = cards[best];
     now.classList.add('is-swap'); clearTimeout(tm);
     tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text; now.classList.remove('is-swap'); }, 300);
   };
-  const tick = () => {
-    q = false; const mid = innerHeight / 2; let best = 0, bd = Infinity;
-    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    show(best);
-  };
+  let q = false;
+  const tick = () => { q = false; stack(); fly(); pick(); };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  tick();
+  addEventListener('resize', tick); wide.addEventListener('change', tick); tick();
 })();
