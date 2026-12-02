@@ -12533,3 +12533,8 @@ html:root:root:root:root:root:root body.lp .apn .apn__card .apn__tag { font-size
 /* v533 Home intro: the call keeps its own width (the offices' full-width grid came with the v506 copy) */
 html:root:root:root:root body.lp.hp .sf-hero .un .actions { display: flex !important; flex-wrap: wrap; width: auto !important; justify-content: flex-start; }
 html:root:root:root:root body.lp.hp .sf-hero .un .actions .btn { width: auto !important; flex: 0 0 auto; min-width: 0; }
+/* v534 Home hero title "Coworking in Lisbon": never hyphenated; on phones the one long word fits the width */
+html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title, html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title * { hyphens: manual !important; -webkit-hyphens: manual !important; overflow-wrap: normal !important; word-break: normal !important; }
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title .uh__l1 { font-size: min(1em, 15vw); white-space: nowrap; }
+}

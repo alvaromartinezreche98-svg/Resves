@@ -46,7 +46,7 @@ C = {
   more_about='More about us', all_plans='Compare all plans', all_features='All features',
   nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
-  h1_a='Your <small class="heading-aside">best</small> coworking', h1_b='<small class="heading-aside">space in</small> <span class="uh__hl">Lisbon</span>',
+  h1_a='Coworking', h1_b='<small class="heading-aside">in</small> <span class="uh__hl">Lisbon</span>',   # v534: shorter hero title (on request)
   sub='Work independently,<br><mark class="uh__mark">not alone.</mark>',
   hero_sub='Desks and offices in Campo de Ourique.<br>Five minutes from Rato.',
   facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
@@ -129,7 +129,7 @@ C = {
   more_about='Mais sobre nós', all_plans='Comparar todos os planos', all_features='Todas as características',
   nav_label='Principal', cta='Marque uma visita',
   kicker='Coworking · Campo de Ourique, Lisboa',
-  h1_a='O seu <small class="heading-aside">espaço de</small> coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',
+  h1_a='Coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',   # v534
   sub='Trabalho independente,<br><mark class="uh__mark">não sozinho.</mark>',
   hero_sub='Secretárias e escritórios em Campo de Ourique.<br>A cinco minutos do Rato.',
   facts=['<b>4,9</b> no Google', 'Desde <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
