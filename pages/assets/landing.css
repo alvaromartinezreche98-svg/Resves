@@ -13184,3 +13184,11 @@ html:root:root:root:root:root body.lp .pk__now.is-swap { opacity: 1; transform: 
 }
 @keyframes pk-rise { from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes pk-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* v582 Pick your plan: the plan text left-aligned (block still beside the cards), higher up — right under the intro —
+   and more room between the cards */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root body.lp .pk__now { margin-top: clamp(var(--space-7), 6vh, var(--space-9)) !important; text-align: left; justify-items: start; align-self: flex-end; width: min(26rem, 100%); }
+  html:root:root:root:root:root:root body.lp .pk__now b::after { right: auto; left: 0; transform-origin: left; }
+  html:root:root:root:root:root:root body.lp .pk__side { justify-content: flex-start !important; }
+  html:root:root:root:root:root:root body.lp .pk__cards { gap: clamp(var(--space-8), 8vh, var(--space-10)) !important; }
+}
