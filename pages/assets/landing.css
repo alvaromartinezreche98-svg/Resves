@@ -11965,3 +11965,55 @@ html:root:root:root:root:root:root:root:root body.lp .mb__head--split .mb__hside
   html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__title :is(.uh__l1, .uh__l2, .ln, .ln > span, em) { white-space: normal !important; }
 }
 @media (max-width: 599px) { html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__facts li + li::before { content: none; } }
+/* ==========================================================================
+   v507 Home contact = the Contact page's content in the offices' Location layout: copy (title, line, status,
+   address, calls, the ways here as a plain icon list — no boxes) · the map as a soft round vignette · the entrance
+   in an arch. Narrower: copy + map; phones: copy then map.
+   ========================================================================== */
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home { padding-block: var(--section-y); }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { width: min(100% - 2 * var(--page-gutter), var(--page-max)); margin-inline: auto; padding: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.62fr); column-gap: clamp(var(--space-6), 3.5vw, var(--space-9)); align-items: center; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__copy { order: 1; padding: 0; margin: 0; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__media { order: 2; position: relative; top: auto; height: auto; aspect-ratio: 1; padding: 0; margin: 0; align-self: center;
+  -webkit-mask-image: radial-gradient(closest-side, var(--black) 64%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 64%, transparent 100%); }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__media .nm { height: 100%; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__pic { order: 3; margin: 0; align-self: center; aspect-ratio: 3 / 4.3; border-radius: var(--arch-45); overflow: hidden; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block; }
+/* the ways here: a plain list, as the offices' Location list */
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__copy > .fu__how { margin-top: var(--space-6); gap: 0; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row { background: none; box-shadow: none; border: 0; border-radius: 0; padding: var(--space-3) 0;
+  grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-4); row-gap: var(--space-1); }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row .fu__ic { grid-row: span 2; width: 44px; height: 44px; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row dt { padding-top: 0.35em; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row dd { gap: var(--space-2); }
+html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row::after { content: none; }
+@media (max-width: 1099px) {
+  html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
+  html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__pic { display: none; }
+}
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-5); }
+  html:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__media { width: min(100%, 26rem); justify-self: center; }
+}
+/* v507b: a wider, softer vignette (the address card stays clear), a larger map; the left column kept to one screen */
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 0.56fr); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__media { -webkit-mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__actions { column-gap: var(--space-5); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__chips { display: flex !important; flex-wrap: wrap; gap: var(--space-2); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__copy > .fu__how { margin-top: var(--space-5); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__row { padding: var(--space-2) 0; }
+@media (max-width: 1099px) { html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); } }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1fr); } }
+/* v507c: copy wider than the map; the walk chips side by side; phones: the copy reads flush left throughout */
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.5fr); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__chips.wl__list { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; grid-template-columns: none !important; gap: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__chips.wl__list > li { flex: 0 0 auto; width: auto; }
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__copy,
+  html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__copy > * { text-align: left !important; justify-content: flex-start !important; justify-self: start !important; margin-inline: 0 !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root body.lp .fu--home .fu__media { -webkit-mask-image: radial-gradient(closest-side, var(--black) 84%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 84%, transparent 100%); }
+@media (max-width: 767px) {
+  html body.lp main #contact.fu--home .fu__copy { justify-items: start !important; align-items: flex-start !important; text-align: left !important; }
+  html body.lp main #contact.fu--home .fu__copy > :is(.label, h2, p, address, .fu__actions, .fu__status) { text-align: left !important; justify-content: flex-start !important; justify-self: start !important; align-self: flex-start !important; margin-left: 0 !important; margin-right: 0 !important; }
+}

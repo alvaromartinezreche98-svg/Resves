@@ -1256,6 +1256,10 @@ def home_find_us(lang):
     sec = re.sub(r'<a class="btn btn--primary" href="#book">.*?</a>', act, sec, count=1, flags=re.S)
     sec = re.sub(r'\s*<ul class="fu__foot".*?</ul>', '', sec, count=1, flags=re.S)   # v505: the channels are in the footer (and the WhatsApp button) already
     sec = sec.replace('<section class="section ct ct--walk fu"', '<section class="section ct ct--walk fu fu--home"', 1)
+    # v507: a third column like the offices' Location — the entrance in an arch (the map sits between copy and photo)
+    alt = 'The entrance of Resvés at Rua Saraiva de Carvalho 1C' if lang == 'en' else 'A entrada do Resvés na Rua Saraiva de Carvalho 1C'
+    k = sec.rindex('\n    </div>\n  </section>')
+    sec = sec[:k] + f'\n      <figure class="fu__pic"><img src="/img/hero/hero-entrance.webp" width="1280" height="720" alt="{alt}" loading="lazy" decoding="async"></figure>' + sec[k:]
     path.write_text(html.replace(old, sec, 1))
     return path
 
