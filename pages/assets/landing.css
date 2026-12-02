@@ -12683,11 +12683,6 @@ html:root:root:root:root:root:root body.lp .ftr--row .ftr__head--c { margin-bott
 html:root:root:root:root:root:root:root:root:root:root body.lp .abs .abs__panel--intro .fw { display: inline-block !important; }
 /* v548 Home features row: a little more room between the features */
 @media (min-width: 1200px) { html:root:root:root:root:root:root:root body.lp .ftr--row .ftr__row { max-width: 84rem; gap: var(--space-6) var(--space-7); } }
-/* v549 the visible gap around the held home scenes = the standard gap (landing.js measures their inner empty space) */
-@media (min-width: 900px) {
-  html:root:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { margin-top: calc(var(--sec-gap) - var(--pull-t, 0px)) !important; margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp main > .abs.is-steps { margin-bottom: calc(var(--pull-b, 0px) * -1) !important; }
-}
 /* v550 Home memberships head: one centred column — label, title, line, VAT note, link */
 html:root:root:root:root:root:root:root:root:root body.lp .mb__head.mb__head--split { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-items: center !important; text-align: center !important; row-gap: var(--space-4) !important; column-gap: 0 !important; max-width: 46rem; margin-inline: auto !important; }
 html:root:root:root:root:root:root:root:root:root body.lp .mb__head--split :is(.mb__hmain, .mb__hside) { display: grid !important; justify-items: center !important; text-align: center !important; gap: var(--space-3) !important; grid-column: auto !important; grid-row: auto !important; width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
@@ -13106,4 +13101,33 @@ html:root:root:root:root:root:root:root:root:root body.lp .os .os__head .eyebrow
 @media (min-width: 900px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t1 > .w:first-child { display: block !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t3 { display: inline !important; }
+}
+/* v575 the footer's invite starts right at the standard gap (no extra top padding of its own); pulled sections have no
+   ground of their own (the page tone shows through) */
+html:root:root:root:root:root:root body.lp footer .fe__invite { padding-top: 0 !important; }
+html:root:root:root:root:root:root body.lp main > .cx { background: none !important; }
+/* ==========================================================================
+   v576 ONE MOTION LANGUAGE: every section entrance that plays in (not the scroll-driven flights) uses the site's own
+   tokens — duration --m-reveal, curve --m-ease — whatever scene it belongs to; each keeps its own order (delays).
+   Spring curves stay only on the drawn objects' small pops (decoration).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js body.lp :is(
+    .ahs.is-in :is(.ahs__kicker, .ahs__title, .ahs__sub, .ahs__actions, .ahs__nav),
+    .ftr__row.is-in .fr :is(.fr__name, .fr__note),
+    .os.is-in .osl__top > *, .os.is-in .osl__row :is(.osl__copy, .osl__art),
+    .cx.is-live.is-copy .cx__copy .cx__in,
+    .abs.is-steps.is-seen .abs__panel--intro > *,
+    .abs.is-steps .abs__panel--story.is-current .abs__cap,
+    .ax.is-in :is(.ax__lab, .ax__lead, .ax__pre, .ax__stat, .ax__claim, .ax__purpose),
+    .apn[data-apx] .apn__card.is-in :is(.apn__head, .apn__tag, .apn__note),
+    .fz.is-sets .fz__set.is-on .fz__it :is(.fz__name, .fz__txt)
+  ) {
+    transition-duration: var(--m-reveal) !important;
+    transition-timing-function: var(--m-ease) !important;
+  }
+  /* the slider box, the concept photos and the os slot: one image curve */
+  html.m-js body.lp :is(.ahs.is-in .ahs__box, .abs.is-steps .abs__pic, .os.is-slot .os__title .os__slot) {
+    transition-timing-function: var(--m-ease) !important;
+  }
 }

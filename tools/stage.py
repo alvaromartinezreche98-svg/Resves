@@ -92,6 +92,7 @@ def main(out):
     import rating_card
     import brand_icons
     import speed
+    import content_fix
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
@@ -104,6 +105,7 @@ def main(out):
     css_href = build_css(out)
     for dest, (src, depth) in pages.items():
         html = absolutise(src.read_text(), depth)
+        html = content_fix.early(html, dest)             # v577: audited copy + shorter headings/lines (5 main pages)
         html = re.sub(r'\?v=\d+', '?v=' + STAMP, html)   # new stamp each stage: no stale CSS/JS
         html = perf_head(html, css_href)
         html = eyebrow.apply(html)                       # eyebrow v2: the label as a title
@@ -122,6 +124,7 @@ def main(out):
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
         html = speed.apply(html)                         # v283: the intro photo only loads when the intro plays
+        html = content_fix.late(html, dest)              # v577: head — og:title, meta descriptions, share image, JSON-LD
         if only:
             html = landing_only.apply(html, dest)        # v304: no links to pages that aren't published
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):

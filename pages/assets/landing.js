@@ -3293,33 +3293,7 @@
   io.observe(row);
 })();
 
-/* v549 Home: the held full-screen scenes (concept steps, features row) carry empty space inside their screen — above /
-   below their content. Pull the neighbours in by that much so the gap you SEE between sections is the standard one. */
-(() => {
-  const wide = matchMedia('(min-width: 900px)');
-  const lowest = (root) => Math.max(...[...root.querySelectorAll('h2,h3,p,li,figure,a')].map((x) => { const r = x.getBoundingClientRect(); return r.height ? r.bottom : -1e9; }));
-  const fit = () => {
-    const ftr = document.querySelector('.ftr--row'), abs = document.querySelector('.abs.is-steps');
-    [ftr, abs].forEach((s) => { if (s) { s.style.removeProperty('--pull-t'); s.style.removeProperty('--pull-b'); } });
-    if (!wide.matches) return;
-    if (ftr) {
-      const c = ftr.querySelector(':scope > .container'), head = c.firstElementChild, row = c.lastElementChild;   /* layout boxes, not the entrance transforms */
-      ftr.style.setProperty('--pull-t', Math.max(0, head.offsetTop).toFixed(0) + 'px');
-      ftr.style.setProperty('--pull-b', Math.max(0, c.clientHeight - row.offsetTop - row.offsetHeight).toFixed(0) + 'px');
-    }
-    if (abs) {
-      const pin = abs.querySelector('.abs__pin'), P = pin.getBoundingClientRect();
-      const story = abs.querySelector('.abs__panel--story'), intro = abs.querySelector('.abs__panel--intro');
-      const bot = Math.max(story ? story.getBoundingClientRect().bottom : 0, intro ? lowest(intro) : 0);
-      const pb = Math.max(0, P.bottom - bot);
-      const nx = abs.nextElementSibling;   /* two negative margins don't add up (they collapse): the section after takes it */
-      if (nx && nx === ftr) ftr.style.setProperty('--pull-t', (parseFloat(ftr.style.getPropertyValue('--pull-t')) + pb).toFixed(0) + 'px');
-      else abs.style.setProperty('--pull-b', pb.toFixed(0) + 'px');
-    }
-  };
-  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 150); };
-  addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
-})();
+
 
 /* v557 Home other solutions: the postcard and the ticket arrive once */
 (() => {
@@ -3363,7 +3337,8 @@
     const sTop = slot.getBoundingClientRect().top + scrollY, cTop = C.top + scrollY;
     const s0 = sTop - vh * 0.42, s1 = cTop;        /* 0: the slot sits a little above the middle → 1: Community pins */
     const t = clamp((scrollY - s0) / Math.max(1, s1 - s0));
-    if (t <= 0 || t >= 1 || !os.classList.contains('is-slot3')) { off(t < 1); return; }   /* until it leaves, the photo is the title's: Community's card waits empty */
+    if (!os.classList.contains('is-slot3')) { off(false); return; }   /* v577: scrolled past before the slot opened: the card shows as is */
+    if (t <= 0 || t >= 1) { off(t < 1); return; }   /* until it leaves, the photo is the title's: Community's card waits empty */
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'os-flyer'; flyer.setAttribute('aria-hidden', 'true');
       const im = document.createElement('img'); const mi = media.querySelector('img'); im.src = slot.querySelector('img').currentSrc || slot.querySelector('img').src; mi.loading = 'eager'; im.addEventListener('load', () => {}, { once: true }); if (mi.complete && mi.naturalWidth) im.src = mi.currentSrc || mi.src; else mi.addEventListener('load', () => { im.src = mi.currentSrc || mi.src; }, { once: true }); flyer.append(im); document.body.append(flyer); }   /* v573: start from the slot's loaded photo, swap to the large one when ready */
     const A = slot.getBoundingClientRect();
@@ -3411,4 +3386,43 @@
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(render); } }, { passive: true });
   addEventListener('resize', render); live.addEventListener('change', render); render();
+})();
+
+
+/* v575 ONE VISIBLE GAP, every page (replaces v549). The held full-screen scenes (a sticky 100svh stage) keep empty air
+   above / below their content; the next section is pulled in by that much, so the gap you SEE between any two sections
+   (and before the footer) is the standard --sec-gap. Layout boxes (offsets, no transforms) of the stage's content. */
+(() => {
+  const main = document.querySelector('main'); if (!main) return;
+  const wide = matchMedia('(min-width: 900px)');
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg.fh__scene,.osl__row,.pk__card,.mb__card,.tm__card,.fr';
+  const top = (el, root) => { let y = 0, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; if (e && !root.contains(e)) return null; } return e === root ? y : null; };
+  const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky') || null;
+  const span = (stage) => {
+    let lo = Infinity, hi = -Infinity;
+    stage.querySelectorAll(SEL).forEach((el) => {
+      if (!el.offsetParent || el.closest('[aria-hidden="true"]:not(svg)')) return;
+      const cs = getComputedStyle(el); if (cs.display === 'none') return;
+      const y = top(el, stage); if (y == null || el.offsetHeight < 4) return;
+      lo = Math.min(lo, y); hi = Math.max(hi, y + el.offsetHeight);
+    });
+    return lo === Infinity ? null : { lead: Math.max(0, lo), trail: Math.max(0, stage.clientHeight - hi) };
+  };
+  const fit = () => {
+    const kids = [...main.children].filter((e) => e.offsetHeight > 0);
+    kids.forEach((k) => k.style.removeProperty('margin-top'));
+    if (!wide.matches) return;
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-gap')) || 147;
+    const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : null; });
+    for (let i = 1; i < kids.length; i++) {
+      const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
+      if (!trail && !lead) continue;
+      const g = parseFloat(getComputedStyle(kids[i]).marginTop) || gap;
+      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24, g) - trail - lead)}px`, 'important');
+    }
+    const lastI = kids.length - 1, foot = document.querySelector('footer');
+    if (foot && info[lastI] && info[lastI].trail) { kids[lastI].style.setProperty('margin-bottom', `${Math.round(gap - info[lastI].trail)}px`, 'important'); }
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 200); };
+  addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
 })();
