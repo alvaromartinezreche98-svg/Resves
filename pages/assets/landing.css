@@ -13045,3 +13045,13 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .os.is-slot.is-sl
 /* v567 the probe = the Community scene's open box (its own insets); the reviews slot waits empty while the photo flies */
 .cx__probe { position: absolute; inset: var(--cx-bt) var(--cx-bx) var(--cx-bb); border-radius: var(--radius-lg); pointer-events: none; visibility: hidden; }
 html:root:root:root:root body.lp.hp #community .tm__slot.is-wait img { visibility: hidden; }
+/* v568 Home intro: the title on two lines ("Locally-owned coworking / in Lisbon.") and a wider copy column (narrower arch) */
+@media (min-width: 900px) {
+  html body.lp.hp .sf-hero.is-pinned .sf-next.un.un.un { --un-fw: min(calc((100vw - 2 * var(--un-g)) * 0.4), 38rem); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title { max-width: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title :is(.un__t1, .un__t2) { display: inline !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t3 { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t3 > .w:last-child { display: inline-block !important; }
+  html:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { max-width: 52ch !important; }
+}
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title * { line-height: 1.04 !important; } }
