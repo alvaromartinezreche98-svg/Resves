@@ -3330,3 +3330,11 @@
   const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); io2.disconnect(); } }, { threshold: 0.05 });
   io2.observe(s.querySelector('.os__head'));
 })();
+
+/* v559 Home other solutions index: the row under the pointer (or focus) opens, the others close; the first by default */
+(() => {
+  const list = document.querySelector('[data-osl]'); if (!list) return;
+  const rows = [...list.children];
+  const open = (r) => rows.forEach((x) => x.classList.toggle('is-on', x === r));
+  rows.forEach((r) => { r.addEventListener('pointerenter', () => open(r)); r.addEventListener('focusin', () => open(r)); });
+})();
