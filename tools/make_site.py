@@ -881,16 +881,30 @@ def about(lang, c, community):
     word, _ = _letters(t['word'].upper())
     nums = ''.join(f'<li class="ax__stat" style="--k:{k}"><span class="ax__n anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="ax__l">{l}</span></li>'
                    for k, (n, l, d) in enumerate(t['stats']))
+    # v526 two sections: (a) who we are — label, the claim as the title, our purpose as its line, a photo in an arch;
+    #   (b) the space — label, the photo-filled word as the title, one line, the numbers (count up) as its footing
+    W = {'en': ('The space', 'Since 2019 in Campo de Ourique: a few numbers about the place.'),
+         'pt': ('O espaço', 'Desde 2019 em Campo de Ourique: alguns números sobre o espaço.')}[lang]
     intro = f'''
-  <!-- ============================================ v497 intro: claim · purpose · the photo word · numbers — one screen -->
-  <section class="section ax" id="intro" data-tone="paper" aria-labelledby="ai-title" data-acf="about_intro" data-ax>
+  <!-- ============================================ v526 who we are -->
+  <section class="section aw" id="intro" data-tone="paper" aria-labelledby="aw-title" data-acf="about_intro">
+    <div class="container aw__wrap">
+      <div class="aw__copy">
+        <p class="label aw__lab">{"Who we are" if en else "Quem somos"}</p>
+        <h2 id="aw-title" class="aw__title hm" data-hm data-acf="intro_claim">{t["claim"]}</h2>
+        <div class="aw__purpose"><p class="aw__sub">{"Our purpose" if en else "O nosso objetivo"}</p>
+          <p class="aw__text" data-acf="intro_text">{v[0]}</p></div>
+      </div>
+      <figure class="aw__pic">{img("lounge-window-plants", lang, "(min-width: 900px) 40vw, 100vw")}</figure>
+    </div>
+  </section>
+  <!-- ============================================ v497/v526 the space: the photo word · numbers -->
+  <section class="section ax" id="the-space" data-tone="sage" aria-labelledby="ai-title" data-acf="about_space" data-ax>
     <div class="container ax__wrap">
-      <div class="ax__col ax__col--claim"><p class="label ax__lab">{"Who we are" if en else "Quem somos"}</p>
-        <p class="ax__claim" data-acf="intro_claim">{t["claim"]}</p></div>
-      <div class="ax__col ax__col--purpose"><p class="label ax__lab">{"Our purpose" if en else "O nosso objetivo"}</p>
-        <p class="ax__purpose" data-acf="intro_text">{v[0]}</p></div>
+      <p class="label ax__lab">{W[0]}</p>
       <h2 id="ai-title" class="ax__title" aria-label="{re.sub("&amp;", "&", t["pre"])} {t["word"].lower()}."><span class="ax__pre" aria-hidden="true">{t["pre"]}</span>
         <span class="ax__word" aria-hidden="true" data-ax-word style="--img:url(/img/community-coworking-1600.webp)">{word}</span></h2>
+      <p class="ax__lead">{W[1]}</p>
       <ul class="ax__stats" aria-label="{t["stats_label"]}" data-acf="about_numbers">{nums}</ul>
     </div>
   </section>'''
