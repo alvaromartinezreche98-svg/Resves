@@ -12507,3 +12507,22 @@ html:root:root:root body.lp .ahs .ahs__kicker { padding: 0; border: 0; border-ra
   html:root:root:root body.lp .aw .aw__wrap { align-items: center; }
   html:root:root:root body.lp .aw .aw__copy { align-content: center; }
 }
+/* ==========================================================================
+   v531 About panels: the icons drawn as the Features objects (window · desk · together) — the office's colours and
+   ink line instead of the thin outline on a blob; each pops in with its panel, then keeps its small loop.
+   ========================================================================== */
+html:root:root:root body.lp .apn__ic.apn__ic--fz { width: clamp(96px, 8vw, 128px); aspect-ratio: 1; }
+html:root:root:root body.lp .apn__ic.apn__ic--fz::before { content: none; }
+html:root:root:root body.lp .apn__ic--fz svg { width: 100%; height: 100%; overflow: visible; }
+@media (min-width: 768px) { html:root:root:root:root body.lp .apn[data-apx] .apn__ic.apn__ic--fz { width: min(clamp(96px, 8vw, 128px), 13vh); } }
+@media (max-width: 899px) { html:root:root:root body.lp .apn__ic.apn__ic--fz { width: 84px; } }
+:root body.lp .apn__ic--fz :is(.fz-wifi, .fz-dot, .fz-bubble, .fz-sway, .fz-sun, .fz-hand, .fz-wave) { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root body.lp .apn.is-armed .apn__card:not(.is-in) .apn__ic--fz svg { opacity: 0; transform: translateY(14px) scale(0.85); }
+  html:root:root:root body.lp .apn.is-armed .apn__card.is-in .apn__ic--fz svg { opacity: 1; transform: none; transition: opacity 0.5s ease 0.15s, transform 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) 0.15s; }
+  :root body.lp .apn__ic--fz .fz-dot { animation: sc-dots 1.4s ease-in-out infinite; } :root body.lp .apn__ic--fz .fz-dot--2 { animation-delay: 0.18s; } :root body.lp .apn__ic--fz .fz-dot--3 { animation-delay: 0.36s; }
+  :root body.lp .apn__ic--fz .fz-bubble { transform-origin: 30% 100%; animation: fz-bob 3.2s ease-in-out infinite alternate; } :root body.lp .apn__ic--fz .fz-bubble--2 { animation-delay: -1.4s; }
+  :root body.lp .apn__ic--fz .fz-sway { transform-origin: 50% 100%; animation: sc-picsway 5s ease-in-out infinite alternate; }
+  :root body.lp .apn__ic--fz .fz-sun { transform-origin: 50% 50%; animation: sc-glow 3.6s ease-in-out infinite; }
+  :root body.lp .apn__ic--fz .fz-hand { transform-origin: 0 100%; animation: sc-wag 0.6s ease-in-out infinite alternate; }
+}

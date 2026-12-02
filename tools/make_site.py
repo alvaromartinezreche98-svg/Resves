@@ -932,10 +932,9 @@ def about(lang, c, community):
     # v384: each panel carries the offices' drawn icon for its subject (strokes draw in, then a small loop)
     from features import ICONS
     keys = ['wi-window', 'wi-desk', 'wi-users']
-    def ic(k):
-        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[keys[k]]))
-        return (f'<span class="apn__ic" data-ic="{keys[k]}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" '
-                f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>')
+    def ic(k):   # v531: the panels' icons drawn as the Features objects (colour, ink line, small loops)
+        import fz_scene
+        return f'<span class="apn__ic apn__ic--fz" data-ic="{keys[k]}" aria-hidden="true">{fz_scene.svg(("window", "desk", "together")[k], 6)}</span>'
     close = f'<p class="apn__note" data-acf="values_close">{v[2]}</p>'   # v384: the values line closes the People panel
     for k, (name, pic, ti, items) in enumerate(t['panels']):
         h, _ = _letters(name.upper())

@@ -147,9 +147,23 @@ def together():
         '<path class="sc-fill-clay" d="M55 -116 c-8 -6 -10 -12 -4 -14 c3 -1 4 1 4 3 c0 -2 1 -4 4 -3 c6 2 4 8 -4 14 Z"/></g>')
 
 
+def window():
+    """v531 About 'Light': the arched street window, sky and a glowing sun, a pothos on the sill (sways)."""
+    return 150, 176, ('<path class="sc-fill-sky sc-ink" d="M-56 -24 V-112 A56 56 0 0 1 56 -112 V-24 Z"/>'
+        '<g class="fz-sun"><circle class="sc-fill-sun sc-ink sc-thin" cx="20" cy="-118" r="17"/></g>'
+        '<path class="sc-ink sc-thin" fill="none" d="M-56 -24 V-112 A56 56 0 0 1 56 -112 V-24 Z M0 -168 V-24 M-56 -100 H56"/>'
+        '<rect class="sc-fill-pine sc-ink" x="-72" y="-26" width="144" height="12" rx="3"/>'
+        '<g class="fz-sway"><path class="sc-fill-leaf sc-ink sc-thin" d="M-34 -56 C-50 -72 -46 -86 -36 -92 C-34 -78 -30 -66 -34 -56 Z"/>'
+        '<path class="sc-fill-sage sc-ink sc-thin" d="M-30 -56 C-14 -70 -12 -84 -20 -92 C-26 -78 -30 -66 -30 -56 Z"/>'
+        '<path class="sc-fill-leaf sc-ink sc-thin" d="M-38 -48 C-56 -44 -62 -30 -60 -18 C-50 -26 -42 -36 -38 -48 Z"/></g>'
+        '<path class="sc-fill-clay sc-ink" d="M-46 -26 h28 l-3 -26 h-22 Z"/>'
+        '<path class="sc-fill-paper sc-ink" d="M22 -26 h30 v-18 a6 6 0 0 0 -6 -6 h-18 a6 6 0 0 0 -6 6 Z"/><path class="sc-ink sc-thin" fill="none" d="M52 -42 a7 7 0 0 1 0 12"/>'
+        '<line class="sc-ink" x1="-78" y1="0" x2="78" y2="0"/>')
+
+
 OBJ = {'laptop': laptop, 'chair': chair, 'lockers': lockers, 'table': table, 'printer': printer, 'coffee': coffee,
        'booth': booth, 'sofa': sofa, 'terrace': terrace, 'mat': mat, 'art': art, 'mail': mail,
-       'pin': pin, 'clock': clock, 'bed': bed, 'cleaning': cleaning, 'desk': desk, 'together': together}
+       'pin': pin, 'clock': clock, 'bed': bed, 'cleaning': cleaning, 'desk': desk, 'together': together, 'window': window}
 
 
 def svg(name, pad=10):
