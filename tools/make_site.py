@@ -858,14 +858,16 @@ def about(lang, c, community):
     cm = community
     cm = re.sub(r'class="section tm[^"]*"', 'class="section tm tm--dark tm--light"', cm, count=1)   # v359: the offices page's reviews layout
     cm = re.sub(r'id="community" data-tone="[a-z]+"', 'id="community" data-tone="sage"', cm, count=1)
+    # v499: title and lead as on the offices page — a photo slot inside a two-line title, one short line under it
+    slot = ('<span class="tm__slot" data-tm-slot aria-hidden="true"><img src="img/community-coworking-800.webp" srcset="img/community-coworking-800.webp 800w, '
+            'img/community-coworking-1600.webp 1600w" sizes="12rem" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>')
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
-        '<h2 id="community-title" class="tm__title" data-acf="community_title"><span class="sx__l1"><span>' + ('Our members,' if en else 'Os nossos membros,') +
-        '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') + '</small> <span class="tw-hl">' +
-        ('words' if en else 'palavras') + '</span></span></span></h2>'), cm, flags=re.S)
+        '<h2 id="community-title" class="tm__title" data-acf="community_title"><span class="sx__l1"><span>' + ('Our ' if en else 'Os nossos ') + slot +
+        ('members,' if en else 'membros,') + '</span></span> <span class="sx__l2"><span><small class="heading-aside">' + ('in their' if en else 'nas suas') +
+        '</small> <span class="tw-hl">' + ('words.' if en else 'palavras.') + '</span></span></span></h2>'), cm, flags=re.S)
     cm = re.sub(r'(<div class="tm__intro[^>]*>).*?(</div>)', r'\g<1>' + (
-        '<p class="tm__quote">“It’s all about the people”</p><p>' + (
-            'We often hear from our members that the energy here feels special. We say it’s because of the people.' if en else
-            'Ouvimos bastantes vezes dos nossos membros que a energia do espaço é especial. E nós respondemos sempre - é por causa das pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
+        '<p>' + ('Members tell us the energy here feels special. We say it’s the people.' if en else
+                 'Os membros dizem-nos que a energia do espaço é especial. Nós dizemos que são as pessoas.') + '</p>') + r'\g<2>', cm, count=1, flags=re.S)
     # 4 · the places ticker (bulletproof's studio cities)
     pics = ['lounge-window-plants', 'community-coworking', 'kitchen-coffee-corner', 'plant-wall-art', 'meeting-room']
     run = ''.join(f'<span class="amq__w{" amq__w--o" if k % 2 else ""}">{x}</span><span class="amq__pic"><img src="/img/{pics[k % len(pics)]}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></span>'

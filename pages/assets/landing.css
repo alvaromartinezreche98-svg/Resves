@@ -11716,3 +11716,8 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root:root body.lp .apn[data-apx] .apn__list li { padding: 0.35em 0.9em; }
   :root:root:root:root body.lp .apn[data-apx] .apn__note { padding: var(--space-3) var(--space-4); font-size: var(--fs-small); }
 }
+/* v499 About reviews: the title on two lines like the offices' ("Our [photo] members," / "in their words.") */
+@media (min-width: 768px) {
+  :root:root:root body.lp.ip--about #community .tm__title :is(.sx__l1, .sx__l2) { display: block; justify-self: start !important; }
+  :root:root:root body.lp.ip--about #community .tm__title .sx__l2 > span { margin-left: 0; padding-left: 0; }
+}
