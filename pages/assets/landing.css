@@ -12305,3 +12305,6 @@ html body.lp main #floors#floors .wk__pic { aspect-ratio: 16 / 10 !important; he
   html body.lp main #floors#floors .wk__pic { aspect-ratio: 4 / 3 !important; max-height: none !important; }
 }
 @media (max-width: 899px) { html body.lp main #floors#floors .wk__meta > div { padding-right: 3.75rem; } }
+/* v520 Features room, calmer: a brighter neon on the arch */
+:root:root:root body.lp .fz .fz__scene .sc-neon { stroke-width: 2.4; fill: var(--sun-300); fill-opacity: 0.35; }
+:root:root:root body.lp .fz .fz__scene .sc-wall { opacity: 1; }

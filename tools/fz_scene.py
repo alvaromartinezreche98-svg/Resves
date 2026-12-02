@@ -176,19 +176,16 @@ def room(lang):
     p = [
         _piece('wall', '<path class="sc-wall" d="M196 420 V196 A194 152 0 0 1 584 196 V420 Z"/>', 0, 0, 0, -300, 0, 0.1),
         _piece('duct', '<line class="sc-ink sc-thin" x1="20" y1="0" x2="20" y2="14"/><line class="sc-ink sc-thin" x1="270" y1="0" x2="270" y2="14"/><line class="sc-ink sc-thin" x1="520" y1="0" x2="520" y2="14"/>'
-               '<rect class="sc-dr sc-fill-sun sc-ink" pathLength="1" x="-60" y="16" width="770" height="14" rx="7"/>', 0, 0, 0, -260, -4, 0.15),
-        _piece('neon', '<text class="sc-neon" x="390" y="104" text-anchor="middle">foi por um triz</text>', 0, 0, 120, -320, 8, 0.9),
-        _piece('vines', vines, 0, 0, -160, -360, -6, 0.5),
-        _piece('floor', '<line class="sc-ink sc-floor" x1="-64" y1="420" x2="704" y2="420"/><ellipse class="sc-shadow" cx="62" cy="421" rx="116" ry="5"/>', 0, 0, 0, 200, 0, 0.2),
-        _piece('rug', '<ellipse class="sc-fill-rug" cx="430" cy="420" rx="150" ry="14"/><ellipse class="sc-rugline" cx="430" cy="420" rx="112" ry="10" fill="none"/>', 0, 0, 0, 240, 0, 0.3),
+               '<rect class="sc-dr sc-fill-sun sc-ink" pathLength="1" x="-60" y="16" width="770" height="14" rx="7"/>', 0, 0, 0, -40, -2, 0.15),
+        _piece('neon', '<text class="sc-neon" x="390" y="104" text-anchor="middle">foi por um triz</text>', 0, 0, 120, -60, 6, 0.9),
+        _piece('floor', '<line class="sc-ink sc-floor" x1="-64" y1="420" x2="744" y2="420"/>'
+               + ''.join(f'<ellipse class="sc-shadow" cx="{x}" cy="422" rx="{r}" ry="6"/>' for x, r in ((62, 120), (246, 60), (350, 44), (440, 92), (610, 56), (690, 30))), 0, 0, 0, 30, 0, 0.2),
+        _piece('rug', '<ellipse class="sc-fill-rug" cx="430" cy="420" rx="150" ry="14"/><ellipse class="sc-rugline" cx="430" cy="420" rx="112" ry="10" fill="none"/>', 0, 0, 0, 30, 0, 0.3),
         _piece('counter', f'<rect class="sc-fill-pine sc-ink" x="-44" y="286" width="214" height="134"/>{grain}<rect class="sc-dr sc-fill-wood sc-ink" pathLength="1" x="-54" y="272" width="234" height="15" rx="3"/>',
                0, 0, -520, 120, -12, 0.4),
-        _piece('lamp', '<g class="sc-swing"><line class="sc-ink" x1="440" y1="0" x2="440" y2="176"/><circle class="sc-glow sc-fill-sun" cx="440" cy="206" r="16"/>'
-               '<path class="sc-fill-sun sc-ink" d="M414 202 L466 202 L454 176 L426 176 Z"/></g>', 0, 0, 260, -420, 14, 0.95),
         _piece('plant', '<path class="sc-fill-clay sc-ink" d="M664 380 h44 l-6 40 h-32 Z"/><g class="sc-crown"><path class="sc-fill-leaf sc-ink sc-thin" d="M684 380 C668 340 672 312 686 290 C698 316 698 346 690 380 Z"/>'
                '<path class="sc-fill-sage sc-ink sc-thin" d="M688 380 C704 350 722 340 736 336 C728 358 712 372 692 380 Z"/><path class="sc-fill-leaf sc-ink sc-thin" d="M680 380 C660 360 648 352 636 350 C644 368 660 378 680 380 Z"/></g>',
                0, 0, 520, 60, 18, 0.85),
-        _piece('chair-b', F('chair_b') if False else OBJ['chair']()[2].replace('translate(0 -418)', 'translate(0 -418) scale(-1 1)'), 510, 420, 480, 160, 22, 0.8),
         # the six features, in the room
         _piece('lockers', F('lockers'), 246, 420, 0, 0, 0, 0.45, True),
         _piece('laptop', F('laptop'), 22, 272, 0, 0, 0, 0.7, True),
