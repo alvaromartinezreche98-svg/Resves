@@ -11721,3 +11721,16 @@ html:root:root:root:root:root:root:root body.lp #floors .wk__cta { display: none
   :root:root:root body.lp.ip--about #community .tm__title :is(.sx__l1, .sx__l2) { display: block; justify-self: start !important; }
   :root:root:root body.lp.ip--about #community .tm__title .sx__l2 > span { margin-left: 0; padding-left: 0; }
 }
+/* v501 Home intro: the short three-line title (as on the offices page) and the rest of the About statement as one
+   line under it — the offices caption's type; it rises in just after the title's words */
+:root:root body.lp.hp .un__lead { margin: var(--space-5) 0 0; max-width: 30ch; font-family: var(--font-body); font-size: var(--fs-lead); font-weight: 400; line-height: 1.45; color: var(--color-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .js body.lp.hp .un .un__lead { opacity: 0; transform: translateY(14px); }
+  body.lp.hp .un.is-on .un__lead { opacity: 1; transform: none; transition: opacity 0.7s ease 0.55s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s; }
+}
+/* v501: "in Lisbon." stays on one line (the offices' "in the heart of / Lisbon." break is for its longer line) */
+:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #intro-title .un__t3 > .w:last-child { display: inline-block; }
+:root:root body.lp.hp .un__copy > .un__lead { position: static; }
+/* v501b: the line opens the side group (it follows its place at every width); the title on three lines like the offices' */
+:root:root:root body.lp.hp .un__side > .un__lead { margin: 0 0 var(--space-5); }
+@media (min-width: 768px) { :root:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero #intro-title .un__t1 { display: block; } }

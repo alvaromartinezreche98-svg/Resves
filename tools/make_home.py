@@ -52,6 +52,7 @@ C = {
   hero_b2='Memberships &amp; Offices',
   hd_title='For those <small class="heading-aside">who value</small> collaboration, authenticity <small class="heading-aside">and</small> <span class="tw-hl">creativity.</span>',
   intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
+  intro_short=('Locally-owned', 'coworking', 'in', 'Lisbon.'), intro_sub='For those who value collaboration, authenticity and creativity.',
   intro_text='We are centrally located on a quiet street of Campo de Ourique, just a 5-minute walk from the buzzing Rato, the beautiful Estrela Park and various great restaurants.',
   intro_caption='About Resvés',
   hd_alts={'meeting-room': 'Meeting room with a long table and chairs, where workshops and gatherings take place', 'private-office-wood-door': 'Private office with a wooden door, a shared worktable and black task chairs'},
@@ -128,6 +129,7 @@ C = {
   hero_b2='Memberships',
   hd_title='Pensado <small class="heading-aside">para quem valoriza a</small> colaboração, autenticidade <small class="heading-aside">e</small> <span class="tw-hl">criatividade.</span>',
   intro_words=['O Resvés', 'é', 'um', 'espaço de coworking', 'fundado e gerido localmente,', 'pensado para quem valoriza a colaboração, autenticidade', 'e criatividade.'],
+  intro_short=('Coworking', 'local', 'em', 'Lisboa.'), intro_sub='Para quem valoriza a colaboração, a autenticidade e a criatividade.',
   intro_text='Encontramo-nos no centro de Lisboa, numa zona calma em Campo de Ourique, apenas a 5 minutos do Largo do Rato, do belíssimo Jardim da Estrela e de diversos locais de interesse.',
   intro_caption='Sobre o Resvés',
   hd_alts={'meeting-room': 'Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros', 'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas'},
@@ -197,7 +199,7 @@ def un_two_columns(hero):
     """v156/v162: the intro ('un') in two columns — title + line + calls in one copy block, no small photo + caption"""
     hero = re.sub(r'\s*<figure class="un__thumb".*?</figure>', '', hero, count=1, flags=re.S)
     hero = re.sub(r'\s*<a class="un__caption"[^>]*>[^<]*</a>', '', hero, count=1)
-    h2 = re.search(r'<h2 id="intro-title".*?</h2>', hero, re.S).group(0)
+    h2 = re.search(r'<h2 id="intro-title".*?</h2>(?:\s*<p class="un__lead".*?</p>)?', hero, re.S).group(0)   # v501: with its line
     side = re.search(r'<div class="un__side.*?</div>\s*</div>', hero, re.S).group(0)
     return hero.replace(h2, '', 1).replace(side, '<div class="un__copy">\n        ' + h2 + '\n        ' + side + '\n        </div>', 1)
 
@@ -289,10 +291,15 @@ def build(lang):
     # intro (02): the About statement in the staggered title, the location sentence lights up
     words = ''.join([])
     w = c['intro_words']
-    t1 = ' '.join(f'<span class="w" style="--w:{k}">{x}</span>' for k, x in enumerate(w[:4]))
-    t2 = f'<span class="tw-hl"><span class="w" style="--w:4">{w[4]}</span></span>'
-    t3 = f'<small class="heading-aside w" style="--w:5">{w[5]}</small> <span class="w" style="--w:6">{w[6]}</span>'
-    hero = re.sub(r'<h2 id="intro-title".*?</h2>', f'<h2 id="intro-title" class="un__title"><span class="un__t1">{t1}</span> <span class="un__t2">{t2}</span> <em class="un__t3">{t3}</em></h2>', hero, flags=re.S)
+    # v501: a short three-line title like the offices' ("Private offices / in the heart of / Lisbon."), the rest of the
+    #   About statement as the line under it
+    a1, a2, a3, a4 = c['intro_short']
+    t1 = f'<span class="w" style="--w:0">{a1}</span>'
+    t2 = f'<span class="tw-hl"><span class="w" style="--w:1">{a2}</span></span>'
+    t3 = f'<small class="heading-aside w" style="--w:2">{a3}</small> <span class="w" style="--w:3">{a4}</span>'
+    hero = re.sub(r'<h2 id="intro-title".*?</h2>', f'<h2 id="intro-title" class="un__title hm" data-acf="intro_statement"><span class="un__t1">{t1}</span> <span class="un__t2">{t2}</span> <em class="un__t3">{t3}</em></h2>'
+, hero, flags=re.S)
+    hero = re.sub(r'(<div class="un__side[^"]*">)', lambda m: m.group(1) + f'\n          <p class="un__lead" data-acf="intro_sub">{c["intro_sub"]}</p>', hero, count=1)
     hero = re.sub(r'<a class="un__caption"[^>]*>[^<]*</a>', f'<a class="un__caption" href="#about">{c["intro_caption"]}</a>', hero)
     hero = re.sub(r'(<p class="un__text"[^>]*>)[^<]*', r'\g<1>' + c['intro_text'], hero)
     hero = re.sub(r'\s*<p class="lp-price">.*?</p>', '', hero, flags=re.S)
