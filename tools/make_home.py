@@ -50,7 +50,7 @@ C = {
   sub='Work independently,<br><mark class="uh__mark">not alone.</mark>',
   hero_sub='Desks and offices in Campo de Ourique.<br>Five minutes from Rato.',
   facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
-  hero_b2='Memberships &amp; Offices',
+  hero_b2='Memberships',   # v540: one word (on request)
   hd_title='For those <small class="heading-aside">who value</small> collaboration, authenticity <small class="heading-aside">and</small> <span class="tw-hl">creativity.</span>',
   intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
   intro_short=('Locally-owned', 'coworking', 'in', 'Lisbon.'), intro_sub='For those who value collaboration, authenticity and creativity.',
