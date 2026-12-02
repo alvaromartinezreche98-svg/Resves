@@ -12665,3 +12665,13 @@ html:root:root:root:root body.lp .ftr--row .fr__note { margin: 0; font-size: var
 /* v543 Home concept steps: words as inline-blocks for the word-by-word glide; the old fade swap is off */
 html:root:root:root:root:root:root:root body.lp .abs .fw { display: inline-block; }
 html:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-swap .abs__panel--intro > * { animation: none !important; }
+/* v544 Home features: a full screen of its own that holds for a moment — the section is taller than the screen and
+   its content sticks, centred in the space under the header, before the page moves on */
+@media (min-width: 900px) and (min-height: 640px) {
+  html:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { height: 170svh; }
+  html:root:root:root:root:root body.lp .ftr--row > .container {
+    position: sticky; top: 0; height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    padding-top: var(--header-h); padding-bottom: var(--space-6);
+  }
+}
+@media (min-width: 900px) and (min-height: 640px) { html:root:root:root:root:root:root:root:root:root body.lp main > .ftr--row { display: block !important; } }
