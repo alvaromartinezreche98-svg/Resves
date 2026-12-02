@@ -13079,3 +13079,8 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .fu--lean .fu__ro
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .fu--lean .fu__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .fu--lean .nm .nm__canvas { transform: translate(-4%, -50%) !important; }
 }
+/* v572 Home intro: the copy column a little narrower */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un__copy { max-width: min(44rem, 46vw); }
+  html:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .un__side :is(.un__lead, .un__text) { max-width: 44ch !important; }
+}
