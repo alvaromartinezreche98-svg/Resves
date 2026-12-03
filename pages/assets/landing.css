@@ -13645,3 +13645,6 @@ html:root:root:root:root:root:root body.lp .pk__num { display: none !important; 
 @media (prefers-reduced-motion: no-preference) {
   html:root:root:root:root:root body.lp .fu-go .fu__row > * { animation: none !important; }
 }
+
+/* v615 About · Who we are: the claim in a narrower measure (it ran to ~830px on wide screens), lines balanced */
+html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em !important; text-wrap: balance; }
