@@ -95,6 +95,9 @@ def main(out):
     import content_fix
     for dest, name in make_site.ROUTES.items():
         pages[dest] = (PAGES / name, 0)
+    import make_blog   # v593 the blog (noindex, out of the menus until three real posts)
+    for dest, name in make_blog.ROUTES.items():
+        pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
         pages[dest] = (PAGES / name, 0)   # these already use absolute paths   # Vercel serves /404.html for every missing URL, with status 404
     import os, landing_only   # v304: landing-only publish unless LANDING_ONLY=0
