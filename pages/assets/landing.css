@@ -13636,3 +13636,6 @@ html:root:root:root:root:root:root body.lp .pk__rows li { font-size: var(--fs-bo
 html:root:root:root:root:root:root body.lp .pk__rows b { font-family: var(--font-display); font-size: var(--fs-lead); font-weight: 700; }
 html:root:root:root:root:root:root body.lp .pk__note { font-size: var(--fs-body) !important; margin-top: var(--space-2) !important; }
 html:root:root:root:root:root:root body.lp .pk__buy .btn { min-height: 56px; padding-inline: var(--space-7); }
+
+/* v612 plan cards: no number over the photos */
+html:root:root:root:root:root:root body.lp .pk__num { display: none !important; }
