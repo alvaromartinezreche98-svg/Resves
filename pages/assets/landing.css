@@ -13499,3 +13499,21 @@ html:root:root:root:root:root:root body.lp.nf .fe.fe--clean { background: transp
 html:root:root:root:root:root:root body.nf .fe--clean .fe__invite { padding-top: 0 !important; }
 html:root:root:root:root:root:root body.lp.nf main:is(.bl, .bp, .lg) { padding-bottom: 0 !important; }
 html:root:root:root:root:root:root body.lp.nf main.lg > .lg__body { margin-bottom: var(--sec-gap) !important; }
+/* v595 404 drawing: no floating route; a signpost whose boards point opposite ways (they swing), the pin with its "?";
+   phones get a cropped drawing (just 4 ◠ 4 and the pin) so it stays large */
+.lost .lost-q--ink { fill: var(--color-text); }
+.lost .lost-route { display: none; }
+html:root:root:root:root:root body.nf--404 .nf__scene .lost--s { display: none; }
+@media (max-width: 599px) {
+  html:root:root:root:root:root body.nf--404 .nf__scene .lost--l { display: none; }
+  html:root:root:root:root:root body.nf--404 .nf__scene .lost--s { display: block; }
+  html:root:root:root:root:root body.nf--404 .nf__scene { width: 100%; }
+}
+.lost :is(.lost-sign, .lost-board) { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .lost .lost-sign { transform-origin: 50% 100%; animation: lost-pop 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) 0.5s both; }
+  .lost .lost-board--a { transform-origin: 100% 50%; animation: lost-swing 3.4s ease-in-out 1.4s infinite alternate; }
+  .lost .lost-board--b { transform-origin: 0% 50%; animation: lost-swing 3.4s ease-in-out 1.9s infinite alternate-reverse; }
+}
+@keyframes lost-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.lost .lost-q--w { fill: var(--color-surface); }

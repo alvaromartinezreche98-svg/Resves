@@ -13,26 +13,36 @@ def _win(x, y, s):
     return f'<g transform="translate({x} {y}) scale({s})"><g class="lost-win">{m}</g></g>'
 
 
-def scene_404():
-    four = lambda x: (f'<text class="lost-4" x="{x}" y="300" text-anchor="middle">4</text>')
-    return ('<svg class="fh__scene fh__scene--room lost" viewBox="0 0 900 360" aria-hidden="true" focusable="false"><g>'
-            '<line class="sc-ink" x1="40" y1="312" x2="860" y2="312"/>'
+def _sign():
+    """a signpost whose two boards point opposite ways — a wrong turn"""
+    return ('<g class="lost-sign"><line class="sc-ink" x1="0" y1="0" x2="0" y2="-150" stroke-width="4"/>'
+            '<g class="lost-board lost-board--a"><path class="sc-fill-clay sc-ink" d="M-2 -146 h-62 l-14 14 l14 14 h62 Z"/>'
+            '<text class="lost-q lost-q--w" x="-36" y="-125" text-anchor="middle">?</text></g>'
+            '<g class="lost-board lost-board--b"><path class="sc-fill-sage sc-ink" d="M2 -110 h44 l14 14 l-14 14 h-44 Z"/>'
+            '<text class="lost-q lost-q--ink" x="26" y="-89" text-anchor="middle">?</text></g>'
+            '<path class="sc-fill-pine sc-ink sc-thin" d="M-14 0 h28 l-4 -8 h-20 Z"/></g>')
+
+
+def _scene(compact):
+    four = lambda x: f'<text class="lost-4" x="{x}" y="300" text-anchor="middle">4</text>'
+    vb = '120 50 740 290' if compact else '-50 40 960 300'
+    side = '' if compact else (f'<g transform="translate(52 312)">{_sign()}</g>'
+        '<g transform="translate(590 312)"><g class="fz-sway"><path class="sc-fill-leaf sc-ink sc-thin" d="M0 -34 C-16 -52 -12 -70 -2 -76 C0 -60 2 -48 0 -34 Z"/>'
+        '<path class="sc-fill-sage sc-ink sc-thin" d="M4 -34 C20 -48 22 -64 14 -72 C6 -60 4 -48 4 -34 Z"/></g>'
+        '<path class="sc-fill-clay sc-ink" d="M-14 0 h28 l-4 -34 h-20 Z"/></g>')
+    return (f'<svg class="fh__scene fh__scene--room lost lost--{"s" if compact else "l"}" viewBox="{vb}" aria-hidden="true" focusable="false"><g>'
+            f'<line class="sc-ink" x1="{140 if compact else -40}" y1="312" x2="{860 if compact else 880}" y2="312"/>'
             + four(190) + _win(450, 310, 1.55) + four(710) +
-            # the route: from the first 4, under the window, and off to the pin
-            '<path class="lost-route" d="M250 330 C 330 352, 420 350, 470 336 S 600 318, 640 332 S 790 352, 820 300" fill="none"/>'
-            '<g transform="translate(820 300)"><ellipse class="fz-pinshadow sc-shadow" cx="0" cy="4" rx="12" ry="4"/>'
-            '<g class="fz-pin"><path class="sc-fill-clay sc-ink" d="M0 0 C-18 -26 -26 -40 -26 -56 a26 26 0 0 1 52 0 C26 -40 18 -26 0 0 Z"/>'
-            '<circle class="sc-fill-paper sc-ink sc-thin" cx="0" cy="-56" r="9"/></g>'
-            '<g class="fz-bubble"><path class="sc-fill-paper sc-ink sc-thin" d="M26 -118 h34 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-20 l-8 8 v-8 h-6 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 Z"/>'
-            '<text class="lost-q" x="43" y="-94" text-anchor="middle">?</text></g></g>'
-            # plant + cup on the ground line
-            '<g transform="translate(70 312)"><g class="fz-sway"><path class="sc-fill-leaf sc-ink sc-thin" d="M0 -40 C-20 -60 -16 -82 -4 -90 C-2 -72 2 -56 0 -40 Z"/>'
-            '<path class="sc-fill-sage sc-ink sc-thin" d="M4 -40 C24 -56 26 -76 16 -86 C8 -70 4 -56 4 -40 Z"/></g>'
-            '<path class="sc-fill-clay sc-ink" d="M-16 0 h32 l-4 -40 h-24 Z"/></g>'
-            '<g transform="translate(612 312)"><path class="sc-fill-paper sc-ink" d="M-14 0 h28 v-22 a5 5 0 0 0 -5 -5 h-18 a5 5 0 0 0 -5 5 Z"/>'
-            '<path class="sc-ink sc-thin" fill="none" d="M14 -20 a7 7 0 0 1 0 13"/>'
-            '<path class="fz-steam sc-ink sc-thin" fill="none" d="M-4 -34 q-4 -6 0 -12 M6 -34 q-4 -6 0 -12"/></g>'
-            '</g></svg>')
+            '<g transform="translate(812 312)"><ellipse class="fz-pinshadow sc-shadow" cx="0" cy="2" rx="13" ry="4"/>'
+            '<g class="fz-pin"><path class="sc-fill-clay sc-ink" d="M0 -4 C-18 -30 -26 -44 -26 -60 a26 26 0 0 1 52 0 C26 -44 18 -30 0 -4 Z"/>'
+            '<circle class="sc-fill-paper sc-ink sc-thin" cx="0" cy="-60" r="9"/></g>'
+            '<g class="fz-bubble"><path class="sc-fill-paper sc-ink sc-thin" d="M14 -128 h34 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-20 l-8 8 v-8 h-6 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 Z"/>'
+            '<text class="lost-q" x="31" y="-104" text-anchor="middle">?</text></g></g>'
+            + side + '</g></svg>')
+
+
+def scene_404():
+    return _scene(False) + _scene(True)
 
 
 def scene_privacy():
