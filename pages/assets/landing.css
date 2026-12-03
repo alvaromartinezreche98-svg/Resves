@@ -13529,3 +13529,5 @@ html:root:root:root:root:root body.lp .lg--v2 .lg__sec ul { max-width: none; }
 
 /* v597 privacy hero: no boxed ground — sits on the page tone like every other page's hero */
 html:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+/* v598 privacy: the body runs on the linen ground (the page tone fades into it, like every other page); the TOC's current item reads on linen */
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-on { background: var(--color-surface) !important; }

@@ -116,7 +116,7 @@ def privacy(lang):
       </ul>
     </div>
   </header>
-  <div class="lg__body" data-tone="paper">
+  <div class="lg__body" data-tone="linen">
     <nav class="lg__toc" aria-label="{"On this page" if en else "Nesta página"}">
       <p class="label">{"On this page" if en else "Nesta página"}</p>
       <ol>{toc}
