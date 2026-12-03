@@ -13607,3 +13607,10 @@ html:root:root:root:root:root:root:root body.lp .pk__now.is-leave > .pk__nowhead
 html:root:root:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(3) { animation-delay: 0.09s; }
 html:root:root:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(4) { animation-delay: 0.18s; }
 html:root:root:root:root:root:root:root body.lp .pk__now b { margin-top: var(--space-2); }
+
+/* v606 The space · floors: the round arrow sits flush right in its row (in line with the photo's right edge), not 24px in */
+html body.lp main #floors#floors .wk__meta { position: relative; }
+html body.lp main #floors#floors .wk__go { position: static !important; margin-left: auto !important; margin-right: 0 !important; align-self: center; }
+html body.lp main #floors#floors .wk__meta { flex-wrap: nowrap !important; align-items: flex-start !important; gap: var(--space-4); }
+html body.lp main #floors#floors .wk__meta > div { min-width: 0; flex: 1 1 auto; }
+html body.lp main #floors#floors .wk__go { align-self: flex-start !important; margin-top: 0 !important; }
