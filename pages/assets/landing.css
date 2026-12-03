@@ -13639,3 +13639,9 @@ html:root:root:root:root:root:root body.lp .pk__buy .btn { min-height: 56px; pad
 
 /* v612 plan cards: no number over the photos */
 html:root:root:root:root:root:root body.lp .pk__num { display: none !important; }
+
+/* v614 Contact on phones: the "how to get here" rows enter one by one as they reach the screen (landing.js), not all
+   at once while still below it */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root body.lp .fu-go .fu__row > * { animation: none !important; }
+}

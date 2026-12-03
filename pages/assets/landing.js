@@ -3469,3 +3469,24 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('is-on')); const a = map.get(e.target.id); if (a) a.classList.add('is-on'); } }), { rootMargin: '-30% 0px -60% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 })();
+
+/* v614 the same entrance where a scene turns into a plain list: on phones the pinned scenes (Home concept, The space
+   features, Other solutions cards, Contact) stack and their text had no motion; on every width the line under the
+   contact form. Only text that is fully shown when it arrives gets it (anything another system already hides is left). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const run = () => {
+    const phone = matchMedia('(max-width: 899px)').matches;
+    const sel = (phone ? ['.abs', '.fz', '.osx', '.fu', '.fu__row > *'] : ['.fu__more', '.fu__row > *']).map((s) => s.includes('__') ? s : `${s} h2, ${s} h3, ${s} p, ${s} li, ${s} .btn, ${s} a.link`).join(',');
+    const shown = (el) => { for (let e = el; e && e.tagName !== 'MAIN'; e = e.parentElement) { const c = getComputedStyle(e); if (parseFloat(c.opacity) < 0.95 || (c.transform !== 'none' && c.transform !== 'matrix(1, 0, 0, 1, 0, 0)')) return false; } return true; };
+    const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent && el.textContent.trim() && !el.closest('[aria-hidden="true"],dialog')
+      && !el.classList.contains('m-auto') && !el.parentElement.closest('.m-auto') && el.getBoundingClientRect().top > innerHeight * 0.9 && shown(el))
+      .filter((el, i, a) => !a.some((o) => o !== el && o.contains(el)));
+    if (!els.length) return;
+    els.forEach((el) => { el.classList.add('m-auto'); const sib = [...el.parentElement.children].filter((c) => c.classList.contains('m-auto')); el.style.setProperty('--ma', Math.min(4, sib.indexOf(el))); });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('m-auto--in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    els.forEach((el) => io.observe(el));
+  };
+  const go = () => { setTimeout(run, 300); setTimeout(run, 1600); };   /* second pass: text whose wrapper was still settling at load */
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+})();
