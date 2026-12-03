@@ -121,6 +121,7 @@ def privacy(lang):
       <div class="lg__tochead"><p class="label">{"On this page" if en else "Nesta página"}</p><p class="lg__count" aria-hidden="true"><b data-lg-count>01</b> / {len(secs):02d}</p></div>
       <ol>{toc}
       </ol>
+      <a class="lg__totop" href="#main">{"Back to top" if en else "Voltar ao topo"}<svg class="btn__icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a>
     </nav>
     <article class="lg__doc">{sections}
       <p class="lg__back"><a class="link" href="#main">{"Back to top" if en else "Voltar ao topo"}<svg class="btn__icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a></p>
