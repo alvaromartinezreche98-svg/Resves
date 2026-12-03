@@ -13336,3 +13336,17 @@ html:root:root:root:root body.lp .lg--v2 .lg__back { padding-top: var(--space-6)
 html:root:root:root:root:root:root:root:root:root body.lp .lg--v2 :is(h1.lg__title, .lg__sec h2, .lg__sec h3) { text-transform: none !important; }
 html:root:root:root:root:root:root:root:root:root body.lp .lg--v2 h1.lg__title { letter-spacing: -0.035em !important; }
 html:root:root:root:root body.lp .lg--v2 .lg__sec :is(p, ul) { max-width: 64ch; }
+/* v590 404: the photo and the copy as one centred pair (smaller gap), the title one readable sentence in the site's
+   section type (sentence case, one size, "moved" in clay) instead of the broken caps stack */
+@media (min-width: 900px) {
+  html:root:root:root:root body.nf--404 .nf__main { grid-template-columns: minmax(0, 24rem) minmax(0, 34rem) !important; justify-content: center; align-items: center; column-gap: clamp(var(--space-7), 4.5vw, var(--space-9)) !important; }
+  html:root:root:root:root body.nf--404 .nf__arch { justify-self: stretch !important; width: 100%; height: auto !important; aspect-ratio: 4 / 5; }
+}
+html:root:root:root:root:root:root:root body.lp.nf--404 h1.nf__title { font-size: var(--fs-h2) !important; line-height: 1.05 !important; letter-spacing: -0.025em; text-transform: none !important; text-wrap: balance; max-width: 13ch; }
+html:root:root:root:root:root:root:root body.lp.nf--404 h1.nf__title :is(.heading-aside, .nf__l2) { display: inline !important; font-size: 1em !important; font-weight: inherit !important; letter-spacing: inherit !important; text-transform: none !important; color: inherit !important; vertical-align: baseline !important; }
+html:root:root:root:root body.nf--404 .nf__copy { gap: var(--space-5) !important; }
+html:root:root:root:root:root:root:root:root body.lp.nf--404 h1.nf__title :is(.heading-aside, .heading-aside *, .nf__l2) { color: var(--color-text) !important; opacity: 1 !important; }
+@media (max-width: 599px) {
+  html:root:root:root:root:root body.nf--404 .nf__actions { display: grid !important; grid-template-columns: minmax(0, 1fr); width: 100%; gap: var(--space-3); }
+  html:root:root:root:root:root body.nf--404 .nf__actions .btn { justify-content: center; white-space: nowrap; }
+}
