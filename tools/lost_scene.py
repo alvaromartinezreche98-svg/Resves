@@ -1,8 +1,8 @@
 """v591 drawings for the 404 and the privacy page, in the Features room's language (ink line, the office's colours,
 small loops): fz_scene classes (.fh__scene .sc-ink / .sc-fill-*), so they share its CSS.
 
-scene_404(): "4 ◠ 4" — the 0 is the arched street window; a dashed route runs from the first 4 past the window and
-    stops at a hopping map pin with a "?" bubble; a potted plant and a coffee cup on the ground line.
+scene_404(): "4 ◠ 4" — the 0 is the arched street window; a signpost (two "?" boards) left, a hopping map pin
+    with a "?" bubble right; v605 spaced so nothing touches (phones: no signpost).
 scene_privacy(): a document with ruled lines and a tick, a clay padlock in front of it, two small sparks.
 Both are decorative (aria-hidden); the page text carries the meaning."""
 from fz_scene import window
@@ -24,16 +24,16 @@ def _sign():
 
 
 def _scene(compact):
+    """v605 airier: the 4s step out from the window, the extra pot is gone (the window has its own plant),
+    the signpost and the pin each get clear ground beside their 4"""
     four = lambda x: f'<text class="lost-4" x="{x}" y="300" text-anchor="middle">4</text>'
-    vb = '120 50 740 290' if compact else '-50 40 960 300'
-    side = '' if compact else (f'<g transform="translate(52 312)">{_sign()}</g>'
-        '<g transform="translate(590 312)"><g class="fz-sway"><path class="sc-fill-leaf sc-ink sc-thin" d="M0 -34 C-16 -52 -12 -70 -2 -76 C0 -60 2 -48 0 -34 Z"/>'
-        '<path class="sc-fill-sage sc-ink sc-thin" d="M4 -34 C20 -48 22 -64 14 -72 C6 -60 4 -48 4 -34 Z"/></g>'
-        '<path class="sc-fill-clay sc-ink" d="M-14 0 h28 l-4 -34 h-20 Z"/></g>')
+    px = 870 if compact else 888
+    vb = '80 50 860 290' if compact else '-92 40 1060 300'
+    side = '' if compact else f'<g transform="translate(2 312)">{_sign()}</g>'
     return (f'<svg class="fh__scene fh__scene--room lost lost--{"s" if compact else "l"}" viewBox="{vb}" aria-hidden="true" focusable="false"><g>'
-            f'<line class="sc-ink" x1="{140 if compact else -40}" y1="312" x2="{860 if compact else 880}" y2="312"/>'
-            + four(190) + _win(450, 310, 1.55) + four(710) +
-            '<g transform="translate(812 312)"><ellipse class="fz-pinshadow sc-shadow" cx="0" cy="2" rx="13" ry="4"/>'
+            f'<line class="sc-ink" x1="{88 if compact else -82}" y1="312" x2="{930 if compact else 955}" y2="312"/>'
+            + four(185) + _win(450, 310, 1.55) + four(715) +
+            f'<g transform="translate({px} 312)"><ellipse class="fz-pinshadow sc-shadow" cx="0" cy="2" rx="13" ry="4"/>'
             '<g class="fz-pin"><path class="sc-fill-clay sc-ink" d="M0 -4 C-18 -30 -26 -44 -26 -60 a26 26 0 0 1 52 0 C26 -44 18 -30 0 -4 Z"/>'
             '<circle class="sc-fill-paper sc-ink sc-thin" cx="0" cy="-60" r="9"/></g>'
             '<g class="fz-bubble"><path class="sc-fill-paper sc-ink sc-thin" d="M14 -128 h34 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-20 l-8 8 v-8 h-6 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 Z"/>'
