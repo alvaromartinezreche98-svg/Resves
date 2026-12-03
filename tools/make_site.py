@@ -409,7 +409,7 @@ def memberships(lang, c):
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
         <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
-        <div class="pk__now" aria-hidden="true"><b data-pk-name>{plans[0]["name"]}</b><span data-pk-line>{re.sub("<[^>]+>", "", plans[0]["line"])}</span><small data-pk-text>{re.sub("<[^>]+>", "", plans[0]["text"])}</small></div>
+        <div class="pk__now" aria-hidden="true"><i class="pk__nowhead"><em data-pk-idx>01</em> / {len(plans):02d}<i class="pk__segs">{"".join(f'<i class="{"is-on" if k == 0 else ""}"></i>' for k in range(len(plans)))}</i></i><b data-pk-name>{plans[0]["name"]}</b><span data-pk-line>{re.sub("<[^>]+>", "", plans[0]["line"])}</span><small data-pk-text>{re.sub("<[^>]+>", "", plans[0]["text"])}</small></div>
       </header>
       <div class="pk__cards">{cards}
       </div>

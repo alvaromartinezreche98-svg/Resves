@@ -13591,3 +13591,19 @@ html:root:root:root:root:root:root:root body.lp main > section.lgs:last-child { 
 
 /* v603 privacy contents column a little wider (18rem → 22rem) so the longer titles sit on one line */
 @media (min-width: 1024px) { html:root:root:root:root:root:root:root body.lp .lg--v2 .lg__body { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) !important; gap: var(--space-8) !important; } }
+
+/* v604 Pick your plan: the plan-on-top note sits left, right under the intro, as a white panel — a 01 / 04 counter
+   with four segments that fill as you scroll the cards, then the plan name (clay), its line and its words */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root body.lp .pk__now { align-self: stretch !important; margin-top: var(--space-7) !important; width: min(28rem, 100%) !important; max-width: 28rem !important;
+    padding: var(--space-6) !important; border-radius: var(--radius-lg); background: var(--color-surface); text-align: left !important; justify-items: start !important; gap: var(--space-3) !important; }
+}
+html:root:root:root:root:root:root:root body.lp .pk__nowhead { display: flex; align-items: center; gap: var(--space-2); width: 100%; font-style: normal; font-family: var(--font-label); font-size: var(--fs-small); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--color-text-muted); padding-bottom: var(--space-4); margin-bottom: var(--space-1); border-bottom: 1px solid var(--color-border); }
+html:root:root:root:root:root:root:root body.lp .pk__nowhead em { font-style: normal; font-weight: 700; color: var(--color-clay); }
+html:root:root:root:root:root:root:root body.lp .pk__segs { display: flex; gap: 4px; margin-left: auto; }
+html:root:root:root:root:root:root:root body.lp .pk__segs > i { width: 1.6rem; height: 4px; border-radius: var(--radius-pill); background: var(--color-border); transition: background-color 0.4s ease; }
+html:root:root:root:root:root:root:root body.lp .pk__segs > i.is-on { background: var(--color-clay); }
+html:root:root:root:root:root:root:root body.lp .pk__now.is-leave > .pk__nowhead, html:root:root:root:root:root:root:root body.lp .pk__now.is-enter > .pk__nowhead { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+html:root:root:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(3) { animation-delay: 0.09s; }
+html:root:root:root:root:root:root:root body.lp .pk__now.is-enter > :nth-child(4) { animation-delay: 0.18s; }
+html:root:root:root:root:root:root:root body.lp .pk__now b { margin-top: var(--space-2); }

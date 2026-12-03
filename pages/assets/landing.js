@@ -3211,6 +3211,8 @@
     if (best === cur) return; cur = best; const c = cards[best];
     /* v581: the old plan leaves upward, the new one rises in line by line (name · line · words) */
     clearTimeout(tm); now.classList.remove('is-enter'); now.classList.add('is-leave');
+    const idx = now.querySelector('[data-pk-idx]'); if (idx) idx.textContent = String(best + 1).padStart(2, '0');   /* v604 counter + segments */
+    now.querySelectorAll('.pk__segs > i').forEach((g, i) => g.classList.toggle('is-on', i <= best));
     tm = setTimeout(() => { nEl.textContent = c.querySelector('.pk__name').textContent; lEl.textContent = c.dataset.line; tEl.textContent = c.dataset.text;
       now.classList.remove('is-leave'); void now.offsetWidth; now.classList.add('is-enter'); }, 320);
   };
