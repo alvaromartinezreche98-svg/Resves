@@ -104,11 +104,10 @@ def pin():
 
 def clock():
     ticks = ''.join(f'<line class="sc-ink sc-thin" x1="0" y1="-128" x2="0" y2="-122" transform="rotate({a} 0 -88)"/>' for a in range(0, 360, 30))
-    return 104, 140, ('<line class="sc-ink" x1="0" y1="-140" x2="0" y2="-130"/><circle class="sc-fill-paper sc-ink" cx="0" cy="-88" r="46"/><circle class="sc-fill-sun" cx="0" cy="-88" r="40" opacity="0.25"/>'
+    return 104, 108, ('<g transform="translate(0 36)"><line class="sc-ink" x1="0" y1="-140" x2="0" y2="-130"/><circle class="sc-fill-paper sc-ink" cx="0" cy="-88" r="46"/><circle class="sc-fill-sun" cx="0" cy="-88" r="40" opacity="0.25"/>'
         + ticks +
         '<line class="sc-hand sc-hand--h sc-ink" x1="0" y1="-88" x2="0" y2="-112"/><line class="sc-hand sc-hand--m sc-ink sc-thin" x1="0" y1="-88" x2="30" y2="-88"/>'
-        '<circle class="sc-fill-clay sc-ink sc-thin" cx="0" cy="-88" r="4"/>'
-        '<text class="fz-24" x="0" y="-16" text-anchor="middle">24/7</text>')
+        '<circle class="sc-fill-clay sc-ink sc-thin" cx="0" cy="-88" r="4"/></g>')   # v617: no "24/7" under it (the item title says it)
 
 def bed():
     return 170, 96, ('<path class="sc-fill-clay sc-ink" d="M-80 0 Q-84 -34 -60 -36 H60 Q84 -34 80 0 Z"/><path class="sc-fill-sun sc-ink sc-thin" d="M-62 -10 Q-62 -26 -46 -26 H46 Q62 -26 62 -10 Z"/>'

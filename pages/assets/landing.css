@@ -13655,3 +13655,19 @@ html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em
     transition: opacity 0.5s var(--m-ease), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.5s var(--m-ease) !important; transition-delay: calc(0.1s + var(--pi, 0) * 80ms) !important; }
   html:root:root:root:root:root:root body.lp .apn .apn__list.pill-armed.pill-in li { opacity: 1 !important; transform: none !important; filter: none; }
 }
+
+/* v617 The space · drawing: the six feature objects (laptop, coffee, lockers, table, chair, printer) build in with the
+   rest of the room — hidden until the scene is seen, then the same pop, in the room's order — instead of sitting there
+   from the start while the other pieces arrive */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root body.lp .fz.is-live:not(.is-seen) .fz__set[data-fz-set="0"] .fz__g { opacity: 0; }
+  html:root:root:root:root body.lp .fz.is-seen .fz__set[data-fz-set="0"] .fz__g { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-pop 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) var(--sd, 0.6s) both; }
+  html:root:root:root:root body.lp .fz [data-fz-from="lockers"] { --sd: 0.45s; } html:root:root:root:root body.lp .fz [data-fz-from="table"] { --sd: 0.6s; }
+  html:root:root:root:root body.lp .fz [data-fz-from="printer"] { --sd: 0.65s; } html:root:root:root:root body.lp .fz [data-fz-from="laptop"] { --sd: 0.7s; }
+  html:root:root:root:root body.lp .fz [data-fz-from="chair"] { --sd: 0.72s; } html:root:root:root:root body.lp .fz [data-fz-from="coffee"] { --sd: 0.78s; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root body.lp .fz.is-live:not(.is-seen) .fz__arch { opacity: 0; }
+  html:root:root:root:root body.lp .fz.is-seen .fz__arch:not(.is-pulse) { transform-origin: 50% 100%; animation: fz-arch-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+}
+@keyframes fz-arch-rise { from { opacity: 0; transform: scaleY(0.55); } to { opacity: 1; transform: none; } }
