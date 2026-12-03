@@ -13649,13 +13649,6 @@ html:root:root:root:root:root:root body.lp .pk__num { display: none !important; 
 /* v615 About · Who we are: the claim in a narrower measure (it ran to ~830px on wide screens), lines balanced */
 html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em !important; text-wrap: balance; }
 
-/* v616 About · Values pills: a clear entrance — each pill rises, unblurs and settles from 0.9, one after the other */
-@media (prefers-reduced-motion: no-preference) {
-  html:root:root:root:root:root:root body.lp .apn .apn__list.pill-armed li { opacity: 0 !important; transform: translate3d(0, 22px, 0) scale(0.9) !important; filter: blur(4px);
-    transition: opacity 0.5s var(--m-ease), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.5s var(--m-ease) !important; transition-delay: calc(0.1s + var(--pi, 0) * 80ms) !important; }
-  html:root:root:root:root:root:root body.lp .apn .apn__list.pill-armed.pill-in li { opacity: 1 !important; transform: none !important; filter: none; }
-}
-
 /* v617 The space · drawing: the six feature objects (laptop, coffee, lockers, table, chair, printer) build in with the
    rest of the room — hidden until the scene is seen, then the same pop, in the room's order — instead of sitting there
    from the start while the other pieces arrive */
@@ -13671,3 +13664,15 @@ html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em
   html:root:root:root:root body.lp .fz.is-seen .fz__arch:not(.is-pulse) { transform-origin: 50% 100%; animation: fz-arch-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
 }
 @keyframes fz-arch-rise { from { opacity: 0; transform: scaleY(0.55); } to { opacity: 1; transform: none; } }
+
+/* v619 About · What we offer: each card's pills pop in one by one after its title and text, when THAT card arrives
+   (v616 tied them to the list's position, so the stacked third card showed its pills before the card came) */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root body.lp .apn.is-armed .apn__list li { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.9); filter: blur(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease; transition-delay: 0s; }
+  html:root:root:root:root:root:root body.lp .apn.is-armed .apn__card.is-in .apn__list li { opacity: 1; transform: none; filter: none;
+    transition: opacity 0.5s var(--m-ease), transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.5s var(--m-ease); transition-delay: calc(1s + var(--pi, 0) * 80ms); }
+  html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(2) { --pi: 1; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(3) { --pi: 2; }
+  html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(4) { --pi: 3; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(5) { --pi: 4; }
+  html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(6) { --pi: 5; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(n+7) { --pi: 6; }
+}

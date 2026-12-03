@@ -3490,14 +3490,6 @@ document.addEventListener('click', (e) => {
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 })();
 
-/* v616 About · Values: the value pills pop in one by one when the list itself reaches the screen */
-(() => {
-  const l = document.querySelector('.apn__list'); if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  [...l.children].forEach((li, i) => li.style.setProperty('--pi', i));
-  l.classList.add('pill-armed');
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { l.classList.add('pill-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
-  io.observe(l);
-})();
 
 /* v618 footer "Back to top" on every page (its handler lived inside a homepage-only block) */
 document.addEventListener('click', (e) => {
