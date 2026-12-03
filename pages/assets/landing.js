@@ -3401,9 +3401,9 @@
 (() => {
   const main = document.querySelector('main'); if (!main) return;
   const wide = matchMedia('(min-width: 900px)');
-  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"]';
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"],.osx__panel';   /* v613: a held panel's own ground counts (Other solutions) */
   const top = (el, root) => { let y = 0, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; if (e && !root.contains(e)) return null; } return e === root ? y : null; };
-  const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky') || null;
+  const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky' && !e.matches('.pk__side')) || null;   /* v613: Pick your plan's sticky side column is not a held scene (the cards set its end) */
   const span = (stage) => {
     let lo = Infinity, hi = -Infinity;
     stage.querySelectorAll(SEL).forEach((el) => {
