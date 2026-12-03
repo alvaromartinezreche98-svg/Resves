@@ -132,6 +132,7 @@
   const EASE = M.ease;
   let stuck = null;
   const setStuck = (v) => {
+    if (header.classList.contains('lp-header--static')) v = true;   /* v592: pages without a hero (legal, thank-you, 404) keep the solid bar */
     if (v === stuck) return;
     const first = stuck === null; stuck = v;
     if (first || reduce) { header.classList.toggle('is-stuck', v); return; }

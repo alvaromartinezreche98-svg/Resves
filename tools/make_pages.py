@@ -43,7 +43,7 @@ def bar(lang, alt_en, alt_pt):
 
 def page(lang, body_class, title, desc, url, alt_en, alt_pt, main, index=True):
     return (head(lang, title, desc, url, alt_en, alt_pt, index) + f'<body class="lp nf {body_class}">\n' + SPRITE + bar(lang, alt_en, alt_pt)
-            + main + FOOT + '\n</body>\n</html>\n')
+            + main + FOOT + '\n<script src="/design-system/components.js?v=1" defer></script>\n<script src="/assets/landing.js?v=1" defer></script>\n</body>\n</html>\n')   # v592: the site's scripts (footer scene, header tone, motion)
 
 
 def legal_html(txt, lang):
@@ -104,7 +104,7 @@ def privacy(lang):
         </section>''' for x in secs)
     lead = ''.join(intro).replace('<p>', '<p class="lg__lead">', 1)
     main = f'''<main class="lg lg--v2" id="main">
-  <header class="lg__hero">
+  <header class="lg__hero" data-tone="paper">
     <div class="lg__hero-in">
       <div class="lg__art" aria-hidden="true">{lost_scene.scene_privacy()}</div>
       <p class="label">Resvés Cowork · {"Legal" if en else "Legal"}</p>
@@ -116,7 +116,7 @@ def privacy(lang):
       </ul>
     </div>
   </header>
-  <div class="lg__body">
+  <div class="lg__body" data-tone="paper">
     <nav class="lg__toc" aria-label="{"On this page" if en else "Nesta página"}">
       <p class="label">{"On this page" if en else "Nesta página"}</p>
       <ol>{toc}
@@ -159,7 +159,7 @@ def thanks(lang, kind):
     home, offices = ('/', '/private-offices/') if en else ('/pt/', '/pt/escritorios-privados/')
     main = (f'<main class="nf__main" id="main">\n  <figure class="nf__arch" aria-hidden="true"><img src="/img/kitchen-coffee-corner-800.webp" '
             f'srcset="/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w" sizes="(min-width: 900px) 26vw, 60vw" width="800" height="533" alt="" fetchpriority="high"></figure>\n'
-            f'  <div class="nf__copy">\n    <p class="label">Resvés Cowork</p>\n    <h1 class="nf__title"><span class="tw-hl">{h}.</span></h1>\n    <p class="nf__text">{line}</p>\n'
+            f'  <div class="nf__copy" data-tone="paper">\n    <p class="label">Resvés Cowork</p>\n    <h1 class="nf__title"><span class="tw-hl">{h}.</span></h1>\n    <p class="nf__text">{line}</p>\n'
             f'    <div class="nf__actions">\n      <a class="btn btn--primary" href="{home}">{"Back to the homepage" if en else "Voltar ao início"}{ARROW}</a>\n'
             f'      <a class="btn btn--outline" href="https://wa.me/351932034939" rel="noopener">{"Ask on WhatsApp" if en else "Fale connosco no WhatsApp"}<svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg></a>\n'
             f'    </div>\n  </div>\n</main>\n')
