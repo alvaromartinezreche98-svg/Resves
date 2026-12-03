@@ -3458,3 +3458,11 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('m-auto--in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.m-auto').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.88) el.classList.add('m-auto--in'); else io.observe(el); });
 })();
+
+/* v589 privacy policy: the contents list follows the section you are reading */
+(() => {
+  const links = [...document.querySelectorAll('[data-lg-toc]')]; if (!links.length || !('IntersectionObserver' in window)) return;
+  const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('is-on')); const a = map.get(e.target.id); if (a) a.classList.add('is-on'); } }), { rootMargin: '-30% 0px -60% 0px' });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();

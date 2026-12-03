@@ -73,12 +73,62 @@ def legal_html(txt, lang):
 
 
 def privacy(lang):
+    """v589: a proper legal page — a header band (label, title, the opening paragraphs, where it applies), then two
+    columns: a sticky contents list with the eight numbered sections (scroll-spy highlights the one you read) and the
+    client's text, word for word, as numbered sections; the contact details as a card; back to top."""
     en = lang == 'en'
     txt = (ROOT / 'content' / 'legal' / f'privacy-{"en" if en else "pt"}.txt').read_text()
     title = 'Privacy Policy' if en else 'Política de Privacidade'
     url = '/privacy-policy/' if en else '/pt/politica-de-privacidade/'
-    main = (f'<main class="lg" id="main">\n  <article class="lg__doc">\n    <p class="label">Resvés Cowork</p>\n    <h1 class="lg__title">{title}</h1>\n'
-            + legal_html(txt, lang) + f'\n    <p class="lg__back"><a class="link" href="{"/" if en else "/pt/"}">{"Back to the homepage" if en else "Voltar ao início"}{ARROW}</a></p>\n  </article>\n</main>\n')
+    body = legal_html(txt, lang).split('\n')
+    intro, secs, cur = [], [], None
+    for line in body:
+        m = re.match(r'\s*<h2>(\d+)\.\s*(.*?)</h2>', line)
+        if m:
+            cur = {'n': m.group(1), 't': m.group(2), 'body': []}; secs.append(cur); continue
+        (cur['body'] if cur else intro).append(line)
+    toc = ''.join(f'\n          <li><a href="#s{x["n"]}" data-lg-toc><span>{int(x["n"]):02d}</span>{x["t"]}</a></li>' for x in secs)
+    sections = ''.join(f'''
+        <section class="lg__sec" id="s{x["n"]}" aria-labelledby="s{x["n"]}-h">
+          <p class="lg__num" aria-hidden="true">{int(x["n"]):02d}</p>
+          <h2 id="s{x["n"]}-h">{x["t"]}</h2>
+{chr(10).join(x["body"])}
+        </section>''' for x in secs)
+    lead = ''.join(intro).replace('<p>', '<p class="lg__lead">', 1)
+    main = f'''<main class="lg lg--v2" id="main">
+  <header class="lg__hero">
+    <div class="lg__hero-in">
+      <p class="label">Resvés Cowork · {"Legal" if en else "Legal"}</p>
+      <h1 class="lg__title">{title}</h1>
+      {lead}
+      <ul class="lg__meta">
+        <li><b>{"Applies to" if en else "Aplica-se a"}</b><span>resvescowork.pt · {"our coworking services" if en else "os nossos serviços de coworking"}</span></li>
+        <li><b>{"Questions" if en else "Questões"}</b><span><a href="mailto:hello@resvescowork.pt">hello@resvescowork.pt</a></span></li>
+      </ul>
+    </div>
+  </header>
+  <div class="lg__body">
+    <nav class="lg__toc" aria-label="{"On this page" if en else "Nesta página"}">
+      <p class="label">{"On this page" if en else "Nesta página"}</p>
+      <ol>{toc}
+      </ol>
+    </nav>
+    <article class="lg__doc">{sections}
+      <p class="lg__back"><a class="link" href="#main">{"Back to top" if en else "Voltar ao topo"}<svg class="btn__icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a></p>
+    </article>
+  </div>
+</main>
+<script>
+/* v589 the contents list follows the section you are reading */
+(() => {{
+  const links = [...document.querySelectorAll('[data-lg-toc]')]; if (!links.length || !('IntersectionObserver' in window)) return;
+  const set = (id) => links.forEach((a) => a.classList.toggle('is-on', a.getAttribute('href') === '#' + id));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {{ if (e.isIntersecting) set(e.target.id); }}), {{ rootMargin: '-25% 0px -65% 0px' }});
+  links.forEach((a) => {{ const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); }});
+  set(links[0].getAttribute('href').slice(1));
+}})();
+</script>
+'''
     desc = ('How Resvés Cowork collects, uses and protects your information when you visit the website or use our services.' if en else
             'Como a Resvés Cowork recolhe, utiliza e protege as suas informações quando visita o site ou utiliza os nossos serviços.')
     return page('en' if en else 'pt-PT', 'lg-page', f'{title} | Resvés Cowork', desc, url, '/privacy-policy/', '/pt/politica-de-privacidade/', main)
