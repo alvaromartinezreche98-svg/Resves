@@ -13588,3 +13588,6 @@ html:root:root:root:root:root:root body.lp .lg--v2 .lg__totop { display: flex; }
 
 /* v602 the logos band closing a page (About) meets the footer as on the homepage: no extra section gap below it */
 html:root:root:root:root:root:root:root body.lp main > section.lgs:last-child { margin-bottom: 0 !important; }
+
+/* v603 privacy contents column a little wider (18rem → 22rem) so the longer titles sit on one line */
+@media (min-width: 1024px) { html:root:root:root:root:root:root:root body.lp .lg--v2 .lg__body { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) !important; gap: var(--space-8) !important; } }
