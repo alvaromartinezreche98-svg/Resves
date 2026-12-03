@@ -13665,13 +13665,16 @@ html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em
 }
 @keyframes fz-arch-rise { from { opacity: 0; transform: scaleY(0.55); } to { opacity: 1; transform: none; } }
 
-/* v619 About · What we offer: each card's pills pop in one by one after its title and text, when THAT card arrives
-   (v616 tied them to the list's position, so the stacked third card showed its pills before the card came) */
+/* v620 About · What we offer pills: the same entrance as the card's other text (rise + fade on the card's own clock),
+   right after the description, one by one — no blur / scale, so a pill is never caught half-drawn while scrolling.
+   Leaving a card: they go at once with the rest. */
 @media (prefers-reduced-motion: no-preference) {
-  html:root:root:root:root:root:root body.lp .apn.is-armed .apn__list li { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.9); filter: blur(4px);
-    transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease; transition-delay: 0s; }
-  html:root:root:root:root:root:root body.lp .apn.is-armed .apn__card.is-in .apn__list li { opacity: 1; transform: none; filter: none;
-    transition: opacity 0.5s var(--m-ease), transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.5s var(--m-ease); transition-delay: calc(1s + var(--pi, 0) * 80ms); }
+  html:root:root:root:root:root:root:root:root body.lp .apn.is-armed .apn__card .apn__list li { opacity: 0; transform: translate3d(0, 18px, 0); filter: none;
+    transition: opacity 0.3s ease, transform 0.35s ease; transition-delay: 0s; }
+  html:root:root:root:root:root:root:root:root body.lp .apn.is-armed .apn__card.is-in .apn__list li { opacity: 1; transform: none;
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(0.55s + var(--pi, 0) * 70ms); }
+  html:root:root:root:root:root:root:root:root body.lp .apn .apn__card.is-in .apn__list li:hover { transform: translateY(-2px); transition-delay: 0s; }
+  html:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__note { --d: 1s; }
   html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(2) { --pi: 1; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(3) { --pi: 2; }
   html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(4) { --pi: 3; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(5) { --pi: 4; }
   html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(6) { --pi: 5; } html:root:root:root:root:root:root body.lp .apn .apn__list li:nth-child(n+7) { --pi: 6; }
