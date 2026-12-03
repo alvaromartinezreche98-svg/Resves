@@ -13585,3 +13585,6 @@ html:root:root:root:root:root:root body.lp .lg--v2 .lg__totop { display: flex; }
   html:root:root:root:root:root:root body.lp .lg--v2 .lg__back a { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text); background: none; text-decoration: none; border: 0; }
   html:root:root:root:root:root:root body.lp .lg--v2 .lg__back a::after { content: none !important; }
 }
+
+/* v602 the logos band closing a page (About) meets the footer as on the homepage: no extra section gap below it */
+html:root:root:root:root:root:root:root body.lp main > section.lgs:last-child { margin-bottom: 0 !important; }
