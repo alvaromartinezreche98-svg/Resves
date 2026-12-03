@@ -826,8 +826,7 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { t0 = performance.now() - held; run(); } });
   }
   /* Back to top */
-  const toTop = document.querySelector('[data-to-top]');
-  if (toTop) toTop.addEventListener('click', () => { (window.resvesScrollTo || ((y) => scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })))(0); header.querySelector('.site-logo').focus({ preventScroll: true }); });
+  /* (v618: handled once, site-wide, at the end of this file) */
 
   /* ---------- Hero slideshow: photo · clip · photo · clip ----------
      Crossfade with a slow settle (CSS). The next clip is seeked to its
@@ -3499,3 +3498,11 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { l.classList.add('pill-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(l);
 })();
+
+/* v618 footer "Back to top" on every page (its handler lived inside a homepage-only block) */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-to-top]'); if (!b || e.defaultPrevented) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.resvesScrollTo) window.resvesScrollTo(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  const logo = document.querySelector('.site-logo'); if (logo) logo.focus({ preventScroll: true });
+});
