@@ -72,7 +72,15 @@ def legal_html(txt, lang):
     return '\n'.join('    ' + l for l in out)
 
 
+def _lg_ic(n):
+    from features import ICONS
+    key = {'1': 'wi-layout', '2': 'wi-support', '3': 'wi-users', '4': 'wi-locker', '5': 'wi-smile', '6': 'wi-globe', '7': 'wi-calendar', '8': 'wi-mail'}[n]
+    paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[key]))
+    return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg>'
+
+
 def privacy(lang):
+    import lost_scene
     """v589: a proper legal page — a header band (label, title, the opening paragraphs, where it applies), then two
     columns: a sticky contents list with the eight numbered sections (scroll-spy highlights the one you read) and the
     client's text, word for word, as numbered sections; the contact details as a card; back to top."""
@@ -90,7 +98,7 @@ def privacy(lang):
     toc = ''.join(f'\n          <li><a href="#s{x["n"]}" data-lg-toc><span>{int(x["n"]):02d}</span>{x["t"]}</a></li>' for x in secs)
     sections = ''.join(f'''
         <section class="lg__sec" id="s{x["n"]}" aria-labelledby="s{x["n"]}-h">
-          <p class="lg__num" aria-hidden="true">{int(x["n"]):02d}</p>
+          <div class="lg__sechead"><span class="lg__ic" aria-hidden="true">{_lg_ic(x["n"])}</span><p class="lg__num" aria-hidden="true">{int(x["n"]):02d}</p></div>
           <h2 id="s{x["n"]}-h">{x["t"]}</h2>
 {chr(10).join(x["body"])}
         </section>''' for x in secs)
@@ -98,6 +106,7 @@ def privacy(lang):
     main = f'''<main class="lg lg--v2" id="main">
   <header class="lg__hero">
     <div class="lg__hero-in">
+      <div class="lg__art" aria-hidden="true">{lost_scene.scene_privacy()}</div>
       <p class="label">Resvés Cowork · {"Legal" if en else "Legal"}</p>
       <h1 class="lg__title">{title}</h1>
       {lead}

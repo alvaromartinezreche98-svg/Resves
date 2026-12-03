@@ -13350,3 +13350,72 @@ html:root:root:root:root:root:root:root:root body.lp.nf--404 h1.nf__title :is(.h
   html:root:root:root:root:root body.nf--404 .nf__actions { display: grid !important; grid-template-columns: minmax(0, 1fr); width: 100%; gap: var(--space-3); }
   html:root:root:root:root:root body.nf--404 .nf__actions .btn { justify-content: center; white-space: nowrap; }
 }
+/* ==========================================================================
+   v591 404 · one centred column: the drawing ("4 ◠ 4", the 0 is the arched window; a dashed route ends at a hopping
+   pin with a "?"), then label, title, line, links and calls. The drawing plays in: digits rise, the window pops, the
+   route draws, then the pin lands.
+   ========================================================================== */
+html:root:root:root:root:root body.nf--404 .nf__main { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-items: center !important; text-align: center !important; align-content: center; gap: var(--space-6) !important; padding: calc(var(--header-h) + var(--space-6)) var(--page-gutter) var(--space-9) !important; }
+html:root:root:root:root:root body.nf--404 .nf__scene { width: min(100%, 46rem); }
+html:root:root:root:root:root body.nf--404 .nf__scene svg { width: 100%; height: auto; display: block; overflow: visible; }
+html:root:root:root:root:root body.nf--404 .nf__copy { justify-items: center !important; max-width: 38rem; }
+html:root:root:root:root:root body.nf--404 .nf__copy .eyebrow { justify-content: center; }
+html:root:root:root:root:root body.nf--404 :is(.nf__links, .nf__actions) { justify-content: center !important; }
+html:root:root:root:root:root:root:root:root body.lp.nf--404 h1.nf__title { max-width: 18ch !important; margin-inline: auto; }
+.lost .lost-4 { font-family: var(--font-display); font-weight: 800; font-size: 330px; letter-spacing: -0.04em; fill: var(--color-text); }   /* check-tokens: allow — SVG user units */
+.lost .lost-q { font-family: var(--font-display); font-weight: 800; font-size: 20px; fill: var(--color-clay); }   /* check-tokens: allow — SVG user units */
+.lost .lost-route { stroke: var(--color-clay); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; }
+.lost :is(.fz-pin, .fz-pinshadow, .fz-bubble, .fz-sway, .fz-spark, .lost-win, .lost-4, .lost-doc, .lost-lock, .fz-steam) { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .lost .fz-pin { transform-origin: 50% 100%; animation: fz-hop 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) 2s infinite; }
+  .lost .fz-pinshadow { transform-origin: 50% 50%; animation: fz-shadow 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) 2s infinite; }
+  .lost .fz-bubble { transform-origin: 20% 100%; animation: lost-pop 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) 1.9s both, fz-bob 3.2s ease-in-out 2.5s infinite alternate; }
+  .lost .fz-sway { transform-origin: 50% 100%; animation: sc-picsway 5s ease-in-out infinite alternate; }
+  .lost .fz-steam { animation: lost-steam 2.4s ease-in-out infinite; }
+  .lost .lost-4 { transform-origin: 50% 100%; animation: lost-rise 0.9s var(--m-ease) both; }
+  .lost .lost-4:last-of-type { animation-delay: 0.15s; }
+  .lost .lost-win { transform-origin: 50% 100%; animation: lost-pop 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) 0.35s both; }
+  .lost .lost-route { stroke-dashoffset: 900; animation: lost-draw 1.4s var(--m-ease) 0.7s both; }
+  .lost .fz-spark { transform-origin: 50% 50%; animation: fz-twinkle 1.6s ease-in-out infinite; } .lost .fz-spark--2 { animation-delay: 0.5s; }
+  .lost .lost-doc { transform-origin: 50% 100%; animation: lost-pop 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) 0.1s both; }
+  .lost .lost-lock { transform-origin: 50% 100%; animation: lost-pop 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) 0.45s both, lost-wobble 5s ease-in-out 2s infinite; }
+}
+@keyframes lost-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes lost-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes lost-draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@keyframes lost-steam { 0%, 100% { opacity: 0; transform: translateY(4px); } 40% { opacity: 1; } 80% { opacity: 0; transform: translateY(-6px); } }
+@keyframes lost-wobble { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-6deg); } 96% { transform: rotate(5deg); } }
+@media (max-width: 599px) { html:root:root:root:root:root body.nf--404 .nf__main { gap: var(--space-5) !important; } }
+
+/* v591 PRIVACY: the header band in two columns (copy · the document-and-padlock drawing); each section a white card
+   with its drawn icon on a coloured circle and its number; lists read as tidy rows */
+html:root:root:root:root:root body.lp .lg--v2 .lg__hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: var(--space-9); align-items: center; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__hero-in > :not(.lg__art) { grid-column: 1; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__art { grid-column: 2; grid-row: 1 / span 5; width: 100%; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__art svg { width: 100%; height: auto; display: block; overflow: visible; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__doc { gap: var(--space-5) !important; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__sec { padding: clamp(var(--space-6), 3vw, var(--space-8)) !important; border: 0 !important; border-radius: var(--radius-lg); background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-border), 0 24px 50px -36px color-mix(in srgb, var(--color-text) 40%, transparent); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__sec:first-child { padding-top: clamp(var(--space-6), 3vw, var(--space-8)) !important; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__sechead { display: flex; align-items: center; justify-content: space-between; }
+html:root:root:root:root:root body.lp .lg--v2 .lg__ic { position: relative; isolation: isolate; display: grid; place-items: center; width: 3.2rem; aspect-ratio: 1; color: var(--color-text); }
+html:root:root:root:root:root body.lp .lg--v2 .lg__ic::before { content: ""; position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; right: -14%; bottom: -10%; border-radius: 50%; background: var(--sun-300); }
+html:root:root:root:root:root body.lp .lg--v2 .lg__sec:nth-child(3n + 2) .lg__ic::before { background: var(--clay-300); }
+html:root:root:root:root:root body.lp .lg--v2 .lg__sec:nth-child(3n) .lg__ic::before { background: var(--sage-300); }
+html:root:root:root:root:root body.lp .lg--v2 .lg__ic svg { width: 100%; height: 100%; overflow: visible; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__num { font-size: clamp(1.6rem, 1rem + 1vw, 2.2rem) !important; letter-spacing: -0.02em !important; font-family: var(--font-display) !important; color: color-mix(in srgb, var(--color-clay) 75%, var(--color-bg)) !important; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__sec ul { gap: 0 !important; border-top: 1px solid var(--color-border); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__sec li { padding: var(--space-3) 0 var(--space-3) var(--space-6) !important; border-bottom: 1px solid var(--color-border); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__sec li::before { top: calc(var(--space-3) + 0.62em) !important; left: var(--space-1) !important; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__addr { background: var(--color-bg-alt) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__back { border-top: 0 !important; text-align: center; }
+@media (max-width: 899px) {
+  html:root:root:root:root:root body.lp .lg--v2 .lg__hero-in { grid-template-columns: minmax(0, 1fr); }
+  html:root:root:root:root:root body.lp .lg--v2 .lg__art { grid-column: 1; grid-row: auto; width: min(14rem, 60%); order: -1; }
+}
+html:root:root:root:root:root body.lp .lost > g { animation: none !important; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root body.lp .lg--v2 .lg__body { grid-template-columns: minmax(0, 17rem) minmax(0, 54rem) !important; justify-content: center !important; gap: clamp(var(--space-7), 4vw, var(--space-9)) !important; }
+}
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { padding-top: calc(var(--header-h) + clamp(var(--space-7), 5vw, var(--space-9))) !important; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__hero-in { max-width: calc(17rem + 54rem + clamp(var(--space-7), 4vw, var(--space-9))) !important; }
