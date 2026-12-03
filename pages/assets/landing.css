@@ -13648,3 +13648,10 @@ html:root:root:root:root:root:root body.lp .pk__num { display: none !important; 
 
 /* v615 About · Who we are: the claim in a narrower measure (it ran to ~830px on wide screens), lines balanced */
 html:root:root:root:root:root:root:root body.lp .aw .aw__title { max-width: 12em !important; text-wrap: balance; }
+
+/* v616 About · Values pills: a clear entrance — each pill rises, unblurs and settles from 0.9, one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root body.lp .apn .apn__list.pill-armed li { opacity: 0 !important; transform: translate3d(0, 22px, 0) scale(0.9) !important; filter: blur(4px);
+    transition: opacity 0.5s var(--m-ease), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.5s var(--m-ease) !important; transition-delay: calc(0.1s + var(--pi, 0) * 80ms) !important; }
+  html:root:root:root:root:root:root body.lp .apn .apn__list.pill-armed.pill-in li { opacity: 1 !important; transform: none !important; filter: none; }
+}
