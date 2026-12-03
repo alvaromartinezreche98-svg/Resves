@@ -1,0 +1,53 @@
+{
+  "key": "group_resves_blog",
+  "title": "Blog page",
+  "fields": [
+    {
+      "key": "field_2e1158593a2eb",
+      "label": "H1",
+      "name": "title",
+      "type": "text",
+      "instructions": "",
+      "required": 1,
+      "default_value": "Stories from"
+    },
+    {
+      "key": "field_55a862dedc2fa",
+      "label": "H1 · coloured part",
+      "name": "title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Campo de Ourique"
+    },
+    {
+      "key": "field_c4bbc6323e705",
+      "label": "Lead",
+      "name": "lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "posts_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/blog/ · /pt/blog/",
+  "show_in_rest": 1
+}

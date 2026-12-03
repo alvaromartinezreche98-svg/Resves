@@ -1,0 +1,120 @@
+{
+  "key": "group_resves_privacy",
+  "title": "Privacy policy",
+  "fields": [
+    {
+      "key": "field_6b51b543a5f05",
+      "label": "H1",
+      "name": "title",
+      "type": "text",
+      "instructions": "",
+      "required": 1,
+      "default_value": "Privacy Policy"
+    },
+    {
+      "key": "field_ccaa375c0803f",
+      "label": "Intro",
+      "name": "intro",
+      "type": "wysiwyg",
+      "instructions": "",
+      "tabs": "visual",
+      "toolbar": "basic",
+      "media_upload": 0
+    },
+    {
+      "key": "field_e227ff424fb97",
+      "label": "Last updated",
+      "name": "updated",
+      "type": "date_picker",
+      "instructions": "",
+      "display_format": "d/m/Y",
+      "return_format": "j F Y"
+    },
+    {
+      "key": "field_ca9ae23c66c5f",
+      "label": "Applies to",
+      "name": "applies_to",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_560b9c3aa7d00",
+      "label": "Questions · email",
+      "name": "questions_email",
+      "type": "email",
+      "instructions": ""
+    },
+    {
+      "key": "field_ba4e38f86ae80",
+      "label": "Sections (numbered, listed in the contents card)",
+      "name": "sections",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 12,
+      "button_label": "Add section",
+      "sub_fields": [
+        {
+          "key": "field_1366af8299ceb",
+          "label": "Title",
+          "name": "title",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_2b1f961fd8283",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "collect": "Collect",
+            "use": "Use",
+            "share": "Share",
+            "security": "Security",
+            "rights": "Rights",
+            "links": "Links",
+            "updates": "Updates",
+            "contact": "Contact"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_d1d773af17bb3",
+          "label": "Text",
+          "name": "body",
+          "type": "wysiwyg",
+          "instructions": "",
+          "tabs": "visual",
+          "toolbar": "basic",
+          "media_upload": 0,
+          "required": 1
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-privacy.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/privacy-policy/ · /pt/politica-de-privacidade/",
+  "show_in_rest": 1
+}

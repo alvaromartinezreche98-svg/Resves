@@ -1,0 +1,713 @@
+{
+  "key": "group_resves_private_offices",
+  "title": "Private offices",
+  "fields": [
+    {
+      "key": "field_6e47605adcf8d",
+      "label": "Hero",
+      "name": "tab_hero",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_8906c1eb9d0cc",
+      "label": "Eyebrow",
+      "name": "hero_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_dcdfa29a6dd95",
+      "label": "H1",
+      "name": "hero_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_7d26de26f2841",
+      "label": "H1 · coloured part",
+      "name": "hero_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_e32c7c3caa29b",
+      "label": "Subtitle",
+      "name": "hero_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_bdeebae6c2c7e",
+      "label": "Button",
+      "name": "hero_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_1f4ead3854ec8",
+      "label": "Note link text",
+      "name": "hero_note",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_6cb42f0f8853f",
+      "label": "Hero · slides",
+      "name": "hero_slides",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 6,
+      "button_label": "Add slide",
+      "sub_fields": [
+        {
+          "key": "field_0b0f0a18776ca",
+          "label": "Video (mp4, muted loop)",
+          "name": "video",
+          "type": "file",
+          "instructions": "",
+          "return_format": "url",
+          "mime_types": "mp4,webm"
+        },
+        {
+          "key": "field_68119b6256439",
+          "label": "Poster / photo",
+          "name": "poster",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_2d6c0e632208c",
+          "label": "Name (slide card)",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_b0102889d7110",
+          "label": "Caption",
+          "name": "caption",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        }
+      ]
+    },
+    {
+      "key": "field_6406cbba4ef60",
+      "label": "Intro",
+      "name": "tab_intro",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_567b1cb1c4e66",
+      "label": "Statement",
+      "name": "intro_statement",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_5396b8ae85f4a",
+      "label": "Text",
+      "name": "intro_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_88d9688424532",
+      "label": "Photo",
+      "name": "intro_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_8f76ad5d47f71",
+      "label": "Button · quote",
+      "name": "intro_cta_quote",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_64563e72d25d4",
+      "label": "Button · visit",
+      "name": "intro_cta_visit",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_d5565081d7384",
+      "label": "Included",
+      "name": "tab_included",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_2f349f7398ade",
+      "label": "Eyebrow",
+      "name": "included_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_054d153efe0cf",
+      "label": "Title",
+      "name": "included_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_5fb5de917f684",
+      "label": "Subtitle",
+      "name": "included_subtitle",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_ed8ae94a6c43b",
+      "label": "Text",
+      "name": "included_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_25fe8589c6dc7",
+      "label": "Groups",
+      "name": "included_groups",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 4,
+      "button_label": "Add group",
+      "sub_fields": [
+        {
+          "key": "field_0e83b5cd1672c",
+          "label": "Group title",
+          "name": "title",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_def638413e9dd",
+          "label": "Photo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium"
+        },
+        {
+          "key": "field_071a420ba02ee",
+          "label": "Items",
+          "name": "items",
+          "type": "repeater",
+          "instructions": "",
+          "layout": "block",
+          "min": 1,
+          "max": 8,
+          "button_label": "Add item",
+          "sub_fields": [
+            {
+              "key": "field_93f98619506d3",
+              "label": "Icon",
+              "name": "icon",
+              "type": "select",
+              "instructions": "",
+              "choices": {
+                "location": "location",
+                "hours": "hours",
+                "meeting-room": "meeting-room",
+                "phone-booth": "phone-booth",
+                "coffee": "coffee",
+                "lounge": "lounge",
+                "terrace": "terrace",
+                "art-culture": "art-culture",
+                "internet": "internet",
+                "table-chair": "table-chair",
+                "locker": "locker",
+                "print": "print",
+                "mail": "mail",
+                "wellbeing": "wellbeing",
+                "pet": "pet",
+                "cleaning": "cleaning",
+                "staff": "staff",
+                "community": "community",
+                "kitchen": "kitchen",
+                "desk": "desk"
+              },
+              "default_value": null,
+              "return_format": "value"
+            },
+            {
+              "key": "field_1bc5f83f83236",
+              "label": "Text",
+              "name": "text",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            },
+            {
+              "key": "field_c89b121a611c9",
+              "label": "To be confirmed (shows the tbc mark)",
+              "name": "tbc",
+              "type": "true_false",
+              "instructions": "",
+              "ui": 1,
+              "default_value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "field_78cf2f8939019",
+      "label": "Offices",
+      "name": "tab_offices",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_63c3792e8df40",
+      "label": "Eyebrow",
+      "name": "offices_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_6ef7f8b30db51",
+      "label": "Title",
+      "name": "offices_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_5f9f768fbc13d",
+      "label": "Subtitle",
+      "name": "offices_subtitle",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_5af1e3c378067",
+      "label": "Availability note",
+      "name": "offices_available",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_45123125827b2",
+      "label": "Offices",
+      "name": "offices",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 8,
+      "button_label": "Add office",
+      "sub_fields": [
+        {
+          "key": "field_834f95b67c81c",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_533078fad2ebc",
+          "label": "Area (m²) — empty = \"Area to be confirmed\"",
+          "name": "area",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_5fa7c71331fee",
+          "label": "Desks",
+          "name": "desks",
+          "type": "number",
+          "instructions": ""
+        },
+        {
+          "key": "field_94c31853d4a5c",
+          "label": "Price / month",
+          "name": "price",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_89eecb639dfc9",
+          "label": "For whom (e.g. For a small team.)",
+          "name": "fit",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_01ad499c50a77",
+          "label": "Status",
+          "name": "status",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "available": "Available",
+            "soon": "Available soon",
+            "taken": "Taken"
+          },
+          "default_value": "available",
+          "return_format": "value"
+        },
+        {
+          "key": "field_95e89cd739ef7",
+          "label": "Available from",
+          "name": "available_from",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_a89c5c61d2230",
+          "label": "Photos",
+          "name": "gallery",
+          "type": "gallery",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "min": 1,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "key": "field_d39be9f92387e",
+      "label": "Call line",
+      "name": "offices_cta",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_2eaa5fb613323",
+      "label": "Button · quote",
+      "name": "offices_cta_quote",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_37bf31b3786e8",
+      "label": "Button · visit",
+      "name": "offices_cta_visit",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_c1894564f43c0",
+      "label": "Location",
+      "name": "tab_location",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_09128f88ed896",
+      "label": "Eyebrow",
+      "name": "location_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_878ed5129b164",
+      "label": "Title",
+      "name": "location_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_affd35eeb79e9",
+      "label": "Subtitle",
+      "name": "location_subtitle",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_0033086c6e196",
+      "label": "Text",
+      "name": "location_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_033dcea1a9781",
+      "label": "Photo",
+      "name": "location_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_2c25e73f17fb2",
+      "label": "Places · title",
+      "name": "location_find_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_e0f55125cf983",
+      "label": "Places nearby",
+      "name": "location_find",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 6,
+      "button_label": "Add place",
+      "sub_fields": [
+        {
+          "key": "field_68b9659a82877",
+          "label": "Place",
+          "name": "place",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_2c3dabcda39be",
+          "label": "Walk time",
+          "name": "time",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        }
+      ]
+    },
+    {
+      "key": "field_8594007d1f066",
+      "label": "Community",
+      "name": "tab_community",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_5f3fc5e3532c0",
+      "label": "Eyebrow",
+      "name": "community_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_73882410e530c",
+      "label": "Title",
+      "name": "community_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_590091de72d3f",
+      "label": "Title · coloured part",
+      "name": "community_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_91c7b240d9db7",
+      "label": "Text",
+      "name": "community_text",
+      "type": "textarea",
+      "instructions": "The reviews and the rating come from Site settings.",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_e1a56099d5af6",
+      "label": "FAQ",
+      "name": "tab_faq",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_0be06ce64bad7",
+      "label": "Eyebrow",
+      "name": "faq_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_0f2087aea0702",
+      "label": "Title",
+      "name": "faq_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_bd4995e0f6122",
+      "label": "Intro",
+      "name": "faq_intro",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_0fe8feb4f8b8b",
+      "label": "Questions",
+      "name": "faq",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 12,
+      "button_label": "Add question",
+      "sub_fields": [
+        {
+          "key": "field_985776e2c15ea",
+          "label": "Question",
+          "name": "question",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_f765ce06020c4",
+          "label": "Answer",
+          "name": "answer",
+          "type": "wysiwyg",
+          "instructions": "",
+          "tabs": "visual",
+          "toolbar": "basic",
+          "media_upload": 0,
+          "required": 1
+        },
+        {
+          "key": "field_056a812d6498f",
+          "label": "Add to FAQ rich results (only confirmed answers)",
+          "name": "schema",
+          "type": "true_false",
+          "instructions": "",
+          "ui": 1,
+          "default_value": 1
+        }
+      ]
+    },
+    {
+      "key": "field_d0828117340d5",
+      "label": "Quote",
+      "name": "tab_quote",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_fb20815da9ef8",
+      "label": "Eyebrow",
+      "name": "quote_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_d685555e4f965",
+      "label": "Title",
+      "name": "quote_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_36837dc37e2ae",
+      "label": "Subtitle",
+      "name": "quote_subtitle",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_da071af46aa06",
+      "label": "Text",
+      "name": "quote_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_cdbaa7b5017f9",
+      "label": "Sign-off",
+      "name": "quote_sign",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-private-offices.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/private-offices/ · /pt/escritorios-privados/",
+  "show_in_rest": 1
+}

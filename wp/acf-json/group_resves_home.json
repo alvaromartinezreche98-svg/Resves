@@ -1,0 +1,544 @@
+{
+  "key": "group_resves_home",
+  "title": "Home",
+  "fields": [
+    {
+      "key": "field_38699c88115f5",
+      "label": "Hero",
+      "name": "tab_hero",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_db17fc6982646",
+      "label": "Eyebrow",
+      "name": "hero_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_d6f356bcfa079",
+      "label": "H1",
+      "name": "hero_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1,
+      "default_value": "Coworking in Lisbon"
+    },
+    {
+      "key": "field_7d17953480a4b",
+      "label": "H1 · coloured part",
+      "name": "hero_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_c9939a08e171c",
+      "label": "Subtitle",
+      "name": "hero_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_1e18b8a3360e4",
+      "label": "Button",
+      "name": "hero_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_06c018ee3ca85",
+      "label": "Hero · slides",
+      "name": "hero_slides",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 6,
+      "button_label": "Add slide",
+      "sub_fields": [
+        {
+          "key": "field_ee931a976b686",
+          "label": "Video (mp4, muted loop)",
+          "name": "video",
+          "type": "file",
+          "instructions": "",
+          "return_format": "url",
+          "mime_types": "mp4,webm"
+        },
+        {
+          "key": "field_b1cf5fd50a05b",
+          "label": "Poster / photo",
+          "name": "poster",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_dc17580295afa",
+          "label": "Name (slide card)",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_3b8bcd0913df5",
+          "label": "Caption",
+          "name": "caption",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        }
+      ]
+    },
+    {
+      "key": "field_12a5c908c2b15",
+      "label": "Intro",
+      "name": "tab_intro",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_cafb05623b6bc",
+      "label": "Statement (big line)",
+      "name": "intro_statement",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_c92e31541f0ba",
+      "label": "Lead",
+      "name": "intro_sub",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_e4130565879aa",
+      "label": "Text",
+      "name": "intro_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_e382568396c7f",
+      "label": "Photo (the hero photo lands here)",
+      "name": "intro_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_335548ebf39f0",
+      "label": "Button",
+      "name": "intro_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_b569bd995f4b6",
+      "label": "Concept",
+      "name": "tab_concept",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_9abe33e58b4f9",
+      "label": "Eyebrow (small label above the title)",
+      "name": "concept_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_813b9b50f5299",
+      "label": "Title",
+      "name": "concept_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_ecbb60f79f11e",
+      "label": "Title · coloured part (clay, shown after the title)",
+      "name": "concept_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_1d8bcee855094",
+      "label": "Lead / description",
+      "name": "concept_lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_d8724da394891",
+      "label": "Concept · panels",
+      "name": "concept_panels",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 4,
+      "button_label": "Add panel",
+      "sub_fields": [
+        {
+          "key": "field_deda15a6da830",
+          "label": "Photo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_f96d1f823a14d",
+          "label": "Title",
+          "name": "title",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_e05c3297a4a2c",
+          "label": "Text",
+          "name": "text",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br"
+        },
+        {
+          "key": "field_8483cacb8e673",
+          "label": "Link (optional)",
+          "name": "link",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_0627d1debdf29",
+      "label": "Features",
+      "name": "tab_features",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_e2ebeec427a21",
+      "label": "Eyebrow (small label above the title)",
+      "name": "features_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_9e1cb7cead253",
+      "label": "Title",
+      "name": "features_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_120fa6f6c8313",
+      "label": "Title · coloured part (clay, shown after the title)",
+      "name": "features_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_259aa144f88a9",
+      "label": "Lead / description",
+      "name": "features_lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_dfa5545c1c176",
+      "label": "Link (All features)",
+      "name": "features_link",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_468f78a60e269",
+      "label": "Memberships",
+      "name": "tab_memberships",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_3a648bc6327db",
+      "label": "Eyebrow (small label above the title)",
+      "name": "memberships_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_568f581be55d7",
+      "label": "Title",
+      "name": "memberships_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_f43c022c32813",
+      "label": "Title · coloured part (clay, shown after the title)",
+      "name": "memberships_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_909e0168ab59c",
+      "label": "Lead / description",
+      "name": "memberships_lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_d9cb106b2a1b3",
+      "label": "Link (Compare all plans)",
+      "name": "memberships_link",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_a6e845233420c",
+      "label": "Other solutions",
+      "name": "tab_other_solutions",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_1f64f7d64134d",
+      "label": "Eyebrow (small label above the title)",
+      "name": "other_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_0e408dca1f50b",
+      "label": "Title",
+      "name": "other_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_401a7393d0c6b",
+      "label": "Title · coloured part (clay, shown after the title)",
+      "name": "other_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_518c4dc191ce0",
+      "label": "Lead / description",
+      "name": "other_lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_165d62fd17d9d",
+      "label": "Small photo inside the title",
+      "name": "other_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_269a94bc29470",
+      "label": "Connection",
+      "name": "tab_connection",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_493fa51400840",
+      "label": "Eyebrow (small label above the title)",
+      "name": "connection_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_d9a6fd8278b16",
+      "label": "Title",
+      "name": "connection_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_f3b91f17b2904",
+      "label": "Title · coloured part (clay, shown after the title)",
+      "name": "connection_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_4cbd9d45342aa",
+      "label": "Lead / description",
+      "name": "connection_lead",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_f7f7a2ff602cc",
+      "label": "Highlighted words in the text",
+      "name": "connection_highlight",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_869ab9c333532",
+      "label": "Photo",
+      "name": "connection_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_07789a7081d19",
+      "label": "Button",
+      "name": "connection_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_a50859f454874",
+      "label": "Community",
+      "name": "tab_community",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_439f515fa995b",
+      "label": "Eyebrow",
+      "name": "community_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_68aaeb27fd687",
+      "label": "Title",
+      "name": "community_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_dfc91fce1d97a",
+      "label": "Title · coloured part",
+      "name": "community_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_fb6fa91872576",
+      "label": "Text",
+      "name": "community_text",
+      "type": "textarea",
+      "instructions": "The reviews and the rating come from Site settings.",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_21fccd8e6bd63",
+      "label": "Partners",
+      "name": "tab_partners",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_1be4eea391bf9",
+      "label": "Title",
+      "name": "partners_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "In good company"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-home.php"
+      }
+    ],
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/ · /pt/",
+  "show_in_rest": 1
+}

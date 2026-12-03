@@ -1,0 +1,286 @@
+{
+  "key": "group_resves_the_space",
+  "title": "The space",
+  "fields": [
+    {
+      "key": "field_c81c736d9b588",
+      "label": "Hero",
+      "name": "tab_hero",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_881b3888c7045",
+      "label": "Eyebrow",
+      "name": "hero_kicker",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_702a5229a56f9",
+      "label": "H1",
+      "name": "hero_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_32c5a6d2be408",
+      "label": "H1 · coloured words",
+      "name": "hero_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_a0d5e24c580d9",
+      "label": "Subtitle",
+      "name": "hero_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_fdb9450e3f458",
+      "label": "Button",
+      "name": "hero_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_162c5a73d4d12",
+      "label": "Second link",
+      "name": "hero_more",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_edffea59feda7",
+      "label": "Statement",
+      "name": "tab_statement",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_eda6a13ed878e",
+      "label": "Eyebrow",
+      "name": "space_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_e832a13831821",
+      "label": "Statement",
+      "name": "space_statement",
+      "type": "textarea",
+      "instructions": "Wrap words in <em> to colour them.",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_606666da60721",
+      "label": "Floors",
+      "name": "tab_floors",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_535a449d03f80",
+      "label": "Eyebrow",
+      "name": "floors_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_088c5e4d3cc8b",
+      "label": "Title",
+      "name": "floors_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_06899819123a4",
+      "label": "Title · coloured part",
+      "name": "floors_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_071aff8b5d964",
+      "label": "Subtitle",
+      "name": "floors_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_a996fc8b71626",
+      "label": "Floors",
+      "name": "floors",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 4,
+      "button_label": "Add floor",
+      "sub_fields": [
+        {
+          "key": "field_7ea9145f2e3e6",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_2b635ba3ce4f4",
+          "label": "Tags (separate with ·)",
+          "name": "tags",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_6415c19f4ded1",
+          "label": "Text",
+          "name": "text",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br"
+        },
+        {
+          "key": "field_12d91bfffbde8",
+          "label": "Photo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_4c7737d779330",
+          "label": "Clip (plays on hover / tap)",
+          "name": "video",
+          "type": "file",
+          "instructions": "",
+          "return_format": "url",
+          "mime_types": "mp4,webm"
+        },
+        {
+          "key": "field_44c77b54a41bf",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "location": "location",
+            "hours": "hours",
+            "meeting-room": "meeting-room",
+            "phone-booth": "phone-booth",
+            "coffee": "coffee",
+            "lounge": "lounge",
+            "terrace": "terrace",
+            "art-culture": "art-culture",
+            "internet": "internet",
+            "table-chair": "table-chair",
+            "locker": "locker",
+            "print": "print",
+            "mail": "mail",
+            "wellbeing": "wellbeing",
+            "pet": "pet",
+            "cleaning": "cleaning",
+            "staff": "staff",
+            "community": "community",
+            "kitchen": "kitchen",
+            "desk": "desk"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_8abd2ab4e1ba2",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_14e11eafbbb93",
+      "label": "Features",
+      "name": "tab_features",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_d1dc08ad28809",
+      "label": "Eyebrow",
+      "name": "features_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_dcb15d081ddf7",
+      "label": "Title",
+      "name": "features_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_2807eb1957407",
+      "label": "Title · coloured part",
+      "name": "features_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_8226111e99786",
+      "label": "Subtitle",
+      "name": "features_subtitle",
+      "type": "textarea",
+      "instructions": "The features come from Site settings → Features.",
+      "rows": 3,
+      "new_lines": "br"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-the-space.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/the-space/ · /pt/o-espaco/",
+  "show_in_rest": 1
+}

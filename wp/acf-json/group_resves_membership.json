@@ -1,0 +1,192 @@
+{
+  "key": "group_resves_membership",
+  "title": "Memberships",
+  "fields": [
+    {
+      "key": "field_983dc1b660d9d",
+      "label": "Hero",
+      "name": "tab_hero",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_6b4e69b097c98",
+      "label": "H1",
+      "name": "hero_title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_816e04445de53",
+      "label": "H1 · coloured words",
+      "name": "hero_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_a78217e7f78d6",
+      "label": "Subtitle",
+      "name": "hero_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_9a3f6da78d812",
+      "label": "Button",
+      "name": "hero_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_b341add954c4a",
+      "label": "Jump link text (to the plans)",
+      "name": "hero_jump",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_42b80c00bd41b",
+      "label": "Film",
+      "name": "hero_video",
+      "type": "file",
+      "instructions": "",
+      "return_format": "url",
+      "mime_types": "mp4,webm"
+    },
+    {
+      "key": "field_c4b4d0a02d569",
+      "label": "Film · poster",
+      "name": "hero_poster",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_7c3b2b08caf2f",
+      "label": "Text over the film · title",
+      "name": "intro_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_76a48c1cf1f1b",
+      "label": "Text over the film",
+      "name": "intro_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_6346a5da7f1f3",
+      "label": "Plans",
+      "name": "tab_plans",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_3cf60717051c2",
+      "label": "Eyebrow",
+      "name": "plans_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_132c2fa0dc771",
+      "label": "Title",
+      "name": "plans_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_140c999da8136",
+      "label": "Title · coloured part",
+      "name": "plans_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_4a69267e7e124",
+      "label": "Subtitle",
+      "name": "plans_subtitle",
+      "type": "textarea",
+      "instructions": "The cards come from Site settings → Plans.",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_827c27776326a",
+      "label": "Other solutions",
+      "name": "tab_other_solutions",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_6019e55f35c7b",
+      "label": "Eyebrow",
+      "name": "other_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_4336638f307f0",
+      "label": "Title",
+      "name": "other_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_56bf92f888789",
+      "label": "Title · coloured part",
+      "name": "other_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_b2295db1041a6",
+      "label": "Subtitle",
+      "name": "other_subtitle",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-membership.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/membership/ · /pt/planos/",
+  "show_in_rest": 1
+}

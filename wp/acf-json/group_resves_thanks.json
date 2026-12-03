@@ -1,0 +1,85 @@
+{
+  "key": "group_resves_thanks",
+  "title": "Thank-you page",
+  "fields": [
+    {
+      "key": "field_2dacf7fd0d88d",
+      "label": "For",
+      "name": "kind",
+      "type": "select",
+      "instructions": "",
+      "choices": {
+        "visit": "Visit booked",
+        "quote": "Quote requested"
+      },
+      "default_value": "visit",
+      "return_format": "value"
+    },
+    {
+      "key": "field_c06373da6fe89",
+      "label": "H1",
+      "name": "title",
+      "type": "text",
+      "instructions": "",
+      "required": 1
+    },
+    {
+      "key": "field_2631ed3a70b68",
+      "label": "Text",
+      "name": "text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_5d1bec6160b61",
+      "label": "What happens next",
+      "name": "steps",
+      "type": "repeater",
+      "instructions": "PENDING: the client’s next steps + reply time (PAGE_UX §8).",
+      "layout": "block",
+      "min": 0,
+      "max": 4,
+      "button_label": "Add step",
+      "sub_fields": [
+        {
+          "key": "field_5486be7ff35b0",
+          "label": "Step",
+          "name": "step",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_e738c0da25a09",
+      "label": "Button",
+      "name": "cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-thanks.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "/thank-you/visit|quote/ · /pt/obrigado/visita|proposta/",
+  "show_in_rest": 1
+}

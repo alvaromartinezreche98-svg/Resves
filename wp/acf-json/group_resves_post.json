@@ -1,0 +1,61 @@
+{
+  "key": "group_resves_post",
+  "title": "Blog post",
+  "fields": [
+    {
+      "key": "field_b92c04dc9158b",
+      "label": "Standfirst (under the title, and the card text)",
+      "name": "standfirst",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br",
+      "required": 1
+    },
+    {
+      "key": "field_b3ff1784aecdb",
+      "label": "Category label (e.g. Neighbourhood)",
+      "name": "kicker",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_cac80960f4448",
+      "label": "Card / hero photo",
+      "name": "card_image",
+      "type": "image",
+      "instructions": "Use the featured image if empty.",
+      "return_format": "id",
+      "preview_size": "medium",
+      "required": 1
+    },
+    {
+      "key": "field_933ad3d7fe0e4",
+      "label": "Sample post (shows the \"Sample post\" label)",
+      "name": "sample",
+      "type": "true_false",
+      "instructions": "",
+      "ui": 1,
+      "default_value": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "post"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": true,
+  "description": "/blog/<slug>/",
+  "show_in_rest": 1
+}

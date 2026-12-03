@@ -1,0 +1,1040 @@
+{
+  "key": "group_resves_options",
+  "title": "Site settings",
+  "fields": [
+    {
+      "key": "field_54d0d24ec016c",
+      "label": "Contact",
+      "name": "tab_contact",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_9a4df51143133",
+      "label": "Address · line 1",
+      "name": "address_line_1",
+      "type": "text",
+      "instructions": "Exactly the same everywhere (NAP for local SEO).",
+      "required": 1,
+      "default_value": "Rua Saraiva de Carvalho 1C"
+    },
+    {
+      "key": "field_9f3baac613675",
+      "label": "Address · line 2",
+      "name": "address_line_2",
+      "type": "text",
+      "instructions": "",
+      "required": 1,
+      "default_value": "1250-240 Lisboa"
+    },
+    {
+      "key": "field_c99f5924c9470",
+      "label": "Neighbourhood",
+      "name": "neighbourhood",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Campo de Ourique, Lisbon"
+    },
+    {
+      "key": "field_aa8ac68063ebf",
+      "label": "Google Maps link (footer address, map buttons)",
+      "name": "maps_url",
+      "type": "url",
+      "instructions": "",
+      "default_value": "https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa"
+    },
+    {
+      "key": "field_42d2f6650c12f",
+      "label": "Phone",
+      "name": "phone",
+      "type": "text",
+      "instructions": "",
+      "required": 1,
+      "default_value": "+351 932 034 939"
+    },
+    {
+      "key": "field_d6635e5f9eaac",
+      "label": "WhatsApp number (digits only, for wa.me)",
+      "name": "whatsapp",
+      "type": "text",
+      "instructions": "PENDING: confirm the WhatsApp number (SERVICES_AND_CONTENT).",
+      "required": 0,
+      "default_value": "351932034939"
+    },
+    {
+      "key": "field_dbb05ad7fafd9",
+      "label": "Email",
+      "name": "email",
+      "type": "email",
+      "instructions": "",
+      "required": 1,
+      "default_value": "hello@resvescowork.pt"
+    },
+    {
+      "key": "field_fb917661f7426",
+      "label": "Social links",
+      "name": "social",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 6,
+      "button_label": "Add link",
+      "sub_fields": [
+        {
+          "key": "field_d47afe62e1448",
+          "label": "Network",
+          "name": "network",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "instagram": "Instagram",
+            "linkedin": "LinkedIn",
+            "facebook": "Facebook",
+            "google": "Google Business Profile"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_a1a2381ee996e",
+          "label": "Link",
+          "name": "url",
+          "type": "url",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_27382f5b836dc",
+      "label": "Team on site · hours",
+      "name": "team_hours",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Monday to Friday, 9:00–18:00"
+    },
+    {
+      "key": "field_c44fb7a12192d",
+      "label": "Visits · hours",
+      "name": "visit_hours",
+      "type": "text",
+      "instructions": "PENDING: visit hours not confirmed by the client.",
+      "required": 0,
+      "default_value": "Monday to Friday, 9:00–18:00"
+    },
+    {
+      "key": "field_5cb1c46641113",
+      "label": "Walking times (contact page, location)",
+      "name": "walk_times",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 6,
+      "button_label": "Add place",
+      "sub_fields": [
+        {
+          "key": "field_bf7dfb9eb30b0",
+          "label": "Place",
+          "name": "place",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_eee4d6c4808ac",
+          "label": "Time (e.g. 5 min walk)",
+          "name": "time",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        }
+      ]
+    },
+    {
+      "key": "field_b8d257a20ed52",
+      "label": "Legal",
+      "name": "tab_legal",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_a7c3cf8180757",
+      "label": "Legal company name",
+      "name": "company_name",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Nomad Pyramid Unipessoal Lda"
+    },
+    {
+      "key": "field_77b47a02cc33f",
+      "label": "NIF",
+      "name": "nif",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "515137146"
+    },
+    {
+      "key": "field_61c6a41c0b047",
+      "label": "Livro de Reclamações link",
+      "name": "complaints_url",
+      "type": "url",
+      "instructions": "",
+      "default_value": "https://www.livroreclamacoes.pt/"
+    },
+    {
+      "key": "field_b0e6d7eac381d",
+      "label": "Privacy policy page",
+      "name": "privacy_page",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_0021fa20cc9f4",
+      "label": "Cookie policy page (optional)",
+      "name": "cookie_page",
+      "type": "link",
+      "instructions": "PENDING legal: only if a separate page is needed.",
+      "return_format": "array"
+    },
+    {
+      "key": "field_f9bcfa9a836d5",
+      "label": "Numbers",
+      "name": "tab_numbers",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_5744c8348d5b5",
+      "label": "Google rating",
+      "name": "rating",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "4.9"
+    },
+    {
+      "key": "field_5481b4fa6aa06",
+      "label": "Google reviews link",
+      "name": "rating_url",
+      "type": "url",
+      "instructions": ""
+    },
+    {
+      "key": "field_e4da39264cae8",
+      "label": "Open since",
+      "name": "since",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "2019"
+    },
+    {
+      "key": "field_e84c246b5ca24",
+      "label": "Seats",
+      "name": "seats",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "84"
+    },
+    {
+      "key": "field_b0d3abc4724db",
+      "label": "Private offices · from (price)",
+      "name": "price_from",
+      "type": "text",
+      "instructions": "Shown on Home, Private offices and Memberships.",
+      "required": 0,
+      "default_value": "€1,100"
+    },
+    {
+      "key": "field_16965d29b9bc9",
+      "label": "Private offices · unit",
+      "name": "price_from_unit",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "/ office / month + VAT"
+    },
+    {
+      "key": "field_49c7104b2ee4e",
+      "label": "VAT note",
+      "name": "vat_note",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Prices are shown without VAT."
+    },
+    {
+      "key": "field_1571e88f1146f",
+      "label": "Plans",
+      "name": "tab_plans",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_d334f97da8d6c",
+      "label": "Plans (Home cards + Memberships cards, same order)",
+      "name": "plans",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 6,
+      "button_label": "Add plan",
+      "sub_fields": [
+        {
+          "key": "field_99edb4cce9594",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_0a625ce072bb1",
+          "label": "Anchor (e.g. hot-desk)",
+          "name": "anchor",
+          "type": "text",
+          "instructions": "Keep the current anchors: hot-desk, dedicated-desks, team-spaces, private-offices.",
+          "required": 1
+        },
+        {
+          "key": "field_0c1da950ea121",
+          "label": "Who it is for (bold line)",
+          "name": "line",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_9fd35fba4d999",
+          "label": "Text",
+          "name": "text",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br"
+        },
+        {
+          "key": "field_e507890a0449b",
+          "label": "Note (hours / access)",
+          "name": "note",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_50f01d2106e6a",
+          "label": "Tags",
+          "name": "chips",
+          "type": "repeater",
+          "instructions": "",
+          "layout": "block",
+          "min": 0,
+          "max": 4,
+          "button_label": "Add tag",
+          "sub_fields": [
+            {
+              "key": "field_5a158452b9759",
+              "label": "Tag",
+              "name": "tag",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            }
+          ]
+        },
+        {
+          "key": "field_558e967677901",
+          "label": "Photo (Memberships card)",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium"
+        },
+        {
+          "key": "field_7259ac575b1e9",
+          "label": "Price · label (e.g. Day Pass, From)",
+          "name": "price_label",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_48732aeafa87a",
+          "label": "Price (e.g. €25 · empty = upon request)",
+          "name": "price",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_718856441e636",
+          "label": "Price · unit (e.g. / day)",
+          "name": "unit",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_5cfbc155d21a7",
+          "label": "Text when there is no price",
+          "name": "on_request",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "default_value": "Upon request"
+        },
+        {
+          "key": "field_e8530c68d1af3",
+          "label": "Price list",
+          "name": "rows",
+          "type": "repeater",
+          "instructions": "",
+          "layout": "block",
+          "min": 0,
+          "max": 8,
+          "button_label": "Add price",
+          "sub_fields": [
+            {
+              "key": "field_f19f932bc125e",
+              "label": "Item",
+              "name": "label",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            },
+            {
+              "key": "field_a458b3d4beace",
+              "label": "Price",
+              "name": "price",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            }
+          ]
+        },
+        {
+          "key": "field_1431e80861e7e",
+          "label": "Footnote (e.g. Except national holidays.)",
+          "name": "footnote",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_f702dcd1eb374",
+          "label": "Button",
+          "name": "cta",
+          "type": "link",
+          "instructions": "PENDING: Nexudus product links (BOOKING_ARCHITECTURE §2); until then Book a visit.",
+          "return_format": "array"
+        },
+        {
+          "key": "field_c3f779e3a40e0",
+          "label": "Highlight this card",
+          "name": "featured",
+          "type": "true_false",
+          "instructions": "",
+          "ui": 1,
+          "default_value": 0
+        }
+      ]
+    },
+    {
+      "key": "field_891078bb83cc9",
+      "label": "Other solutions",
+      "name": "tab_other_solutions",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_0460c0ce384dc",
+      "label": "Other solutions (Home list + Memberships cards)",
+      "name": "other_solutions",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 6,
+      "button_label": "Add solution",
+      "sub_fields": [
+        {
+          "key": "field_42d801ccfb663",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_774eeb6622e6d",
+          "label": "Price",
+          "name": "price",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_38cfcc4f0e038",
+          "label": "Unit (e.g. / year)",
+          "name": "unit",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_75392a7d96c06",
+          "label": "Text",
+          "name": "text",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br"
+        },
+        {
+          "key": "field_ef11d8cace131",
+          "label": "Points",
+          "name": "points",
+          "type": "repeater",
+          "instructions": "",
+          "layout": "block",
+          "min": 0,
+          "max": 6,
+          "button_label": "Add point",
+          "sub_fields": [
+            {
+              "key": "field_5534896896f7b",
+              "label": "Point",
+              "name": "point",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            }
+          ]
+        },
+        {
+          "key": "field_7fcb04b9b12a4",
+          "label": "Drawing",
+          "name": "drawing",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "mail": "Mail / address",
+            "meeting": "Meeting room",
+            "together": "Workshop / event"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_3603bbd21fba6",
+          "label": "Button",
+          "name": "cta",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_47a74dc6285a2",
+      "label": "Features",
+      "name": "tab_features",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_5e04970167d19",
+      "label": "Features (Home row + The space list)",
+      "name": "features",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 24,
+      "button_label": "Add feature",
+      "sub_fields": [
+        {
+          "key": "field_1b72d5e71e7a0",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "location": "location",
+            "hours": "hours",
+            "meeting-room": "meeting-room",
+            "phone-booth": "phone-booth",
+            "coffee": "coffee",
+            "lounge": "lounge",
+            "terrace": "terrace",
+            "art-culture": "art-culture",
+            "internet": "internet",
+            "table-chair": "table-chair",
+            "locker": "locker",
+            "print": "print",
+            "mail": "mail",
+            "wellbeing": "wellbeing",
+            "pet": "pet",
+            "cleaning": "cleaning",
+            "staff": "staff",
+            "community": "community",
+            "kitchen": "kitchen",
+            "desk": "desk"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_afa99622c93d3",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_71638c2f6c619",
+          "label": "Short line (Home)",
+          "name": "note_home",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_8bdc8d51d335c",
+          "label": "Line (The space)",
+          "name": "note",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_2727d99dff5d9",
+          "label": "Show on Home (six)",
+          "name": "on_home",
+          "type": "true_false",
+          "instructions": "",
+          "ui": 1,
+          "default_value": 0
+        }
+      ]
+    },
+    {
+      "key": "field_3c6b39a8b9b60",
+      "label": "Reviews",
+      "name": "tab_reviews",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_077c276d25d0b",
+      "label": "Reviews · card title",
+      "name": "reviews_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Google reviews"
+    },
+    {
+      "key": "field_f9458d0ff1ae1",
+      "label": "Reviews (Home, Private offices, About)",
+      "name": "reviews",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 12,
+      "button_label": "Add review",
+      "sub_fields": [
+        {
+          "key": "field_babb9c029bbf5",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_bc4b1f5068535",
+          "label": "Role / company",
+          "name": "role",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_fbd6c78a4c96e",
+          "label": "Quote",
+          "name": "quote",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br",
+          "required": 1
+        },
+        {
+          "key": "field_3bcf38dbdf459",
+          "label": "Stars",
+          "name": "stars",
+          "type": "number",
+          "instructions": "",
+          "default_value": 5,
+          "min": 1,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "key": "field_bc86bd91545ea",
+      "label": "Partners",
+      "name": "tab_partners",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_288c55ba5199d",
+      "label": "Show the logo band",
+      "name": "partners_show",
+      "type": "true_false",
+      "instructions": "PAGE_UX §2 row 7: hide until the client confirms the logos (Q29).",
+      "ui": 1,
+      "default_value": 1
+    },
+    {
+      "key": "field_e5412fd2e64d2",
+      "label": "Eyebrow",
+      "name": "partners_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Clients & partners · As seen on"
+    },
+    {
+      "key": "field_ad9d8459e5276",
+      "label": "Logos",
+      "name": "partners",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 40,
+      "button_label": "Add logo",
+      "sub_fields": [
+        {
+          "key": "field_2142412e28fd5",
+          "label": "Logo (SVG/PNG, transparent)",
+          "name": "logo",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_3d33258db0f8a",
+          "label": "Name (alt text)",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_8838eb15c8adc",
+          "label": "Link (optional)",
+          "name": "url",
+          "type": "url",
+          "instructions": ""
+        }
+      ]
+    },
+    {
+      "key": "field_eda980c4be5f8",
+      "label": "Closing block",
+      "name": "tab_closing_block",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_eca7aefa51918",
+      "label": "Eyebrow",
+      "name": "close_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Resvés Cowork · Campo de Ourique, Lisbon"
+    },
+    {
+      "key": "field_c1b5809341e8a",
+      "label": "Title",
+      "name": "close_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Your next chapter starts here."
+    },
+    {
+      "key": "field_e00fd9cf42c46",
+      "label": "Photo",
+      "name": "close_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_e3bf5d913d14c",
+      "label": "Primary button",
+      "name": "close_primary",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_2285569f1bc11",
+      "label": "Secondary button",
+      "name": "close_secondary",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_d1b28bd8e5440",
+      "label": "Footer",
+      "name": "tab_footer",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_3bbd228df0ab1",
+      "label": "Tagline",
+      "name": "tagline",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Work independently, not alone."
+    },
+    {
+      "key": "field_f3c46f5ac89a8",
+      "label": "Explore links",
+      "name": "footer_links",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 10,
+      "button_label": "Add link",
+      "sub_fields": [
+        {
+          "key": "field_ded1d420ed414",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_00e144bb25217",
+      "label": "Forms",
+      "name": "tab_forms",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_314b3b0c4c8c7",
+      "label": "Send form entries to",
+      "name": "form_recipient",
+      "type": "email",
+      "instructions": "PENDING: recipient + reply time (BOOKING_ARCHITECTURE §1)."
+    },
+    {
+      "key": "field_bbcc49c2fd96b",
+      "label": "Visit form · \"I'm looking for\"",
+      "name": "visit_needs",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 8,
+      "button_label": "Add option",
+      "sub_fields": [
+        {
+          "key": "field_c6da64243a808",
+          "label": "Option",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_610f5d1f4226f",
+      "label": "Visit form · time slots",
+      "name": "visit_slots",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 4,
+      "button_label": "Add slot",
+      "sub_fields": [
+        {
+          "key": "field_fb5c3e85dd418",
+          "label": "Slot (e.g. Morning · 9:00–13:00)",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_4679c830db264",
+      "label": "Team sizes (visit + quote forms)",
+      "name": "team_sizes",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 1,
+      "max": 6,
+      "button_label": "Add range",
+      "sub_fields": [
+        {
+          "key": "field_c71d7b399f878",
+          "label": "Range (e.g. 1–2)",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
+      "key": "field_64d9871273319",
+      "label": "Consent line",
+      "name": "consent",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "I accept the privacy policy."
+    },
+    {
+      "key": "field_5c1127f3593f8",
+      "label": "Thank-you page · visit",
+      "name": "thanks_visit",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_8da4795ab705f",
+      "label": "Thank-you page · quote",
+      "name": "thanks_quote",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_bc0808d5f7444",
+      "label": "404",
+      "name": "tab_404",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_66579eedd65ba",
+      "label": "Title",
+      "name": "nf_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "This page has moved"
+    },
+    {
+      "key": "field_186dcecb0628e",
+      "label": "Title · coloured part",
+      "name": "nf_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "or no longer exists."
+    },
+    {
+      "key": "field_3cf71f02e4df2",
+      "label": "Text",
+      "name": "nf_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br",
+      "default_value": "The link may be old or mistyped. Let’s get you back on track."
+    },
+    {
+      "key": "field_ed893493a00d5",
+      "label": "Quick links",
+      "name": "nf_links",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 6,
+      "button_label": "Add link",
+      "sub_fields": [
+        {
+          "key": "field_67846599e8d45",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array",
+          "required": 1
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "resves-site"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "description": "Shared by every page (EN/PT per language).",
+  "show_in_rest": 1
+}
