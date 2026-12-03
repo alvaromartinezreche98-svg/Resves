@@ -13622,3 +13622,7 @@ html:root:root:root:root:root:root body.lp .fe .fe__addr span { text-decoration:
 html:root:root:root:root:root:root body.lp .fe .fe__addr:hover span { text-decoration-color: currentColor; }
 html:root:root:root:root:root:root:root body.lp .fe .fe__addr .fe__ic { width: 26px !important; height: 26px !important; margin-top: -0.1em; }
 html:root:root:root:root:root:root:root body.lp .fe .fe__addr { gap: 12px !important; }
+
+/* v610 Pick your plan: no clay line under the plan name */
+html:root:root:root:root:root:root:root body.lp .pk__now b::after { content: none !important; display: none !important; animation: none !important; }
+html:root:root:root:root:root:root:root body.lp .pk__now b { padding-bottom: 0 !important; }
