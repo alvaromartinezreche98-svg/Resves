@@ -13531,3 +13531,28 @@ html:root:root:root:root:root body.lp .lg--v2 .lg__sec ul { max-width: none; }
 html:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
 /* v598 privacy: the body runs on the linen ground (the page tone fades into it, like every other page); the TOC's current item reads on linen */
 html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-on { background: var(--color-surface) !important; }
+
+/* v599 privacy contents: a card like the sections beside it; round numbers on a rail that fills (clay) up to the
+   section you are reading; read ones turn ink, the current one clay; a 06 / 08 counter in the head */
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-surface); gap: var(--space-5); }
+html:root:root:root:root body.lp .lg--v2 .lg__tochead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+html:root:root:root:root body.lp .lg--v2 .lg__tochead > * { margin: 0; }
+html:root:root:root:root body.lp .lg--v2 .lg__count { font-family: var(--font-label); font-size: var(--fs-small); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--color-text-muted); }
+html:root:root:root:root body.lp .lg--v2 .lg__count b { color: var(--color-clay); font-weight: 700; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc ol { position: relative; border-left: 0 !important; gap: var(--space-1); --fill: 0px; }
+html:root:root:root:root body.lp .lg--v2 .lg__toc ol::before,
+html:root:root:root:root body.lp .lg--v2 .lg__toc ol::after { content: ""; position: absolute; left: 15px; top: 22px; width: 2px; border-radius: 2px; pointer-events: none; }
+html:root:root:root:root body.lp .lg--v2 .lg__toc ol::before { bottom: 22px; background: var(--color-border); }
+html:root:root:root:root body.lp .lg--v2 .lg__toc ol::after { height: var(--fill); background: var(--color-clay); transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a { grid-template-columns: 32px minmax(0, 1fr) !important; align-items: center; gap: var(--space-3) !important; padding: var(--space-2) var(--space-2) var(--space-2) 0 !important; margin: 0 !important; border: 0 !important; background: none !important; border-radius: var(--radius-sm); font-size: var(--fs-small); color: var(--color-text-muted); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a span { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 0.75rem; /* check-tokens: allow */
+  background: var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-border); color: var(--color-text-muted); transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a:hover { color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a:hover span { box-shadow: inset 0 0 0 1.5px var(--color-text); color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-done { color: var(--color-text-body); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-done span { box-shadow: inset 0 0 0 1.5px var(--color-clay); color: var(--color-clay); }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-on { color: var(--color-text); font-weight: 600; }
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc a.is-on span { background: var(--color-clay); box-shadow: none; color: var(--color-surface); transform: scale(1.08); }
+html:root:root:root:root body.lp .lg--v2 .lg__toc a:focus-visible { outline: 2px solid var(--color-clay); outline-offset: 2px; }
+@media (max-width: 1023px) { html:root:root:root:root:root:root body.lp .lg--v2 .lg__toc { background: var(--color-surface) !important; padding: var(--space-5) !important; } }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root body.lp .lg--v2 .lg__toc :is(ol::after, a span) { transition: none; } }
