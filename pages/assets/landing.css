@@ -13526,3 +13526,6 @@ html:root:root:root:root:root:root body.lp .lg--v2 .lg__doc { width: 100%; max-w
 html:root:root:root:root body.lp .lg--v2 .lg__sec :is(p, ul) { max-width: 72ch; }
 @media (max-width: 1023px) { html:root:root:root:root:root:root body.lp .lg--v2 .lg__body { grid-template-columns: minmax(0, 1fr) !important; } }
 html:root:root:root:root:root body.lp .lg--v2 .lg__sec ul { max-width: none; }
+
+/* v597 privacy hero: no boxed ground — sits on the page tone like every other page's hero */
+html:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
