@@ -183,7 +183,7 @@ C = {
             ('table-chair', 'Cadeiras Ergonómicas e Mesas Premium'), ('coffee', 'Café &amp; Chá'), ('lounge', 'Zonas Lounge'), ('staff', 'Staff Simpático'), ('print', 'Impressora e Serviços de Correio'),
             ('internet', 'Internet Rápida'), ('locker', 'Cacifos'), ('wellbeing', 'Programa de Bem-Estar'), ('art-culture', 'Arte e Cultura Local'), ('cleaning', 'Limpeza e Desinfeção')],
   cm_label='Comunidade', cm_title_a='Trabalho', cm_title_b='independente,', cm_title_c='<small class="heading-aside">não</small> <span class="tw-hl">sozinho.</span>',
-  cm_quote='“It’s all about the people”',
+  cm_quote='“É tudo sobre as pessoas”',
   cm_title_home=('Os nossos', 'membros,', '<small class="heading-aside">nas suas</small> <span class="tw-hl">palavras</span>'),
   cx_label='Comunidade', cx_title='Trabalho <small class="heading-aside">independente.</small> <span class="tw-hl">Não sozinho.</span>',
   cx_alt='Membros nas mesas partilhadas do Resvés, sob as condutas amarelas e a parede de plantas suspensas',

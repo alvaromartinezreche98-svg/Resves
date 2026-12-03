@@ -159,7 +159,7 @@ META = {   # (title, description) — None keeps the page's own
     'ab': {'en': ('About Us: Community Coworking in Lisbon | Resvés Cowork', 'Resvés is a locally-owned coworking space in Campo de Ourique, Lisbon, since 2019. Meet our community, read what members say and book a visit.'),
            'pt': ('Sobre Nós: Coworking em Campo de Ourique | Resvés Cowork', 'O Resvés é um coworking local em Campo de Ourique, Lisboa, desde 2019. Conheça a comunidade, leia o que dizem os membros e marque uma visita.')},
     'ct': {'en': (None, 'Book a visit to Resvés Cowork, Rua Saraiva de Carvalho 1C, Campo de Ourique, 5 min from Rato metro. Or call, email or WhatsApp +351 932 034 939.'),
-           'pt': (None, 'Marque uma visita ao Resvés Cowork, Rua Saraiva de Carvalho 1C, Campo de Ourique, a 5 min do metro do Rato. Ligue, envie email ou WhatsApp.')},
+           'pt': (None, 'Marque uma visita ao Resvés Cowork, Rua Saraiva de Carvalho 1C, Campo de Ourique, a 5 min do metro do Rato. Ligue, envie um email ou fale connosco no WhatsApp.')},
 }
 OG_IMG = {'home': 'og-home.jpg', 'mb': 'og-memberships.jpg', 'ft': 'og-features.jpg', 'ab': 'og-about.jpg', 'ct': 'og-contact.jpg'}
 
@@ -216,6 +216,27 @@ def _ld(html, dest, page, lang):
 def late(html, dest):
     page = PAGES.get(dest)
     html = html.replace('>Team in now<', '>Team on site now<')   # footer live status, every page
+    # v608 audit fixes (docs + bugs), every page
+    html = re.sub(r'\[(<a [^>]*>https://resvescowork\.pt/?</a>)\]', r'\1', html)          # privacy: template brackets
+    for a, b in (('sempre - é', 'sempre — é'), ('Saraiva de Carvalho, 1C', 'Saraiva de Carvalho 1C'),   # NAP identical everywhere
+                 ('Ligue, envie email ou WhatsApp.', 'Ligue, envie um email ou fale connosco no WhatsApp.'),
+                 ('<b>84</b> desks', '<b>84</b> seats'), ('>fresh fruits<', '>fresh fruit<'),
+                 ('<p class="mb__vat">(Prices do not include taxes)', '<p class="mb__vat">Prices are shown without VAT.'),   # PAGE_UX §3 row 11
+                 ('<p class="mb__vat">(Os preços não incluem IVA)', '<p class="mb__vat">Os preços não incluem IVA.'),
+                 ('href="/#contact">Contact<', 'href="/contact/">Contact<'), ('href="/pt/#contact">Contacto<', 'href="/pt/contacto/">Contacto<'),   # 404 quick links (PAGE_UX §10)
+                 ('Proporcionamos isso ao criar um espaço de coworking clean e profissional, mas com ambiente acolhedor. Simultaneamente promovemos atividades que aproximam as pessoas, fomentando o convívio e criando relações próximas, que se refletem na energia que o espaço transmite.',
+                  'Um espaço limpo mas acolhedor, atividades que aproximam as pessoas e, simplesmente, ser bom e fazer bem.')):   # PT = the EN line
+        html = html.replace(a, b)
+    if 'privac' in str(dest) and 'property="og:title"' not in html:   # SEO §5: og tags on every indexable page
+        t = re.search(r'<title>(.*?)</title>', html); d = re.search(r'<meta name="description" content="([^"]*)"', html)
+        c = re.search(r'<link rel="canonical" href="([^"]*)"', html); en_ = _lang(dest) == 'en'
+        og = (f'\n<meta property="og:title" content="{t.group(1) if t else ""}">\n<meta property="og:description" content="{d.group(1) if d else ""}">'
+              f'\n<meta property="og:locale" content="{"en_GB" if en_ else "pt_PT"}">\n<meta property="og:locale:alternate" content="{"pt_PT" if en_ else "en_GB"}">'
+              f'\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Resvés Cowork">'
+              + (f'\n<meta property="og:url" content="{c.group(1)}">' if c else '') + '\n<meta property="og:image" content="https://resvescowork.pt/img/og-home.jpg">')
+        html = html.replace('</title>', '</title>' + og, 1)
+    if 'thank-you' in str(dest) or 'obrigado' in str(dest):   # SEO_ARCHITECTURE §4
+        html = html.replace('<meta name="robots" content="noindex, follow"', '<meta name="robots" content="noindex, nofollow"')
     # v607 footer Visit: the address IS the directions link (pin + address); the separate "Directions" line repeated it
     m = re.search(r'\s*<a href="(https://maps\.google\.com/[^"]*)" rel="noopener" class="fe__dir">.*?</a>', html, flags=re.S)
     if m and '<address translate="no">' in html:
