@@ -216,6 +216,15 @@ def _ld(html, dest, page, lang):
 def late(html, dest):
     page = PAGES.get(dest)
     html = html.replace('>Team in now<', '>Team on site now<')   # footer live status, every page
+    # v607 footer Visit: the address IS the directions link (pin + address); the separate "Directions" line repeated it
+    m = re.search(r'\s*<a href="(https://maps\.google\.com/[^"]*)" rel="noopener" class="fe__dir">.*?</a>', html, flags=re.S)
+    if m and '<address translate="no">' in html:
+        html = html[:m.start()] + html[m.end():]
+        lab = 'Directions' if _lang(dest) == 'en' else 'Como chegar'
+        html = re.sub(r'<address translate="no">(.*?)</address>', lambda a: (
+            f'<address translate="no"><a class="fe__dir fe__addr" href="{m.group(1)}" rel="noopener" aria-label="{re.sub("<br>", ", ", a.group(1))} · {lab}">'
+            '<svg class="fe__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'
+            f'<span>{a.group(1)}</span></a></address>'), html, count=1, flags=re.S)
     # v578: the visit pop-up asks exactly what the Contact page form asks (BOOKING_ARCHITECTURE), every page
     import make_site
     html = re.sub(r'(<dialog class="modal" id="visit".*?<form class="form"[^>]*>).*?(</form>)',
