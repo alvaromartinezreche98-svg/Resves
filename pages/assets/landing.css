@@ -13815,3 +13815,10 @@ html:root:root:root:root:root:root:root body.lp .bl__card .bl__body, html:root:r
   html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__dek { font-size: var(--fs-body); }
   html:root:root:root:root:root:root:root body.lp .bl__card .bl__title { font-size: clamp(1.3rem, 0.9rem + 0.7vw, 1.6rem) !important; }
 }
+/* v625 Blog hero title: "Campo de Ourique" on one line (phones may still wrap it) */
+html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { max-width: none; }
+@media (min-width: 600px) { html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 .tw-hl { white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1279px) {
+  html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: var(--space-7); }
+  html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { font-size: min(var(--fs-display), 6.4vw) !important; }
+}
