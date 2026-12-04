@@ -13713,3 +13713,91 @@ html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__facts
   html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__facts li:last-child { padding-right: 0; }
   html:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero .uh__facts b { font-size: 1.3rem; }
 }
+/* ==========================================================================
+   v622 Blog index: the hero in the privacy page's layout (copy left, an ink drawing of an open journal right, a story
+   count); the list on linen with a title + topic filter bar; every story is ONE grounded card (white surface,
+   hairline, soft shadow, the photo inset at its top with the topic on it, a footer pinned to the foot so a row of
+   cards lines up); the first story spans the row as a wide card
+   ========================================================================== */
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero { max-width: none; margin: 0; display: block; text-align: left;
+  padding: calc(var(--header-h) + clamp(var(--space-7), 5vw, var(--space-9))) var(--page-gutter) clamp(var(--space-8), 6vw, var(--space-10)); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { max-width: var(--page-max); margin-inline: auto; display: grid; gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: var(--space-9); align-items: center; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in > * { margin: 0; grid-column: 1; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__art { grid-column: 2; grid-row: 1 / span 4; width: 100%; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__art svg { width: 100%; height: auto; display: block; overflow: visible; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { max-width: 12ch; font-size: var(--fs-display) !important; line-height: 0.98; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__lead { max-width: 40ch; font-size: var(--fs-sec-desc); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__count { display: inline-flex; align-items: baseline; gap: var(--space-2); padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border); width: max-content; font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__count b { font: 700 2rem/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-clay); }
+/* the list */
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__list { padding: var(--sec-gap) var(--page-gutter); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__bar { max-width: var(--page-max); margin: 0 auto var(--space-7); display: flex; flex-wrap: wrap;
+  align-items: end; justify-content: space-between; gap: var(--space-4) var(--space-6); padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__bar-h { margin: 0; font-size: var(--fs-h2) !important; text-transform: none !important; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; padding: 0 1.1em;
+  border: 1px solid var(--color-border-strong, var(--color-text)); border-radius: var(--radius-pill); background: var(--color-surface); cursor: pointer;
+  font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip b { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; border-radius: 50%;
+  background: var(--color-bg-alt); font-size: 0.9em; letter-spacing: 0; transition: inherit; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip:hover { border-color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip[aria-pressed="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip[aria-pressed="true"] b { background: var(--sun-500); color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__none { max-width: var(--page-max); margin: var(--space-6) auto 0; color: var(--color-text-muted); }
+/* the cards (index + "more stories" on the posts) */
+html:root:root:root:root:root:root body.lp .bl__grid { max-width: var(--page-max); margin: 0 auto; padding-inline: 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(var(--space-5), 2.2vw, var(--space-6)); align-items: stretch; }
+html:root:root:root:root:root:root body.lp .bl__grid--more { padding-inline: var(--page-gutter); max-width: calc(var(--page-max) + 2 * var(--page-gutter)); }
+html:root:root:root:root:root:root body.lp .bl__card { position: relative; display: flex; flex-direction: column; gap: 0; margin: 0; padding: var(--space-3);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-rest);
+  transition: transform 0.45s var(--m-ease), box-shadow 0.45s var(--m-ease); }
+html:root:root:root:root:root:root body.lp .bl__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+html:root:root:root:root:root:root body.lp .bl__card[hidden] { display: none; }
+html:root:root:root:root:root:root body.lp .bl__pic { position: relative; aspect-ratio: 16 / 10; border-radius: calc(var(--radius-lg) - var(--space-3) / 2); }
+html:root:root:root:root:root:root body.lp .bl__tags { position: absolute; left: var(--space-3); top: var(--space-3); right: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2); pointer-events: none; }
+html:root:root:root:root:root:root body.lp .bl__tags > * { padding: 0.55em 0.95em; border: 0; border-radius: var(--radius-pill); font: 700 var(--fs-eyebrow)/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; }
+html:root:root:root:root:root:root body.lp .bl__tags .bl__cat { background: var(--color-surface); color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .bl__tags .bl__sample { background: var(--color-text); color: var(--color-surface); }
+html:root:root:root:root:root:root body.lp .bl__card .bl__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5) var(--space-3) var(--space-2); }
+html:root:root:root:root:root:root body.lp .bl__card .bl__meta { gap: var(--space-2) var(--space-4); }
+html:root:root:root:root:root:root body.lp .bl__card .bl__meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: var(--space-4); border-radius: 50%; background: var(--sun-500); vertical-align: middle; }
+html:root:root:root:root:root:root body.lp .bl__card .bl__title { max-width: 22ch; }
+html:root:root:root:root:root:root body.lp .bl__card .bl__dek { max-width: 46ch; }
+html:root:root:root:root:root:root body.lp .bl__foot { margin: auto 0 0 !important; padding-top: var(--space-4); border-top: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+html:root:root:root:root:root:root body.lp .bl__foot .bl__more { font-family: var(--font-label); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text); }
+html:root:root:root:root:root:root body.lp .bl__go { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-bg-alt); color: var(--color-text);
+  transition: background-color 0.3s ease, transform 0.45s var(--m-ease); }
+html:root:root:root:root:root:root body.lp .bl__go .btn__icon { width: 1.1em; height: 1.1em; }
+html:root:root:root:root:root:root body.lp .bl__card:hover .bl__go { background: var(--sun-500); transform: rotate(-45deg); }
+html:root:root:root:root:root:root body.lp .bl__card .bl__body { min-height: 0; }
+html:root:root:root:root:root:root body.lp .bl__link:focus-visible { outline-offset: 2px; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root body.lp .bl__card--big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; gap: 0; margin: 0; }
+  html:root:root:root:root:root:root body.lp .bl__card--big .bl__pic { aspect-ratio: auto; min-height: 26rem; height: 100%; }
+  html:root:root:root:root:root:root body.lp .bl__card--big .bl__body { padding: var(--space-6) var(--space-6) var(--space-3) var(--space-7); justify-content: center; }
+  html:root:root:root:root:root:root body.lp .bl__card--big .bl__foot { margin-top: var(--space-5) !important; }
+  html:root:root:root:root:root:root body.lp .bl__card--big .bl__title { font-size: clamp(2rem, 1.2rem + 1.8vw, 3rem) !important; line-height: 1.05; }
+}
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { grid-template-columns: minmax(0, 1fr); }
+  html:root:root:root:root:root:root body.lp .bl--v2 .bl__art { grid-column: 1; grid-row: auto; width: min(18rem, 72%); order: -1; }
+  html:root:root:root:root:root:root body.lp .bl__grid { grid-template-columns: minmax(0, 1fr); }
+  html:root:root:root:root:root:root body.lp .bl--v2 .bl__bar { align-items: start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root body.lp .bl__card, html:root:root:root:root:root:root body.lp .bl__go { transition: none; } html:root:root:root:root:root:root body.lp .bl__card:hover { transform: none; } }
+/* v622b: the hero's inner row spans the same width as the list below; small-card titles use the full width; the
+   meta line stays on one line on phones; less air above the drawing on phones */
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { width: 100%; }
+html:root:root:root:root:root:root body.lp .bl__card:not(.bl__card--big) .bl__title { max-width: none; }
+@media (max-width: 599px) {
+  html:root:root:root:root:root:root body.lp .bl__card .bl__meta { flex-wrap: nowrap; white-space: nowrap; gap: var(--space-3); letter-spacing: 0.08em; }
+  html:root:root:root:root:root:root body.lp .bl__card .bl__meta span + span::before { margin-right: var(--space-3); }
+  html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero { padding-top: calc(var(--header-h) + var(--space-5)); }
+  html:root:root:root:root:root:root body.lp .bl__card .bl__body { padding-inline: var(--space-2); }
+}

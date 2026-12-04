@@ -3521,3 +3521,17 @@ document.addEventListener('click', (e) => {
     mo.observe(hero, { attributes: true, attributeFilter: ['class'] });
   });
 })();
+/* v622 Blog index topic filter: pressing a topic shows only its cards (aria-pressed on the chips, an empty note when
+   nothing matches); the cards fade back in */
+(() => {
+  const list = document.querySelector('.bl--v2 .bl__list'); if (!list) return;
+  const chips = [...list.querySelectorAll('[data-bl-filter]')], cards = [...list.querySelectorAll('.bl__card')], none = list.querySelector('.bl__none');
+  list.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-bl-filter]'); if (!c) return;
+    const f = c.dataset.blFilter; let n = 0;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    cards.forEach((card) => { const on = f === 'all' || card.dataset.cat === f; card.hidden = !on; if (on) { n++;
+      card.animate?.([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.2,0.8,0.2,1)' }); } });
+    if (none) none.hidden = n > 0;
+  });
+})();

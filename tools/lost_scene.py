@@ -59,3 +59,28 @@ def scene_privacy():
             '<g class="fz-spark"><path class="sc-fill-sun sc-ink sc-thin" d="M300 56 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z"/></g>'
             '<g class="fz-spark fz-spark--2"><path class="sc-fill-sun sc-ink sc-thin" d="M44 92 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 Z"/></g>'
             '</g></svg>')
+
+
+def scene_blog():
+    """v622 the blog: an open journal (a photo on the left page, ruled lines on the right), a coffee cup with steam
+    and a pencil in front, two sparks — same ink language and pop-in classes as the privacy drawing"""
+    lines = ''.join(f'<line class="sc-ink sc-thin" x1="{x1}" y1="{y}" x2="{x2}" y2="{y}"/>' for x1, x2, y in
+                    ((212, 300, 92), (212, 316, 114), (212, 292, 136), (212, 310, 158), (212, 280, 180)))
+    return ('<svg class="fh__scene fh__scene--room lost lost--blog" viewBox="0 0 400 320" aria-hidden="true" focusable="false">'
+            '<g><ellipse class="sc-shadow" cx="200" cy="292" rx="170" ry="11"/>'
+            '<g class="lost-doc">'
+            '<path class="sc-fill-paper sc-ink" d="M40 62 q80 -18 160 6 v214 q-80 -22 -160 -6 Z"/>'
+            '<path class="sc-fill-paper sc-ink" d="M200 68 q80 -24 160 -6 v214 q-80 -16 -160 6 Z"/>'
+            '<rect class="sc-fill-sage sc-ink sc-thin" x="62" y="80" width="116" height="82" rx="8"/>'
+            '<path class="sc-fill-pine sc-ink sc-thin" d="M66 158 l30 -34 l22 22 l16 -14 l40 26 Z"/>'
+            '<circle class="sc-fill-sun sc-ink sc-thin" cx="150" cy="100" r="9"/>'
+            '<line class="sc-ink sc-thin" x1="62" y1="186" x2="170" y2="186"/><line class="sc-ink sc-thin" x1="62" y1="206" x2="150" y2="206"/>'
+            '<rect class="sc-fill-clay sc-ink sc-thin" x="212" y="196" width="64" height="16" rx="8"/>' + lines + '</g>'
+            '<g class="lost-lock"><path class="sc-fill-clay sc-ink" d="M292 226 h64 l-6 54 a8 8 0 0 1 -8 7 h-36 a8 8 0 0 1 -8 -7 Z"/>'
+            '<path class="sc-ink" fill="none" stroke-width="5" d="M354 238 a14 14 0 0 1 0 28 h-6"/></g>'
+            '<g class="fz-steam"><path class="sc-ink sc-thin" fill="none" d="M312 214 q-8 -10 0 -20 q8 -10 0 -20"/>'
+            '<path class="sc-ink sc-thin" fill="none" d="M334 214 q-8 -10 0 -20 q8 -10 0 -20"/></g>'
+            '<g class="fz-sway"><path class="sc-fill-sun sc-ink" d="M70 274 l140 -26 l4 14 l-140 26 Z"/><path class="sc-fill-ink" d="M214 248 l16 4 l-12 10 Z"/></g>'
+            '<g class="fz-spark"><path class="sc-fill-sun sc-ink sc-thin" d="M362 28 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z"/></g>'
+            '<g class="fz-spark fz-spark--2"><path class="sc-fill-sun sc-ink sc-thin" d="M20 40 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 Z"/></g>'
+            '</g></svg>')

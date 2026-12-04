@@ -8,6 +8,7 @@ and their prices + VAT). They show the templates and get replaced by the client'
 Run after make_pages (uses its page shell): python3 tools/make_blog.py"""
 import pathlib, re, html as H
 import make_pages as mp
+import lost_scene
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
@@ -95,11 +96,11 @@ POSTS = [
 
 T = {'en': dict(base='/blog/', label='Blog', title='Stories from <span class="tw-hl">Campo de Ourique</span>', plain='Stories from Campo de Ourique',
                 lead='The space, the neighbourhood and the people who work here.', sample='Sample post', read='min read', more='Read the story',
-                all='All stories', cta_t='Come and see it for yourself', cta_l='Visits Monday to Friday, 9:00–18:00. We’ll show you around.',
+                all='All stories', all_s='All', stories='stories', filter='Filter by topic', none='No stories in this topic yet.', cta_t='Come and see it for yourself', cta_l='Visits Monday to Friday, 9:00–18:00. We’ll show you around.',
                 cta='Book a visit', next='More stories', back='All stories', by='Resvés Cowork', home='/', desc='Stories about Resvés Cowork, the space and the neighbourhood of Campo de Ourique, Lisbon.'),
      'pt': dict(base='/pt/blog/', label='Blog', title='Histórias de <span class="tw-hl">Campo de Ourique</span>', plain='Histórias de Campo de Ourique',
                 lead='O espaço, o bairro e as pessoas que trabalham aqui.', sample='Artigo de exemplo', read='min de leitura', more='Ler a história',
-                all='Todas as histórias', cta_t='Venha conhecer o espaço', cta_l='Visitas de segunda a sexta, das 9h00 às 18h00. Mostramos-lhe o espaço.',
+                all='Todas as histórias', all_s='Todas', stories='histórias', filter='Filtrar por tema', none='Ainda não há histórias neste tema.', cta_t='Venha conhecer o espaço', cta_l='Visitas de segunda a sexta, das 9h00 às 18h00. Mostramos-lhe o espaço.',
                 cta='Marque uma visita', next='Mais histórias', back='Todas as histórias', by='Resvés Cowork', home='/pt/', desc='Histórias sobre o Resvés Cowork, o espaço e o bairro de Campo de Ourique, em Lisboa.')}
 
 
@@ -112,19 +113,25 @@ def _visit(lang):
     return (f'<a class="btn btn--primary" href="{"/contact/" if lang == "en" else "/pt/contacto/"}" data-open-dialog="visit" data-plan="not-sure">{T[lang]["cta"]}{ARROW}</a>')
 
 
+def _slugcat(post):
+    return re.sub(r'[^a-z]+', '-', post['cat'][0].lower()).strip('-')
+
+
 def card(post, lang, i, big=False):
+    """v622 every story is one grounded card: the photo inset at the top (category + sample tags on it), then date and
+    reading time, title, dek and a footer pinned to the card's foot (read link + round arrow)"""
     k = 0 if lang == 'en' else 1; t = T[lang]
     href = t['base'] + post['slug'][k] + '/'
     return (f'''
-      <article class="bl__card{" bl__card--big" if big else ""}" style="--k:{i}">
+      <article class="bl__card{" bl__card--big" if big else ""}" style="--k:{i}" data-cat="{_slugcat(post)}">
         <a class="bl__link" href="{href}" aria-label="{H.escape(post["title"][k])}"></a>
-        <figure class="bl__pic">{IMG(post["cover"], "(min-width: 900px) 50vw, 100vw" if big else "(min-width: 900px) 33vw, 100vw", "", lazy=not big)}</figure>
+        <figure class="bl__pic">{IMG(post["cover"], "(min-width: 900px) 50vw, 100vw" if big else "(min-width: 900px) 33vw, 100vw", "", lazy=not big)}
+          <span class="bl__tags"><span class="bl__cat">{post["cat"][k]}</span><span class="bl__sample">{t["sample"]}</span></span></figure>
         <div class="bl__body">
-          <p class="bl__meta"><span class="bl__cat">{post["cat"][k]}</span><span>{post["date"][k]}</span><span>{_read(post["body"][k])} {t["read"]}</span></p>
+          <p class="bl__meta"><span>{post["date"][k]}</span><span>{_read(post["body"][k])} {t["read"]}</span></p>
           <h2 class="bl__title">{post["title"][k]}</h2>
           <p class="bl__dek">{post["dek"][k]}</p>
-          <p class="bl__more"><span>{t["more"]}</span>{ARROW}</p>
-          <p class="bl__sample">{t["sample"]}</p>
+          <p class="bl__foot"><span class="bl__more">{t["more"]}</span><span class="bl__go" aria-hidden="true">{ARROW}</span></p>
         </div>
       </article>''')
 
@@ -132,13 +139,29 @@ def card(post, lang, i, big=False):
 def index(lang):
     t = T[lang]; en = lang == 'en'
     cards = card(POSTS[0], lang, 0, True) + ''.join(card(p, lang, i + 1) for i, p in enumerate(POSTS[1:]))
-    main = f'''<main class="bl" id="main">
+    cats = []
+    for p in POSTS:
+        if p['cat'][0] not in [c[0] for c in cats]: cats.append((p['cat'][0], p['cat'][1 if not en else 0], _slugcat(p)))
+    chips = (f'<button type="button" class="bl__chip" aria-pressed="true" data-bl-filter="all">{t["all_s"]}<b>{len(POSTS)}</b></button>'
+             + ''.join(f'<button type="button" class="bl__chip" aria-pressed="false" data-bl-filter="{c[2]}">{c[1]}<b>{sum(1 for p in POSTS if _slugcat(p) == c[2])}</b></button>' for c in cats))
+    main = f'''<main class="bl bl--v2" id="main">
   <header class="bl__hero" data-tone="paper">
-    <p class="label">Resvés Cowork · {t["label"]}</p>
-    <h1 class="bl__h1">{t["title"]}</h1>
-    <p class="bl__lead">{t["lead"]}</p>
+    <div class="bl__hero-in">
+      <div class="bl__art" aria-hidden="true">{lost_scene.scene_blog()}</div>
+      <p class="label">Resvés Cowork · {t["label"]}</p>
+      <h1 class="bl__h1">{t["title"]}</h1>
+      <p class="bl__lead">{t["lead"]}</p>
+      <p class="bl__count"><b>{len(POSTS):02d}</b> {t["stories"]}</p>
+    </div>
   </header>
-  <section class="bl__grid" data-tone="paper" aria-label="{t["all"]}">{cards}
+  <section class="bl__list" data-tone="linen" aria-labelledby="bl-all">
+    <div class="bl__bar">
+      <h2 id="bl-all" class="bl__bar-h">{t["all"]}</h2>
+      <div class="bl__chips" role="group" aria-label="{t["filter"]}">{chips}</div>
+    </div>
+    <div class="bl__grid">{cards}
+    </div>
+    <p class="bl__none" hidden>{t["none"]}</p>
   </section>
 </main>
 '''
