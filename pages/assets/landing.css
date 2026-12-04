@@ -13822,3 +13822,8 @@ html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { max-width: non
   html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: var(--space-7); }
   html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { font-size: min(var(--fs-display), 6.4vw) !important; }
 }
+/* v626 Blog post hero: less air above the "All stories" link (the hero already sits under the header) and the cover
+   sized to what is left of the first screen, so the whole photo shows without scrolling */
+html:root:root:root:root:root:root:root body.lp .bp__hero { padding-top: clamp(var(--space-5), 3vw, var(--space-7)); gap: var(--space-3); }
+html:root:root:root:root:root:root:root body.lp .bp__cover { margin-top: var(--space-5) !important; aspect-ratio: auto; height: clamp(15rem, calc(100svh - 33rem), 36rem); }
+@media (max-width: 599px) { html:root:root:root:root:root:root:root body.lp .bp__cover { height: auto; aspect-ratio: 4 / 3; } }
