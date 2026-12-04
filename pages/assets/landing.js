@@ -3535,3 +3535,14 @@ document.addEventListener('click', (e) => {
     if (none) none.hidden = n > 0;
   });
 })();
+/* v628 Blog post cover: as tall as what is left of the first screen under the title (min 256px, max 672px); CSS
+   keeps a fallback; phones use their 4:3 photo */
+(() => {
+  const c = document.querySelector('.bp__cover'); if (!c) return;
+  const fit = () => {
+    if (innerWidth < 600) { c.style.removeProperty('--bp-h'); return; }
+    const top = c.getBoundingClientRect().top + scrollY;
+    c.style.setProperty('--bp-h', Math.round(Math.min(672, Math.max(256, innerHeight - top - 28))) + 'px');
+  };
+  fit(); addEventListener('resize', fit, { passive: true }); document.fonts?.ready.then(fit);
+})();

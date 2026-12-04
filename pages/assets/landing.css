@@ -13833,3 +13833,9 @@ html:root:root:root:root:root:root:root body.lp .bl__mi { width: 1.6em; height: 
 html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta span + span::before { content: none; }
 html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta { gap: var(--space-2) var(--space-5); }
 @media (max-width: 599px) { html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta { gap: var(--space-4); } }
+/* v628 Blog post hero: a smaller title and dek, the room goes to the cover */
+html:root:root:root:root:root:root:root:root body.lp .bp__h1 { font-size: clamp(2.1rem, 1.3rem + 2.2vw, 3.4rem) !important; line-height: 1.04; max-width: 20ch; }
+html:root:root:root:root:root:root:root:root body.lp .bp__dek { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem) !important; line-height: 1.5; max-width: 52ch; }
+html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--bp-h, clamp(16rem, calc(100svh - 29rem), 42rem)); }
+@media (max-width: 599px) { html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: auto; aspect-ratio: 4 / 3; } }
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root body.lp .bp__hero .bl__meta { flex-wrap: nowrap; white-space: nowrap; max-width: none; } }
