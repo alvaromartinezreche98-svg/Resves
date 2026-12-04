@@ -2866,30 +2866,50 @@
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
-  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('fv-in'); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }   /* v438: letters one by one */
+  /* v631: the letters open one by one by writing an SVG attribute (letters stay black, their fill-opacity rises 0 → 1) frame by frame and re-pointing the
+     mask each frame — Safari and Firefox cache a <mask> and never repaint it when its contents change through CSS */
+  const mLetters = [...sec.querySelectorAll('.fv__l')], paper = sec.querySelector('.fv__paper'), mref = paper && paper.getAttribute('mask');
+  const refresh = () => { if (!paper) return; paper.removeAttribute('mask'); void paper.getBBox(); paper.setAttribute('mask', mref); };
+  const paint = (k) => mLetters.forEach((l, i) => { const t = Math.max(0, Math.min(1, (k - i * 140) / 600)); l.setAttribute('fill-opacity', (t * (2 - t)).toFixed(3)); });
+  paint(0); refresh();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);            /* the cut-out redrawn in the display face */
+  const openLetters = () => { sec.classList.add('fv-in'); const t0 = performance.now(), end = (mLetters.length - 1) * 140 + 600;
+    const step = (now) => { const k = now - t0; paint(k); refresh(); if (k < end) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { openLetters(); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }
+  else { paint(1e4); refresh(); }
   /* v476: the clip is short (3.6 s) — it is loaded once into memory (blob) so the loop never re-fetches or stalls,
      and plays a little slower so the loop comes round less often */
+  /* v631: the clip streams straight away (phones take the light 640 cut) so it plays while it loads; the in-memory
+     copy (v476: the loop never re-fetches) is made in the background and the twin takes it for the seamless loop.
+     If the browser refuses autoplay (iOS Low Power Mode) the poster stays in the letters and the first touch starts it. */
   let fvLoaded = false;
   const fvLoad = () => {
     if (fvLoaded || !vid) return; fvLoaded = true;
-    const src = (vid.querySelector('source') || vid).getAttribute('src');
+    const srcEl = vid.querySelector('source'), full = (srcEl || vid).getAttribute('src');
+    const src = innerWidth < 900 ? full.replace(/\.mp4$/, '-640.mp4') : full;
+    if (srcEl) srcEl.remove();
+    vid.src = src; vid.loop = true; vid.preload = 'auto'; vid.load(); vid.classList.add('is-front');
+    vid.play().catch(() => {});
+    sec.fvFront = () => vid;
+    const kick = () => { const f = sec.fvFront(); if (f.paused && sec.getBoundingClientRect().bottom > 0 && sec.getBoundingClientRect().top < innerHeight) f.play().catch(() => {}); };
+    addEventListener('touchstart', kick, { passive: true, once: true }); addEventListener('click', kick, { once: true });
     fetch(src).then((r) => r.blob()).then((b) => {
       const url = URL.createObjectURL(b);
       /* two copies, cross-faded just before the end: the loop never shows the decoder rewinding */
-      const twin = vid.cloneNode(false); twin.removeAttribute('autoplay'); twin.classList.add('fv__vid--twin'); twin.muted = true; twin.loop = false; vid.loop = false;
-      vid.after(twin); vid.src = url; twin.src = url; twin.load();
+      const twin = vid.cloneNode(false); twin.removeAttribute('autoplay'); twin.classList.remove('is-front'); twin.classList.add('fv__vid--twin'); twin.muted = true; twin.loop = false;
+      vid.after(twin); twin.src = url; twin.load(); vid.loop = false;
       let front = vid, back = twin;
       [vid, twin].forEach((v) => { v.playbackRate = 0.8; });
       const swap = () => {
         back.currentTime = 0; back.playbackRate = 0.8; back.play().catch(() => {});
         back.classList.add('is-front'); front.classList.remove('is-front');
-        const old = front; setTimeout(() => { old.pause(); old.currentTime = 0; }, 700);
+        const old = front; setTimeout(() => { old.pause(); if (old.src !== url) old.src = url; old.currentTime = 0; }, 700);
         front = back; back = old;
       };
       [vid, twin].forEach((v) => v.addEventListener('timeupdate', () => { if (v === front && v.duration && v.currentTime > v.duration - 0.45) swap(); }));
-      vid.classList.add('is-front'); vid.play().catch(() => {});
+      vid.addEventListener('ended', () => { if (front === vid) swap(); });
       sec.fvFront = () => front;
-    }).catch(() => { vid.loop = true; vid.preload = 'auto'; vid.play().catch(() => {}); });
+    }).catch(() => {});
   };
   if (vid) vid.addEventListener('playing', () => { vid.playbackRate = 0.8; });
   if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fvLoad(); const f = sec.fvFront ? sec.fvFront() : vid; if (f.src) f.play().catch(() => {}); } else sec.querySelectorAll('.fv__vid').forEach((v) => v.pause()); }), { rootMargin: '400px 0px' }).observe(sec);   /* v455: loads only near the view */

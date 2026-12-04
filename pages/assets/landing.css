@@ -10881,8 +10881,8 @@ html:root:root:root:root:root:root body.lp .fe .fe__now::before { content: ""; w
 /* v438 "The space": a longer, slower open; the wordmark's letters come in one by one; the label in white */
 :root:root:root:root:root:root body.lp main > .section.fv:not([hidden]) { height: 340svh; }
 @media (prefers-reduced-motion: no-preference) {
-  :root body.lp [data-fv]:not(.fv-in) .fv__l { fill: white; }
-  :root body.lp .fv__l { transition: fill 0.6s ease calc(var(--li) * 0.14s); }
+  /* v631: the cut-out letters' fill is driven from landing.js (SVG attribute + mask refresh) — Safari/Firefox never
+     repaint a <mask> whose contents change through CSS, so the letters stayed closed there */
   :root body.lp [data-fv]:not(.fv-in) .fv__le { opacity: 0; }
   :root body.lp .fv__le { transition: opacity 0.6s ease calc(var(--li) * 0.14s); }
 }
