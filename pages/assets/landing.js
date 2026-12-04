@@ -3498,3 +3498,26 @@ document.addEventListener('click', (e) => {
   if (window.resvesScrollTo) window.resvesScrollTo(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   const logo = document.querySelector('.site-logo'); if (logo) logo.focus({ preventScroll: true });
 });
+/* v621 Home hero facts: each number counts up once as its stat rises (keeps the decimal comma/point, the year
+   counts from 2010); skipped with reduced motion */
+(() => {
+  if (!document.body.classList.contains('hp') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.sf-hero .uh__facts li').forEach((li, i) => {
+    const b = li.querySelector('b'); if (!b) return;
+    const raw = b.textContent.trim(), m = raw.match(/^(\d+)([.,]\d+)?(.*)$/); if (!m) return;
+    const dec = m[2] ? m[2].length - 1 : 0, sep = m[2] ? m[2][0] : '', end = parseFloat(m[1] + (m[2] ? '.' + m[2].slice(1) : ''));
+    const from = end > 1000 ? end - 9 : 0, fmt = (v) => (dec ? v.toFixed(dec).replace('.', sep) : String(Math.round(v))) + m[3];
+    b.style.minWidth = b.getBoundingClientRect().width + 'px'; b.style.justifyContent = 'center';
+    b.textContent = fmt(from);
+    const go = () => setTimeout(() => {
+      const t0 = performance.now(), d = 1100;
+      const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
+        b.textContent = fmt(from + (end - from) * e); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, (parseFloat(getComputedStyle(li).animationDelay) || 0) * 1000 + 150);
+    const hero = li.closest('.sf-hero');
+    if (!hero || hero.classList.contains('is-ready')) { go(); return; }
+    const mo = new MutationObserver(() => { if (hero.classList.contains('is-ready')) { mo.disconnect(); requestAnimationFrame(go); } });
+    mo.observe(hero, { attributes: true, attributeFilter: ['class'] });
+  });
+})();

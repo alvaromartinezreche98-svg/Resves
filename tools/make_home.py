@@ -49,7 +49,7 @@ C = {
   h1_a='Coworking', h1_b='<small class="heading-aside">in</small> <span class="uh__hl">Lisbon</span>',   # v534: shorter hero title (on request)
   sub='Work independently,<br><mark class="uh__mark">not alone.</mark>',
   hero_sub='Desks and offices in Campo de Ourique.<br>Five minutes from Rato.',
-  facts=['<b>4.9</b> on Google', 'Since <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
+  facts=['<b>4.9</b> on Google', 'Opened <b>2019</b>', '<b>84</b> desks', '<b>5 min</b> from Rato'],
   hero_b2='Memberships',   # v540: one word (on request)
   hd_title='For those <small class="heading-aside">who value</small> collaboration, authenticity <small class="heading-aside">and</small> <span class="tw-hl">creativity.</span>',
   intro_words=['Resvés', 'is', 'a', 'locally-owned', 'coworking space', 'for those who value collaboration, authenticity', 'and creativity.'],
@@ -132,7 +132,7 @@ C = {
   h1_a='Coworking', h1_b='<small class="heading-aside">em</small> <span class="uh__hl">Lisboa</span>',   # v534
   sub='Trabalho independente,<br><mark class="uh__mark">não sozinho.</mark>',
   hero_sub='Secretárias e escritórios em Campo de Ourique.<br>A cinco minutos do Rato.',
-  facts=['<b>4,9</b> no Google', 'Desde <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
+  facts=['<b>4,9</b> no Google', 'Abertura <b>2019</b>', '<b>84</b> lugares', '<b>5 min</b> do Rato'],
   hero_b2='Memberships',
   hd_title='Pensado <small class="heading-aside">para quem valoriza a</small> colaboração, autenticidade <small class="heading-aside">e</small> <span class="tw-hl">criatividade.</span>',
   intro_words=['O Resvés', 'é', 'um', 'espaço de coworking', 'fundado e gerido localmente,', 'pensado para quem valoriza a colaboração, autenticidade', 'e criatividade.'],
