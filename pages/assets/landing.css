@@ -13801,3 +13801,17 @@ html:root:root:root:root:root:root body.lp .bl__card:not(.bl__card--big) .bl__ti
   html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero { padding-top: calc(var(--header-h) + var(--space-5)); }
   html:root:root:root:root:root:root body.lp .bl__card .bl__body { padding-inline: var(--space-2); }
 }
+/* v623 Blog cards three to a row on wide screens (two on tablets, one on phones); at three columns the first story
+   is a normal card too, so the row stays even; the card's footer line spans the card's full inner width */
+html:root:root:root:root:root:root:root body.lp .bl__card .bl__body, html:root:root:root:root:root:root:root body.lp .bl__card .bl__foot { width: 100%; max-width: none; box-sizing: border-box; }
+@media (min-width: 1100px) {
+  html:root:root:root:root:root:root:root body.lp .bl__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html:root:root:root:root:root:root:root body.lp .bl__grid--more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big { grid-column: auto; display: flex; }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__pic { aspect-ratio: 16 / 10; min-height: 0; height: auto; }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__body { padding: var(--space-5) var(--space-3) var(--space-2); justify-content: flex-start; }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__foot { margin-top: auto !important; }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__title { font-size: clamp(1.4rem, 1rem + 0.9vw, 1.9rem) !important; line-height: 1.15; max-width: none; }
+  html:root:root:root:root:root:root:root body.lp .bl__card--big .bl__dek { font-size: var(--fs-body); }
+  html:root:root:root:root:root:root:root body.lp .bl__card .bl__title { font-size: clamp(1.3rem, 0.9rem + 0.7vw, 1.6rem) !important; }
+}
