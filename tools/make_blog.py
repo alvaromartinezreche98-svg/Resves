@@ -13,6 +13,11 @@ import lost_scene
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 ARROW = mp.ARROW
+# v627 meta icons in the footer/contact icon style (line + a clay accent stroke): a calendar for the date, the clock for reading time
+CAL = ('<svg class="bl__mi" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 41l9-31h8L35 41z" style="fill:var(--bi-acc, var(--clay-300));stroke:none"/>'
+       '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="5"/>'
+       '<path d="M7 19h34M16 6v8M32 6v8"/><path d="M15 27h4M22 27h4M15 33h4"/></g></svg>')
+CLK = '<svg class="bl__mi" viewBox="0 0 48 48" aria-hidden="true"><use href="#bi-clock"/></svg>'
 
 IMG = lambda n, sizes, alt='', lazy=True: (f'<img src="/img/{n}-1600.webp" srcset="/img/{n}-800.webp 800w, /img/{n}-1600.webp 1600w" sizes="{sizes}" '
                                           f'width="1600" height="1067" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async">')
@@ -128,7 +133,7 @@ def card(post, lang, i, big=False):
         <figure class="bl__pic">{IMG(post["cover"], "(min-width: 900px) 50vw, 100vw" if big else "(min-width: 900px) 33vw, 100vw", "", lazy=not big)}
           <span class="bl__tags"><span class="bl__cat">{post["cat"][k]}</span><span class="bl__sample">{t["sample"]}</span></span></figure>
         <div class="bl__body">
-          <p class="bl__meta"><span>{post["date"][k]}</span><span>{_read(post["body"][k])} {t["read"]}</span></p>
+          <p class="bl__meta"><span>{CAL}{post["date"][k]}</span><span>{CLK}{_read(post["body"][k])} {t["read"]}</span></p>
           <h2 class="bl__title">{post["title"][k]}</h2>
           <p class="bl__dek">{post["dek"][k]}</p>
           <p class="bl__foot"><span class="bl__more">{t["more"]}</span><span class="bl__go" aria-hidden="true">{ARROW}</span></p>
@@ -182,7 +187,7 @@ def post_page(post, lang):
     main = f'''<main class="bp" id="main">
   <header class="bp__hero" data-tone="paper">
     <p class="bp__crumb"><a href="{t["base"]}">{t["back"]}</a></p>
-    <p class="bl__meta"><span class="bl__cat">{post["cat"][k]}</span><span>{post["date"][k]}</span><span>{_read(post["body"][k])} {t["read"]}</span><span class="bl__sample">{t["sample"]}</span></p>
+    <p class="bl__meta"><span class="bl__cat">{post["cat"][k]}</span><span>{CAL}{post["date"][k]}</span><span>{CLK}{_read(post["body"][k])} {t["read"]}</span><span class="bl__sample">{t["sample"]}</span></p>
     <h1 class="bp__h1">{post["title"][k]}</h1>
     <p class="bp__dek">{post["dek"][k]}</p>
     <figure class="bp__cover">{IMG(post["cover"], "(min-width: 1200px) 72rem, 100vw", post["cover_alt"][k], lazy=False)}</figure>

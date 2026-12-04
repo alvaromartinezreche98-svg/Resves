@@ -13827,3 +13827,9 @@ html:root:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { max-width: non
 html:root:root:root:root:root:root:root body.lp .bp__hero { padding-top: clamp(var(--space-5), 3vw, var(--space-7)); gap: var(--space-3); }
 html:root:root:root:root:root:root:root body.lp .bp__cover { margin-top: var(--space-5) !important; aspect-ratio: auto; height: clamp(15rem, calc(100svh - 33rem), 36rem); }
 @media (max-width: 599px) { html:root:root:root:root:root:root:root body.lp .bp__cover { height: auto; aspect-ratio: 4 / 3; } }
+/* v627 Blog meta icons: a calendar before the date, a clock before the reading time (they replace the dot) */
+html:root:root:root:root:root:root:root body.lp :is(.bl__card, .bp__hero) .bl__meta > span:not(.bl__cat):not(.bl__sample) { display: inline-flex; align-items: center; gap: 0.55em; }
+html:root:root:root:root:root:root:root body.lp .bl__mi { width: 1.6em; height: 1.6em; flex: none; color: var(--color-text); }
+html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta span + span::before { content: none; }
+html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta { gap: var(--space-2) var(--space-5); }
+@media (max-width: 599px) { html:root:root:root:root:root:root:root body.lp .bl__card .bl__meta { gap: var(--space-4); } }
