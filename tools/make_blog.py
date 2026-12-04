@@ -151,7 +151,6 @@ def index(lang):
       <p class="label">Resvés Cowork · {t["label"]}</p>
       <h1 class="bl__h1">{t["title"]}</h1>
       <p class="bl__lead">{t["lead"]}</p>
-      <p class="bl__count"><b>{len(POSTS):02d}</b> {t["stories"]}</p>
     </div>
   </header>
   <section class="bl__list" data-tone="linen" aria-labelledby="bl-all">

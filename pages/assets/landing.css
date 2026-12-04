@@ -13724,7 +13724,7 @@ html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero { max-width: none; 
 html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in { max-width: var(--page-max); margin-inline: auto; display: grid; gap: var(--space-5);
   grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: var(--space-9); align-items: center; }
 html:root:root:root:root:root:root body.lp .bl--v2 .bl__hero-in > * { margin: 0; grid-column: 1; }
-html:root:root:root:root:root:root body.lp .bl--v2 .bl__art { grid-column: 2; grid-row: 1 / span 4; width: 100%; }
+html:root:root:root:root:root:root body.lp .bl--v2 .bl__art { grid-column: 2; grid-row: 1 / span 3; width: 100%; }
 html:root:root:root:root:root:root body.lp .bl--v2 .bl__art svg { width: 100%; height: auto; display: block; overflow: visible; }
 html:root:root:root:root:root:root body.lp .bl--v2 .bl__h1 { max-width: 12ch; font-size: var(--fs-display) !important; line-height: 0.98; }
 html:root:root:root:root:root:root body.lp .bl--v2 .bl__lead { max-width: 40ch; font-size: var(--fs-sec-desc); }
