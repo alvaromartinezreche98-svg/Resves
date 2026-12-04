@@ -13840,10 +13840,5 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
 @media (max-width: 599px) { html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: auto; aspect-ratio: 4 / 3; } }
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root body.lp .bp__hero .bl__meta { flex-wrap: nowrap; white-space: nowrap; max-width: none; } }
 
-/* v629: footer back-to-top hidden on desktop (phones and tablets keep it) */
-@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { display: none !important; } }
-@media (min-width: 900px) {
-  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap { grid-template-areas: "brand explore visit contact" "copy copy links links" !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > :not(.fe__links):not(.fe__back) { grid-area: copy !important; align-self: center !important; white-space: nowrap; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links { align-self: center !important; }
-}
+/* v630: footer "Resvés" watermark removed on desktop (phones and tablets keep it) */
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__word { display: none !important; } }
