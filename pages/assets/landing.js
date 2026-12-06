@@ -2165,7 +2165,7 @@
     const flyer = document.querySelector('.ox-flyer');
     if (flyer) flyer.style.opacity = (1 - clamp((y - heroEnd) / (vh * 0.35))).toFixed(3);
     /* v269: the statement's copy waits for the circle and rises in once it has arrived (again on every arrival) */
-    const arrived = y >= Y2 - vh * 0.08;
+    const arrived = y >= Y2 - vh * 0.08 || (document.documentElement.classList.contains('inc-on') && wi.getBoundingClientRect().top < vh * 0.55);   /* v664: no circle to wait for — the copy rises as the section comes up */
     intro.classList.toggle('trav-in', arrived);
     if (arrived) intro.querySelectorAll('[data-lr]:not(.is-lr)').forEach((el) => el.classList.add('is-lr'));   /* never left waiting on a fast scroll */
     /* v271: leaving section 02 the drawing erases (the same strokes, backwards) before its circle sets off */
@@ -3688,7 +3688,8 @@ document.addEventListener('click', (e) => {
     const k = ease(clamp(t / 0.28));                                     /* the statement shrinks and docks */
     const s = 1 - 0.28 * k, dockTop = geo.head + 22;
     intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
-    const dy = (dockTop - geo.top) * k;
+    const enter = Math.max(0, wi.getBoundingClientRect().top);          /* v664: while the scene comes up, the statement holds mid-screen */
+    const dy = (dockTop - geo.top) * k - enter;
     intro.style.transformOrigin = `50% ${geo.origin.toFixed(1)}px`;
     intro.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
     const below = dockTop + geo.hd * 0.72 + 32;                           /* where the boxes start, under the docked statement */
