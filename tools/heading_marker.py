@@ -29,21 +29,30 @@ def split_sub(m):
 
 # v257 section 02: a desk-and-chair line drawing (stroke-draw) on a cream circle, bottom-left; the circle is a real
 # link to the next section, ready to become a scroll trigger / transition element later
-ORB_PATHS = ['M47 46a16 16 0 0 1 32 0v28a16 16 0 0 1-32 0z',              # chair back (in front of the desk)
-             'M63 90v11M49 113l14-12 14 12',                               # stem and the two feet
-             'M12 57h35M79 57h71',                                          # desk top (broken by the chair)
-             'M12 67h35M79 67h71',                                          # its underside
-             'M15 57v57M147 57v57',                                         # legs
-             'M115 57V43h19v14',                                            # pot
-             'M117 43c-7-1-7-11 0-12c-2-8 8-11 11-5c5-4 12 1 8 7c6 2 4 11-3 10']  # leaves (v259: the dot removed)
+# v671: a fuller workspace scene in the client's icon family (bold line + slanted colour blocks): office chair, desk
+# with a drawer, laptop, desk lamp and a plant; the lines draw one by one, then the colour blocks slide in
+ORB_PATHS = ['M33 44a10 10 0 0 1 10-10h14a10 10 0 0 1 10 10v28H33z',      # chair back
+             'M27 80h46',                                                   # seat
+             'M50 80v18M33 116l17-18 17 18M50 98v18',                       # stem and base
+             'M80 72h114M80 80h114',                                        # desk top
+             'M86 80v44M188 80v44M150 80v20h38',                           # legs and the drawer
+             'M110 72l6-28h36l-6 28',                                       # laptop (from behind)
+             'M164 72h18M173 72l-9-26 17-11',                               # lamp: base and arm
+             'M179 36l15-8 6 12-16 7z',                                     # lamp shade (on the arm's end)
+             'M88 72l2-12h16l2 12',                                         # plant pot
+             'M98 60c-2-9-9-13-15-13c1 7 6 12 15 13M98 60c1-10 6-15 11-16c-1 8-5 14-11 16M98 60V44']   # leaves
+ORB_ACCENTS = [('un__acc--s', '38,52 72,52 64,84 30,84'),                  # sand behind the chair
+               ('un__acc--y', '124,40 156,40 150,66 118,66'),               # yellow behind the laptop
+               ('un__acc--g', '90,36 110,36 104,58 84,58')]                 # green behind the plant
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 
 def orb(lang):
+    acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(ORB_ACCENTS))
     paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(ORB_PATHS))
     return (f'\n        <a class="un__orb" href="#included" data-un-orb aria-label="{ORB_LABEL[lang]}">'
-            f'<svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="butt" '
-            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{paths}</svg></a>')
+            f'<svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="un__accs" stroke="none">{acc}</g>{paths}</svg></a>')
 
 
 def apply(html, dest):

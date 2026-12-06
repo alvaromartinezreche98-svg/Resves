@@ -14340,3 +14340,18 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 @media (hover: hover) and (pointer: fine) {
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-lift) !important; }
 }
+/* v671 the section 02 scene: colour blocks of the client's icon family; they slide in once the lines are drawn and
+   leave with them */
+.un__orb .un__acc { opacity: 0; transform: translateX(-6px); transform-box: fill-box; transition: opacity 400ms ease, transform 600ms var(--ease-out); }
+.un__orb .un__acc--s { fill: var(--linho-200); }
+.un__orb .un__acc--y { fill: var(--color-accent); }
+.un__orb .un__acc--g { fill: var(--green-600); opacity: 0; }
+html:root body.lp .un.is-drawn .un__orb .un__acc { opacity: 1; transform: none; transition-delay: calc(9 * var(--orb-step) + var(--ai, 0) * 120ms); }
+html:root body.lp .un.is-drawn .un__orb .un__acc--g { opacity: 0.85; }
+html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transition-delay: 0s; transition-duration: 300ms; }
+@media (prefers-reduced-motion: reduce) { .un__orb .un__acc { opacity: 1; transform: none; transition: none; } .un__orb .un__acc--g { opacity: 0.85; } }
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { aspect-ratio: 200 / 130 !important; --orb-w: clamp(120px, 9vw, 168px); }
+}
+.un__orb .un__acc--s { fill: var(--sage-300); }
+@media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { --orb-w: clamp(140px, 11vw, 196px); } }
