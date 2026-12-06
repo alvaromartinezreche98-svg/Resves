@@ -14709,3 +14709,26 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth
 html:root:root:root:root body.lp .wi.is-pinned:not(.is-landed) [data-og-first] { visibility: visible !important; }
 /* v705 What's included boxes: no 01 / 02 / 03 above the titles (on request) */
 html:root:root:root body.lp .inc .inc__num { display: none !important; }
+/* v706 Private offices · office cards a little richer: price on a yellow marker stroke, the desks pill with a small desk
+   mark, the call with its arrow + a drawn underline, the corner circles in the icon colours (sun · sage · clay), and on
+   hover a colour bar draws along the top while the circle fills the card in cream */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:nth-child(1) { --oc: var(--ic-c1); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:nth-child(2) { --oc: var(--ic-c3); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:nth-child(3) { --oc: var(--ic-c2); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined)::after { background: var(--oc) !important; opacity: 0.75; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 4px; background: var(--oc, var(--color-accent)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease-out); pointer-events: none; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col--combined::before { background: var(--color-accent); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined) .po2__price b { padding: 0 0.1em; background: linear-gradient(transparent 60%, var(--sun-300) 60%, var(--sun-300) 92%, transparent 92%); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__desks { display: inline-flex !important; align-items: center; gap: 6px; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__desks::before { content: ""; width: 12px; height: 9px; border: 1.6px solid currentColor; border-bottom: 0; border-radius: 2px 2px 0 0; box-shadow: 0 -0.5px 0 0 currentColor inset; opacity: 0.8; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link { position: relative; display: inline-flex !important; align-items: center; gap: 8px; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link::after { content: ""; position: absolute; left: 0; right: 26px; bottom: -3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease-out); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link svg { width: 16px !important; height: 16px !important; transition: transform 0.45s var(--ease-out) !important; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within)::before { transform: scaleX(1); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within)::after { background: var(--cream-200) !important; opacity: 1; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within) .po2__link::after { transform: scaleX(1); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within) .po2__link svg { transform: translateX(5px) !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::before { display: block !important; transform: scaleX(0) !important; }
+@media (hover: hover) and (pointer: fine) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within)::before { transform: scaleX(1) !important; } }
