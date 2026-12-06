@@ -14112,3 +14112,16 @@ html:root:root body.lp .lp-header.is-film .lp-header__cta.btn--outline { --btn-r
 html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { text-transform: uppercase !important; }
 /* v645: the rotating plan words (Memberships hero) keep only the white fill and the dark outline — no stacked colour shadows (on request) */
 html:root:root:root:root:root:root body.lp .mj--c .mj__w { text-shadow: none !important; }
+/* v646 Home concept steps: the arch photo sits exactly in the middle of the screen; its text keeps the column to its right */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story {
+    --pw: clamp(16rem, 27vw, 30rem);
+    left: calc(50% - var(--pw) / 2) !important; grid-template-columns: var(--pw) minmax(0, 1fr) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__pic { width: 100% !important; max-width: none !important; }
+}
+/* v646b: the intro column ends a clear gap before the centred photo (narrower desktops) */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps { --pw: clamp(16rem, 27vw, 30rem); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-s0) .abs__panel--intro { right: calc(50% + var(--pw) / 2 + clamp(var(--space-6), 3vw, var(--space-7))) !important; width: auto !important; }
+}
