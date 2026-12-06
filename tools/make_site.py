@@ -304,6 +304,7 @@ def pk_card(p, c, pid, k, extra_id=''):
             f'data-line="{re.sub("<[^>]+>", "", p["line"]).replace(chr(34), "&quot;")}" data-text="{re.sub("<[^>]+>", "", p["text"]).replace(chr(34), "&quot;")}">{pre}'
             f'<div class="pk__top"><div><h3 class="pk__name">{p["name"]}</h3><ul class="pk__chips">{chips}</ul></div>'
             f'<span class="pk__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>'
+            f'<p class="pk__line">{p["line"]}</p><p class="pk__text">{p["text"]}</p>'   # v676: each plan's own line + words (the held side box is gone)
             f'<figure class="pk__pic" aria-hidden="true">{_pic(a, "pk__img", "(min-width: 1024px) 46vw, 100vw")}<span class="pk__num">{k + 1:02d}</span></figure>'
             f'<div class="pk__foot"><div class="pk__buy"><p class="pk__price">{price}</p>'
             f'<a class="btn {"btn--primary" if p.get("featured") else "btn--outline"}" {attrs}>{name}{ARROW}</a></div>'
@@ -417,7 +418,6 @@ def memberships(lang, c):
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
         <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
-        <div class="pk__now" aria-hidden="true"><i class="pk__nowhead"><em data-pk-idx>01</em> / {len(plans):02d}<i class="pk__segs">{"".join(f'<i class="{"is-on" if k == 0 else ""}"></i>' for k in range(len(plans)))}</i></i><b data-pk-name>{plans[0]["name"]}</b><span data-pk-line>{re.sub("<[^>]+>", "", plans[0]["line"])}</span><small data-pk-text>{re.sub("<[^>]+>", "", plans[0]["text"])}</small></div>
       </header>
       <div class="pk__cards">{cards}
       </div>
