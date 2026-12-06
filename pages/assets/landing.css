@@ -14368,3 +14368,16 @@ html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transit
   .inc .inc__list li:nth-child(1) { --r: 1.5; } .inc .inc__list li:nth-child(2) { --r: 2.5; } .inc .inc__list li:nth-child(3) { --r: 3.5; }
   .inc .inc__list li:nth-child(4) { --r: 4.5; } .inc .inc__list li:nth-child(5) { --r: 5.5; }
 }
+/* v673 Home memberships · Private Offices card: the call beside the price like the other cards — its longer label
+   needs the room, so "/ month" sits under the figure on this card */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot { flex-wrap: nowrap !important; align-items: flex-end !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__price { display: grid !important; grid-template-columns: auto; white-space: nowrap; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__price > span:last-child { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot .btn { flex: 0 1 auto !important; min-width: 0; letter-spacing: 0.06em; padding-inline: clamp(14px, 1vw, 18px) !important; }
+}
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot { flex-wrap: wrap !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot .btn { flex: 0 0 auto !important; }
+}
+@media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot { column-gap: var(--space-2) !important; } }
