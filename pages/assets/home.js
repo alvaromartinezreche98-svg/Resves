@@ -138,3 +138,29 @@
   const lg = document.querySelector('#partners[data-pending]');
   if (lg && /[?&]logos=1\b/.test(location.search)) lg.hidden = false;
 })();
+
+/* v644 Community as a second hero: the film loads when the section comes near, plays only while on screen,
+   pauses on request (WCAG 2.2.2). Reduced motion: the poster only, no control. */
+(() => {
+  const s = document.querySelector('[data-cv]'); if (!s) return;
+  const v = s.querySelector('video'), btn = s.querySelector('[data-cv-toggle]'), lbl = btn && btn.querySelector('.visually-hidden');
+  const hd = document.querySelector('.lp-header');
+  /* the header reads white over the film (its bar fades out), as over the hero */
+  const film = () => { if (!hd) return; const r = s.getBoundingClientRect(), h = hd.offsetHeight; hd.classList.toggle('is-film', r.top <= h * 0.5 && r.bottom >= h); };
+  addEventListener('scroll', film, { passive: true }); addEventListener('resize', film); film();
+  new IntersectionObserver(film, { threshold: [0, 0.01, 0.5, 0.99, 1] }).observe(s);
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (rm.matches || !('IntersectionObserver' in window)) { s.classList.add('is-still'); return; }
+  const en = document.documentElement.lang !== 'pt-PT' && !document.documentElement.lang.startsWith('pt');
+  let held = false, seen = false;
+  const play = () => { if (!held && seen) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !v.getAttribute('src')) { v.src = matchMedia('(max-width: 767px)').matches ? v.dataset.srcSm : v.dataset.src; v.preload = 'auto'; }
+  }, { rootMargin: '100% 0px' }).observe(s);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? play() : v.pause(); }, { threshold: 0.15 }).observe(s);
+  if (btn) btn.addEventListener('click', () => {
+    held = !held; btn.setAttribute('aria-pressed', String(held));
+    if (lbl) lbl.textContent = held ? (en ? 'Play the video' : 'Reproduzir o vídeo') : (en ? 'Pause the video' : 'Pausar o vídeo');
+    held ? v.pause() : play();
+  });
+})();

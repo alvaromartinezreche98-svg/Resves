@@ -609,27 +609,27 @@ def build(lang):
     </div>
   </section>'''
     # ---------- connection: the photo opens from a framed picture to the full width as the section pins
+    # v644: Community as a second hero (on request): full-bleed, the hero's shade and centred stair title, a looping film
+    # (the client's reception clip) instead of the slider. Reduced motion: the poster only. Pause / play like the hero.
+    pause_l = 'Pause the video' if lang == 'en' else 'Pausar o vídeo'
     connection = f'''
-  <!-- ============================================ 05b · Community & connection (scroll scene; home.js data-cx).
-       The client's own 2025 photo grows from a framed picture on cream to the full width; a light deep-green
-       veil comes in and the line rises over it. Static full-width picture with phones in reduced motion / no JS. -->
-  <section class="cx" id="connection" data-cx data-tone="paper" aria-labelledby="cx-title">
-    <div class="cx__stage">
-      <figure class="cx__media" data-cx-media>
-        <picture>
-          <source media="(max-width: 599px)" srcset="{up}img/community-coworking-tall-900.webp">
-          <img src="{up}img/community-coworking-1600.webp" srcset="{up}img/community-coworking-800.webp 800w, {up}img/community-coworking-1600.webp 1600w, {up}img/community-coworking-2400.webp 2400w"
-               sizes="100vw" width="2400" height="1600" alt="{c["cx_alt"]}" loading="lazy" decoding="async">
-        </picture>
-        <span class="cx__veil" aria-hidden="true"></span>
-      </figure>
-      <div class="cx__copy on-dark">
-        <p class="label cx__in" style="--k:0">{c["cx_label"]}</p>
-        <h2 id="cx-title" class="cx__title cx__in" style="--k:1">{c["cx_title"]}</h2>
-        <p class="cx__text cx__in" style="--k:2">{c["values"][0].replace('embraced and safe', '<mark class="mk">embraced and safe</mark>').replace('se sentem acolhidas', '<mark class="mk">se sentem acolhidas</mark>')}</p>
-        <a class="btn btn--primary cx__in cx__go" style="--k:3" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a>
-      </div>
+  <!-- ============================================ 05b · Community (v644: hero-style, looping film; home.js [data-cv]) -->
+  <section class="cv" id="connection" data-cv data-tone="paper" aria-labelledby="cv-title">
+    <div class="cv__media" aria-hidden="true">
+      <video muted loop playsinline preload="none" tabindex="-1" poster="{up}img/hero/hero-reception.webp" data-src="{up}img/hero/hero-reception.mp4" data-src-sm="{up}img/hero/hero-reception-640.mp4"></video>
+      <span class="cv__shade"></span>
     </div>
+    <div class="cv__copy on-dark">
+      <p class="label cv__kicker">{c["cx_label"]}</p>
+      <h2 id="cv-title" class="cv__title">{re.sub(r"</?small[^>]*>", "", c["cx_title"])}</h2>
+      <p class="cv__text">{c["values"][0]}</p>
+      <div class="cv__actions"><a class="btn btn--primary" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a></div>
+    </div>
+    <button class="cv__toggle" type="button" aria-pressed="false" data-cv-toggle>
+      <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg>
+      <span class="visually-hidden">{pause_l}</span>
+    </button>
   </section>'''
     partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
 

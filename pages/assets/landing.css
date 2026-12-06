@@ -14062,3 +14062,51 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .ftr__h
   html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head > * { grid-column: 1 / -1 !important; justify-self: center !important; text-align: center !important; margin-left: auto !important; margin-right: auto !important; transform: none; }
 }
+
+/* ==========================================================================
+   v644 HOME COMMUNITY = A SECOND HERO (on request): full-bleed, full screen, the hero's shade and its centred
+   stair title (white line, yellow line), a looping film (home.js [data-cv]) instead of the slider. Reduced
+   motion: the poster stands still. Pause / play bottom-right like the hero's.
+   ========================================================================== */
+html:root:root:root body.lp .cv { position: relative; display: grid; place-items: center; min-height: 100svh; padding: calc(var(--header-h) + var(--space-7)) var(--space-5) var(--space-8); overflow: hidden; isolation: isolate; background: var(--color-scrim) !important; }
+html:root:root:root body.lp .cv__media { position: absolute; inset: 0; z-index: -1; margin: 0; }
+html:root:root:root body.lp .cv__media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+html:root:root:root body.lp .cv__shade { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-scrim) 40%, transparent) 0%, transparent 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-scrim) 72%, transparent) 0%, color-mix(in srgb, var(--color-scrim) 26%, transparent) 34%, transparent 62%),
+    color-mix(in srgb, var(--color-scrim) 42%, transparent); }
+html:root:root:root body.lp .cv__copy { position: relative; display: grid; justify-items: center; gap: var(--space-5); width: min(100%, 72rem); text-align: center; }
+html:root:root:root body.lp .cv__copy > * { margin: 0; }
+html:root:root:root body.lp .cv__kicker { color: var(--color-text-on-dark) !important; }
+html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 6.6vw, 11svh) !important; line-height: 0.98 !important; letter-spacing: -0.03em !important; color: var(--color-text-on-dark) !important; max-width: none !important; text-shadow: 0 2px 30px color-mix(in srgb, var(--color-scrim) 25%, transparent); }
+html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title .heading-aside { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; text-transform: inherit !important; }
+html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title .tw-hl { display: block; color: var(--color-accent) !important; }
+html:root:root:root:root body.lp .cv__text { max-width: 44ch; font-size: var(--fs-desc) !important; line-height: var(--lh-sub); color: var(--color-text-on-dark) !important; text-wrap: balance; }
+html:root:root:root body.lp .cv__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
+html:root:root:root body.lp .cv__toggle { position: absolute; z-index: 2; bottom: var(--space-5); right: calc(max(var(--space-4), env(safe-area-inset-right)) + 60px); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--color-text-on-dark); transition: background-color var(--dur-fast) var(--m-ease-ui), transform var(--dur-press) var(--m-ease-ui); }
+html:root:root:root body.lp .cv__toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+html:root:root:root body.lp .cv__toggle:active { transform: scale(0.94); }
+html:root:root:root body.lp .cv__toggle > svg { width: 14px; height: 14px; }
+html:root:root:root body.lp .cv__toggle .i-play, html:root:root:root body.lp .cv__toggle[aria-pressed="true"] .i-pause { display: none; }
+html:root:root:root body.lp .cv__toggle[aria-pressed="true"] .i-play { display: block; }
+html:root:root:root body.lp .cv.is-still .cv__toggle { display: none; }
+@media (hover: hover) and (pointer: fine) { html:root:root:root body.lp .cv__toggle:hover { background: color-mix(in srgb, var(--color-bg) 14%, transparent); } }
+@media (max-width: 767px) {
+  html:root:root:root body.lp .cv { min-height: 100svh; padding: calc(var(--header-h) + var(--space-6)) var(--space-4) calc(var(--space-8) + var(--space-4)); }
+  html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 10.5vw) !important; }
+  html:root:root:root:root body.lp .cv__text { font-size: var(--fs-lead) !important; }
+  html:root:root:root body.lp .cv__toggle { bottom: var(--space-4); }
+}
+/* v644b: the section rules (padding-block 0, min-height 0) outrank a plain selector here */
+html:root:root:root:root:root:root:root:root:root:root body.lp main > section.cv { min-height: 100svh !important; padding: calc(var(--header-h) + var(--space-7)) var(--space-5) var(--space-8) !important; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp main > section.cv { padding: calc(var(--header-h) + var(--space-6)) var(--space-4) calc(var(--space-8) + var(--space-4)) !important; } }
+/* v644c: over the Community film the header drops its bar and reads white, as over the hero (home.js .is-film) */
+html:root:root body.lp .lp-header.is-film::before, html:root:root body.lp .lp-header.is-film::after { opacity: 0 !important; }
+html:root:root body.lp .lp-header.is-film { color: var(--color-text-on-dark) !important; }
+html:root:root body.lp .lp-header.is-film .lp-nav a { color: var(--color-text-on-dark) !important; }
+html:root:root body.lp .lp-header.is-film .lang { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-on-dark) 45%, transparent) !important; }
+html:root:root body.lp .lp-header.is-film .lang a { color: color-mix(in srgb, var(--color-text-on-dark) 80%, transparent) !important; }
+html:root:root body.lp .lp-header.is-film .lang a[aria-current="true"] { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; }
+html:root:root body.lp .lp-header.is-film .lp-header__cta.btn--outline { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
+html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { text-transform: uppercase !important; }
