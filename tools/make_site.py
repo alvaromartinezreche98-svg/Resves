@@ -370,7 +370,7 @@ def pk_scene():
     import heading_marker as hm
     acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(hm.ORB_ACCENTS))
     paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(hm.ORB_PATHS))
-    return ('\n        <figure class="pk__scene" aria-hidden="true"><svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="2.4" '
+    return ('\n        <figure class="pk__scene" aria-hidden="true"><svg viewBox="24 22 178 98" fill="none" stroke="currentColor" stroke-width="2.4" '
             f'stroke-linecap="round" stroke-linejoin="round" focusable="false"><g class="un__accs" stroke="none">{acc}</g>{paths}</svg></figure>')
 
 
