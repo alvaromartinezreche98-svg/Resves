@@ -509,13 +509,13 @@ def build(lang):
     HOME_NOTE = {
       'en': {'location': '5 minutes from Rato metro and Estrela Park.',
              'hours': 'For desk and office members. Hot desks: Mon–Fri, 9h–18h.',
-             'meeting-room': 'Included for members. Non-members: 20€&nbsp;+&nbsp;VAT&nbsp;/&nbsp;hour.',
+             'meeting-room': 'Included for members. Non-members: <span class="fr__nw">20€ + VAT / hour</span>.',
              'coffee': 'Free, in a fully-equipped kitchen.',
              'lounge': 'Indoor lounges and an outdoor terrace.',
              'art-culture': 'Original artwork in every corner.'},
       'pt': {'location': 'A 5 minutos do metro do Rato e do Jardim da Estrela.',
              'hours': 'Para secretárias dedicadas e escritórios. Hot desk: seg–sex, 9h–18h.',
-             'meeting-room': 'Incluídos para membros. Restantes: 20€&nbsp;+&nbsp;IVA&nbsp;/&nbsp;hora.',
+             'meeting-room': 'Incluídos para membros. Restantes: <span class="fr__nw">20€ + IVA / hora</span>.',
              'coffee': 'Grátis, numa cozinha totalmente equipada.',
              'lounge': 'Zonas de lounge e uma esplanada exterior.',
              'art-culture': 'Arte original em cada canto.'}}['en' if lang == 'en' else 'pt']
