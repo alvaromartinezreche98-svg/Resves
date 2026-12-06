@@ -14587,3 +14587,19 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .f
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:hover .fr__icon svg { transform: none !important; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__icon { width: 3.25rem !important; height: 3.25rem !important; } }
+/* v696 About · the numbers: icons in the new manner (as Home Features / Other solutions) — bolder line drawing on a
+   slanted colour block instead of the round ground; the block grows on hover */
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__ic { width: 3.8rem !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__ic::before {
+  width: 56% !important; height: 56% !important; aspect-ratio: auto !important; right: -6px !important; bottom: 2px !important; border-radius: 0 !important;
+  opacity: 0.85; transform: skewX(-18deg) !important; transform-origin: 100% 100%; transition: width 0.6s var(--ease-out), height 0.6s var(--ease-out) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(1) .ax__ic::before { background: var(--color-accent) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(2) .ax__ic::before { background: var(--color-clay) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(3) .ax__ic::before { background: var(--green-600) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(4) .ax__ic::before { background: var(--sage-300) !important; }
+html:root:root:root:root:root:root:root:root body.lp .ax .ax__ic svg { stroke-width: 2.2 !important; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:hover .ax__ic::before { width: 74% !important; height: 74% !important; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root body.lp .ax .ax__ic { width: 3rem !important; } }
+html:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat { column-gap: var(--space-5) !important; }
