@@ -3635,9 +3635,8 @@ document.addEventListener('click', (e) => {
   const place = () => {
     cap.style.removeProperty('margin-top'); orb.style.removeProperty('top'); orb.classList.remove('is-placed');
     if (!wide.matches || !orb.closest('.sf-hero.is-pinned') || orb.offsetParent !== cap.offsetParent) return;
-    const t = cap.offsetTop, gap = 16;
-    orb.style.top = `${t}px`; orb.classList.add('is-placed');
-    cap.style.marginTop = `${orb.offsetHeight + gap}px`;
+    const gap = 20;   /* v663: the icon under the line (on request) */
+    orb.style.top = `${cap.offsetTop + cap.offsetHeight + gap}px`; orb.classList.add('is-placed');
   };
   addEventListener('load', place); addEventListener('resize', place); wide.addEventListener('change', place);
   if (document.fonts) document.fonts.ready.then(place); setTimeout(place, 600);
