@@ -3439,11 +3439,19 @@
     if (!wide.matches) return;
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-gap')) || 147;
     const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : null; });
+    /* v643: the Connection photo opens from a clip — the air above that clip (at rest, --cx-g 0) counts as its lead */
+    kids.forEach((k, i) => {
+      const m = k.matches('.cx.is-live') && k.querySelector('.cx__media'); if (!m) return;
+      const g0 = k.style.getPropertyValue('--cx-g'); k.style.setProperty('--cx-g', '0');
+      const cut = parseFloat((getComputedStyle(m).clipPath.match(/inset\(([\d.]+)px/) || [])[1]) || 0;
+      if (g0) k.style.setProperty('--cx-g', g0); else k.style.removeProperty('--cx-g');
+      if (cut) info[i] = { lead: ((info[i] && info[i].lead) || 0) + cut, trail: (info[i] && info[i].trail) || 0, cut };
+    });
     for (let i = 1; i < kids.length; i++) {
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       if (!trail && !lead) continue;
       const g = parseFloat(getComputedStyle(kids[i]).marginTop) || gap;
-      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24, g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
+      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24 - ((info[i] && info[i].cut) || 0), g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
     if (foot && info[lastI] && info[lastI].trail) { kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(24, gap - info[lastI].trail))}px`, 'important'); }

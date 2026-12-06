@@ -14045,3 +14045,20 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--
 /* v642 — Home Features: a tighter step from the "All features" link down to the boxes (was 65px / 48px) */
 html:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .ftr__head { margin-bottom: var(--space-6) !important; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .ftr__head { margin-bottom: var(--space-5) !important; } }
+
+/* v643 — Home "Other solutions": the label and title on top, centred (no photo slot in the title any more); the two
+   boxes below them across the full container, a little larger. */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions.os > .container { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head {
+    display: grid !important; justify-items: center; text-align: center; max-width: none !important; margin: 0 auto var(--space-7) !important;
+    position: static !important; padding: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head .eyebrow { justify-content: center; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__title { max-width: 22ch !important; margin-inline: auto !important; text-wrap: balance; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__desk { width: 100% !important; max-width: none !important; margin: 0 !important; }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .os__head > * { grid-column: 1 / -1 !important; justify-self: center !important; text-align: center !important; margin-left: auto !important; margin-right: auto !important; transform: none; }
+}

@@ -468,7 +468,7 @@ def build(lang):
   <section class="section os" id="other-solutions" data-tone="linen" aria-labelledby="os-title" data-os>
     <div class="container">
       <header class="os__head"><p class="label">{c["other_label"]}</p>
-        <h2 id="os-title" class="os__title">{re.sub(r'</?small[^>]*>', '', c["other_title"]).replace('<span class="tw-hl">', OS_SLOT + ' <span class="tw-hl">', 1)}</h2></header>
+        <h2 id="os-title" class="os__title">{re.sub(r'</?small[^>]*>', '', c["other_title"])}</h2></header>
       <div class="os__desk">{os_items}
       </div>
     </div>

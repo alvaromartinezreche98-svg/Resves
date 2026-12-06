@@ -36,6 +36,7 @@ EN = [
     ('home', '<p class="mb__price"><span>Day Pass</span> <b>25€</b>', '<p class="mb__price"><span>From</span> <b>25€</b>'),
     ('home', 'Furnished offices with the meeting room, phone booths, events and coffee &amp; tea.', 'Furnished, with the meeting room, phone booths, events and coffee &amp; tea.', 1),
     ('home', 'Elegant solutions to support your business and', 'Solutions for your business and'),
+    ('home', 'Solutions for your business and <span class="tw-hl">personal growth.</span>', 'Solutions for your business <span class="tw-hl">&amp; growth.</span>', 1),   # v643 shorter
     ('home', '(20€ / hour)', '(20€ + VAT / hour)', 1),
     ('home', '84 desks', '84 seats', 1),
     # ---- memberships
@@ -110,6 +111,7 @@ PT = [
     ('home', '<p class="mb__price"><span>Passe Diário</span> <b>25€</b>', '<p class="mb__price"><span>Desde</span> <b>25€</b>', 1),
     ('home', 'Soluções personalizadas para apoiar o seu crescimento e da', 'Soluções para o seu negócio e', 1),
     ('home', '<span class="tw-hl">sua equipa.</span>', '<span class="tw-hl">crescimento pessoal.</span>', 1),
+    ('home', 'Soluções para o seu negócio e <span class="tw-hl">crescimento pessoal.</span>', 'Soluções para o seu negócio <span class="tw-hl">e crescimento.</span>', 1),   # v643 shorter
     ('home', '(20€ / hora)', '(20€ + IVA / hora)', 1),
     # ---- memberships
     ('mb', 'Outras Soluções', 'Outras soluções', 1),
