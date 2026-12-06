@@ -325,6 +325,7 @@
   /* grounds (section tones: paper · linen · sage · dark) */
   --color-bg:             #F7F2EA;            /* paper (hex: landing.js reads it for the scroll tone) */
   --color-bg-alt:         #EFE6D7;            /* linen */
+  --color-bg-light:       #FCFAF6;            /* near-white ground (= cream-50): home Memberships, so its cards read (v641) */
   --color-bg-sage:        #E7ECDF;            /* sage */
   --color-bg-moss:        #D5DECA;            /* v525 deeper sage (sage-200): Features 'every feature' ground under the light arch */
   --color-bg-deep:        #1E3A2C;            /* dark band */
