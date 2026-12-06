@@ -14064,11 +14064,12 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .ftr__h
 }
 
 /* ==========================================================================
-   v644 HOME COMMUNITY = A SECOND HERO (on request): full-bleed, full screen, the hero's shade and its centred
-   stair title (white line, yellow line), a looping film (home.js [data-cv]) instead of the slider. Reduced
-   motion: the poster stands still. Pause / play bottom-right like the hero's.
+   v644/v647 HOME COMMUNITY like the About hero (on request): a rounded box inside the page margins, one screen tall;
+   on arrival it opens from a little smaller to its full size (clip-path, as .ahs__box) and the copy rises in.
+   Inside: the hero's shade, the centred stair title, a looping film (home.js [data-cv]). Pause / play bottom-right.
    ========================================================================== */
-html:root:root:root body.lp .cv { position: relative; display: grid; place-items: center; min-height: 100svh; padding: calc(var(--header-h) + var(--space-7)) var(--space-5) var(--space-8); overflow: hidden; isolation: isolate; background: var(--color-scrim) !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp main > section.cv { position: relative; min-height: 0 !important; padding: 0 !important; background: none !important; }
+html:root:root:root body.lp .cv__box { position: relative; display: grid; place-items: center; height: max(36rem, calc(100svh - var(--header-h) - var(--space-3) - var(--space-4))); padding: var(--space-8) var(--space-6); overflow: hidden; isolation: isolate; border-radius: var(--radius-lg); background: var(--color-scrim); }
 html:root:root:root body.lp .cv__media { position: absolute; inset: 0; z-index: -1; margin: 0; }
 html:root:root:root body.lp .cv__media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 html:root:root:root body.lp .cv__shade { position: absolute; inset: 0; pointer-events: none;
@@ -14079,12 +14080,11 @@ html:root:root:root body.lp .cv__shade { position: absolute; inset: 0; pointer-e
 html:root:root:root body.lp .cv__copy { position: relative; display: grid; justify-items: center; gap: var(--space-5); width: min(100%, 72rem); text-align: center; }
 html:root:root:root body.lp .cv__copy > * { margin: 0; }
 html:root:root:root body.lp .cv__kicker { color: var(--color-text-on-dark) !important; }
-html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 6.6vw, 11svh) !important; line-height: 0.98 !important; letter-spacing: -0.03em !important; color: var(--color-text-on-dark) !important; max-width: none !important; text-shadow: 0 2px 30px color-mix(in srgb, var(--color-scrim) 25%, transparent); }
-html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title .heading-aside { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; text-transform: inherit !important; }
+html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 6vw, 10svh) !important; line-height: 0.98 !important; letter-spacing: -0.03em !important; color: var(--color-text-on-dark) !important; max-width: none !important; text-shadow: 0 2px 30px color-mix(in srgb, var(--color-scrim) 25%, transparent); }
 html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title .tw-hl { display: block; color: var(--color-accent) !important; }
 html:root:root:root:root body.lp .cv__text { max-width: 44ch; font-size: var(--fs-desc) !important; line-height: var(--lh-sub); color: var(--color-text-on-dark) !important; text-wrap: balance; }
 html:root:root:root body.lp .cv__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
-html:root:root:root body.lp .cv__toggle { position: absolute; z-index: 2; bottom: var(--space-5); right: calc(max(var(--space-4), env(safe-area-inset-right)) + 60px); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--color-text-on-dark); transition: background-color var(--dur-fast) var(--m-ease-ui), transform var(--dur-press) var(--m-ease-ui); }
+html:root:root:root body.lp .cv__toggle { position: absolute; z-index: 2; bottom: var(--space-4); right: var(--space-4); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--color-text-on-dark); transition: background-color var(--dur-fast) var(--m-ease-ui), transform var(--dur-press) var(--m-ease-ui); }
 html:root:root:root body.lp .cv__toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 html:root:root:root body.lp .cv__toggle:active { transform: scale(0.94); }
 html:root:root:root body.lp .cv__toggle > svg { width: 14px; height: 14px; }
@@ -14092,24 +14092,22 @@ html:root:root:root body.lp .cv__toggle .i-play, html:root:root:root body.lp .cv
 html:root:root:root body.lp .cv__toggle[aria-pressed="true"] .i-play { display: block; }
 html:root:root:root body.lp .cv.is-still .cv__toggle { display: none; }
 @media (hover: hover) and (pointer: fine) { html:root:root:root body.lp .cv__toggle:hover { background: color-mix(in srgb, var(--color-bg) 14%, transparent); } }
-@media (max-width: 767px) {
-  html:root:root:root body.lp .cv { min-height: 100svh; padding: calc(var(--header-h) + var(--space-6)) var(--space-4) calc(var(--space-8) + var(--space-4)); }
-  html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 10.5vw) !important; }
-  html:root:root:root:root body.lp .cv__text { font-size: var(--fs-lead) !important; }
-  html:root:root:root body.lp .cv__toggle { bottom: var(--space-4); }
+/* arrival, as the About hero: the box opens from inset to full, then kicker → title → text → call rise in */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js body.lp .cv:not(.is-in) .cv__box { clip-path: inset(6% 4% 6% 4% round var(--radius-lg)); }
+  html.m-js body.lp .cv.is-in .cv__box { clip-path: inset(0 0 0 0 round var(--radius-lg)); transition: clip-path 1.2s var(--ease-in-out); }
+  html.m-js body.lp .cv:not(.is-in) .cv__copy > * { opacity: 0; transform: translateY(22px); }
+  html.m-js body.lp .cv.is-in .cv__copy > * { transition: opacity 0.8s ease var(--d, 0s), transform 1s var(--ease-out) var(--d, 0s); }
+  html.m-js body.lp .cv__copy > :nth-child(1) { --d: 0.35s; }
+  html.m-js body.lp .cv__copy > :nth-child(2) { --d: 0.45s; }
+  html.m-js body.lp .cv__copy > :nth-child(3) { --d: 0.6s; }
+  html.m-js body.lp .cv__copy > :nth-child(4) { --d: 0.7s; }
 }
-/* v644b: the section rules (padding-block 0, min-height 0) outrank a plain selector here */
-html:root:root:root:root:root:root:root:root:root:root body.lp main > section.cv { min-height: 100svh !important; padding: calc(var(--header-h) + var(--space-7)) var(--space-5) var(--space-8) !important; }
-@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root body.lp main > section.cv { padding: calc(var(--header-h) + var(--space-6)) var(--space-4) calc(var(--space-8) + var(--space-4)) !important; } }
-/* v644c: over the Community film the header drops its bar and reads white, as over the hero (home.js .is-film) */
-html:root:root body.lp .lp-header.is-film::before, html:root:root body.lp .lp-header.is-film::after { opacity: 0 !important; }
-html:root:root body.lp .lp-header.is-film { color: var(--color-text-on-dark) !important; }
-html:root:root body.lp .lp-header.is-film .lp-nav a { color: var(--color-text-on-dark) !important; }
-html:root:root body.lp .lp-header.is-film .lang { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-on-dark) 45%, transparent) !important; }
-html:root:root body.lp .lp-header.is-film .lang a { color: color-mix(in srgb, var(--color-text-on-dark) 80%, transparent) !important; }
-html:root:root body.lp .lp-header.is-film .lang a[aria-current="true"] { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; }
-html:root:root body.lp .lp-header.is-film .lp-header__cta.btn--outline { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
-html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { text-transform: uppercase !important; }
+@media (max-width: 767px) {
+  html:root:root:root body.lp .cv__box { height: auto; min-height: min(100svh - var(--header-h) - var(--space-6), 44rem); padding: var(--space-8) var(--space-5) calc(var(--space-8) + var(--space-4)); }
+  html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { font-size: min(var(--fs-display), 10vw) !important; }
+  html:root:root:root:root body.lp .cv__text { font-size: var(--fs-lead) !important; }
+}
 /* v645: the rotating plan words (Memberships hero) keep only the white fill and the dark outline — no stacked colour shadows (on request) */
 html:root:root:root:root:root:root body.lp .mj--c .mj__w { text-shadow: none !important; }
 /* v646 Home concept steps: the arch photo sits exactly in the middle of the screen; its text keeps the column to its right */

@@ -144,13 +144,11 @@
 (() => {
   const s = document.querySelector('[data-cv]'); if (!s) return;
   const v = s.querySelector('video'), btn = s.querySelector('[data-cv-toggle]'), lbl = btn && btn.querySelector('.visually-hidden');
-  const hd = document.querySelector('.lp-header');
-  /* the header reads white over the film (its bar fades out), as over the hero */
-  const film = () => { if (!hd) return; const r = s.getBoundingClientRect(), h = hd.offsetHeight; hd.classList.toggle('is-film', r.top <= h * 0.5 && r.bottom >= h); };
-  addEventListener('scroll', film, { passive: true }); addEventListener('resize', film); film();
-  new IntersectionObserver(film, { threshold: [0, 0.01, 0.5, 0.99, 1] }).observe(s);
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
-  if (rm.matches || !('IntersectionObserver' in window)) { s.classList.add('is-still'); return; }
+  if (rm.matches || !('IntersectionObserver' in window)) { s.classList.add('is-still', 'is-in'); return; }
+  /* arrival like the About hero: the box opens once a quarter of it is on screen */
+  const inIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); inIO.disconnect(); } }, { threshold: 0.25 });
+  inIO.observe(s);
   const en = document.documentElement.lang !== 'pt-PT' && !document.documentElement.lang.startsWith('pt');
   let held = false, seen = false;
   const play = () => { if (!held && seen) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };

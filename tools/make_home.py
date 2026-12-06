@@ -615,6 +615,8 @@ def build(lang):
     connection = f'''
   <!-- ============================================ 05b · Community (v644: hero-style, looping film; home.js [data-cv]) -->
   <section class="cv" id="connection" data-cv data-tone="paper" aria-labelledby="cv-title">
+   <div class="container cv__wrap">
+    <div class="cv__box">
     <div class="cv__media" aria-hidden="true">
       <video muted loop playsinline preload="none" tabindex="-1" poster="{up}img/hero/hero-reception.webp" data-src="{up}img/hero/hero-reception.mp4" data-src-sm="{up}img/hero/hero-reception-640.mp4"></video>
       <span class="cv__shade"></span>
@@ -630,6 +632,8 @@ def build(lang):
       <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg>
       <span class="visually-hidden">{pause_l}</span>
     </button>
+    </div>
+   </div>
   </section>'''
     partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
 
