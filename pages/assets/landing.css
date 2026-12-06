@@ -14864,3 +14864,25 @@ html:root:root:root:root:root:root:root body.lp main > .wi--flow#offices .po2 { 
 html.inc-on:root:root:root:root:root:root:root:root body.lp .wi.is-pinned .wi__track { opacity: 1 !important; }
 /* v712: the desktop boxes layer has no place on phones (it took up space under What's included) */
 @media (max-width: 899px), (prefers-reduced-motion: reduce) { .inc { display: none !important; } }
+/* v713 Private offices · office cards: the call without the round arrow badge; tighter cards and section rhythm so the
+   whole offices section fits one screen */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link svg { display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { padding: 10px 20px !important; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > .wi--flow#offices .po2 { padding-top: clamp(var(--space-7), 8svh, var(--space-9)) !important; padding-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__col { padding-block: var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__col .po2__desc { margin-bottom: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 :is(.po2__head, .po2__title, .po2__intro) { margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__grid { margin-top: var(--space-6) !important; padding-block: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__foot { margin-top: var(--space-5) !important; padding-top: var(--space-4) !important; }
+}
+@media (min-width: 900px) and (max-height: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > .wi--flow#offices .po2 { padding-top: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi--flow #offices-title { font-size: min(var(--fs-h2), 7.5svh) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__grid { margin-top: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__col { padding-block: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__col > .po2__area { margin-bottom: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__fig { font-size: min(3.2rem, 6.5svh) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__col .po2__desc { margin-bottom: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi--flow .po2 .po2__foot { margin-top: var(--space-4) !important; padding-top: var(--space-3) !important; }
+}
