@@ -3642,3 +3642,74 @@ document.addEventListener('click', (e) => {
   addEventListener('load', place); addEventListener('resize', place); wide.addEventListener('change', place);
   if (document.fonts) document.fonts.ready.then(place); setTimeout(place, 600);
 })();
+
+/* v662 Private offices · What's included (desktop, on request): no travelling circle and no full-screen group views.
+   The statement (label, two-line title, lead, line) sits wide on the ground; as the scene scrolls it shrinks and docks
+   under the header, and three boxes rise in under it one after another — each group's five items, icon + text, small
+   and stacked. Before the pricing both fade out (where the old view faded). Driven by the scene's own scroll map. */
+(() => {
+  const wi = document.querySelector('.wi'), intro = wi && wi.querySelector('.ox__intro'), stage = wi && wi.querySelector('.wi__stage');
+  const groups = wi ? [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')] : [];
+  const header = document.querySelector('[data-lp-header]');
+  if (!wi || !intro || !stage || groups.length !== 3) return;
+  const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  const inc = document.createElement('div'); inc.className = 'inc'; inc.setAttribute('aria-hidden', 'true');   /* the lists stay readable in the groups themselves */
+  const wrap = document.createElement('div'); wrap.className = 'inc__row container'; inc.append(wrap);
+  const boxes = groups.map((g, i) => {
+    const b = document.createElement('div'); b.className = 'inc__box'; b.style.setProperty('--i', i);
+    const n = document.createElement('p'); n.className = 'inc__num'; n.textContent = `0${i + 1}`;
+    const h = document.createElement('h3'); h.className = 'inc__title'; h.textContent = ((g.querySelector('h3') || {}).textContent || '').trim();
+    const ul = document.createElement('ul'); ul.className = 'inc__list';
+    g.querySelectorAll('.wi__list li').forEach((li) => { const c = li.cloneNode(true); c.removeAttribute('style'); c.querySelectorAll('[data-lr]').forEach((x) => x.removeAttribute('data-lr')); ul.append(c); });
+    b.append(n, h, ul); wrap.append(b); return b;
+  });
+  stage.append(inc);
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let geo = null, q = false;
+  const measure = () => {   /* the statement's own block, untransformed, relative to the stage */
+    const kids = [...intro.children].filter((k) => k.offsetHeight);
+    if (!kids.length) return null;
+    const keep = intro.style.transform; intro.style.transform = 'none';
+    const S = stage.getBoundingClientRect(), I = intro.getBoundingClientRect();
+    const rs = kids.map((k) => k.getBoundingClientRect());
+    intro.style.transform = keep;
+    const top = Math.min(...rs.map((r) => r.top)) - S.top, bot = Math.max(...rs.map((r) => r.bottom)) - S.top;
+    const lead = intro.querySelector('.wi__lead'), lb = lead ? lead.getBoundingClientRect().bottom - S.top : bot;
+    return { top, h: bot - top, hd: lb - top, origin: top - (I.top - S.top), H: stage.clientHeight, head: header ? header.offsetHeight : 72 };
+  };
+  const off = () => { document.documentElement.classList.remove('inc-on'); intro.style.removeProperty('--inc-o'); intro.style.removeProperty('transform'); intro.style.removeProperty('transform-origin'); inc.style.opacity = '0'; inc.style.visibility = 'hidden'; };
+  const render = () => {
+    q = false;
+    const S = window.resvesSEG;
+    if (!live.matches || !S || !wi.classList.contains('is-pinned')) { off(); return; }
+    document.documentElement.classList.add('inc-on');
+    if (!geo) geo = measure(); if (!geo) return;
+    const p = clamp(-wi.getBoundingClientRect().top / Math.max(1, wi.offsetHeight - stage.offsetHeight));
+    const t = clamp((p - S.s0) / (S.s1 - S.s0));
+    const k = ease(clamp(t / 0.28));                                     /* the statement shrinks and docks */
+    const s = 1 - 0.28 * k, dockTop = geo.head + 22;
+    intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
+    const dy = (dockTop - geo.top) * k;
+    intro.style.transformOrigin = `50% ${geo.origin.toFixed(1)}px`;
+    intro.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+    const below = dockTop + geo.hd * 0.72 + 32;                           /* where the boxes start, under the docked statement */
+    inc.style.setProperty('--inc-top', `${Math.round(below)}px`);
+    const e = ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012)));   /* leave before the pricing */
+    inc.style.visibility = t > 0.1 && e < 1 ? 'visible' : 'hidden';
+    inc.style.opacity = (1 - e).toFixed(3);
+    intro.style.setProperty('--inc-o', (1 - e).toFixed(3));
+    boxes.forEach((b, i) => {
+      const a = ease(clamp((t - 0.2 - i * 0.12) / 0.2));
+      b.style.opacity = a.toFixed(3);
+      b.style.transform = `translate3d(0, ${((1 - a) * 48).toFixed(1)}px, 0)`;
+      b.classList.toggle('is-in', a > 0.5);
+    });
+  };
+  const queue = () => { if (!q) { q = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { geo = null; intro.style.removeProperty('transform'); queue(); });
+  live.addEventListener('change', () => { geo = null; queue(); });
+  addEventListener('load', () => { geo = null; queue(); });
+  if (document.fonts) document.fonts.ready.then(() => { geo = null; queue(); });
+  queue();
+})();
