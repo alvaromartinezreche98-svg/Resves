@@ -5,7 +5,7 @@
   const root = document.documentElement;
   root.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const ease = 'cubic-bezier(0.25, 1, 0.35, 1)';
+  const ease = 'cubic-bezier(0.19, 1, 0.22, 1)';
 
   /* ---------- Scroll reveal ---------- */
   const revealIO = new IntersectionObserver((entries) => {

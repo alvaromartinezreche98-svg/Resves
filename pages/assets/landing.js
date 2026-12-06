@@ -125,8 +125,8 @@
   const tok = getComputedStyle(document.documentElement);
   const ms = (name, fb) => { const v = tok.getPropertyValue(name).trim(); return v ? parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) : fb; };
   const M = {
-    ease: tok.getPropertyValue('--m-ease').trim() || 'cubic-bezier(0.22, 1, 0.36, 1)',
-    io: tok.getPropertyValue('--m-ease-io').trim() || 'cubic-bezier(0.76, 0, 0.24, 1)',
+    ease: tok.getPropertyValue('--m-ease').trim() || 'cubic-bezier(0.19, 1, 0.22, 1)',
+    io: tok.getPropertyValue('--m-ease-io').trim() || 'cubic-bezier(0.77, 0, 0.175, 1)',
     swap: ms('--m-swap', 700), image: ms('--m-image', 1300), stagger: ms('--m-stagger', 80),
   };
   const EASE = M.ease;
@@ -1174,12 +1174,12 @@
     /* support: R, S, V, S from under their row; gaps shrink (a wave, not a metronome) */
     [1.0, 1.06, 1.14, 1.18].forEach((t, i) => tl.to(letters[i], { y: 0, duration: 0.7 }, t));
     /* decoration: the accent settles with the last letter */
-    tl.to(accent, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.42);
+    tl.to(accent, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' }, 1.42);
     /* the arch, holding the hero's first frame, grows under the finished mark */
     /* clip-path is written by hand from a 0→1 progress (the browser shortens equal insets, which GSAP cannot tween) */
     const grow = { k: 0 };
-    tl.to(grow, { k: 1, duration: 1.0, ease: 'power3.out', onUpdate: () => { frame.style.clipPath = clip(a, a.h * grow.k); } }, 1.35);
-    tl.fromTo(ring, { y: a.h + RING, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: 'power3.out', onComplete: () => { risen = true; } }, 1.43);   /* the frame follows the arch a beat later */
+    tl.to(grow, { k: 1, duration: 1.0, ease: 'expo.out', onUpdate: () => { frame.style.clipPath = clip(a, a.h * grow.k); } }, 1.35);
+    tl.fromTo(ring, { y: a.h + RING, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: 'expo.out', onComplete: () => { risen = true; } }, 1.43);   /* the frame follows the arch a beat later */
 
     tl.eventCallback('onComplete', () => setTimeout(() => whenReady(() => {      /* a short hold: the finished mark reads before it leaves */
       opening = true;
@@ -1204,7 +1204,7 @@
     mark.querySelectorAll('.pl-obj').forEach((o) => { o.style.display = 'none'; });
     mark.querySelectorAll('.pl-e').forEach((e) => { e.style.opacity = '1'; });
     mark.classList.add('is-set');
-    const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const EASE = 'cubic-bezier(0.77, 0, 0.175, 1)', RISE = 'cubic-bezier(0.19, 1, 0.22, 1)';
     frame.animate([{ clipPath: clip(a, 0) }, { clipPath: clip(a, a.h) }], { duration: 900, easing: RISE, fill: 'forwards' });
     ring.animate([{ transform: `translateY(${a.h + RING}px)` }, { transform: 'none' }], { duration: 900, easing: RISE, fill: 'forwards' });
     setTimeout(() => whenReady(() => {
@@ -1237,7 +1237,7 @@
   const root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return;   /* touch screens keep native momentum */
   root.classList.add('has-smooth');
-  const LERP = 0.085;                                       /* lower = softer, longer glide */
+  const LERP = 0.07, WHEEL = 0.85;                          /* v635: the same glide as hunterpark's Lenis (lerp .07, wheel ×.85) */
   let target = scrollY, current = scrollY, running = false, ours = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   const clamp = (v) => Math.max(0, Math.min(max(), v));
@@ -1246,8 +1246,8 @@
     target = clamp(target);                                                /* the page may have changed height */
     /* v115: time-based easing — the glide keeps its pace when a frame is slow (frame-based easing crawled, it felt stuck) */
     const dt = lastT ? Math.min(64, now - lastT) : 16.7; lastT = now;
-    current += (target - current) * (1 - Math.pow(1 - LERP, dt / 16.7));
-    if (Math.abs(target - current) < 0.4) current = target;
+    current += (target - current) * (1 - Math.exp(-60 * LERP * dt / 1000));   /* Lenis' frame-rate independent damp */
+    if (Math.abs(target - current) < 0.5) current = target;
     ours = true; scrollTo(0, current);
     if (current !== target) requestAnimationFrame(step); else { running = false; lastT = 0; }
   };
@@ -1271,7 +1271,7 @@
     e.preventDefault();
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     if (!running) target = current = scrollY;                              /* never resume from a stale target */
-    target = clamp(target + e.deltaY * unit);
+    target = clamp(target + e.deltaY * unit * WHEEL);
     run();
   }, { passive: false });
   /* keyboard, scrollbar drag, find-in-page: follow the native position */
@@ -1394,7 +1394,7 @@
         else if (now && !next) tl.to(it.el, { y: st(k).y - H * 0.2, rotation: now[3] - 8, scale: st(k).scale * 1.05, opacity: 0, duration: 0.55, ease: 'power2.in' }, k);
         else if (!now && next) tl.fromTo(it.el,
           { ...st(k + 1), y: st(k + 1).y + H * 0.24, rotation: next[3] + 10, scale: st(k + 1).scale * 0.86, opacity: 0 },
-          { ...st(k + 1), opacity: 1, duration: 0.6, ease: 'power3.out', immediateRender: false }, k + 0.4);
+          { ...st(k + 1), opacity: 1, duration: 0.6, ease: 'expo.out', immediateRender: false }, k + 0.4);
       }
     });
     tl.progress(Math.min(1, Math.max(0, pos / N)));
@@ -1602,7 +1602,7 @@
         const dx = first[k].left - lastR[k].left, dy = first[k].top - lastR[k].top;
         if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
         w.animate([{ transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }, { transform: 'none' }],
-          { duration: 1100, delay: Math.min(k * 9, 380), easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'backwards' });
+          { duration: 1100, delay: Math.min(k * 9, 380), easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'backwards' });
       });
       requestAnimationFrame(() => { intro.style.transition = ''; });
     } else { sec.classList.toggle('is-s0', i === 0); sec.classList.toggle('is-c', i === 0); }
@@ -3551,7 +3551,7 @@ document.addEventListener('click', (e) => {
     const f = c.dataset.blFilter; let n = 0;
     chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
     cards.forEach((card) => { const on = f === 'all' || card.dataset.cat === f; card.hidden = !on; if (on) { n++;
-      card.animate?.([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.2,0.8,0.2,1)' }); } });
+      card.animate?.([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.19, 1, 0.22, 1)' }); } });
     if (none) none.hidden = n > 0;
   });
 })();

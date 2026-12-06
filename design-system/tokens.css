@@ -187,20 +187,20 @@
   --shadow-bar:   0 -1px 0 rgb(242 235 223 / 0.08), 0 -12px 32px -12px rgb(31 61 33 / 0.45);
 
   /* ---------- Motion: fast in, soft settle, no bounce ---------- */
-  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-soft:   cubic-bezier(0.25, 1, 0.35, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out:    cubic-bezier(0.19, 1, 0.22, 1);   /* v635: expo-out, the one settle curve (ref hunterpark) */
+  --ease-soft:   cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-press:   100ms;   /* active scale           */
-  --dur-fast:    180ms;   /* colour, small hovers   */
-  --dur-base:    260ms;   /* lift, modal, bar       */
-  --dur-card:    260ms;   /* card lift              */
+  --dur-fast:    300ms;   /* colour, small hovers   */
+  --dur-base:    450ms;   /* lift, modal, bar       */
+  --dur-card:    550ms;   /* card lift              */
   --dur-media:   380ms;   /* video fades over its still */
   --dur-accordion: 380ms;
   --card-lift:   -6px;
   --card-scale:  1.006;   /* barely there: felt, not seen */
   --press-scale: 0.98;     /* cards               */
   --press-scale-btn: 0.97; /* buttons: crisper    */
-  --dur-reveal:  380ms;   /* scroll reveal: quick, never slow */
+  --dur-reveal:  600ms;   /* scroll reveal: quick, never slow */
   --reveal-shift: 16px;
   --stagger:     70ms;
 
@@ -216,9 +216,9 @@
      every headline on the landing uses these, never a one-off value. */
 
   /* Motion: curves */
-  --m-ease:     cubic-bezier(0.16, 1, 0.3, 1);   /* reveals, settles: fast start, long soft end */
-  --m-ease-io:  cubic-bezier(0.76, 0, 0.24, 1);   /* morphs between states: preloader, stage steps */
-  --m-ease-ui:  cubic-bezier(0.33, 1, 0.68, 1);   /* hover and focus: a gentle settle */
+  --m-ease:     cubic-bezier(0.19, 1, 0.22, 1);   /* reveals, settles: fast start, long soft end */
+  --m-ease-io:  cubic-bezier(0.77, 0, 0.175, 1);   /* morphs between states: preloader, stage steps */
+  --m-ease-ui:  cubic-bezier(0.19, 1, 0.22, 1);   /* hover and focus: a gentle settle */
   /* Motion: durations */
   --m-ui:       460ms;    /* hover underline, icon nudge, colour on interactive things */
   --m-swap:     850ms;    /* header bar, panels swapping in a pinned stage */
