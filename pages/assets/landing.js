@@ -3695,7 +3695,7 @@ document.addEventListener('click', (e) => {
     if (!geo) geo = measure(); if (!geo) return;
     const p = clamp(-wi.getBoundingClientRect().top / Math.max(1, wi.offsetHeight - stage.offsetHeight));
     const t = clamp((p - S.s0) / (S.s1 - S.s0));
-    const k = ease(clamp(t / 0.28));                                     /* the statement shrinks and docks */
+    const k = ease(clamp(t / 0.14));                                     /* the statement shrinks and docks (v672: sooner) */
     const s = 1 - 0.28 * k, dockTop = geo.head + 22;
     intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
     const enter = Math.max(0, wi.getBoundingClientRect().top);          /* v664: while the scene comes up, the statement holds mid-screen */
@@ -3706,15 +3706,12 @@ document.addEventListener('click', (e) => {
     const below = dockTop + geo.hd * 0.72 + 32;                           /* where the boxes start, under the docked statement */
     inc.style.setProperty('--inc-top', `${Math.round(below)}px`);
     const e = ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012)));   /* leave before the pricing */
-    inc.style.visibility = t > 0.1 && e < 1 ? 'visible' : 'hidden';
+    inc.style.visibility = t > 0.06 && e < 1 ? 'visible' : 'hidden';
     inc.style.opacity = (1 - e).toFixed(3);
     intro.style.setProperty('--inc-o', (1 - e).toFixed(3));
-    boxes.forEach((b, i) => {
-      const a = ease(clamp((t - 0.2 - i * 0.12) / 0.2));
-      b.style.opacity = a.toFixed(3);
-      b.style.transform = `translate3d(0, ${((1 - a) * 48).toFixed(1)}px, 0)`;
-      b.classList.toggle('is-in', a > 0.5);
-    });
+    /* v672: the boxes no longer follow the scroll — once the statement has docked they play in on their own, one
+       after another (CSS), and leave together if the page goes back above */
+    if (t > 0.13) inc.classList.add('is-shown'); else if (t < 0.09) inc.classList.remove('is-shown');
   };
   const queue = () => { if (!q) { q = true; requestAnimationFrame(render); } };
   addEventListener('scroll', queue, { passive: true });

@@ -14355,3 +14355,16 @@ html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transit
 }
 .un__orb .un__acc--s { fill: var(--sage-300); }
 @media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { --orb-w: clamp(140px, 11vw, 196px); } }
+/* v672 What's included boxes: a timed entrance once the statement has docked — each box rises with a slight scale
+   (150 ms apart), then its five rows come in one by one; leaving, all go at once */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .inc .inc__box { opacity: 0; transform: translate3d(0, 56px, 0) scale(0.96); transform-origin: 50% 100%;
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-out); transition-delay: 0s; }
+  .inc.is-shown .inc__box { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 150ms); }
+  .inc .inc__box :is(.inc__num, .inc__title, .inc__list li) { opacity: 0 !important; transform: translate3d(0, 14px, 0) !important; transition: opacity 0.25s ease, transform 0.3s ease !important; }
+  .inc.is-shown .inc__box :is(.inc__num, .inc__title, .inc__list li) { opacity: 1 !important; transform: none !important;
+    transition: opacity 0.5s ease, transform 0.7s var(--ease-out) !important; transition-delay: calc(var(--i, 0) * 150ms + 220ms + var(--r, 0) * 70ms) !important; }
+  .inc .inc__title { --r: 0.5; }
+  .inc .inc__list li:nth-child(1) { --r: 1.5; } .inc .inc__list li:nth-child(2) { --r: 2.5; } .inc .inc__list li:nth-child(3) { --r: 3.5; }
+  .inc .inc__list li:nth-child(4) { --r: 4.5; } .inc .inc__list li:nth-child(5) { --r: 5.5; }
+}
