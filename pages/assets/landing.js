@@ -3699,7 +3699,8 @@ document.addEventListener('click', (e) => {
     const s = 1 - 0.28 * k, dockTop = geo.head + 22;
     intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
     const enter = Math.max(0, wi.getBoundingClientRect().top);          /* v664: while the scene comes up, the statement holds mid-screen */
-    const dy = (dockTop - geo.top) * k - enter;
+    const mid = (geo.head + geo.H) / 2 - (geo.top + geo.h / 2);        /* v669: the statement's block sits exactly mid-screen (under the header) */
+    const dy = (dockTop - geo.top) * k + mid * (1 - k) - enter;
     intro.style.transformOrigin = `50% ${geo.origin.toFixed(1)}px`;
     intro.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
     const below = dockTop + geo.hd * 0.72 + 32;                           /* where the boxes start, under the docked statement */
