@@ -14732,3 +14732,5 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::before { display: block !important; transform: scaleX(0) !important; }
 @media (hover: hover) and (pointer: fine) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within)::before { transform: scaleX(1) !important; } }
+/* v707 Home Features cards: no 01–06 numbers (on request) */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr::before { content: none !important; display: none !important; }
