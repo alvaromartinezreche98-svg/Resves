@@ -505,9 +505,23 @@ def build(lang):
         paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ICONS[FIC[k]]))
         return (f'<span class="fr__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
                 f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
+    # v638: the home row has its own one-line notes (short, scannable); /features/ keeps FEAT_NOTE
+    HOME_NOTE = {
+      'en': {'location': '5 minutes from Rato metro and Estrela Park.',
+             'hours': 'For desk and office members. Hot desks: Mon–Fri, 9h–18h.',
+             'meeting-room': 'Included for members. Non-members: 20€&nbsp;+&nbsp;VAT&nbsp;/&nbsp;hour.',
+             'coffee': 'Free, in a fully-equipped kitchen.',
+             'lounge': 'Indoor lounges and an outdoor terrace.',
+             'art-culture': 'Original artwork in every corner.'},
+      'pt': {'location': 'A 5 minutos do metro do Rato e do Jardim da Estrela.',
+             'hours': 'Para secretárias dedicadas e escritórios. Hot desk: seg–sex, 9h–18h.',
+             'meeting-room': 'Incluídos para membros. Restantes: 20€&nbsp;+&nbsp;IVA&nbsp;/&nbsp;hora.',
+             'coffee': 'Grátis, numa cozinha totalmente equipada.',
+             'lounge': 'Zonas de lounge e uma esplanada exterior.',
+             'art-culture': 'Arte original em cada canto.'}}['en' if lang == 'en' else 'pt']
     def frow(n, k, t):
-        note = f'<p class="fr__note">{notes[k]}</p>' if k in notes else ''
-        return f'\n        <li class="fr fr--{k}" style="--k:{n}">{ficon_line(k)}<h3 class="fr__name">{t}</h3>{note}</li>'
+        note = f'<p class="fr__note">{HOME_NOTE.get(k) or notes[k]}</p>' if (k in HOME_NOTE or k in notes) else ''
+        return f'\n        <li class="fr fr--{k}" style="--k:{n}">{ficon_line(k)}<div class="fr__copy"><h3 class="fr__name">{t}</h3>{note}</div></li>'
     order = [(k, t) for k in HOME_FEATS for kk, t in c['features'] if kk == k]
     feats = ''.join(frow(n, k, t) for n, (k, t) in enumerate(order))
     features = f'''
