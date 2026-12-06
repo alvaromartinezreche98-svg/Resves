@@ -14570,3 +14570,20 @@ html:root body.lp .un.is-drawn .un__orb .un__acc--y:first-child { opacity: 0.55;
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__num,
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic .pk__num,
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__go { display: none !important; }
+/* v695 Home Features: the icons in the Other solutions manner (Memberships) — a bolder line drawing with a slanted
+   colour block at its lower right instead of the round ground; the block grows on hover */
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr { --fc: var(--color-accent); }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:nth-child(4n+2) { --fc: var(--green-600); }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:nth-child(4n+3) { --fc: var(--color-clay); }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:nth-child(4n+4) { --fc: var(--sage-300); }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__icon { position: relative; width: 4rem !important; height: 4rem !important; display: block !important; background: none !important; border-radius: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__icon::before {
+  content: "" !important; position: absolute; inset: auto -4px 2px auto !important; width: 54% !important; height: 54% !important; border-radius: 0 !important;
+  background: var(--fc) !important; opacity: 0.85; transform: skewX(-18deg) !important; transform-origin: 100% 100%;
+  transition: width 0.6s var(--ease-out), height 0.6s var(--ease-out) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__icon svg { position: relative; z-index: 1; width: 100% !important; height: 100% !important; stroke-width: 2.2 !important; color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:hover .fr__icon::before { width: 72% !important; height: 72% !important; transform: skewX(-18deg) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr:hover .fr__icon svg { transform: none !important; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__icon { width: 3.25rem !important; height: 3.25rem !important; } }
