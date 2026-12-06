@@ -14492,3 +14492,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 /* v682 the Pick your plan scene: smaller, flush left with the copy, closer under it */
 .pk__scene { margin: var(--space-4) 0 0 !important; width: clamp(150px, 13vw, 220px) !important; align-self: flex-start; justify-self: start; }
 @media (max-width: 1023px) { .pk__scene { margin-inline: 0 !important; } }
+/* v683 Pick your plan: the cards a little narrower (kept on the right edge), their photos a little taller */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__cards { width: min(100%, 44rem) !important; justify-self: end !important; margin-left: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { height: clamp(190px, 28svh, 270px) !important; }
+}
