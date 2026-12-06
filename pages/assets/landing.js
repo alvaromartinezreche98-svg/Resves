@@ -444,7 +444,7 @@
     if (!ogOne || go === ogGo) return; ogGo = go;
     ogOne.classList.toggle('og-go', go);
     const list = ogCards.length ? ogCards[0].parentElement : null; clearTimeout(ogT);
-    if (list) { if (go) ogT = setTimeout(() => list.classList.add('is-drawn'), Math.max(0, ogKids.indexOf(list)) * 110); else list.classList.remove('is-drawn'); }
+    if (list) { if (go) ogT = setTimeout(() => list.classList.add('is-drawn'), Math.min(220, Math.max(0, ogKids.indexOf(list)) * 50));   /* v667: the list no longer waits for the whole column */ else list.classList.remove('is-drawn'); }
   };
   const ogWhere = og && og.querySelector('[data-og-where]');
   let ogMapRect = null;
@@ -716,7 +716,7 @@
     renderStair();
     /* v281: the four Location points sit stacked (no carousel); their line icons draw one after another once the
        Location panel is on screen, and rewind when it leaves */
-    if (wi.classList.contains("is-pinned")) ogSet(mB > 0.96);   /* v287: once Location has landed (phones: the observer) */
+    if (wi.classList.contains("is-pinned")) ogSet(mB > 0.6);   /* v667: the copy and the four points start while Location settles (was > 0.96) */   /* v287: once Location has landed (phones: the observer) */
     /* header link: the offices part of the stage belongs to "Private offices" */
     { /* header link: which part of the stage is on screen, nothing once it has gone */
       const r = wi.getBoundingClientRect();

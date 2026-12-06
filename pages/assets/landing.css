@@ -14322,3 +14322,8 @@ html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .form
 }
 html:root:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field { gap: var(--space-2) !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field__label { margin-bottom: 0 !important; }
+/* v667 Location · the four points arrive sooner: shorter steps (300 → 110ms), quicker draw, text with its icon */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn .wi__line path { transition: stroke-dashoffset 600ms var(--ease-in-out), opacity 1ms !important; transition-delay: calc(var(--k, 0) * 110ms + var(--pj, 0) * 80ms) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn .wi__icon::before { transition-delay: calc(80ms + var(--k, 0) * 110ms) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn :is(.og__t, li > .og__t) { transition-delay: calc(60ms + var(--k, 0) * 110ms) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn li { --idle: calc(1000ms + var(--k, 0) * 110ms); }
