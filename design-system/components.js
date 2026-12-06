@@ -125,7 +125,7 @@
   const planQ = new URLSearchParams(location.search).get('plan');
   if (planQ) {
     const alias = { coworking: 'hot-desk', 'meeting-event': 'meeting-room' };
-    document.querySelectorAll('[data-visit-form] input[name="need"]').forEach((r) => { if (r.value === (alias[planQ] || planQ)) r.checked = true; });
+    document.querySelectorAll('[data-visit-form] select[name="need"]').forEach((sel) => { const v = alias[planQ] || planQ; if ([...sel.options].some((o) => o.value === v)) sel.value = v; });   /* v650: a dropdown now */
   }
 
   /* ---------- Date picker: replaces the native calendar (unstyleable) on input[type=date].

@@ -636,7 +636,7 @@ def build(lang):
   </section>'''
     partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
 
-    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n  ' + cm + '\n' + partners + '\n</main>\n')   # v649: no Get in touch section on the homepage (on request); calls go to the Contact page
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n  ' + cm + '\n' + partners + '\n' + contact + '\n</main>\n')   # the contact block stays in the source (the inner pages take it); v649: stage.py drops it from the homepage
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)

@@ -1078,7 +1078,7 @@ CT = {
    lead='Tell us when suits you and what you’re looking for.', text='We will confirm your visit by email. For anything quick, WhatsApp, a call or an email works too.',
    sign='See you soon in Campo de Ourique.', alt_label='Other ways to reach us',
    f=dict(name='Name', name_e='Please add your name.', email='Email', email_e='Please add an email we can reply to.',
-          need='What are you looking for?', need_e='Please choose one.', size='How many people?', size_opt='(optional)',
+          need='What are you looking for?', need_e='Please choose one.', size='How many people?', size_opt='(optional)', choose='Choose one', choose_n='Choose',
           day='Preferred day', day_e='Please pick a day.', time='Preferred time', time_e='Please choose morning or afternoon.',
           am='Morning · 9:00–13:00', pm='Afternoon · 14:00–18:00', msg='Anything we should know?', opt='(optional)',
           ph_email='name@company.com', ph_msg='Questions, dates, what you have in mind…',
@@ -1093,7 +1093,7 @@ CT = {
    lead='Diga-nos quando lhe dá jeito e o que procura.', text='Confirmamos a sua visita por email. Para algo rápido, também pode falar connosco por WhatsApp, telefone ou email.',
    sign='Até breve em Campo de Ourique.', alt_label='Outras formas de nos contactar',
    f=dict(name='Nome', name_e='Indique o seu nome.', email='Email', email_e='Indique um email para lhe respondermos.',
-          need='O que procura?', need_e='Escolha uma opção.', size='Quantas pessoas?', size_opt='(opcional)',
+          need='O que procura?', need_e='Escolha uma opção.', size='Quantas pessoas?', size_opt='(opcional)', choose='Escolha uma opção', choose_n='Escolha',
           day='Dia preferido', day_e='Escolha um dia.', time='Hora preferida', time_e='Escolha manhã ou tarde.',
           am='Manhã · 9h00–13h00', pm='Tarde · 14h00–18h00', msg='Algo que devamos saber?', opt='(opcional)',
           ph_email='nome@empresa.pt', ph_msg='Perguntas, datas, o que tem em mente…',
@@ -1169,6 +1169,16 @@ def find_us(after, lang):
     return hero, after[:i] + after[j:]
 
 
+def need_size_selects(t, f, x):
+    """v650: "What are you looking for?" and "How many people?" as two dropdowns side by side (were pill rows)."""
+    opts = ''.join(f'<option value="{v}">{l}</option>' for v, l in t['needs'])
+    sz = ''.join(f'<option value="{v}">{v}</option>' for v in ['1–2', '3–5', '6–10', '11–20', '20+'])
+    return (f'<div class="field field--select"><label class="field__label" for="{x}-need">{f["need"]}</label>'
+            f'<span class="sel"><select class="field__input" id="{x}-need" name="need" required aria-describedby="{x}-need-e"><option value="" disabled selected>{f["choose"]}</option>{opts}</select></span>'
+            f'<span class="field__error" id="{x}-need-e">{f["need_e"]}</span></div>\n'
+            f'        <div class="field field--select"><label class="field__label" for="{x}-size">{f["size"]} <span class="opt">{f["size_opt"]}</span></label>'
+            f'<span class="sel"><select class="field__input" id="{x}-size" name="team_size"><option value="" selected>{f["choose_n"]}</option>{sz}</select></span></div>')
+
 def contact(lang, c):
     """The visit form as the page's own section, in the offices quote form's design (.qm): copy + the ways to reach
     us on the left, the form on the right. Fields per BOOKING_ARCHITECTURE §3 (visit form); the plan is prefilled
@@ -1199,8 +1209,7 @@ def contact(lang, c):
             <div class="form-grid">
               <div class="field"><label class="field__label" for="b-name">{f["name"]}</label><input class="field__input" id="b-name" name="name" autocomplete="name" required aria-describedby="b-name-e"><span class="field__error" id="b-name-e">{f["name_e"]}</span></div>
               <div class="field"><label class="field__label" for="b-email">{f["email"]}</label><input class="field__input" id="b-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="{f["ph_email"]}" required aria-describedby="b-email-e"><span class="field__error" id="b-email-e">{f["email_e"]}</span></div>
-              <fieldset class="field field--pills span-2"><legend class="field__label">{f["need"]}</legend><div class="pills" role="presentation" data-acf="visit_form.needs">{needs}</div><span class="field__error" id="b-need-e">{f["need_e"]}</span></fieldset>
-              <fieldset class="field field--pills span-2"><legend class="field__label">{f["size"]} <span class="opt">{f["size_opt"]}</span></legend><div class="pills" role="presentation" data-acf="visit_form.team_sizes">{sizes}</div><span class="field__error" id="b-team_size-e" hidden></span></fieldset>
+              {need_size_selects(t, f, "b")}
               <div class="field"><label class="field__label" for="b-date">{f["day"]}</label><input class="field__input" id="b-date" name="date" type="date" data-min-today data-weekdays required aria-describedby="b-date-e b-date-h"><span class="field__hint" id="b-date-h">{f["weekday"]}</span><span class="field__error" id="b-date-e">{f["day_e"]}</span></div>
               <fieldset class="field field--pills"><legend class="field__label">{f["time"]}</legend><div class="pills" role="presentation">{times}</div><span class="field__error" id="b-time-e">{f["time_e"]}</span></fieldset>
               <div class="field span-2"><label class="field__label" for="b-msg">{f["msg"]} <span class="opt">{f["opt"]}</span></label><textarea class="field__input" id="b-msg" name="message" rows="2" placeholder="{f["ph_msg"]}"></textarea></div>
@@ -1406,8 +1415,7 @@ def visit_fields(lang, x='v'):
       <div class="form-grid">
         <div class="field"><label class="field__label" for="{x}-name">{f["name"]}</label><input class="field__input" id="{x}-name" name="name" autocomplete="name" required aria-describedby="{x}-name-e"><span class="field__error" id="{x}-name-e">{f["name_e"]}</span></div>
         <div class="field"><label class="field__label" for="{x}-email">{f["email"]}</label><input class="field__input" id="{x}-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="{f["ph_email"]}" required aria-describedby="{x}-email-e"><span class="field__error" id="{x}-email-e">{f["email_e"]}</span></div>
-        <fieldset class="field field--pills span-2"><legend class="field__label">{f["need"]}</legend><div class="pills" role="presentation">{needs}</div><span class="field__error" id="{x}-need-e">{f["need_e"]}</span></fieldset>
-        <fieldset class="field field--pills span-2"><legend class="field__label">{f["size"]} <span class="opt">{f["size_opt"]}</span></legend><div class="pills" role="presentation">{sizes}</div><span class="field__error" id="{x}-team_size-e" hidden></span></fieldset>
+        {need_size_selects(t, f, x)}
         <div class="field"><label class="field__label" for="{x}-date">{f["day"]}</label><input class="field__input" id="{x}-date" name="date" type="date" data-min-today data-weekdays required aria-describedby="{x}-date-e {x}-date-h"><span class="field__hint" id="{x}-date-h">{f["weekday"]}</span><span class="field__error" id="{x}-date-e">{f["day_e"]}</span></div>
         <fieldset class="field field--pills"><legend class="field__label">{f["time"]}</legend><div class="pills" role="presentation">{times}</div><span class="field__error" id="{x}-time-e">{f["time_e"]}</span></fieldset>
         <div class="field span-2"><label class="field__label" for="{x}-msg">{f["msg"]} <span class="opt">{f["opt"]}</span></label><textarea class="field__input" id="{x}-msg" name="message" rows="2" placeholder="{f["ph_msg"]}"></textarea></div>

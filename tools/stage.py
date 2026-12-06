@@ -119,6 +119,9 @@ def main(out):
             html = re.sub(r'href="[^"]*#contact" data-open-dialog="visit" data-plan="[^"]*"', 'href="#book"', html)
         if only and dest not in landing_only.KEEP:
             continue
+        if dest in ('index.html', 'pt/index.html'):   # v649: no Get in touch section on the homepage (on request)
+            html = re.sub(r'\s*<!-- =+ 07 · Contact.*?-->', '', html, count=1, flags=re.S)
+            html = re.sub(r'\s*<section class="section ct[^"]*" id="contact".*?</section>', '', html, count=1, flags=re.S)
         # v649: the homepage has no Get in touch section any more: every "/#contact" fallback goes to the Contact page
         html = html.replace('href="/pt/#contact"', 'href="/pt/contacto/"').replace('href="/#contact"', 'href="/contact/"')
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)

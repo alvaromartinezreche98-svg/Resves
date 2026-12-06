@@ -14135,3 +14135,12 @@ html:root:root:root:root:root:root body.lp section.tm { overflow: visible !impor
   html:root:root:root:root:root:root:root body.lp.hp #community .tm__head { grid-template-areas: "main rate" !important; grid-template-rows: auto !important; row-gap: 0 !important; }
   html:root:root:root:root:root:root:root body.lp.hp #community .tm__head .tm__intro { display: none !important; }   /* already collapsed (0 height); it only added an empty row */
 }
+/* v650 the two form dropdowns (What are you looking for? · How many people?): a drawn chevron, and the same ground,
+   border, radius and height as the text fields beside them (visit pop-up and Contact form) */
+html:root:root:root body.lp .sel { position: relative; display: block; }
+html:root:root:root body.lp .sel::after { content: ""; position: absolute; top: 50%; right: var(--space-4); width: 8px; height: 8px; margin-top: -6px; border-right: 1.6px solid var(--color-text); border-bottom: 1.6px solid var(--color-text); transform: rotate(45deg); pointer-events: none; }
+html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__input { -webkit-appearance: none; appearance: none; width: 100%; background-image: none !important; padding-right: calc(var(--space-4) + 24px) !important; cursor: pointer; }
+html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__input:invalid, html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__input:has(option[value=""]:checked) { color: var(--color-text-muted); }
+html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__input option { color: var(--color-text); }
+html:root:root:root:root:root:root:root:root:root body.lp .fu__book .qm__form .sel select.field__input { background-color: var(--color-bg) !important; border-radius: var(--radius-sm) !important; height: auto !important; min-height: 44px !important; padding-block: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root:root body.lp .fu__book .qm__form .sel select.field__input { box-shadow: none !important; }

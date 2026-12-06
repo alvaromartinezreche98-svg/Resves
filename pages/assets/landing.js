@@ -3463,7 +3463,9 @@
 /* v578 the visit pop-up: a "Book a visit" that names a plan (data-plan) preselects it in "What are you looking for?" */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-open-dialog="visit"][data-plan]'); if (!t) return;
-  const r = document.querySelector(`#visit input[name="need"][value="${t.dataset.plan}"]`); if (r) r.checked = true;
+  const sel = document.querySelector('#visit select[name="need"]'); if (!sel) return;   /* v650: a dropdown now */
+  const v = ({ coworking: 'hot-desk', 'meeting-event': 'meeting-room' })[t.dataset.plan] || t.dataset.plan;
+  if ([...sel.options].some((o) => o.value === v)) sel.value = v;
 }, true);
 
 /* v584 About · Who we are plays in once (underlines draw, the purpose bar grows) */
