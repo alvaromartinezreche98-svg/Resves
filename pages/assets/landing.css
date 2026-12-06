@@ -14327,3 +14327,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn .wi__icon::before { transition-delay: calc(80ms + var(--k, 0) * 110ms) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn :is(.og__t, li > .og__t) { transition-delay: calc(60ms + var(--k, 0) * 110ms) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list.is-drawn li { --idle: calc(1000ms + var(--k, 0) * 110ms); }
+/* v668 Private offices · office cards: the hover fill was linen = the page ground (the card vanished into it); it now
+   fills in a light sage from the brand greens, the corner circle turning sage as it grows. The green card keeps its own. */
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined)::after { transition: transform 900ms var(--ease-in-out), background-color 500ms ease; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within)::after { background: var(--sage-200); }
+}
