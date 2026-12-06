@@ -2389,10 +2389,22 @@
   const apx = document.querySelector('[data-apx]'), apxRow = apx && TONES.find(([el]) => el === apx);
   const APX = ['--linho-50', '--sage-100', '--linho-100'].map(rgbOf);
   const apxLive = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+  /* v659 The space · Every feature: each of the three sets has its own ground (soft green · warm sand · light sage); the
+     page ground (and the header) blends to it over 0.7 s when the set changes */
+  const fzS = document.querySelector('[data-fz]'), fzRow = fzS && TONES.find(([el]) => el === fzS);
+  const FZ = ['--color-bg-moss', '--linho-100', '--sage-100'].map(rgbOf);
+  let fzFrom = null, fzTo = null, fzT0 = 0;
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let last = '', queued = false;
   const render = () => {
     queued = false;
+    if (fzRow) {
+      const want = fzS.classList.contains('is-live') ? FZ[Math.min(FZ.length - 1, +(fzS.dataset.fzStep || 0))] : FZ[0];
+      if (want !== fzTo) { fzFrom = fzRow[1].slice(); fzTo = want; fzT0 = performance.now(); }
+      const t = smooth(clamp((performance.now() - fzT0) / 700));
+      fzRow[1] = fzFrom.map((c, n) => Math.round(c + (fzTo[n] - c) * t));
+      if (t < 1 && !queued) { queued = true; requestAnimationFrame(render); }
+    }
     if (apxRow && apxLive.matches) {
       const span = Math.max(1, apx.offsetHeight - innerHeight), u = clamp(-apx.getBoundingClientRect().top / span) * APX.length;
       const k = Math.min(APX.length - 1, Math.floor(u)), f = u - k, b = 0.22;
@@ -3149,7 +3161,7 @@
   };
   const show = (i, words) => {
     sec.classList.toggle('is-sets', words);
-    if (i !== cur) { const had = cur >= 0; cur = i; sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); }); nEl.textContent = String(i + 1).padStart(2, '0');
+    if (i !== cur) { const had = cur >= 0; cur = i; sec.dataset.fzStep = String(Math.max(0, i)); dispatchEvent(new Event('scroll')); sets.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('inert', k !== i); }); nEl.textContent = String(i + 1).padStart(2, '0');
       if (had && archEl && words) { archEl.classList.remove('is-pulse'); void archEl.offsetWidth; archEl.classList.add('is-pulse'); } }
   };
   const reset = () => { if (archEl) archEl.style.cssText = ''; sec.classList.remove('is-live', 'is-sets'); ps.forEach((p) => { p.el.style.transform = ''; p.el.style.opacity = ''; });
