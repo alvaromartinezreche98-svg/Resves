@@ -14386,49 +14386,8 @@ html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transit
 /* v678 Memberships hero · the rotating plan word back to the white fill + outline (v675's yellow block undone, on
    request), the outline lighter: a thinner stroke in the muted ink */
 html:root:root:root:root:root:root:root body.lp .mj--c .mj__w { -webkit-text-stroke: 1.5px var(--color-text-muted) !important; color: var(--color-surface) !important; text-shadow: none !important; }
-/* v676 Memberships · Pick your plan: no held side box — the head sits centred above, the four plans side by side,
-   each with its own line and words, compact enough for one screen (smaller name, a short photo, small rows) */
-@media (min-width: 1024px) {
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__grid { display: block !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { position: static !important; display: grid; justify-items: center; text-align: center; gap: var(--space-2); max-width: 46rem; margin: 0 auto clamp(var(--space-5), 4svh, var(--space-7)) !important; padding: 0 !important; height: auto !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side > * { margin-inline: auto !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__cards { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(var(--space-3), 1.2vw, var(--space-5)) !important; align-items: stretch; padding: 0 !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card { position: relative !important; top: auto !important; display: flex !important; flex-direction: column; gap: var(--space-2); margin: 0 !important; padding: clamp(var(--space-4), 1.3vw, var(--space-5)) !important; min-height: 0 !important; height: auto !important; transform: none; border-radius: var(--radius-card) !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__top { gap: var(--space-2) !important; align-items: flex-start; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__name { font-size: clamp(1.25rem, 0.9rem + 0.6vw, 1.6rem) !important; line-height: 1.15 !important; margin: 0 !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__chips { margin-top: var(--space-1) !important; gap: 2px 8px !important; font-size: 0.66rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__go { width: 34px !important; height: 34px !important; flex: none; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__line { margin: var(--space-1) 0 0; font-weight: 700; font-size: var(--fs-small); line-height: 1.35; color: var(--color-text); }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__text { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-text-muted); }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { margin: var(--space-1) 0 0 !important; height: clamp(96px, 15svh, 150px) !important; aspect-ratio: auto !important; border-radius: var(--radius-sm) !important; overflow: hidden; flex: none; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic img { width: 100%; height: 100% !important; object-fit: cover; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__num { font-size: 0.7rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__foot { margin-top: auto !important; padding-top: var(--space-2) !important; display: grid; gap: var(--space-2); }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__buy { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price { margin: 0 !important; font-size: 0.85rem !important; white-space: nowrap; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price b { font-size: clamp(1.3rem, 0.9rem + 0.7vw, 1.75rem) !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__buy .btn { min-height: 38px !important; padding: 0 var(--space-4) !important; font-size: 0.68rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; margin: 0 !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { padding-block: 4px !important; font-size: 0.8rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li b { font-size: 0.85rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin: 0 !important; font-size: 0.75rem !important; }
-}
-@media (min-width: 1024px) {
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { min-height: 0 !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; align-content: start !important; width: 100% !important; max-width: 52rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side > * { grid-column: 1 / -1 !important; grid-row: auto !important; width: auto !important; max-width: 100% !important; justify-self: center !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__title { margin: var(--space-1) 0 !important; }
-}
-@media (min-width: 1024px) and (max-height: 840px) {
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { height: clamp(70px, 11svh, 120px) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { margin-bottom: var(--space-4) !important; gap: 2px !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__title { font-size: clamp(2.2rem, 1rem + 3vw, 3.2rem) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card { gap: 6px !important; padding: var(--space-4) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { padding-block: 2px !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__lead { font-size: var(--fs-small) !important; }
-}
-@media (min-width: 1024px) and (max-height: 740px) {
-  html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { display: none !important; }
-}
+/* v679 Memberships · Pick your plan back to its two columns (v676's grid undone, on request): only the held side box
+   is gone — each card carries its own line + words; the head sits mid-screen in its held column */
 html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__line { margin: var(--space-2) 0 0; font-weight: 700; color: var(--color-text); }
 html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__text { margin: 0; color: var(--color-text-muted); }
 /* v677 Memberships · Other solutions: out of the big panel — label, title and line centred on top; three cards side by
@@ -14490,3 +14449,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--g
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price { display: block !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price > :is(b, span) { display: inline !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price small { display: block !important; max-width: 24ch; }
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { justify-content: center !important; top: var(--header-h) !important; min-height: calc(100svh - var(--header-h)) !important; }
+}
