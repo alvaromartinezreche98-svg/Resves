@@ -2704,7 +2704,7 @@
     hero.classList.toggle('mj--tl', !!on);
     if (!on) { slot.style.left = slot.style.top = ''; return; }
     const T = (slot.offsetParent || ttl).getBoundingClientRect(), S = s1.getBoundingClientRect(), w = slot.offsetWidth, h = slot.offsetHeight;
-    const gx = S.left - w * 0.42, gy = S.top - h - 18;                       /* v686: above the word, at its upper left */
+    const gx = S.left - w * 0.7, gy = S.top - h - 18;   /* v688: further left */                       /* v686: above the word, at its upper left */
     let L = gx - T.left, Tp = gy - T.top;
     slot.style.left = `${L.toFixed(1)}px`; slot.style.top = `${Tp.toFixed(1)}px`;
     const R = slot.getBoundingClientRect();                                  /* correct for any offset inside its box */
@@ -2724,7 +2724,7 @@
     const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
     const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
-    const tilt = c && hero.classList.contains('mj--tl') ? lerp(-7, 0, p) : 0;   /* v684: the small film sits tilted by "Coworking" and straightens as it opens */
+    const tilt = c && hero.classList.contains('mj--tl') ? lerp(-11, 0, p) : 0;   /* v684: the small film sits tilted by "Coworking" and straightens as it opens */
     film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(24, 22, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(${tilt.toFixed(2)}deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
