@@ -3706,8 +3706,9 @@ document.addEventListener('click', (e) => {
          keep our line icon, drawn bolder with the same kind of colour block */
       const ic = c.querySelector('.wi__icon'), key = ic && ic.dataset.ic;
       const im = key && document.querySelector(`symbol#${key} image`), src = im && (im.dataset.href || im.getAttribute('href'));
-      if (ic && src) { ic.textContent = ''; const img = document.createElement('img'); img.src = src; img.alt = ''; img.width = 192; img.height = 192; img.loading = 'lazy'; img.decoding = 'async'; ic.append(img); ic.classList.add('is-own'); }
-      else if (ic) { const a = document.createElement('i'); a.className = 'inc__acc'; a.style.setProperty('--acc', ['var(--leaf-400, var(--green-600))', 'var(--color-accent)', 'var(--linho-200)', 'var(--mist-300, var(--color-line))'][(i * 5 + j) % 4]); ic.prepend(a); ic.classList.add('is-line'); }
+      /* v702: one icon language everywhere — our thin line drawing on a soft circle (the client's raster icons had
+         slanted blocks baked in) */
+      if (ic) { ic.classList.add('is-line'); c.style.setProperty('--j', j); }
       ul.append(c);
     });
     b.append(n, h, ul); wrap.append(b); return b;
