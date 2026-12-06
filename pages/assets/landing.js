@@ -3763,3 +3763,12 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { side.classList.add('is-drawn'); io.disconnect(); } }, { threshold: 0.4 });
   io.observe(side.querySelector('.pk__scene'));
 })();
+
+/* v685 Other solutions (Memberships): the three cards play in one after another when the row comes into view */
+(() => {
+  const tr = document.querySelector('.osx--grid .osx__track'); if (!tr) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { tr.classList.add('is-in'); return; }
+  tr.classList.add('is-armed');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tr.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+  io.observe(tr);
+})();
