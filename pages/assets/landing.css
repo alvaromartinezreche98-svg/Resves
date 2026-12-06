@@ -14222,3 +14222,5 @@ html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose::before { 
   html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__note { opacity: 1 !important; transform: none !important; transition: opacity 0.6s ease 0.9s, transform 0.8s var(--ease-out) 0.9s !important; }
   html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__note :is(.lw, .lw__i, p, span) { opacity: 1 !important; transform: none !important; clip-path: none !important; overflow: visible !important; transition: none !important; animation: none !important; }
 }
+/* v656 About · The space: "A few numbers about the place." on the right (on request) */
+html:root:root:root:root:root:root body.lp .ax .ax__lead { justify-self: end !important; text-align: right !important; margin-left: auto !important; }
