@@ -494,6 +494,8 @@
     };
   };
   const mix = (A, B, t) => ({ x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), w: lerp(A.w, B.w, t), h: lerp(A.h, B.h, t), r: lerp(A.r, B.r, t), o: lerp(A.o, B.o, t) });
+  let ogEnterOn = false, ogEnterFrom = 0, ogEnterT0 = 0, ogEnterRaf = 0;
+  const ogEnterTick = (now) => { const k = clamp((now - ogEnterT0) / 1400); stairM = lerp(ogEnterFrom, 1, 1 - Math.pow(1 - k, 3)); renderStair(); ogEnterRaf = k < 1 ? requestAnimationFrame(ogEnterTick) : 0; };
   const renderStair = () => {
     if (!og || !wi.classList.contains('is-pinned')) return;
     const R = stairRects();
@@ -507,7 +509,7 @@
       Object.assign(el.style, { left: `${q.x}px`, top: `${q.y}px`, width: `${q.w}px`, height: `${q.h}px` });
       el.style.setProperty('--pr', `${q.r}px`);
       el.style.setProperty('--ps', (1 + Math.min(1, Math.abs(r)) * 0.08).toFixed(3));
-      el.style.setProperty('--po', (k === 0 && stairT < 0.01 ? 1 : q.o * clamp((stairM - 0.4) / 0.6 + (k === 0 ? 1 : 0))).toFixed(3));
+      el.style.setProperty('--po', (q.o * clamp((stairM - 0.3) / 0.5)).toFixed(3));   /* v703 */
     });
     if (ogMap && ogMapRect) {                                           /* the map rises in just after the copy starts */
       const q = ogMapRect, v = smooth(clamp((stairM - 0.55) / 0.45));
@@ -554,8 +556,8 @@
     const t = pinned ? clamp((vh * 1.2 - st0) / (vh * 1.0)) : 1;   /* v307: over a whole screen of scroll (was 0.42) — calm, not a jump */
     const g = pinned && !reduce ? inOut(clamp((t - 0.65) / 0.35)) : 1;
     tmSlot.style.setProperty('--tg', g.toFixed(3));
-    const flying = pinned && t > 0 && t < 1 && !reduce;
-    tmSlot.style.setProperty('--slot-o', t >= 1 || !pinned || reduce ? '1' : '0');
+    const flying = false;   /* v703: no flight out of Location (on request) */
+    tmSlot.style.setProperty('--slot-o', '1');
     if (hiddenPic && (hiddenPic !== pic || !flying)) { hiddenPic.style.visibility = ''; hiddenPic = null; }
     if (!flying) { if (flyer) flyer.style.display = 'none'; return; }
     if (!flyer) {
@@ -663,7 +665,7 @@
     const m = mB;                                                      /* Location's own entrance */
     st.setProperty('--dots-o', pos > 0.4 && mA === 0 ? '1' : '0');
     const travOn = document.documentElement.classList.contains('trav-ready');   /* v270: no photo flight into the pricing title — its slot opens by itself */
-    if ((mA > 0 && mB < 1 && !travOn) || (travOn && mB > 0 && mB < 1)) {
+    if (false) {   /* v703: no photo flight into the Location frame (on request) — Location plays its own entrance */
       const s = wiStage.getBoundingClientRect();
       const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
       /* v264: with the left photo gone (travelling circle), the photo grows out of the centre where the circle closed */
@@ -717,11 +719,13 @@
     const raw = clamp((p - SEG.o0) / (SEG.o1 - SEG.o0)) * nOg;
     stairGo(Math.min(nOg, Math.floor(raw + 0.5)));
     st.setProperty('--og-o', clamp((m - 0.4) / 0.6).toFixed(3));
-    stairM = m;
+    /* v703: once Location arrives, its parts play in on their own clock (photo, map, copy, points) */
+    if (m > 0.3 && !ogEnterOn) { ogEnterOn = true; ogEnterFrom = stairM; ogEnterT0 = performance.now(); cancelAnimationFrame(ogEnterRaf); ogEnterRaf = requestAnimationFrame(ogEnterTick); og && og.classList.add('og-in'); }
+    else if (m < 0.1 && ogEnterOn) { ogEnterOn = false; cancelAnimationFrame(ogEnterRaf); ogEnterRaf = 0; stairM = 0; og && og.classList.remove('og-in'); }
     renderStair();
     /* v281: the four Location points sit stacked (no carousel); their line icons draw one after another once the
        Location panel is on screen, and rewind when it leaves */
-    if (wi.classList.contains("is-pinned")) ogSet(mB > 0.6);   /* v667: the copy and the four points start while Location settles (was > 0.96) */   /* v287: once Location has landed (phones: the observer) */
+    if (wi.classList.contains("is-pinned")) ogSet(mB > 0.3);   /* v703: with Location's own entrance */   /* v667: the copy and the four points start while Location settles (was > 0.96) */   /* v287: once Location has landed (phones: the observer) */
     /* header link: the offices part of the stage belongs to "Private offices" */
     { /* header link: which part of the stage is on screen, nothing once it has gone */
       const r = wi.getBoundingClientRect();

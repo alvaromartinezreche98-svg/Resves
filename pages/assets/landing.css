@@ -14699,3 +14699,11 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .inc.is-shown .inc__list .wi__icon.is-line::before { transform: scale(1) !important; transition: transform 0.6s var(--ease-out) calc(var(--i, 0) * 150ms + 650ms + var(--r, 0) * 70ms) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .inc.is-shown .inc__list li:hover .wi__icon.is-line::before { transform: scale(1.15) !important; transition-delay: 0s !important; }
 }
+/* v703 Private offices · Location: no photo flying in / out — on arrival the arched photo rises and settles in,
+   the map and the copy follow (timed, landing.js og-in) */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root body.lp .wi.is-pinned .og [data-og-pic] { translate: 0 60px; scale: 0.92; transition: translate 0.4s ease, scale 0.4s ease; }
+  html:root:root:root:root:root:root body.lp .wi.is-pinned .og.og-in [data-og-pic] { translate: 0 0; scale: 1; transition: translate 1.3s var(--ease-out) 0.1s, scale 1.3s var(--ease-out) 0.1s; }
+}
+/* v703: the first Location photo is no longer handed over by the flight — it shows on its own */
+html:root:root:root:root body.lp .wi.is-pinned:not(.is-landed) [data-og-first] { visibility: visible !important; }
