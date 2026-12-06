@@ -946,7 +946,22 @@ def about(lang, c, community):
         return (f'<span class="ax__ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
                 f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></span>')
     stars = '<span class="ax__stars" aria-hidden="true">' + '<svg><use href="#i-star"/></svg>' * 5 + '</span>'
-    nums = ''.join(f'<li class="ax__stat" style="--k:{k}">{_ic(("wi-calendar", "wi-smile", "wi-desk", "wi-layout")[k])}'
+    # v697: four drawings of their own, thin, each with a slanted colour block behind its main shape (the client's icon
+    #   motif): a calendar with a starred day · a speech bubble with a star · a desk with chair and laptop · an office door
+    AX = [
+        ('7,22 30,22 26,40 3,40', ['M6 11h36v30H6z', 'M6 19h36', 'M15 6v9M33 6v9', 'M12 25h4M20 25h4M28 25h4M12 32h4M20 32h4',
+                                    'M33 28.5l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z']),
+        ('14,12 40,12 34,34 8,34', ['M6 9h36v24H20l-8 7v-7H6z', 'M24 13.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z']),
+        ('10,10 30,10 26,28 6,28', ['M2 42h44', 'M3 28h27M6 28v14M27 28v14', 'M8 28l3-14h15l-3 14', 'M33 9h8a2.5 2.5 0 0 1 2.5 2.5V24H30.5V11.5A2.5 2.5 0 0 1 33 9z',
+                                    'M29 24h16v3H29zM37 27v7M31 42l6-8 6 8']),
+        ('14,10 30,10 26,30 10,30', ['M2 44h44', 'M8 44V4h24v40', 'M32 4l10 4.5v31L32 44', 'M38.5 24v4', 'M15 9h10v7H15z', 'M18 11.5h4M18 14h4', 'M12 44V20h16v24']),
+    ]
+    def _ic2(k):
+        blk, ds = AX[k]
+        paths = ''.join(f'<path pathLength="1" style="--pj:{j}" d="{d}"/>' for j, d in enumerate(ds))
+        return (f'<span class="ax__ic ax__ic--v2" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" '
+                f'stroke-linecap="round" stroke-linejoin="round" focusable="false"><polygon class="ax__blk" stroke="none" points="{blk}"/>{paths}</svg></span>')
+    nums = ''.join(f'<li class="ax__stat" style="--k:{k}">{_ic2(k)}'
                    f'<span class="ax__n anum__n" data-count="{n}" data-dec="{d}">{n}</span><span class="ax__l">{l}</span>{stars if k == 1 else ""}</li>'
                    for k, (n, l, d) in enumerate(t['stats']))
     # v526 two sections: (a) who we are — label, the claim as the title, our purpose as its line, a photo in an arch;
