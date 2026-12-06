@@ -3771,6 +3771,7 @@ document.addEventListener('click', (e) => {
   const tr = document.querySelector('.osx--grid .osx__track'); if (!tr) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { tr.classList.add('is-in'); return; }
   tr.classList.add('is-armed');
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tr.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+  /* v693: only once the cards are well on screen (they had played before they were seen) */
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tr.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.4 });
   io.observe(tr);
 })();
