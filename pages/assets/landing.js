@@ -3659,7 +3659,16 @@ document.addEventListener('click', (e) => {
     const n = document.createElement('p'); n.className = 'inc__num'; n.textContent = `0${i + 1}`;
     const h = document.createElement('h3'); h.className = 'inc__title'; h.textContent = ((g.querySelector('h3') || {}).textContent || '').trim();
     const ul = document.createElement('ul'); ul.className = 'inc__list';
-    g.querySelectorAll('.wi__list li').forEach((li) => { const c = li.cloneNode(true); c.removeAttribute('style'); c.querySelectorAll('[data-lr]').forEach((x) => x.removeAttribute('data-lr')); ul.append(c); });
+    g.querySelectorAll('.wi__list li').forEach((li, j) => {
+      const c = li.cloneNode(true); c.removeAttribute('style'); c.querySelectorAll('[data-lr]').forEach((x) => x.removeAttribute('data-lr'));
+      /* v665: the client's own icon family (bold line + a slanted colour block) where it has the drawing; the others
+         keep our line icon, drawn bolder with the same kind of colour block */
+      const ic = c.querySelector('.wi__icon'), key = ic && ic.dataset.ic;
+      const im = key && document.querySelector(`symbol#${key} image`), src = im && (im.dataset.href || im.getAttribute('href'));
+      if (ic && src) { ic.textContent = ''; const img = document.createElement('img'); img.src = src; img.alt = ''; img.width = 192; img.height = 192; img.loading = 'lazy'; img.decoding = 'async'; ic.append(img); ic.classList.add('is-own'); }
+      else if (ic) { const a = document.createElement('i'); a.className = 'inc__acc'; a.style.setProperty('--acc', ['var(--leaf-400, var(--green-600))', 'var(--color-accent)', 'var(--linho-200)', 'var(--mist-300, var(--color-line))'][(i * 5 + j) % 4]); ic.prepend(a); ic.classList.add('is-line'); }
+      ul.append(c);
+    });
     b.append(n, h, ul); wrap.append(b); return b;
   });
   stage.append(inc);
@@ -3671,9 +3680,10 @@ document.addEventListener('click', (e) => {
     const keep = intro.style.transform; intro.style.transform = 'none';
     const S = stage.getBoundingClientRect(), I = intro.getBoundingClientRect();
     const rs = kids.map((k) => k.getBoundingClientRect());
+    const lead0 = intro.querySelector('.wi__lead'), leadB = lead0 ? lead0.getBoundingClientRect().bottom : null;
     intro.style.transform = keep;
     const top = Math.min(...rs.map((r) => r.top)) - S.top, bot = Math.max(...rs.map((r) => r.bottom)) - S.top;
-    const lead = intro.querySelector('.wi__lead'), lb = lead ? lead.getBoundingClientRect().bottom - S.top : bot;
+    const lb = leadB != null ? leadB - S.top : bot;
     return { top, h: bot - top, hd: lb - top, origin: top - (I.top - S.top), H: stage.clientHeight, head: header ? header.offsetHeight : 72 };
   };
   const off = () => { document.documentElement.classList.remove('inc-on'); intro.style.removeProperty('--inc-o'); intro.style.removeProperty('transform'); intro.style.removeProperty('transform-origin'); inc.style.opacity = '0'; inc.style.visibility = 'hidden'; };

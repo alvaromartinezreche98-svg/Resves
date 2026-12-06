@@ -14282,3 +14282,20 @@ html:root:root:root body.lp main #floors#floors#floors .wk__card .wk__text { fon
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .inc__row { align-items: stretch; align-content: start; } .inc__row > .inc__box { height: auto; } }
 /* v663 Private offices intro: the desk icon under the line, a size up */
 @media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { --orb-w: clamp(84px, 6.5vw, 116px); } }
+/* v665 What's included boxes: the client's icon family (their bold line drawings with a slanted colour block, from the
+   original site); the four items they have no drawing for get our line icon drawn bolder on the same kind of block */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .inc__list .wi__icon { width: clamp(40px, 5.4svh, 52px) !important; height: clamp(40px, 5.4svh, 52px) !important; }
+  .inc__list .wi__icon::before { content: none !important; }
+  .inc__list .wi__icon.is-own img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .inc__list .wi__icon.is-line .wi__line { stroke-width: 2.6; padding: 4px; box-sizing: border-box; }
+  .inc__list .wi__icon.is-line .wi__line path { stroke-width: 2.6; }
+  .inc__acc { position: absolute; z-index: 0; right: 4%; bottom: 10%; width: 46%; height: 46%; background: var(--acc); transform: skewX(-22deg); }
+  .inc__list li { gap: var(--space-4) !important; }
+}
+@media (min-width: 900px) and (max-height: 780px) and (prefers-reduced-motion: no-preference) {
+  .inc__list .wi__icon { width: 34px !important; height: 34px !important; }
+}
+@media (min-width: 900px) and (min-height: 781px) and (prefers-reduced-motion: no-preference) {
+  .inc__list .wi__icon { width: clamp(44px, 6svh, 56px) !important; height: clamp(44px, 6svh, 56px) !important; }
+}
