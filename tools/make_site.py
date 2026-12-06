@@ -22,13 +22,21 @@ ALT = {
         'meeting-room': 'Meeting room with a long table and chairs, where workshops and gatherings take place',
         'plant-wall-art': 'White wall with hanging plants and small framed prints above a desk',
         'private-office-whiteboard': 'Private office with desks along the wall and a whiteboard',
-        'private-office-wood-door': 'Private office with a wooden door, a shared worktable and black task chairs'},
+        'private-office-wood-door': 'Private office with a wooden door, a shared worktable and black task chairs',
+        'community-coworking': 'The main floor under the skylight: members at the long desks, hanging plants and framed prints',
+        'focus-desk-headphones': 'A member working with headphones at a desk under hanging plants and colourful art',
+        'members-at-desk-art': 'Two members working at a shared wooden desk beside framed portraits',
+        'reception-team': 'The wooden reception desk with the team, yellow ducts and a neon sign'},
  'pt': {'kitchen-coffee-corner': 'Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais',
         'lounge-window-plants': 'Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas',
         'meeting-room': 'Sala de reunião com mesa comprida e cadeiras, onde decorrem workshops e encontros',
         'plant-wall-art': 'Parede branca com plantas suspensas e pequenos quadros por cima de uma secretária',
         'private-office-whiteboard': 'Escritório privado com secretárias junto à parede e um quadro branco',
-        'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas'},
+        'private-office-wood-door': 'Escritório privado com porta de madeira, mesa de trabalho partilhada e cadeiras pretas',
+        'community-coworking': 'O piso principal sob a claraboia: membros nas mesas compridas, plantas suspensas e quadros',
+        'focus-desk-headphones': 'Uma pessoa a trabalhar de auscultadores numa secretária sob plantas suspensas e arte colorida',
+        'members-at-desk-art': 'Duas pessoas a trabalhar numa mesa de madeira partilhada, ao lado de retratos emoldurados',
+        'reception-team': 'A receção em madeira com a equipa, condutas amarelas e um letreiro néon'},
 }
 
 URLS = {'memberships': ('/membership/', '/pt/planos/'), 'features': ('/the-space/', '/pt/o-espaco/'), 'about': ('/about/', '/pt/sobre-nos/'),
@@ -850,10 +858,10 @@ def _stamp(t, lang):
             f'<svg class="ast__ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{paths}</svg></div>')
 
 
-AHS = {'en': [('lounge-window-plants', 'Lounge'), ('plant-wall-art', 'Plant wall'), ('meeting-room', 'Meeting room'),
-               ('kitchen-coffee-corner', 'Kitchen'), ('private-office-wood-door', 'Private offices')],
-       'pt': [('lounge-window-plants', 'Sala de estar'), ('plant-wall-art', 'Parede verde'), ('meeting-room', 'Sala de reuniões'),
-               ('kitchen-coffee-corner', 'Cozinha'), ('private-office-wood-door', 'Escritórios privados')]}
+AHS = {'en': [('lounge-window-plants', 'Lounge'), ('community-coworking', 'Main floor'), ('focus-desk-headphones', 'Focus desks'),
+               ('members-at-desk-art', 'Shared desks'), ('reception-team', 'Reception')],   # v654: the warmest photos (people, light), they also land in the arch
+       'pt': [('lounge-window-plants', 'Sala de estar'), ('community-coworking', 'Piso principal'), ('focus-desk-headphones', 'Secretárias'),
+               ('members-at-desk-art', 'Mesas partilhadas'), ('reception-team', 'Receção')]}
 
 
 def about_hero(lang, p, visit):

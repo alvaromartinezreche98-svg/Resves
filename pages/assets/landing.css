@@ -14196,3 +14196,6 @@ html:root:root:root body.lp .ahs__seg:focus-visible { outline: 2px solid var(--c
   html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__foot { padding-top: var(--space-3) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__head { margin-bottom: var(--space-4) !important; }
 }
+/* v654 About · Who we are: no line (hairline + clay bar) above Our purpose (on request) */
+html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose { border-top: 0 !important; padding-top: 0 !important; }
+html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose::before { content: none !important; }
