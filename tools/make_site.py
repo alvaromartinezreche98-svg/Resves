@@ -867,9 +867,9 @@ def about_hero(lang, p, visit):
     sl = AHS[lang]; n = len(sl); where = 'Campo de Ourique, Lisboa'
     slides = ''.join(f'\n        <figure class="ahs__slide{" is-on" if k == 0 else ""}" data-k="{k}">{img(name, lang, "(min-width: 1440px) 1380px, 96vw", lazy=k > 0)}</figure>'
                      for k, (name, _) in enumerate(sl))
-    cards = ''.join(f'\n            <li><button class="ahs__card{" is-on" if k == 0 else ""}" type="button" data-k="{k}" aria-label="{t} ({k + 1} / {n})">'
-                    f'<img src="/img/{name}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">'
-                    f'<span class="ahs__cn"><b>{t}</b><span>{where}</span></span></button></li>' for k, (name, t) in enumerate(sl))
+    # v652: the photo cards are gone (on request) — one quiet bar of segments, each a button to its photo
+    segs = ''.join(f'<li><button class="ahs__seg{" is-on" if k == 0 else ""}" type="button" data-k="{k}" aria-label="{t} ({k + 1} / {n})"{" aria-current=\"true\"" if k == 0 else ""}><i></i></button></li>'
+                   for k, (name, t) in enumerate(sl))
     return f"""<section class="ahs" id="top" data-tone="paper" aria-labelledby="hero-title" data-acf="hero" data-ahs>
     <div class="container ahs__wrap">
       <div class="ahs__box">
@@ -883,9 +883,8 @@ def about_hero(lang, p, visit):
           <div class="ahs__actions">{visit}<a class="btn btn--outline ahs__ghost" href="{p["b2"][1]}">{p["b2"][0]}{ARROW}</a></div>
         </div>
         <div class="ahs__nav">
-          <p class="ahs__count" aria-hidden="true"><span class="ahs__now">01</span><span class="ahs__bar"><i></i></span><span>{n:02d}</span></p>
-          <div class="ahs__cards"><ul class="ahs__track" aria-label="{"Photos of the space" if en else "Fotografias do espaço"}">{cards}
-          </ul></div>
+          <p class="ahs__count" aria-hidden="true"><span class="ahs__now">01</span><span class="ahs__of">/ {n:02d}</span></p>
+          <ol class="ahs__segs" aria-label="{"Photos of the space" if en else "Fotografias do espaço"}">{segs}</ol>
         </div>
       </div>
     </div>

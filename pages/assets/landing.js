@@ -3246,8 +3246,8 @@
    leaves the box, shrinks and takes the arch, landing as that section's photo (reversible, scroll-driven). */
 (() => {
   const sec = document.querySelector('[data-ahs]'); if (!sec) return;
-  const box = sec.querySelector('.ahs__box'), slides = [...sec.querySelectorAll('.ahs__slide')], cards = [...sec.querySelectorAll('.ahs__card')];
-  const track = sec.querySelector('.ahs__track'), bar = sec.querySelector('.ahs__bar i'), now = sec.querySelector('.ahs__now');
+  const box = sec.querySelector('.ahs__box'), slides = [...sec.querySelectorAll('.ahs__slide')], cards = [...sec.querySelectorAll('.ahs__card, .ahs__seg')];
+  const track = sec.querySelector('.ahs__track'), bar = sec, now = sec.querySelector('.ahs__now');
   const copy = sec.querySelector('.ahs__copy'), nav = sec.querySelector('.ahs__nav'), slidesEl = sec.querySelector('.ahs__slides'), shade = sec.querySelector('.ahs__shade');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, n = slides.length, DUR = 6500;
   let cur = 0, start = performance.now(), hold = false, flying = false, visible = true;
@@ -3255,8 +3255,8 @@
   const go = (k) => {
     cur = (k + n) % n; start = performance.now();
     slides.forEach((s, i) => s.classList.toggle('is-on', i === cur));
-    cards.forEach((c, i) => { c.classList.toggle('is-on', i === cur); c.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
-    track.style.setProperty('--at', String(Math.min(cur, Math.max(0, n - 2))));
+    cards.forEach((c, i) => { c.classList.toggle('is-on', i === cur); if (i === cur) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); c.classList.toggle('is-past', i < cur); });
+    if (track) track.style.setProperty('--at', String(Math.min(cur, Math.max(0, n - 2))));
     now.textContent = String(cur + 1).padStart(2, '0');
   };
   cards.forEach((c, i) => c.addEventListener('click', () => go(i)));

@@ -14155,3 +14155,25 @@ html:root:root:root:root:root:root:root:root:root body.lp .fu__book .qm__form .s
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc:hover,
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc[data-pos]:hover { z-index: 2 !important; background: var(--white) !important; opacity: 1 !important; transform: translate3d(0, -4px, 0) !important; box-shadow: var(--shadow-lift) !important; }
 }
+/* v652 About hero: the photo cards are gone (on request) — one quiet nav bar instead: the count (02 / 05) and a row of
+   segments, one per photo. Each segment is a button (tall hit area, thin line); the current one fills with the timer,
+   the ones before it are full, hover brightens and thickens a line. */
+html:root:root:root body.lp .ahs__nav { right: clamp(var(--space-5), 3vw, var(--space-7)); left: auto; bottom: clamp(var(--space-5), 3vw, var(--space-7)); width: min(24rem, 34%); display: flex; align-items: center; gap: var(--space-4); }
+html:root:root:root body.lp .ahs__count { margin: 0; flex: none; gap: var(--space-2); align-items: baseline; }
+html:root:root:root body.lp .ahs__now { font-size: var(--fs-body); }
+html:root:root:root body.lp .ahs__of { font-weight: 500; color: color-mix(in srgb, var(--color-text-on-dark) 65%, transparent); }
+html:root:root:root body.lp .ahs__segs { flex: 1; display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+html:root:root:root body.lp .ahs__segs li { flex: 1; min-width: 0; }
+html:root:root:root body.lp .ahs__seg { position: relative; display: block; width: 100%; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+html:root:root:root body.lp .ahs__seg i { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--color-text-on-dark) 32%, transparent); transition: height 0.2s ease, margin-top 0.2s ease, background-color 0.2s ease; }
+html:root:root:root body.lp .ahs__seg i::after { content: ""; position: absolute; inset: 0; background: var(--color-text-on-dark); transform-origin: left; transform: scaleX(0); }
+html:root:root:root body.lp .ahs__seg.is-past i::after { transform: scaleX(1); }
+html:root:root:root body.lp .ahs__seg.is-on i::after { transform: scaleX(var(--ap, 0)); }
+html:root:root:root body.lp .ahs__seg:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root body.lp .ahs__seg:hover i { height: 5px; margin-top: -2.5px; background: color-mix(in srgb, var(--color-text-on-dark) 55%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { html:root:root:root body.lp .ahs__seg.is-on i::after { transform: scaleX(1); } }
+@media (max-width: 899px) {
+  html:root:root:root body.lp .ahs__nav { left: var(--space-5); right: var(--space-5); width: auto; bottom: var(--space-4); }
+}
