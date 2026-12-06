@@ -419,6 +419,8 @@
   { const S0 = SEG.s0, S1 = SEG.s1, c = (S1 - S0) * 0.72, f = (k) => (k <= S0 ? k : k <= S1 ? S0 + (k - S0) * 0.28 : k - c) / (1 - c);
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1', 'p0', 'p1']) SEG[k] = f(SEG[k]);
     SEG.op = SEG.op / (1 - c); }
+  /* v712: with offices + Location moved out, the stage holds What's included only (433 → 260svh): the same scroll px */
+  if (wi && !wi.querySelector('.po2')) { const f = (433 - 100) / (260 - 100); for (const k of Object.keys(SEG)) SEG[k] *= f; }
   window.resvesSEG = SEG;   /* v262: the travelling circle reads the scene's scroll map */
   const steps = (t, n) => {                                             /* rests on each step */
     const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
@@ -744,7 +746,7 @@
     const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && (tall.matches || narrow.matches);
     hero.classList.toggle('is-pinned', pinHero);
     if (!pinHero) { clearMedia(); hStage.removeAttribute('style'); next.classList.add('is-on'); }
-    const pinWi = false;   /* v710: What's included · offices · Location scroll as ordinary sections (on request); each plays in on arrival */
+    const pinWi = pin;     /* v712: What's included pins again; offices + Location sit after it as plain sections (tools/po_flow.py) */
     if (!pinWi) {
       /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
       [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
@@ -3752,7 +3754,7 @@ document.addEventListener('click', (e) => {
     intro.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
     const below = dockTop + geo.hd * 0.72 + 44;                           /* where the boxes start, under the docked statement */
     inc.style.setProperty('--inc-top', `${Math.round(below)}px`);
-    const e = ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012)));   /* leave before the pricing */
+    const e = wi.querySelector('.po2') ? ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012))) : 0;   /* leave before the pricing (v712: none left in the stage — it simply scrolls on) */
     inc.style.visibility = t > 0.25 && e < 1 ? 'visible' : 'hidden';
     inc.style.opacity = (1 - e).toFixed(3);
     intro.style.setProperty('--inc-o', (1 - e).toFixed(3));
@@ -3791,10 +3793,8 @@ document.addEventListener('click', (e) => {
 /* v710 Private offices (desktop, no pinned stage): each part of What's included · offices · Location rises in when it
    comes into view; the parts of one row follow each other (--sx) */
 (() => {
-  const wi = document.querySelector('[data-wi]'); if (!wi || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wi = document.querySelector('[data-wi]') && document.querySelector('main'); if (!wi || !document.querySelector('.wi--flow') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groups = [
-    [...wi.querySelectorAll('.ox__intro > *')],
-    [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')],
     [...wi.querySelectorAll('.po2__head > *, .po2__title, .po2__intro')],
     [...wi.querySelectorAll('.po2__col')],
     [...wi.querySelectorAll('.po2__foot')],
@@ -3805,7 +3805,10 @@ document.addEventListener('click', (e) => {
   const wide = matchMedia('(min-width: 900px)');
   let armed = [], q = false;
   /* data attributes (some scripts here rewrite these elements' class / style) */
-  const check = () => { q = false; const lim = innerHeight * 0.88; armed = armed.filter((el) => { if (el.getBoundingClientRect().top < lim) { el.dataset.sx = 'in'; return false; } return true; }); };
+  const ogOne = document.querySelector('.wi--flow .og__one'), ogList = ogOne && ogOne.querySelector('.og__list');
+  const check = () => { q = false; const lim = innerHeight * 0.88; armed = armed.filter((el) => { if (el.getBoundingClientRect().top < lim) { el.dataset.sx = 'in';
+    if (ogOne && ogOne.contains(el)) { ogOne.classList.add('og-go'); ogOne.querySelectorAll('[data-lr]').forEach((x) => x.classList.add('is-lr')); if (ogList) setTimeout(() => ogList.classList.add('is-drawn'), 300); }   /* v712: Location's own reveal, now outside the stage */
+    return false; } return true; }); };
   const arm = () => {
     if (!wide.matches) return;
     groups.forEach((g) => g.forEach((el, i) => { if (el.dataset.sx) return; el.dataset.sx = 'arm'; el.dataset.sxi = String(Math.min(i, 7)); armed.push(el); }));

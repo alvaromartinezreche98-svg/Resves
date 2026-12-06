@@ -14855,3 +14855,12 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og { z-index: 0; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .po2 { z-index: 1; }
 }
+/* v712 the pinned What's included stage is shorter (it holds What's included only); offices + Location follow as plain
+   sections (.wi--flow) */
+html:root:root:root:root:root:root:root body.lp .wi.is-pinned { height: 260svh !important; }
+html:root:root:root:root:root:root:root body.lp main > .wi--flow { height: auto !important; min-height: 0 !important; margin-top: 0 !important; padding: 0 !important; overflow: visible !important; }
+html:root:root:root:root:root:root:root body.lp main > .wi--flow#offices .po2 { padding-top: var(--sec-gap, 8rem) !important; }
+/* v712: nothing follows inside the stage any more — its track never fades for the pricing */
+html.inc-on:root:root:root:root:root:root:root:root body.lp .wi.is-pinned .wi__track { opacity: 1 !important; }
+/* v712: the desktop boxes layer has no place on phones (it took up space under What's included) */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { .inc { display: none !important; } }

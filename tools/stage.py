@@ -87,6 +87,7 @@ def main(out):
     import make_site
     import short_copy
     import quote_dialog
+    import po_flow
     import heading_marker
     import features
     import btn_label
@@ -125,6 +126,7 @@ def main(out):
             html = re.sub(r'\s*<section class="section ct[^"]*" id="contact".*?</section>', '', html, count=1, flags=re.S)
         # v649: the homepage has no Get in touch section any more: every "/#contact" fallback goes to the Contact page
         html = html.replace('href="/pt/#contact"', 'href="/pt/contacto/"').replace('href="/#contact"', 'href="/contact/"')
+        html = po_flow.apply(html, dest)                 # v712: offices + Location out of the pinned stage
         html = quote_dialog.apply(html, dest)            # v657: Request a quote opens its own pop-up
         html = quote_dialog.page_form(html, dest)        # v666: the offices quote form like the Contact form
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
