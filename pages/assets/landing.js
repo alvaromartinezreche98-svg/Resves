@@ -2696,6 +2696,22 @@
   }
   const pin = hero.querySelector('.mj__pin'), slot = hero.querySelector('[data-mj-slot]'), film = hero.querySelector('[data-mj-film]'), wrap = hero.querySelector('.mj__wrap'), tickEl = hero.querySelector('.mj__tick');
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  /* v684: the slot (and so the small film) moves out of the middle row to the upper left of "Coworking", tilted;
+     the middle row keeps only the changing word, centred and larger */
+  const s1 = hero.querySelector('.mj__s1'), ttl = hero.querySelector('.mj__title'), wideMj = matchMedia('(min-width: 768px)');
+  const placeSlot = () => {
+    const on = wideMj.matches && hero.classList.contains('mj--c') && s1 && ttl;
+    hero.classList.toggle('mj--tl', !!on);
+    if (!on) { slot.style.left = slot.style.top = ''; return; }
+    const T = (slot.offsetParent || ttl).getBoundingClientRect(), S = s1.getBoundingClientRect(), w = slot.offsetWidth, h = slot.offsetHeight;
+    let L = S.left - T.left - w - 28, Tp = S.top - T.top - h * 0.62;       /* clear of the word, its corner just above the line */
+    slot.style.left = `${L.toFixed(1)}px`; slot.style.top = `${Tp.toFixed(1)}px`;
+    const R = slot.getBoundingClientRect();                                  /* correct for any offset inside its box */
+    L += (S.left - w - 28) - R.left; Tp += (S.top - h * 0.62) - R.top;
+    slot.style.left = `${L.toFixed(1)}px`; slot.style.top = `${Tp.toFixed(1)}px`;
+    requestAnimationFrame(() => dispatchEvent(new Event('scroll')));   /* the film follows the slot's new place */
+  };
+  placeSlot(); addEventListener('resize', placeSlot); addEventListener('load', placeSlot); if (document.fonts) document.fonts.ready.then(placeSlot);
   let q = false;
   const tick = () => {
     q = false;
@@ -2706,7 +2722,8 @@
     const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
     const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
-    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(6, 20, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(0deg)`;
+    const tilt = c && hero.classList.contains('mj--tl') ? lerp(-7, 0, p) : 0;   /* v684: the small film sits tilted by "Coworking" and straightens as it opens */
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(10, 20, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(${tilt.toFixed(2)}deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
        closes again, so it plays each time */

@@ -14497,3 +14497,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__cards { width: min(100%, 44rem) !important; justify-self: end !important; margin-left: auto !important; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { height: clamp(190px, 28svh, 270px) !important; }
 }
+/* v684 Memberships hero: the small film by "Coworking" (upper left, tilted — landing.js .mj--tl); "from a day" and
+   "to a year" closer; the changing word alone in the middle row, centred and larger */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__title { position: relative !important; }
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__slot { position: absolute !important; width: clamp(150px, 12vw, 210px) !important; height: auto !important; aspect-ratio: 16 / 10; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__mid { justify-content: center !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__stk { margin: 0 auto !important; }
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__w { font-size: calc(var(--mjh) * 0.95) !important; }
+  html:root:root:root:root:root:root:root:root body.lp .mj--c.mj--tl .mj__rot { padding-block: 0.02em 0.06em !important; }
+}
