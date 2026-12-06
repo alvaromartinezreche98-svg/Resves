@@ -13881,3 +13881,18 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
   html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { padding-block: var(--space-2) !important; min-height: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin-top: 0 !important; font-size: var(--fs-small, 0.875rem) !important; }
 }
+
+/* v636 — Desktop (≥1024): every description paragraph is ONE size, 20px (--fs-desc).
+   Was 21.6–25.6px (fluid --fs-lead / --t-lead); headings, statements, card body text (17) and fine print untouched. */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root { --fs-sec-desc: var(--fs-desc); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(
+    .uh__sub, .fh__sub, .ahs__sub, .mj__sub,
+    .un__lead, .un__text, .abs__lead, .abs__text, .cx__text,
+    .aw__text, .apn__tag, .apn__note, .ax__lead,
+    .tm__intro p, .mj__otext, .osx__lead, .osx__text,
+    .wi__lead, .wi__text, .og__lead, .og__big,
+    .fq__intro, .qm__lead, .qm__text, .fu__blead,
+    .nf__text, .fe__desc, .bp__dek, .bp__text p:not([class*="bp__cta"])
+  ) { font-size: var(--fs-desc) !important; }
+}

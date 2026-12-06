@@ -400,6 +400,7 @@
   --fs-h2:      min(clamp(2rem, 1.05rem + 3.4vw, 4.25rem), 7.4vh);     /* every section H2: 32 → 66; capped so pinned one-screen scenes fit */
   --fs-h3:      clamp(1.5rem, 0.95rem + 1.1vw, 2rem);                  /* card titles: 24 → 31 → 32 */
   --fs-lead:    clamp(1.125rem, 0.95rem + 0.55vw, 1.5rem);             /* large intro paragraphs: 18 → 23 → 24 */
+  --fs-desc:    1.25rem;                                               /* 20: every section description on desktop (v636) */
   --fs-body:    clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);              /* 16 → 17 */
   --fs-small:   0.875rem;                                              /* 14: meta, fine print, buttons small */
   --fs-eyebrow: 0.75rem;                                               /* 12: uppercase labels, counters */
