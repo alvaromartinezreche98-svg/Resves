@@ -744,7 +744,8 @@
     const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && (tall.matches || narrow.matches);
     hero.classList.toggle('is-pinned', pinHero);
     if (!pinHero) { clearMedia(); hStage.removeAttribute('style'); next.classList.add('is-on'); }
-    if (!pin) {
+    const pinWi = false;   /* v710: What's included · offices · Location scroll as ordinary sections (on request); each plays in on arrival */
+    if (!pinWi) {
       /* the pinned scenes write inline geometry; the stacked layout must not inherit any of it */
       [ogMap, ogWhere, wiZoom, carry].forEach((el) => el && el.removeAttribute('style'));
       ogCards.forEach((el) => { el.style.transform = el.style.opacity = ''; });
@@ -766,7 +767,7 @@
       if (tmSlot) { tmSlot.style.removeProperty('--slot-o'); tmSlot.style.removeProperty('--tg'); }
     }
     moveD = null; carryR = null; ogMapRect = null;
-    if (wi) wi.classList.toggle('is-pinned', pin);
+    if (wi) wi.classList.toggle('is-pinned', pinWi);
     placeAnchor(); placeHeroAnchor();
     hTarget = null; render();
   };
@@ -3785,4 +3786,31 @@ document.addEventListener('click', (e) => {
   /* v693: only once the cards are well on screen (they had played before they were seen) */
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tr.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.4 });
   io.observe(tr);
+})();
+
+/* v710 Private offices (desktop, no pinned stage): each part of What's included · offices · Location rises in when it
+   comes into view; the parts of one row follow each other (--sx) */
+(() => {
+  const wi = document.querySelector('[data-wi]'); if (!wi || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const groups = [
+    [...wi.querySelectorAll('.ox__intro > *')],
+    [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')],
+    [...wi.querySelectorAll('.po2__head > *, .po2__title, .po2__intro')],
+    [...wi.querySelectorAll('.po2__col')],
+    [...wi.querySelectorAll('.po2__foot')],
+    [...wi.querySelectorAll('.og__left > *, .og__right > :not(.og__list)')],
+    [...wi.querySelectorAll('.og__map, .og__pic[data-og-first]')],
+    [...wi.querySelectorAll('.og__list > li')],
+  ];
+  const wide = matchMedia('(min-width: 900px)');
+  let armed = [], q = false;
+  /* data attributes (some scripts here rewrite these elements' class / style) */
+  const check = () => { q = false; const lim = innerHeight * 0.88; armed = armed.filter((el) => { if (el.getBoundingClientRect().top < lim) { el.dataset.sx = 'in'; return false; } return true; }); };
+  const arm = () => {
+    if (!wide.matches) return;
+    groups.forEach((g) => g.forEach((el, i) => { if (el.dataset.sx) return; el.dataset.sx = 'arm'; el.dataset.sxi = String(Math.min(i, 7)); armed.push(el); }));
+    requestAnimationFrame(check);
+  };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true });
+  arm(); wide.addEventListener('change', arm);
 })();

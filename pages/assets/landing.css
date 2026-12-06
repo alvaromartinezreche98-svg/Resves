@@ -14768,3 +14768,83 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media (hover: hover) and (pointer: fine) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link { background-color: var(--color-text) !important; color: var(--white) !important; }
 }
+/* ==========================================================================
+   v710 Private offices: What's included · offices · Location as ordinary sections on desktop (no pinned stage) —
+   each lays out on the page width and plays in when it arrives (landing.js .sx-in)
+   ========================================================================== */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) { height: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) :is(.wi__stage, .wi__track) { position: static !important; height: auto !important; overflow: visible !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) :is(.ox__objs, .ox__row, .ox__num, .ox__phspace, .wi__zoom) { display: none !important; }
+  /* What's included: the statement, then three boxes */
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(var(--space-4), 1.6vw, var(--space-5)); width: calc(100% - 2 * clamp(1.25rem, 4.2vw, 4.5rem)); max-width: var(--page-max); margin: 0 auto; padding: var(--sec-gap, 8rem) 0 0 !important; position: relative; min-height: 0 !important; height: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro { grid-column: 1 / -1; display: grid !important; justify-items: center; text-align: center; gap: var(--space-3); position: static !important; min-height: 0 !important; height: auto !important; padding: 0 0 clamp(var(--space-6), 5svh, var(--space-8)) !important; margin: 0 !important; background: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro::before { content: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro > * { margin: 0 !important; max-width: 46rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro .wi__half { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro .wi__lead { font-size: var(--fs-desc) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__intro .wi__text { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__stage:not(.ox__intro) {
+    position: relative !important; inset: auto !important; display: grid !important; align-content: start; gap: var(--space-3); min-height: 0 !important; height: auto !important; margin: 0 !important;
+    padding: clamp(var(--space-5), 2vw, var(--space-6)) !important; background: var(--white) !important; border-radius: var(--radius-card) !important; box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-rest) !important;
+    opacity: 1 !important; visibility: visible !important; transform: none !important; clip-path: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .ox__h { margin: 0 0 var(--space-1) !important; font-size: clamp(1.25rem, 0.9rem + 0.7vw, 1.625rem) !important; line-height: 1.15 !important; text-transform: none !important; letter-spacing: -0.01em !important; text-align: left !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .ox__side { position: static !important; display: block !important; width: auto !important; padding: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__list { display: grid !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; grid-template-columns: 1fr !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__list li { display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-4) !important; padding: 10px 0 !important; border-top: 1px solid var(--color-line); opacity: 1 !important; transform: none !important; text-align: left !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__list li:first-child { border-top: 0; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__icon { position: relative; width: 44px !important; height: 44px !important; margin: 0 !important; background: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__icon .wi__ic { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__icon .wi__line { display: block !important; position: relative; z-index: 1; width: 100% !important; height: 100% !important; stroke-width: 1.6 !important; color: var(--color-text); }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__icon .wi__line path { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__icon::before { content: "" !important; position: absolute; z-index: 0; inset: auto -6% -4% auto !important; width: 62% !important; height: 62% !important; border-radius: 50% !important; background: var(--ic-c1) !important; opacity: 1 !important; transform: scale(var(--ics, 1)) !important; transition: transform 0.6s var(--ease-out) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__stage:nth-of-type(3) .wi__icon::before { background: var(--ic-c3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > .ox__stage:nth-of-type(4) .wi__icon::before { background: var(--ic-c2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox .wi__t { font-size: 1.0625rem !important; line-height: 1.4; color: var(--color-text) !important; opacity: 1 !important; transform: none !important; }
+  /* offices: the usual section rhythm */
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .po2 { position: relative !important; opacity: 1 !important; visibility: visible !important; padding: var(--sec-gap, 8rem) 0 0 !important; transform: none !important; }
+  /* Location: copy · map · arched photo on the page width */
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og {
+    position: relative !important; display: grid !important; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.85fr); grid-template-areas: "copy map pic"; align-items: center; gap: clamp(var(--space-5), 3vw, var(--space-8));
+    width: calc(100% - 2 * clamp(1.25rem, 4.2vw, 4.5rem)); max-width: var(--page-max); margin: 0 auto; padding: var(--sec-gap, 8rem) 0 var(--sec-gap, 8rem) !important; min-height: 0 !important; height: auto !important; opacity: 1 !important; visibility: visible !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__pics { grid-area: pic; position: relative !important; display: block !important; height: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__pic:not([data-og-first]) { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__pic[data-og-first] { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 4 / 5.4 !important; margin: 0 !important; border-radius: 999px 999px var(--radius-card) var(--radius-card) !important; overflow: hidden; opacity: 1 !important; visibility: visible !important; transform: none !important; outline: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__pic[data-og-first] img { width: 100%; height: 100%; object-fit: cover; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map { grid-area: map; position: relative !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; opacity: 1 !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__panel { grid-area: copy; position: relative !important; inset: auto !important; display: grid !important; gap: var(--space-5); width: auto !important; height: auto !important; padding: 0 !important; opacity: 1 !important; visibility: visible !important; transform: none !important; background: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__side { display: grid !important; gap: var(--space-3); position: static !important; width: auto !important; padding: 0 !important; transform: none !important; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__side > * { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__n { display: none !important; }
+  /* the entrance: every part rises in when it comes into view, one after another */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx] { opacity: 0 !important; translate: 0 36px; scale: 0.98; }
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx="in"] { opacity: 1 !important; translate: 0 0; scale: 1; transition: opacity 0.7s ease calc(var(--sx, 0) * 120ms), translate 1s var(--ease-out) calc(var(--sx, 0) * 120ms), scale 1s var(--ease-out) calc(var(--sx, 0) * 120ms) !important; }
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx="arm"] .wi__line path { stroke-dashoffset: 1 !important; }
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx="in"] .wi__line path { stroke-dashoffset: 0 !important; transition: stroke-dashoffset 0.8s var(--ease-in-out) calc(var(--sx, 0) * 120ms + 350ms + var(--pj, 0) * 90ms) !important; }
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx="arm"] .wi__icon::before { --ics: 0; }
+    html.js:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) [data-sx="in"] .wi__icon::before { transition: transform 0.6s var(--ease-out) calc(var(--sx, 0) * 120ms + 800ms) !important; }
+  }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__panel { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; grid-template-rows: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__side { grid-area: auto !important; grid-column: 1 !important; grid-row: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__list { display: grid !important; gap: var(--space-3); margin: var(--space-2) 0 0 !important; padding: 0; list-style: none; }
+}
+
+[data-sxi="0"] { --sx: 0; }
+[data-sxi="1"] { --sx: 1; }
+[data-sxi="2"] { --sx: 2; }
+[data-sxi="3"] { --sx: 3; }
+[data-sxi="4"] { --sx: 4; }
+[data-sxi="5"] { --sx: 5; }
+[data-sxi="6"] { --sx: 6; }
+[data-sxi="7"] { --sx: 7; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > article.ox__stage:nth-of-type(1) .wi__icon::before { background: var(--ic-c1) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > article.ox__stage:nth-of-type(2) .wi__icon::before { background: var(--ic-c3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .ox > article.ox__stage:nth-of-type(3) .wi__icon::before { background: var(--ic-c2) !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { margin-top: auto !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__desc { margin-bottom: var(--space-5) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__name { padding-right: 9.5em !important; }
