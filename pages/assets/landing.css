@@ -14848,3 +14848,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { margin-top: auto !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__desc { margin-bottom: var(--space-5) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__name { padding-right: 9.5em !important; }
+/* v711 Private offices: the offices section takes its own height (it was held at one screen, so its foot ran under
+   Location, which then caught the clicks on "Request a quote" / "Book a visit") */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .po2 { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og { z-index: 0; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .po2 { z-index: 1; }
+}
