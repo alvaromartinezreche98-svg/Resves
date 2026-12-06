@@ -3249,7 +3249,7 @@
   const box = sec.querySelector('.ahs__box'), slides = [...sec.querySelectorAll('.ahs__slide')], cards = [...sec.querySelectorAll('.ahs__card, .ahs__seg')];
   const track = sec.querySelector('.ahs__track'), bar = sec, now = sec.querySelector('.ahs__now');
   const copy = sec.querySelector('.ahs__copy'), nav = sec.querySelector('.ahs__nav'), slidesEl = sec.querySelector('.ahs__slides'), shade = sec.querySelector('.ahs__shade');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, n = slides.length, DUR = 6500;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, n = slides.length, DUR = 4000;   /* v658: 4 s a photo (was 6.5) */
   let cur = 0, start = performance.now(), hold = false, flying = false, visible = true;
   requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('is-in')));
   const go = (k) => {
