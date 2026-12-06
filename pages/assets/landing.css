@@ -14110,3 +14110,5 @@ html:root:root body.lp .lp-header.is-film .lang a { color: color-mix(in srgb, va
 html:root:root body.lp .lp-header.is-film .lang a[aria-current="true"] { color: var(--color-text) !important; background: var(--color-text-on-dark) !important; }
 html:root:root body.lp .lp-header.is-film .lp-header__cta.btn--outline { --btn-ring: var(--color-text-on-dark); --btn-fg: var(--color-text-on-dark); }
 html:root:root:root:root:root:root:root:root body.lp #main h2.cv__title { text-transform: uppercase !important; }
+/* v645: the rotating plan words (Memberships hero) keep only the white fill and the dark outline — no stacked colour shadows (on request) */
+html:root:root:root:root:root:root body.lp .mj--c .mj__w { text-shadow: none !important; }
