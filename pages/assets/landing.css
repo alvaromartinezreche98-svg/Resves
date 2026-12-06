@@ -14224,3 +14224,5 @@ html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose::before { 
 }
 /* v656 About · The space: "A few numbers about the place." on the right (on request) */
 html:root:root:root:root:root:root body.lp .ax .ax__lead { justify-self: end !important; text-align: right !important; margin-left: auto !important; }
+/* v660 The space · the two floor cards: their lines at 18px (on request) */
+html:root:root:root body.lp main #floors#floors#floors .wk__card .wk__text { font-size: 1.125rem !important; line-height: 1.5 !important; }
