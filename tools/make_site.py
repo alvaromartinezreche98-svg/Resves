@@ -366,11 +366,31 @@ def other_solutions(lang, c, oid):
 
 
 def pk_scene():
-    """v681: the Private offices workspace scene (heading_marker ORB_*), drawn thinner, under the Pick your plan head."""
-    import heading_marker as hm
-    acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(hm.ORB_ACCENTS))
-    paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(hm.ORB_PATHS))
-    return ('\n        <figure class="pk__scene" aria-hidden="true"><svg viewBox="24 22 178 98" fill="none" stroke="currentColor" stroke-width="2.4" '
+    """v681/v687: the workspace scene under the Pick your plan head, drawn thinner — v687: a floor line it stands on, the
+    chair reaching it, a framed picture on the wall, a mug by the laptop, the lamp's light and a rug block."""
+    P = ['M14 124h188',                                                 # the floor
+         'M33 44a10 10 0 0 1 10-10h14a10 10 0 0 1 10 10v28H33z',      # chair back
+         'M27 80h46',                                                   # seat
+         'M50 80v20M32 124l18-24 18 24M50 100v24',                       # stem and base (on the floor)
+         'M80 72h114M80 80h114',                                        # desk top
+         'M86 80v44M188 80v44M150 80v20h38',                           # legs (to the floor) and the drawer
+         'M110 72l6-28h36l-6 28',                                       # laptop (from behind)
+         'M155 72v-9h8v9M163 65.5a3 3 0 0 1 0 5',                      # mug
+         'M168 72h18M177 72l-9-26 17-11',                               # lamp: base and arm
+         'M183 37l15-8 6 12-16 7z',                                     # lamp shade
+         'M88 72l2-12h16l2 12',                                         # plant pot
+         'M98 60c-2-9-9-13-15-13c1 7 6 12 15 13M98 60c1-10 6-15 11-16c-1 8-5 14-11 16M98 60V44',   # leaves
+         'M122 6h32v22h-32z',                                           # a framed picture
+         'M126 25l8-9 6 6 4-4 7 7']                                     # its little landscape
+    A = [('un__acc--l', '196,46 182,72 210,72'),                       # the lamp's light
+         ('un__acc--s', '38,52 72,52 64,84 30,84'),                    # sage behind the chair
+         ('un__acc--y', '124,40 156,40 150,66 118,66'),                # yellow behind the laptop
+         ('un__acc--g', '90,36 110,36 104,58 84,58'),                  # green behind the plant
+         ('un__acc--r', '22,124 82,124 78,130 18,130'),                # a rug under the chair
+         ('un__acc--y', '140,8 156,8 152,20 136,20')]                  # a colour in the frame
+    acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(A))
+    paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(P))
+    return ('\n        <figure class="pk__scene" aria-hidden="true"><svg viewBox="10 2 202 130" fill="none" stroke="currentColor" stroke-width="2.4" '
             f'stroke-linecap="round" stroke-linejoin="round" focusable="false"><g class="un__accs" stroke="none">{acc}</g>{paths}</svg></figure>')
 
 

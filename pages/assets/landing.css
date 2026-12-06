@@ -14520,3 +14520,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__text { --r: 2; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot { --r: 3; }
 }
+/* v687 Pick your plan scene: the lamp's light and the rug blocks */
+.pk__scene .un__acc--l { fill: var(--color-accent); }
+.pk__side.is-drawn .pk__scene .un__acc--l { opacity: 0.28; }
+.pk__scene .un__acc--r { fill: var(--linho-200); }
+.pk__scene { width: clamp(170px, 15vw, 250px) !important; }
+.pk__scene .un__acc--r { fill: var(--sage-200); }
