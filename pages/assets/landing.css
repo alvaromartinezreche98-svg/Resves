@@ -14734,3 +14734,15 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media (hover: hover) and (pointer: fine) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:is(:hover, :focus-within)::before { transform: scaleX(1) !important; } }
 /* v707 Home Features cards: no 01–06 numbers (on request) */
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr::before { content: none !important; display: none !important; }
+/* v708 Private offices · office cards: the row on the page width (as the sections around), quieter cards (no size bar,
+   no desk mark), and room between each line and the rule under it — the same air above the card rules elsewhere */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 .po2__inner { width: calc(100% - 2 * clamp(1.25rem, 4.2vw, 4.5rem)) !important; max-width: var(--page-max) !important; margin-inline: auto !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col > .po2__area { background: none !important; padding-bottom: 0 !important; margin-bottom: var(--space-3) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__desks::before { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__desc { margin-bottom: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__link { margin-top: var(--space-4) !important; padding-top: var(--space-4) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__foot { margin-top: var(--space-5) !important; padding-top: var(--space-4) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__foot { margin-top: var(--space-3) !important; padding-top: var(--space-5) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__foot { padding-top: var(--space-5) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__text { margin-bottom: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 { grid-template-columns: minmax(0, 1fr) !important; }
