@@ -2864,20 +2864,29 @@
     walk(line); }
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
   let q = false;
+  /* v674: only the first scroll is the user's — once the section has pinned and the wordmark starts to grow, the rest
+     (zoom through the letters → the film opens → the line rises over it) plays on its own clock, slow and smooth.
+     Going back above the section resets it. */
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const DUR = 3400;
+  let z = 0, raf = 0, t0 = 0, played = false;
+  const setZ = (v) => {
+    z = v;
+    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.6) * 60).toFixed(3));
+    zoom.style.setProperty('--fv-o', (1 - clamp((z - 0.8) / 0.18)).toFixed(3));
+    if (z > 0.86 && !copy.classList.contains('is-on')) { copy.classList.add('is-on'); shade.classList.add('is-on'); }
+  };
+  const run = (now) => { const k = clamp((now - t0) / DUR); setZ((1 - Math.cos(Math.PI * k)) / 2); raf = k < 1 ? requestAnimationFrame(run) : 0; };
   const tick = () => {
     q = false;
-    const r = sec.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight));
-    const z = ease(clamp((p - 0.14) / 0.56));                 /* v438: 0.14 → 0.70, slower */
-    /* written straight on the few elements that read them (the variable router cannot write into SVG) */
-    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.6) * 60).toFixed(3));
-    zoom.style.setProperty('--fv-o', (1 - clamp((p - 0.6) / 0.1)).toFixed(3));
-    const tt = ease(clamp((p - 0.7) / 0.14)).toFixed(3);   /* the line comes in */
-    /* v462: the line no longer follows the scroll — once the film has opened it plays in on its own clock */
-    if (p > 0.66 && !copy.classList.contains('is-on')) { copy.classList.add('is-on'); shade.classList.add('is-on'); }
-    else if (p < 0.3 && copy.classList.contains('is-on')) { copy.classList.remove('is-on'); shade.classList.remove('is-on'); }
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    if (!played && -r.top > vh * 0.06) { played = true; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(run); }
+    else if (played && r.top > vh * 0.35) {   /* back above: ready to play again */
+      played = false; cancelAnimationFrame(raf); raf = 0; setZ(0); copy.classList.remove('is-on'); shade.classList.remove('is-on');
+    }
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', tick); tick();
+  addEventListener('resize', tick); setZ(0); tick();
   /* v631: the letters open one by one by writing an SVG attribute (letters stay black, their fill-opacity rises 0 → 1) frame by frame and re-pointing the
      mask each frame — Safari and Firefox cache a <mask> and never repaint it when its contents change through CSS */
   const mLetters = [...sec.querySelectorAll('.fv__l')], paper = sec.querySelector('.fv__paper'), mref = paper && paper.getAttribute('mask');

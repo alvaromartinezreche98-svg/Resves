@@ -14381,3 +14381,5 @@ html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transit
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot .btn { flex: 0 0 auto !important; }
 }
 @media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot { column-gap: var(--space-2) !important; } }
+/* v674 The space · the wordmark scene plays on its own after the first scroll — the pin needs far less scroll */
+@media (prefers-reduced-motion: no-preference) { :root:root:root:root:root:root:root body.lp main > .section.fv:not([hidden]) { height: 200svh; } }
