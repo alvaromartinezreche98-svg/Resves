@@ -2953,7 +2953,15 @@
     walk(ttl); }
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('osx-in'); io.disconnect(); } }), { threshold: 0.15 }); io.observe(sec); }
   else sec.classList.add('osx-in');
-  const live = () => matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches;
+  /* v677: no sideways track any more (on request) — three cards side by side, each with its own icon */
+  sec.classList.add('osx--grid');
+  if (art) cards.forEach((c, i) => {
+    const d = art.querySelector(`.osx__draw[data-k="${i}"]`); if (!d) return;
+    const ic = document.createElement('span'); ic.className = 'osx__icon'; ic.setAttribute('aria-hidden', 'true');
+    const blk = document.createElement('i'); blk.className = 'osx__blk'; ic.append(blk, d.cloneNode(true)); c.prepend(ic);
+  });
+  cards.forEach((c) => c.classList.add('is-on'));
+  const live = () => false;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   let q = false;
   const tick = () => {

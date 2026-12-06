@@ -14439,3 +14439,62 @@ html:root:root:root:root:root:root:root body.lp .mj--c .mj__w.is-out::before { t
 }
 html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__line { margin: var(--space-2) 0 0; font-weight: 700; color: var(--color-text); }
 html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__text { margin: 0; color: var(--color-text-muted); }
+/* v677 Memberships · Other solutions: out of the big panel — label, title and line centred on top; three cards side by
+   side (no sideways track), each with its own icon in the client's style (bold line on a slanted colour block);
+   hover: the card lifts, a colour bar draws along its top, the block grows behind the icon, the arrow turns */
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx.osx--grid { height: auto !important; min-height: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__pin { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; display: block !important; padding: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__panel { display: grid !important; justify-items: center; gap: 0; width: min(100% - 2 * var(--page-gutter, 24px), 1420px) !important; margin: 0 auto !important; padding: 0 !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; height: auto !important; overflow: visible !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__panel::before, html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__panel::after { content: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__art { display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__tab { position: static !important; margin: 0 0 var(--space-3) !important; padding: 0 !important; background: none !important; border-radius: 0 !important; justify-self: center; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__tab::before, html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__tab::after { content: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__head { position: static !important; display: grid; justify-items: center; text-align: center; gap: var(--space-3); max-width: 46rem; margin: 0 auto clamp(var(--space-6), 5svh, var(--space-8)) !important; padding: 0 !important; transform: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__title, html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__lead { margin: 0 !important; text-align: center !important; max-width: 100% !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__lead { max-width: 44ch !important; text-wrap: balance; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__track { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(var(--space-4), 1.6vw, var(--space-6)); width: 100%; transform: none !important; translate: none !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card {
+  --cc: var(--color-accent);
+  position: relative; display: flex !important; flex-direction: column; gap: var(--space-4); width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 !important;
+  padding: clamp(var(--space-5), 2vw, var(--space-7)) !important; background: var(--white) !important; border-radius: var(--radius-card) !important;
+  box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-rest) !important; overflow: hidden; opacity: 1 !important; transform: none;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out) !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:nth-child(2) { --cc: var(--green-600); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:nth-child(3) { --cc: var(--color-clay); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--cc); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease-out); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__icon { position: relative; display: block; width: 64px; height: 64px; flex: none; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__icon svg { position: relative; z-index: 1; display: block !important; width: 100% !important; height: 100% !important; stroke-width: 2.2 !important; color: var(--color-text); opacity: 1 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__icon svg path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__blk { position: absolute; z-index: 0; right: -4px; bottom: 2px; width: 52%; height: 52%; background: var(--cc); opacity: 0.85; transform: skewX(-18deg); transform-origin: 100% 100%; transition: transform 0.6s var(--ease-out), width 0.6s var(--ease-out), height 0.6s var(--ease-out); }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__arrow { position: absolute !important; top: clamp(var(--space-5), 2vw, var(--space-7)); right: clamp(var(--space-5), 2vw, var(--space-7)); left: auto !important; width: 44px !important; height: 44px !important; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-text); transform: none !important; opacity: 1 !important; transition: background-color 0.35s ease, color 0.35s ease, transform 0.5s var(--ease-out) !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__arrow svg { width: 20px !important; height: 20px !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__body { display: flex !important; flex-direction: column; gap: var(--space-3); flex: 1; padding: 0 !important; transform: none !important; opacity: 1 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__name { margin: 0 !important; font-size: clamp(1.5rem, 1rem + 1vw, 2rem) !important; line-height: 1.1 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid :is(.osx__more, .osx__in) { display: flex !important; flex-direction: column; flex: 1; gap: var(--space-4); max-height: none !important; height: auto !important; opacity: 1 !important; overflow: visible !important; transform: none !important; grid-template-rows: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__text { margin: 0 !important; color: var(--color-text-muted) !important; font-size: var(--fs-body) !important; line-height: 1.55; max-width: none !important; opacity: 1 !important; transform: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__foot { margin-top: auto !important; padding-top: var(--space-4) !important; border-top: 1px solid var(--color-line); display: flex !important; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); opacity: 1 !important; transform: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price { margin: 0 !important; display: grid; grid-template-columns: auto auto; align-items: baseline; justify-content: start; column-gap: 6px; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price b { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.2rem) !important; color: var(--color-clay) !important; line-height: 1; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price small { grid-column: 1 / -1; margin-top: 4px; font-size: 0.78rem; color: var(--color-text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:hover { transform: translate3d(0, -6px, 0); box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-card-hover) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:hover::before { transform: scaleX(1); }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:hover .osx__blk { width: 70%; height: 70%; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:hover .osx__arrow { background: var(--color-text); color: var(--white); transform: rotate(-45deg) !important; }
+}
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__track { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card, html:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card * { transition: none !important; } }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__track { position: static !important; inset: auto !important; height: auto !important; align-items: stretch !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card { top: auto !important; left: auto !important; align-self: stretch !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price small { flex-basis: 100%; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price { display: grid !important; grid-template-columns: max-content max-content; justify-content: start; align-items: baseline; column-gap: 6px; flex: 0 1 auto; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price small { grid-column: 1 / -1; flex-basis: auto; white-space: normal; max-width: 22ch; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card:hover .osx__arrow { background: var(--color-text) !important; color: var(--white) !important; box-shadow: none !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price { display: block !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price > :is(b, span) { display: inline !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__price small { display: block !important; max-width: 24ch; }
