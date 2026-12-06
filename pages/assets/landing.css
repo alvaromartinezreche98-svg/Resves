@@ -13947,3 +13947,13 @@ html:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__note {
   html:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__name { font-size: 1.125rem; }
   html:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr__copy { padding-top: 0.1rem; }
 }
+
+/* v639 — Home "The concept" steps (≥900, side by side): the arch image and the caption beside it share ONE bottom
+   edge (the picture no longer floats centred above the caption's baseline); the intro lead wraps in balanced lines. */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__panel--story { align-items: end !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__pic { align-self: end !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap { align-self: end !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps .abs__cap > :last-child { margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-s0) .abs__panel--intro .abs__lead { max-width: 38ch; text-wrap: balance; }
+}
