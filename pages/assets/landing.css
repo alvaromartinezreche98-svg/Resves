@@ -14746,3 +14746,25 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #member
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__foot { padding-top: var(--space-5) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__text { margin-bottom: var(--space-2) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi .po2 { grid-template-columns: minmax(0, 1fr) !important; }
+/* v709 Private offices · office cards: no corner half-circles; "Request a quote" as a pill button with an arrow badge
+   (it fills on hover, the badge turns yellow and nudges); the rule above it gives way to the button */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::after { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link {
+  align-self: flex-start; display: inline-flex !important; align-items: center; gap: var(--space-3); margin-top: var(--space-5) !important; padding: 6px 6px 6px 18px !important;
+  border: 0 !important; border-radius: var(--radius-pill); background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text) !important; font-family: var(--font-label); font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none !important;
+  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link::after { content: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link svg { width: 30px !important; height: 30px !important; padding: 8px; box-sizing: border-box; border-radius: 50%; background: var(--color-text); color: var(--white); transition: background-color 0.35s ease, color 0.35s ease, transform 0.45s var(--ease-out) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col--combined a.po2__link { background: var(--white); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link { background: var(--color-text); color: var(--white) !important; box-shadow: none; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link svg { background: var(--color-accent); color: var(--color-text); transform: translateX(3px) !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { width: auto !important; align-self: flex-start !important; justify-self: start !important; flex: 0 0 auto !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link svg { display: block !important; opacity: 1 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { background-color: var(--color-bg) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col--combined a.po2__link { background-color: var(--white) !important; color: var(--color-text) !important; }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link { background-color: var(--color-text) !important; color: var(--white) !important; }
+}
