@@ -14383,17 +14383,9 @@ html:root body.lp .un.is-drawn.is-erased .un__orb .un__acc { opacity: 0; transit
 @media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card--featured .mb__foot { column-gap: var(--space-2) !important; } }
 /* v674 The space · the wordmark scene plays on its own after the first scroll — the pin needs far less scroll */
 @media (prefers-reduced-motion: no-preference) { :root:root:root:root:root:root:root body.lp main > .section.fv:not([hidden]) { height: 200svh; } }
-/* v675 Memberships hero · the rotating plan word: solid ink on a slanted yellow block (the client's icon motif) —
-   the block sweeps in from the left behind each new word, the word rises onto it */
-html:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { overflow: visible !important; padding: 0.08em 0.3em 0.1em !important; isolation: isolate; }
-html:root:root:root:root:root:root:root body.lp .mj--c .mj__w { position: relative; justify-self: center; color: var(--color-text) !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; padding: 0 0.18em; }
-html:root:root:root:root:root:root:root body.lp .mj--c .mj__w::before {
-  content: ""; position: absolute; z-index: -1; left: -0.06em; right: -0.06em; top: 0.12em; bottom: 0.02em;
-  background: var(--color-accent); transform: skewX(-14deg) scaleX(0); transform-origin: 0 50%;
-  transition: transform 0.5s var(--ease-in-out); }
-html:root:root:root:root:root:root:root body.lp .mj--c .mj__w.is-on::before { transform: skewX(-14deg) scaleX(1); transition: transform 0.7s var(--ease-out) 0.1s; }
-html:root:root:root:root:root:root:root body.lp .mj--c .mj__w.is-out::before { transform-origin: 100% 50%; }
-@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root body.lp .mj--c .mj__w::before { transition: none; } }
+/* v678 Memberships hero · the rotating plan word back to the white fill + outline (v675's yellow block undone, on
+   request), the outline lighter: a thinner stroke in the muted ink */
+html:root:root:root:root:root:root:root body.lp .mj--c .mj__w { -webkit-text-stroke: 1.5px var(--color-text-muted) !important; color: var(--color-surface) !important; text-shadow: none !important; }
 /* v676 Memberships · Pick your plan: no held side box — the head sits centred above, the four plans side by side,
    each with its own line and words, compact enough for one screen (smaller name, a short photo, small rows) */
 @media (min-width: 1024px) {
