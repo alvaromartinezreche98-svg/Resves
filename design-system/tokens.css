@@ -161,7 +161,7 @@
   /* ---------- Shape ---------- */
   --radius-xs:    4px;                        /* editorial photos (soft)  */
   --radius-sm:    12px;                       /* chips, checkbox, select  */
-  --radius-card:  28px 28px 28px 10px;        /* cards: one tighter corner, like a cut corner on a plan */
+  --radius-card:  28px;                       /* cards: four equal corners (v704, was one tighter corner) */
   --radius-panel: 36px 36px 36px 12px;        /* large panels, FAQ        */
   --radius-pill:  999px;                      /* buttons, badges          */
   /* Lisbon doorway: the crown rises a little above a semicircle (vertical
