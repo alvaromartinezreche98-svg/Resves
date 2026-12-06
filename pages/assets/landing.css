@@ -14526,3 +14526,32 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 .pk__scene .un__acc--r { fill: var(--linho-200); }
 .pk__scene { width: clamp(170px, 15vw, 250px) !important; }
 .pk__scene .un__acc--r { fill: var(--sage-200); }
+/* v689 Pick your plan cards: more air inside and a few brand touches — pill tags, the line with a clay rule, the
+   price on a yellow marker stroke, menu-style rows with dotted leaders, the number as a slanted sticker on the photo,
+   a slow zoom on the photo and the arrow turning on hover */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card { padding: clamp(var(--space-6), 2.4vw, var(--space-7)) clamp(var(--space-6), 2.8vw, var(--space-8)) !important; gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__chips { display: flex !important; flex-wrap: wrap; gap: 6px !important; margin-top: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__chips li { padding: 5px 12px !important; border-radius: var(--radius-pill); background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-line); font-size: 0.66rem !important; letter-spacing: 0.1em; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__chips li::before { content: none !important; display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__line { margin-top: var(--space-3) !important; padding-left: var(--space-3); border-left: 3px solid var(--color-clay); font-size: 1.05rem !important; line-height: 1.35; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__text { padding-left: calc(var(--space-3) + 3px); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { position: relative; margin-top: var(--space-3) !important; border-radius: var(--radius-md) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic img { transition: transform 1.2s var(--ease-out) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__num { position: absolute !important; left: var(--space-4) !important; bottom: var(--space-4) !important; top: auto !important; right: auto !important; padding: 6px 14px !important; background: var(--color-accent) !important; color: var(--color-text) !important; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem !important; letter-spacing: 0.04em; transform: skewX(-12deg); border-radius: 4px; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price b { padding: 0 0.12em; background: linear-gradient(transparent 58%, var(--color-accent) 58%, var(--color-accent) 90%, transparent 90%); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card--featured .pk__price b { background: linear-gradient(transparent 58%, var(--sun-500, var(--color-accent)) 58%, var(--sun-500, var(--color-accent)) 90%, transparent 90%); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows { margin-top: var(--space-1) !important; column-gap: var(--space-7) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { display: flex !important; align-items: baseline; border: 0 !important; padding-block: 6px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li > span { display: flex; align-items: baseline; flex: 1; min-width: 0; white-space: nowrap; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li > span::after { content: ""; flex: 1; min-width: 12px; margin: 0 var(--space-2); border-bottom: 2px dotted var(--color-line); transform: translateY(-4px); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin-top: var(--space-2) !important; font-style: italic; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card:hover .pk__pic img { transform: scale(1.05) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card:hover .pk__go { transform: rotate(-45deg); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__go { transition: transform 0.5s var(--ease-out); }
+}
+@media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__num { display: block !important; z-index: 2; } }
+@media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic .pk__num { color: var(--color-text) !important; font-size: 1.05rem !important; padding: 6px 16px !important; -webkit-text-fill-color: var(--color-text); text-shadow: none !important; } }
+@media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic .pk__num { -webkit-text-stroke: 0 !important; } }
