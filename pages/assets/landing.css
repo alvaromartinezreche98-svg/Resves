@@ -14555,3 +14555,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 @media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__num { display: block !important; z-index: 2; } }
 @media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic .pk__num { color: var(--color-text) !important; font-size: 1.05rem !important; padding: 6px 16px !important; -webkit-text-fill-color: var(--color-text); text-shadow: none !important; } }
 @media (min-width: 1024px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic .pk__num { -webkit-text-stroke: 0 !important; } }
+/* v692 the Private offices scene: thinner lines; the light through the door soft, the rest at full colour */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg { stroke-width: 2.4 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .un__orb path { stroke-width: 2.4 !important; }
+html:root body.lp .un.is-drawn .un__orb .un__acc--y:first-child { opacity: 0.55; }

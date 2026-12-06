@@ -31,19 +31,23 @@ def split_sub(m):
 # link to the next section, ready to become a scroll trigger / transition element later
 # v671: a fuller workspace scene in the client's icon family (bold line + slanted colour blocks): office chair, desk
 # with a drawer, laptop, desk lamp and a plant; the lines draw one by one, then the colour blocks slide in
-ORB_PATHS = ['M33 44a10 10 0 0 1 10-10h14a10 10 0 0 1 10 10v28H33z',      # chair back
-             'M27 80h46',                                                   # seat
-             'M50 80v18M33 116l17-18 17 18M50 98v18',                       # stem and base
-             'M80 72h114M80 80h114',                                        # desk top
-             'M86 80v44M188 80v44M150 80v20h38',                           # legs and the drawer
-             'M110 72l6-28h36l-6 28',                                       # laptop (from behind)
-             'M164 72h18M173 72l-9-26 17-11',                               # lamp: base and arm
-             'M179 36l15-8 6 12-16 7z',                                     # lamp shade (on the arm's end)
-             'M88 72l2-12h16l2 12',                                         # plant pot
-             'M98 60c-2-9-9-13-15-13c1 7 6 12 15 13M98 60c1-10 6-15 11-16c-1 8-5 14-11 16M98 60V44']   # leaves
-ORB_ACCENTS = [('un__acc--s', '38,52 72,52 64,84 30,84'),                  # sand behind the chair
-               ('un__acc--y', '124,40 156,40 150,66 118,66'),               # yellow behind the laptop
-               ('un__acc--g', '90,36 110,36 104,58 84,58')]                 # green behind the plant
+# v692: a private office (different from the Memberships workspace): a door frame with the door swung open and its
+# number plate, a desk and lamp inside, a window and a tall plant outside, on a floor line; thin lines + colour blocks
+ORB_PATHS = ['M8 124h186',                                                  # the floor
+             'M26 124V22h50v102',                                           # the door frame
+             'M76 22l24 9v84l-24 9',                                        # the door, swung open
+             'M93 74v6',                                                    # its handle
+             'M43 30h16v11H43z',                                            # the number plate
+             'M48 35a2.6 2.6 0 0 1 5 .6c0 1.8-5 3.4-5 5.4h5',                 # a small "2"
+             'M32 98h38M36 98v26M66 98v26',                                 # a desk inside
+             'M60 98l-4-13 9-7M62 76l6 3',                                  # its lamp
+             'M118 30h46v40h-46zM141 30v40M118 50h46',                      # a window
+             'M156 124l3-18h18l3 18',                                       # the plant's pot
+             'M168 106c-3-10-12-14-18-13c2 8 8 12 18 13M168 106c2-12 9-17 16-17c-1 9-7 15-16 17M168 106V86']   # leaves
+ORB_ACCENTS = [('un__acc--y', '80,30 98,37 98,110 80,116'),                 # light through the open door
+               ('un__acc--s', '124,36 162,36 156,64 118,64'),               # sage in the window
+               ('un__acc--g', '160,84 180,84 174,104 154,104'),             # green behind the plant
+               ('un__acc--y', '44,31 58,31 56,40 42,40')]                   # the plate
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 
@@ -51,7 +55,7 @@ def orb(lang):
     acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(ORB_ACCENTS))
     paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(ORB_PATHS))
     return (f'\n        <a class="un__orb" href="#included" data-un-orb aria-label="{ORB_LABEL[lang]}">'
-            f'<svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" '
+            f'<svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="un__accs" stroke="none">{acc}</g>{paths}</svg></a>')
 
 
