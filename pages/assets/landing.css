@@ -14707,3 +14707,5 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth
 }
 /* v703: the first Location photo is no longer handed over by the flight — it shows on its own */
 html:root:root:root:root body.lp .wi.is-pinned:not(.is-landed) [data-og-first] { visibility: visible !important; }
+/* v705 What's included boxes: no 01 / 02 / 03 above the titles (on request) */
+html:root:root:root body.lp .inc .inc__num { display: none !important; }
