@@ -14199,3 +14199,26 @@ html:root:root:root body.lp .ahs__seg:focus-visible { outline: 2px solid var(--c
 /* v654 About · Who we are: no line (hairline + clay bar) above Our purpose (on request) */
 html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose { border-top: 0 !important; padding-top: 0 !important; }
 html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose::before { content: none !important; }
+/* v655 About · What we offer (held panels): the description's change was broken — the site's line reveal kept the
+   leaving panel's text on (half-clipped) over the incoming one. One motion now: the old line fades out at once, the new
+   one fades and rises in after the title; the word-split reveal is switched off inside these panels. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card .apn__tag { opacity: 0 !important; transform: translate3d(0, 14px, 0) !important; transition: opacity 0.2s ease, transform 0.2s ease !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__tag { opacity: 1 !important; transform: none !important; transition: opacity 0.6s ease 0.35s, transform 0.8s var(--ease-out) 0.35s !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__tag :is(.lw, .lw__i) { opacity: 1 !important; transform: none !important; clip-path: none !important; overflow: visible !important; filter: none !important; transition: none !important; animation: none !important; }
+}
+/* v655b the leaving panel's tags go all at once (the stagger delays stayed on them and they left one by one, over the
+   incoming panel); the incoming panel's tags still rise in one after another, after its line */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card:not(.is-in) .apn__list li { opacity: 0 !important; transform: translate3d(0, 14px, 0) !important; transition: opacity 0.2s ease, transform 0.2s ease !important; transition-delay: 0s !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__list li { opacity: 1 !important; transform: none !important; transition: opacity 0.5s ease, transform 0.7s var(--ease-out) !important; transition-delay: calc(0.6s + var(--pi, 0) * 60ms) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__list li:hover { transform: translateY(-2px) !important; transition-delay: 0s !important; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card :is(.apn__list li, .apn__tag) { animation: none !important; }   /* v655c: the motion system's m-up keyframes overrode the panel transitions */
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {   /* v655d: the note box comes in with its text (it showed empty first) */
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card .apn__note { opacity: 0 !important; transform: translate3d(0, 14px, 0) !important; transition: opacity 0.2s ease, transform 0.2s ease !important; animation: none !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__note { opacity: 1 !important; transform: none !important; transition: opacity 0.6s ease 0.9s, transform 0.8s var(--ease-out) 0.9s !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp .apn[data-apx] .apn__note :is(.lw, .lw__i, p, span) { opacity: 1 !important; transform: none !important; clip-path: none !important; overflow: visible !important; transition: none !important; animation: none !important; }
+}
