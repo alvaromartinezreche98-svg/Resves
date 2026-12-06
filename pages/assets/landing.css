@@ -14123,3 +14123,15 @@ html:root:root:root:root:root:root body.lp .mj--c .mj__w { text-shadow: none !im
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps { --pw: clamp(16rem, 27vw, 30rem); }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps:not(.is-s0) .abs__panel--intro { right: calc(50% + var(--pw) / 2 + clamp(var(--space-6), 3vw, var(--space-7))) !important; width: auto !important; }
 }
+/* v648 Reviews (home): no photo in the title; label + title on the same middle line as the rating card;
+   the lifted card's shadow is no longer cut at the section's foot (clip sideways only) */
+html:root:root:root:root:root:root body.lp section.tm { overflow: visible !important; overflow-x: clip !important; }
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root body.lp.hp #community .tm__head { align-items: center !important; }
+  html:root:root:root:root:root:root body.lp.hp #community .tm__main { align-self: center !important; margin-block: 0 !important; padding-block: 0 !important; }
+  html:root:root:root:root:root:root body.lp.hp #community .tm__rating { align-self: center !important; margin-block: 0 !important; }
+}
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root body.lp.hp #community .tm__head { grid-template-areas: "main rate" !important; grid-template-rows: auto !important; row-gap: 0 !important; }
+  html:root:root:root:root:root:root:root body.lp.hp #community .tm__head .tm__intro { display: none !important; }   /* already collapsed (0 height); it only added an empty row */
+}

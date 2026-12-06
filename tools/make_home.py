@@ -541,8 +541,7 @@ def build(lang):
     # v133: the offices' header + floating carousel, here on the cream (light cards) — no green band on the homepage
     cm = cm.replace(' tm--dark', ' tm--dark tm--light', 1).replace('id="community" data-tone="dark"', 'id="community" data-tone="sage"', 1).replace('id="community" data-tone="paper"', 'id="community" data-tone="sage"', 1)
     cm = re.sub(r'<h2 id="community-title".*?</h2>', (
-        f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} <span class="tm__slot" data-tm-slot aria-hidden="true">'
-        f'<img src="{up}img/community-coworking-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>{c["cm_title_home"][1]}</span></span> '
+        f'<h2 id="community-title" class="tm__title"><span class="sx__l1"><span>{c["cm_title_home"][0]} {c["cm_title_home"][1]}</span></span> '
         f'<span class="sx__l2"><span>{c["cm_title_home"][2]}</span></span></h2>'), cm, flags=re.S)
     energy = c['values'][1][c['values'][1].index('We often' if lang == 'en' else 'Ouvimos'):]   # the client's own line about the people
     vals = f'<p>{energy}</p>'
