@@ -13850,3 +13850,13 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
   html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__side { top: var(--p-st) !important; bottom: auto !important; gap: var(--p-g) !important; row-gap: var(--p-g) !important; margin: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__side > * { margin: 0 !important; }
 }
+
+/* v633 phone footer: the page links back (every page but the offices landing, which keeps its compact footer), in two
+   columns; back-to-top hidden; the legal lines closer together */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp:not(.has-quote-bar) .fe nav.fe__col { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp:not(.has-quote-bar) .fe nav.fe__col ul { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__back { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > :first-child { padding-top: var(--space-4) !important; line-height: 1.5 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links { margin-top: calc(var(--space-2) - 24px) !important; row-gap: 0 !important; line-height: 1.6 !important; }
+}
