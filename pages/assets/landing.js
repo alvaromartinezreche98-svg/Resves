@@ -290,7 +290,7 @@
   const TONE_TOKEN = { paper: '--color-bg', light: '--color-bg-light', linen: '--color-bg-alt', sage: '--color-bg-sage', moss: '--color-bg-moss', dark: '--color-scrim', deep: '--color-surface-darkest' };   /* deep: the offices Community band (v104) */
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
-    ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'linen'], ['#location', 'paper'],
+    ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'light'], ['#location', 'paper'],
     ['#community', 'sage'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'deep'],
   ];
   const TONES = wi

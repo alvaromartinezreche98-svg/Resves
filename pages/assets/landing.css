@@ -14331,5 +14331,12 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
    fills in a light sage from the brand greens, the corner circle turning sage as it grows. The green card keeps its own. */
 @media (hover: hover) and (pointer: fine) {
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined)::after { transition: transform 900ms var(--ease-in-out), background-color 500ms ease; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within)::after { background: var(--sage-200); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within)::after { background: var(--cream-200); }   /* v670: warm linen fill — the ground is near-white now, so it reads */
+}
+
+/* v670 Private offices · the offices ground is near-white (tone 'light'); the cards rest white with a hairline so they
+   stand off it, and fill warm linen on hover */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined) { background: var(--white) !important; box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-rest) !important; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col:not(.po2__col--combined):is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-lift) !important; }
 }
