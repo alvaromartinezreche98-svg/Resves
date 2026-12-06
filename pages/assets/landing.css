@@ -14226,3 +14226,12 @@ html:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose::before { 
 html:root:root:root:root:root:root body.lp .ax .ax__lead { justify-self: end !important; text-align: right !important; margin-left: auto !important; }
 /* v660 The space · the two floor cards: their lines at 18px (on request) */
 html:root:root:root body.lp main #floors#floors#floors .wk__card .wk__text { font-size: 1.125rem !important; line-height: 1.5 !important; }
+/* v661 Private offices intro: the desk icon sits above "Find the right office for your team." — no round ground and
+   no growing circle (on request); the line drawing stays. landing.js places it where the line was and the line moves
+   down under it. */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { --orb-w: clamp(64px, 5vw, 88px); width: var(--orb-w) !important; height: auto !important; aspect-ratio: 160 / 130; background: none !important; box-shadow: none !important; border-radius: 0 !important; display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb::before { content: none !important; display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb svg { width: 100% !important; height: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb.is-placed { bottom: auto !important; }
+}

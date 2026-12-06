@@ -3626,3 +3626,19 @@ document.addEventListener('click', (e) => {
   new MutationObserver(fit).observe(hero, { attributes: true, attributeFilter: ['class'] });
   fit();
 })();
+
+/* v661 Private offices intro: the desk icon above "Find the right office…" — it takes the line's place, the line moves
+   down under it (both are placed by the pinned hero's own rules; this only re-reads them on load / resize). */
+(() => {
+  const orb = document.querySelector('.un__orb'), cap = document.querySelector('.un__caption'); if (!orb || !cap) return;
+  const wide = matchMedia('(min-width: 768px)');
+  const place = () => {
+    cap.style.removeProperty('margin-top'); orb.style.removeProperty('top'); orb.classList.remove('is-placed');
+    if (!wide.matches || !orb.closest('.sf-hero.is-pinned') || orb.offsetParent !== cap.offsetParent) return;
+    const t = cap.offsetTop, gap = 16;
+    orb.style.top = `${t}px`; orb.classList.add('is-placed');
+    cap.style.marginTop = `${orb.offsetHeight + gap}px`;
+  };
+  addEventListener('load', place); addEventListener('resize', place); wide.addEventListener('change', place);
+  if (document.fonts) document.fonts.ready.then(place); setTimeout(place, 600);
+})();
