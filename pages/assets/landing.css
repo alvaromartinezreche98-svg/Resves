@@ -14626,3 +14626,6 @@ html:root:root:root:root:root:root body.lp .wi.is-pinned { height: 433svh !impor
 }
 /* v700 Other solutions cards: no arrow at the top right (on request) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx .osx__arrow { display: none !important; }
+/* v701 the Private offices scene: the door's light soft, the other blocks as before */
+html:root body.lp .un.is-drawn .un__orb .un__acc--y:first-child { opacity: 0.35 !important; }
+html:root body.lp .un.is-drawn .un__orb .un__acc--g { opacity: 0.75 !important; }

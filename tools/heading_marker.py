@@ -31,23 +31,25 @@ def split_sub(m):
 # link to the next section, ready to become a scroll trigger / transition element later
 # v671: a fuller workspace scene in the client's icon family (bold line + slanted colour blocks): office chair, desk
 # with a drawer, laptop, desk lamp and a plant; the lines draw one by one, then the colour blocks slide in
-# v692: a private office (different from the Memberships workspace): a door frame with the door swung open and its
-# number plate, a desk and lamp inside, a window and a tall plant outside, on a floor line; thin lines + colour blocks
-ORB_PATHS = ['M8 124h186',                                                  # the floor
-             'M26 124V22h50v102',                                           # the door frame
-             'M76 22l24 9v84l-24 9',                                        # the door, swung open
-             'M93 74v6',                                                    # its handle
-             'M43 30h16v11H43z',                                            # the number plate
-             'M48 35a2.6 2.6 0 0 1 5 .6c0 1.8-5 3.4-5 5.4h5',                 # a small "2"
-             'M32 98h38M36 98v26M66 98v26',                                 # a desk inside
-             'M60 98l-4-13 9-7M62 76l6 3',                                  # its lamp
-             'M118 30h46v40h-46zM141 30v40M118 50h46',                      # a window
-             'M156 124l3-18h18l3 18',                                       # the plant's pot
-             'M168 106c-3-10-12-14-18-13c2 8 8 12 18 13M168 106c2-12 9-17 16-17c-1 9-7 15-16 17M168 106V86']   # leaves
-ORB_ACCENTS = [('un__acc--y', '80,30 98,37 98,110 80,116'),                 # light through the open door
-               ('un__acc--s', '124,36 162,36 156,64 118,64'),               # sage in the window
-               ('un__acc--g', '160,84 180,84 174,104 154,104'),             # green behind the plant
-               ('un__acc--y', '44,31 58,31 56,40 42,40')]                   # the plate
+# v701: a private office, drawn more naturally: an open door (with its plate and a warm light inside), a window, a desk
+# with a drawer, a laptop and a small plant, an office chair at it — all standing on one floor line
+ORB_PATHS = ['M6 124h190',                                                  # the floor
+             'M14 124V26h38v98',                                            # the door frame
+             'M52 26l14 7v84l-14 7',                                        # the door, open
+             'M62 76v6',                                                    # its handle
+             'M26 34h14v9H26z',                                             # the number plate
+             'M30.5 36.5a2.2 2.2 0 0 1 4.3.5c0 1.6-4.3 2.8-4.3 4.6h4.3',   # a small "2"
+             'M86 30h48v36H86zM110 30v36M86 48h48',                         # the window
+             'M80 88h80M84 88v36M156 88v36M134 88v16h22',                   # the desk, its legs and drawer
+             'M98 88l5-17h24l-5 17',                                        # the laptop
+             'M140 88l1-7h10l1 7',                                          # a small pot
+             'M146 81c-2-6-6-8-9-8c1 4 4 7 9 8M146 81c1-7 5-10 9-10c-1 5-4 8-9 10',   # its leaves
+             'M168 66a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v20h-22z',              # the chair's back
+             'M164 92h30M179 92v12M167 124l12-20 12 20M179 104v20']        # its seat, stem and base
+ORB_ACCENTS = [('un__acc--y', '18,30 50,30 50,122 18,122'),                 # warm light inside the open door
+               ('un__acc--s', '92,36 132,36 128,62 88,62'),                 # sage in the window
+               ('un__acc--y', '105,72 126,72 122,86 101,86'),               # the laptop's screen
+               ('un__acc--g', '172,64 192,64 188,84 168,84')]               # the chair
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 
