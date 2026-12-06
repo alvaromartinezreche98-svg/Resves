@@ -3566,3 +3566,41 @@ document.addEventListener('click', (e) => {
   };
   fit(); addEventListener('resize', fit, { passive: true }); document.fonts?.ready.then(fit);
 })();
+
+/* v632 Phones (≤767): the intro block — title, picture, line, text, price, button — one even gap between every row
+   (16px, 12px on short screens); the picture takes the height left so the whole block fits one screen, centred
+   between the header and the bottom edge. */
+(() => {
+  const hero = document.querySelector('[data-sf-hero]'), un = hero && hero.querySelector('.sf-next.un');
+  const title = un && un.querySelector('#intro-title'), side = un && un.querySelector('.un__side'), frame = un && un.querySelector('.un__frame');
+  if (!title || !side || !frame) return;
+  const mq = matchMedia('(max-width: 767px)');
+  let last = '';
+  const fit = () => {
+    if (!mq.matches || !hero.classList.contains('is-pinned')) { if (un.classList.contains('un--fit')) { un.classList.remove('un--fit'); last = ''; } return; }
+    const H = un.clientHeight, hdr = document.querySelector('[data-lp-header]').offsetHeight;
+    let G = 16, fh, avail, th, sh;
+    for (const g of [16, 12]) {
+      G = g; un.style.setProperty('--p-g', `${G}px`); un.classList.add('un--fit');
+      th = title.offsetHeight; sh = side.offsetHeight;
+      avail = H - hdr - G - th - G - G - sh - G;
+      fh = Math.min(avail, Math.round(H * 0.4));
+      if (fh >= 120) break;
+    }
+    fh = Math.max(110, fh);
+    const top = Math.round(hdr + G + Math.max(0, (avail - fh) / 2));
+    const key = `${top}|${fh}|${G}|${th}|${sh}`;
+    if (key === last) return; last = key;
+    un.style.setProperty('--p-tt', `${top}px`);
+    un.style.setProperty('--p-ft', `${top + th + G}px`);
+    un.style.setProperty('--p-fh', `${fh}px`);
+    un.style.setProperty('--p-st', `${top + th + G + fh + G}px`);
+    dispatchEvent(new Event('resize'));   /* the hero re-measures its flight target */
+  };
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 180); });
+  addEventListener('load', fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  new MutationObserver(fit).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  fit();
+})();

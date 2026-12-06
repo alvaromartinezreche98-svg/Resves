@@ -13842,3 +13842,11 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
 
 /* v630: footer "Resvés" watermark removed on desktop (phones and tablets keep it) */
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__word { display: none !important; } }
+
+/* v632 phones: the intro block with one even gap (landing.js sets --p-*) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__title { top: var(--p-tt) !important; bottom: auto !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__frame { top: var(--p-ft) !important; height: var(--p-fh) !important; bottom: auto !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__side { top: var(--p-st) !important; bottom: auto !important; gap: var(--p-g) !important; row-gap: var(--p-g) !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp.hp .sf-hero.is-pinned .un.un--fit .un__side > * { margin: 0 !important; }
+}
