@@ -14469,3 +14469,23 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
   html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li b { font-size: 1rem !important; }
   html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin-top: var(--space-1) !important; font-size: 0.82rem !important; }
 }
+/* v681 Memberships · Pick your plan, held column: a size up, and the offices' workspace scene drawn thinner under it
+   (its lines draw in when the column arrives, then the colour blocks slide in) */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__title { font-size: clamp(3rem, 1.4rem + 3.4vw, 5.4rem) !important; line-height: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__lead { font-size: var(--fs-desc) !important; max-width: 26ch; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { gap: var(--space-3) !important; }
+}
+.pk__scene { margin: var(--space-6) 0 0; width: clamp(200px, 20vw, 320px); color: var(--color-text); }
+.pk__scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pk__scene path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pk__scene .un__acc { opacity: 0; transform: translateX(-6px); transform-box: fill-box; transition: opacity 400ms ease, transform 600ms var(--ease-out); }
+.pk__scene .un__acc--s { fill: var(--sage-300); } .pk__scene .un__acc--y { fill: var(--color-accent); } .pk__scene .un__acc--g { fill: var(--green-600); }
+.pk__side.is-drawn .pk__scene path { stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms var(--ease-in-out); transition-delay: calc(var(--pi, 0) * 120ms); }
+.pk__side.is-drawn .pk__scene .un__acc { opacity: 0.9; transform: none; transition-delay: calc(1200ms + var(--ai, 0) * 120ms); }
+@media (prefers-reduced-motion: reduce) { .pk__scene path { stroke-dashoffset: 0; } .pk__scene .un__acc { opacity: 0.9; transform: none; } }
+@media (max-width: 1023px) { .pk__scene { width: min(260px, 70%); margin-inline: auto; } }
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp #main #mb-title.pk__title, html:root:root:root:root:root:root:root:root:root:root body.lp main #mb-title.pk__title { font-size: clamp(3rem, 1.2rem + 3.6vw, 5.6rem) !important; line-height: 1 !important; }
+}
+.pk__scene svg { stroke-width: 1.9; }

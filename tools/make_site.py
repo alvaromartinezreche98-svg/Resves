@@ -365,6 +365,15 @@ def other_solutions(lang, c, oid):
   </section>"""
 
 
+def pk_scene():
+    """v681: the Private offices workspace scene (heading_marker ORB_*), drawn thinner, under the Pick your plan head."""
+    import heading_marker as hm
+    acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(hm.ORB_ACCENTS))
+    paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(hm.ORB_PATHS))
+    return ('\n        <figure class="pk__scene" aria-hidden="true"><svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="2.4" '
+            f'stroke-linecap="round" stroke-linejoin="round" focusable="false"><g class="un__accs" stroke="none">{acc}</g>{paths}</svg></figure>')
+
+
 def memberships(lang, c):
     en = lang == 'en'
     ids = ['hot-desk', 'dedicated-desks', 'team-spaces', 'private-offices'] if en else ['hot-desk', 'secretarias-dedicadas', 'espacos-para-equipas', 'escritorios-privados']
@@ -417,7 +426,7 @@ def memberships(lang, c):
       <header class="pk__side"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
-        <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
+        <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>{pk_scene()}
       </header>
       <div class="pk__cards">{cards}
       </div>

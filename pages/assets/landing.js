@@ -3738,3 +3738,11 @@ document.addEventListener('click', (e) => {
   if (document.fonts) document.fonts.ready.then(() => { geo = null; queue(); });
   queue();
 })();
+
+/* v681 Pick your plan: the workspace scene under the held head draws in when the column arrives */
+(() => {
+  const side = document.querySelector('.pk__side'); if (!side || !side.querySelector('.pk__scene')) return;
+  if (!('IntersectionObserver' in window)) { side.classList.add('is-drawn'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { side.classList.add('is-drawn'); io.disconnect(); } }, { threshold: 0.4 });
+  io.observe(side.querySelector('.pk__scene'));
+})();
