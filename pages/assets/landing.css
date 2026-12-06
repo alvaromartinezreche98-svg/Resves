@@ -13896,3 +13896,13 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
     .nf__text, .fe__desc, .bp__dek, .bp__text p:not([class*="bp__cta"])
   ) { font-size: var(--fs-desc) !important; }
 }
+
+/* v637 — Home "The concept" intro, centred first state (desktop): a wider column so the title sits on two lines and
+   the lead on two. The left-column state of the later steps keeps --iw; the word FLIP carries the change. */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro {
+    left: 50%; width: min(78vw, 68rem); transform: translate3d(-50%, -50%, 0);
+  }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro .abs__title { max-width: 21ch; text-wrap: balance; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .abs.is-steps.is-s0 .abs__panel--intro .abs__lead { max-width: 58ch; text-wrap: balance; }
+}
