@@ -52,3 +52,27 @@ def apply(html, dest):
     k = html.find('<dialog class="modal" id="visit"')
     k = k if k >= 0 else html.rindex('</body>')
     return html[:k] + dlg + html[k:]
+
+
+def page_form(html, dest):
+    """v666: the offices page's own quote form (#quote) styled like the Contact form — its team size as a dropdown too."""
+    if dest not in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):
+        return html
+    lang = 'pt' if dest.startswith('pt/') else 'en'
+    i = html.find('id="quote"')
+    if i < 0:
+        return html
+    j = html.find('</section>', i)
+    sec = html[i:j]
+    fs = re.search(r'<fieldset class="field field--pills span-2"><legend class="field__label" id="q-size">(.*?)</legend>.*?<span class="field__error" id="q-size-e">(.*?)</span></fieldset>', sec, re.S)
+    if not fs:
+        return html
+    vals = re.findall(r'name="team_size" value="([^"]*)"', fs.group(0))
+    choose = 'Choose' if lang == 'en' else 'Escolha'
+    opts = ''.join(f'<option value="{v}">{v}</option>' for v in vals)
+    sel = (f'<div class="field"><label class="field__label" for="q-size">{fs.group(1)}</label>'
+           f'<span class="sel"><select class="field__input" id="q-size" name="team_size" required aria-describedby="q-size-e">'
+           f'<option value="" disabled selected>{choose}</option>{opts}</select></span>'
+           f'<span class="field__error" id="q-size-e">{fs.group(2)}</span></div>')
+    sec = sec.replace(fs.group(0), sel)
+    return html[:i] + sec + html[j:]

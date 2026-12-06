@@ -14299,3 +14299,26 @@ html:root:root:root body.lp main #floors#floors#floors .wk__card .wk__text { fon
 @media (min-width: 900px) and (min-height: 781px) and (prefers-reduced-motion: no-preference) {
   .inc__list .wi__icon { width: clamp(44px, 6svh, 56px) !important; height: clamp(44px, 6svh, 56px) !important; }
 }
+/* v666 Private offices · quote form styled like the Contact form: sentence-case bold labels, filled rounded fields on
+   the soft ground with a hairline, team size as a dropdown, the same check and spacing */
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field__label { font-family: var(--font-body) !important; font-size: var(--fs-small) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: -0.01em !important; color: var(--color-text) !important; margin-bottom: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field__label .opt { font-weight: 400; color: var(--color-text-muted); }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  background: var(--color-bg) !important; border: 1px solid var(--color-border) !important; border-radius: var(--radius-sm) !important;
+  padding: var(--space-2) var(--space-4) !important; min-height: 44px; box-shadow: none !important; color: var(--color-text); }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form textarea { padding-block: var(--space-3) !important; min-height: 5.5rem; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .sel select.field__input { padding-right: calc(var(--space-4) + 24px) !important; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):hover { border-color: var(--color-text-muted) !important; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus { border-color: var(--color-text) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 30%, transparent) !important; outline: none; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field::after, html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field__input + i { display: none !important; }
+html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .form-grid { row-gap: var(--space-5) !important; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form { border-radius: var(--radius-card) !important; padding: clamp(var(--space-6), 2.6vw, var(--space-7)) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .form-grid { column-gap: var(--space-4) !important; row-gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-5); row-gap: var(--space-5); }
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form form > :not(.check):not(.form__foot) { grid-column: 1 / -1; }
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form form > .check { grid-column: 1; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form form > .form__foot { grid-column: 2; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field { gap: var(--space-2) !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp #quote .qm__form .field__label { margin-bottom: 0 !important; }

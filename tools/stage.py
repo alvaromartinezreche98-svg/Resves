@@ -126,6 +126,7 @@ def main(out):
         # v649: the homepage has no Get in touch section any more: every "/#contact" fallback goes to the Contact page
         html = html.replace('href="/pt/#contact"', 'href="/pt/contacto/"').replace('href="/#contact"', 'href="/contact/"')
         html = quote_dialog.apply(html, dest)            # v657: Request a quote opens its own pop-up
+        html = quote_dialog.page_form(html, dest)        # v666: the offices quote form like the Contact form
         html = short_copy.apply(html, dest)              # v227: offices page short copy (SHORT = False → client copy)
         html = features.apply(html, dest)                # v260: What's included = 3 × 5 features, line icons on cream circles
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
