@@ -14452,3 +14452,20 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .o
 @media (min-width: 1024px) {
   html:root:root:root:root:root:root:root:root:root body.lp .pk .pk__side { justify-content: center !important; top: var(--header-h) !important; min-height: calc(100svh - var(--header-h)) !important; }
 }
+/* v680 Memberships · Pick your plan: the cards a little more compact — smaller name / price, shorter photo, tighter rows */
+@media (min-width: 1024px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card { padding: var(--space-5) var(--space-6) !important; gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__name { font-size: clamp(1.6rem, 1rem + 1vw, 2.1rem) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__go { width: 42px !important; height: 42px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__line { margin-top: var(--space-2) !important; font-size: 0.95rem; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__text { font-size: 0.95rem; line-height: 1.5; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { height: clamp(150px, 22svh, 210px) !important; aspect-ratio: auto !important; margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic img { height: 100% !important; object-fit: cover; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__foot { padding-top: var(--space-3) !important; gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price { font-size: 1rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price b { font-size: clamp(1.6rem, 1rem + 1vw, 2.1rem) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__buy .btn { min-height: 44px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { padding-block: var(--space-2) !important; font-size: 0.9rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li b { font-size: 1rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin-top: var(--space-1) !important; font-size: 0.82rem !important; }
+}
