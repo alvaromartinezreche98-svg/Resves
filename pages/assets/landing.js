@@ -414,6 +414,11 @@
   { const R0 = 630, R1 = 520, E = 0, H = SEG.a1 + SEG.op;   /* v246: the cards no longer slide — the extra 180svh hold is gone */
     for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1']) SEG[k] = (SEG[k] * R0 + (SEG[k] > H + 1e-6 ? E : 0)) / R1;
     SEG.op = SEG.op * R0 / R1; SEG.p0 = SEG.a1 + SEG.op + 0.01; SEG.p1 = SEG.p0 + Math.max(E, 1) / R1; }
+  /* v698: What's included no longer holds for screens after its boxes are in — its span (s0 → s1) keeps 28% of its
+     scroll, every later scene moves up by the cut, and the stage is shorter by it (CSS 620 → 433svh) */
+  { const S0 = SEG.s0, S1 = SEG.s1, c = (S1 - S0) * 0.72, f = (k) => (k <= S0 ? k : k <= S1 ? S0 + (k - S0) * 0.28 : k - c) / (1 - c);
+    for (const k of ['s0', 's1', 'a0', 'a1', 'b0', 'b1', 'o0', 'o1', 'c0', 'c1', 'p0', 'p1']) SEG[k] = f(SEG[k]);
+    SEG.op = SEG.op / (1 - c); }
   window.resvesSEG = SEG;   /* v262: the travelling circle reads the scene's scroll map */
   const steps = (t, n) => {                                             /* rests on each step */
     const x = clamp(t) * n, i = Math.min(Math.floor(x), n - 1);
@@ -3731,7 +3736,7 @@ document.addEventListener('click', (e) => {
     if (!geo) geo = measure(); if (!geo) return;
     const p = clamp(-wi.getBoundingClientRect().top / Math.max(1, wi.offsetHeight - stage.offsetHeight));
     const t = clamp((p - S.s0) / (S.s1 - S.s0));
-    const k = ease(clamp(t / 0.14));                                     /* the statement shrinks and docks (v672: sooner) */
+    const k = ease(clamp(t / 0.5));                                      /* the statement shrinks and docks (v698: over half the shorter span) */
     const s = 1 - 0.28 * k, dockTop = geo.head + 22;
     intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
     const enter = Math.max(0, wi.getBoundingClientRect().top);          /* v664: while the scene comes up, the statement holds mid-screen */
@@ -3739,15 +3744,16 @@ document.addEventListener('click', (e) => {
     const dy = (dockTop - geo.top) * k + mid * (1 - k) - enter;
     intro.style.transformOrigin = `50% ${geo.origin.toFixed(1)}px`;
     intro.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-    const below = dockTop + geo.hd * 0.72 + 32;                           /* where the boxes start, under the docked statement */
+    const below = dockTop + geo.hd * 0.72 + 44;                           /* where the boxes start, under the docked statement */
     inc.style.setProperty('--inc-top', `${Math.round(below)}px`);
     const e = ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012)));   /* leave before the pricing */
-    inc.style.visibility = t > 0.06 && e < 1 ? 'visible' : 'hidden';
+    inc.style.visibility = t > 0.25 && e < 1 ? 'visible' : 'hidden';
     inc.style.opacity = (1 - e).toFixed(3);
     intro.style.setProperty('--inc-o', (1 - e).toFixed(3));
     /* v672: the boxes no longer follow the scroll — once the statement has docked they play in on their own, one
        after another (CSS), and leave together if the page goes back above */
-    if (t > 0.13) inc.classList.add('is-shown'); else if (t < 0.09) inc.classList.remove('is-shown');
+    if (t > 0.45) inc.classList.add('is-shown'); else if (t < 0.3) inc.classList.remove('is-shown');
+    intro.style.setProperty('--inc-s', s.toFixed(4));
   };
   const queue = () => { if (!q) { q = true; requestAnimationFrame(render); } };
   addEventListener('scroll', queue, { passive: true });

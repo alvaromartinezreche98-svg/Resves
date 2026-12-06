@@ -14618,3 +14618,9 @@ html:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-chil
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 3.2rem !important; } }
 html:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stat:nth-child(3) .ax__blk { opacity: 0.95; }
+/* v698 What's included: a shorter stage (no long hold after the boxes) and the lead at the site's description size
+   even when the statement is docked (it is counter-scaled) */
+html:root:root:root:root:root:root body.lp .wi.is-pinned { height: 433svh !important; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html.inc-on:root:root:root:root:root:root:root:root:root body.lp .wi .ox__intro .wi__lead { font-size: var(--fs-desc) !important; scale: calc(1 / var(--inc-s, 1)); transform-origin: 50% 0; }
+}
