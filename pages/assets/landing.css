@@ -13860,3 +13860,24 @@ html:root:root:root:root:root:root:root:root body.lp .bp__cover { height: var(--
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > :first-child { padding-top: var(--space-4) !important; line-height: 1.5 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links { margin-top: calc(var(--space-2) - 24px) !important; row-gap: 0 !important; line-height: 1.6 !important; }
 }
+
+/* v634 Memberships plan cards on phones: compact — less padding and air, a shorter photo, the price and its button on
+   one row, tighter price rows (desktop/tablet unchanged) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__cards { gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card { padding: var(--space-4) !important; gap: var(--space-3) !important; position: relative; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__card > .mb__anchor { position: absolute !important; top: 0; height: 0 !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__top { margin: 0 !important; padding: 0 !important; gap: var(--space-3) !important; align-items: start; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__name { font-size: 1.55rem !important; line-height: 1.1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__chips { margin-top: var(--space-2) !important; row-gap: 2px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__go { width: 40px !important; height: 40px !important; flex: none; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic { margin: 0 !important; aspect-ratio: 16 / 7 !important; height: auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__pic img { height: 100% !important; object-fit: cover; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__foot { margin: 0 !important; gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__buy { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__price { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__buy .btn { width: auto !important; min-height: 44px; padding-inline: var(--space-3) !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows { margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__rows li { padding-block: var(--space-2) !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body.lp .pk .pk__note { margin-top: 0 !important; font-size: var(--fs-small, 0.875rem) !important; }
+}
