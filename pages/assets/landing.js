@@ -2704,7 +2704,7 @@
     hero.classList.toggle('mj--tl', !!on);
     if (!on) { slot.style.left = slot.style.top = ''; return; }
     const T = (slot.offsetParent || ttl).getBoundingClientRect(), S = s1.getBoundingClientRect(), w = slot.offsetWidth, h = slot.offsetHeight;
-    const gx = S.left - w * 0.7, gy = S.top - h - 18;   /* v688: further left */                       /* v686: above the word, at its upper left */
+    const gx = S.left - w * 0.6, gy = S.top - h + 8;    /* v690: a little lower and closer to the word */                       /* v686: above the word, at its upper left */
     let L = gx - T.left, Tp = gy - T.top;
     slot.style.left = `${L.toFixed(1)}px`; slot.style.top = `${Tp.toFixed(1)}px`;
     const R = slot.getBoundingClientRect();                                  /* correct for any offset inside its box */
