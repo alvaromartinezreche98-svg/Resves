@@ -14144,3 +14144,14 @@ html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__inp
 html:root:root:root:root:root:root:root:root:root body.lp .sel select.field__input option { color: var(--color-text); }
 html:root:root:root:root:root:root:root:root:root body.lp .fu__book .qm__form .sel select.field__input { background-color: var(--color-bg) !important; border-radius: var(--radius-sm) !important; height: auto !important; min-height: 44px !important; padding-block: var(--space-2) !important; }
 html:root:root:root:root:root:root:root:root:root body.lp .fu__book .qm__form .sel select.field__input { box-shadow: none !important; }
+/* v651 Reviews (desktop grid): no card is "current" any more — a click no longer whitens one (it lifted that card above
+   the page grain); every card rests the same, and on hover it lifts and turns white */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc,
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc[data-pos] { z-index: 1 !important; background: var(--color-raised) !important;
+    transition: background-color var(--btn-time) var(--btn-curve), box-shadow var(--btn-time) var(--btn-curve), transform var(--btn-time) var(--btn-curve) !important; }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc:hover,
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .tm.tm--light .tm__track .tc[data-pos]:hover { z-index: 2 !important; background: var(--white) !important; opacity: 1 !important; transform: translate3d(0, -4px, 0) !important; box-shadow: var(--shadow-lift) !important; }
+}
