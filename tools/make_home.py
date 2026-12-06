@@ -37,7 +37,7 @@ FEAT_NOTE = {   # only what the live site or the client's answers say
 
 C = {
  'en': dict(
-  lang='en', up='', home='/', other='/pt/', plans_page='/membership/', features_page='/the-space/', about_page='/about/', offices='/private-offices/', contact='/#contact',
+  lang='en', up='', home='/', other='/pt/', plans_page='/membership/', features_page='/the-space/', about_page='/about/', offices='/private-offices/', contact='/contact/',
   title='Coworking Space in Lisbon, Campo de Ourique | Resvés Cowork',
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
@@ -120,7 +120,7 @@ C = {
   ft_b1='Request a quote', ft_b2='Book a visit', ft_wa='WhatsApp',
  ),
  'pt': dict(
-  lang='pt-PT', up='../', home='/pt/', other='/', plans_page='/pt/planos/', features_page='/pt/o-espaco/', about_page='/pt/sobre-nos/', offices='/pt/escritorios-privados/', contact='/pt/#contact',
+  lang='pt-PT', up='../', home='/pt/', other='/', plans_page='/pt/planos/', features_page='/pt/o-espaco/', about_page='/pt/sobre-nos/', offices='/pt/escritorios-privados/', contact='/pt/contacto/',
   title='Coworking em Lisboa, Campo de Ourique | Resvés Cowork',
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marque uma visita.',
   og_title='O seu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
@@ -636,7 +636,7 @@ def build(lang):
   </section>'''
     partners = partners_html(c, 'linen')   # v162: shown (on request); also on /about/
 
-    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n  ' + cm + '\n' + partners + '\n' + contact + '\n</main>\n')
+    main = (hdr + '\n<main id="main">\n  ' + hero + '\n' + about + '\n' + features + '\n' + memberships + '\n' + connection + '\n  ' + cm + '\n' + partners + '\n</main>\n')   # v649: no Get in touch section on the homepage (on request); calls go to the Contact page
     # ---------- tail: footer + dialog + scripts (no pinned quote bar on the homepage)
     tail = src[src.index('</main>') + len('</main>\n'):]
     tail = re.sub(r'<div class="quote-bar".*?</a>\n</div>\n\n?', '', tail, count=1, flags=re.S)
@@ -676,7 +676,8 @@ def build(lang):
     html = re.sub(r'\s*<p class="label un__eyebrow"[^>]*>[^<]*</p>', '', html, count=1)   # v103: the intro label is the offices page's own
     # the offices FAQ JSON-LD is gone; make sure nothing points at offices-only anchors
     for gone in ('href="#quote"', 'href="#offices"', 'href="#included"', 'href="#faq"'):
-        html = html.replace(gone, 'href="#contact"' if gone == 'href="#quote"' else 'href="#memberships"')
+        html = html.replace(gone, f'href="{c["contact"]}"' if gone == 'href="#quote"' else 'href="#memberships"')
+    html = html.replace('href="#contact"', f'href="{c["contact"]}"').replace('href="/#contact"', f'href="{c["contact"]}"').replace('href="/pt/#contact"', f'href="{c["contact"]}"')   # v649
     out = PAGES / ('home.html' if lang == 'en' else 'pt/home.html')
     out.write_text(html)
     print('wrote', out.relative_to(ROOT))
