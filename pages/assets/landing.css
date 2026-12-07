@@ -14960,3 +14960,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html.m-js:root:root:root:root:root:root:root:root:root:root:root body.lp .ax:not(.ax-go) .ax__ic.ax__ic--v2::before { --ics: 0; transition: none !important; }
   html.m-js:root:root:root:root:root:root:root:root:root:root:root body.lp .ax.ax-go .ax__ic.ax__ic--v2::before { transition: transform 0.6s var(--ease-out) calc(2.4s + var(--k, 0) * 0.12s) !important; }
 }
+/* v725 About numbers: the new drawings, thin */
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic--v2 svg, html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic--v2 svg path { stroke-width: 1.25 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 4.4rem !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 5rem !important; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 3.6rem !important; } }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2::before { width: 46% !important; height: 46% !important; right: 2% !important; bottom: 4% !important; }

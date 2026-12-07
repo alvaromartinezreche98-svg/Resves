@@ -948,13 +948,15 @@ def about(lang, c, community):
     stars = '<span class="ax__stars" aria-hidden="true">' + '<svg><use href="#i-star"/></svg>' * 5 + '</span>'
     # v697: four drawings of their own, thin, each with a slanted colour block behind its main shape (the client's icon
     #   motif): a calendar with a starred day · a speech bubble with a star · a desk with chair and laptop · an office door
-    AX = [
-        ('7,22 30,22 26,40 3,40', ['M6 11h36v30H6z', 'M6 19h36', 'M15 6v9M33 6v9', 'M12 25h4M20 25h4M28 25h4M12 32h4M20 32h4',
-                                    'M33 28.5l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z']),
-        ('14,12 40,12 34,34 8,34', ['M6 9h36v24H20l-8 7v-7H6z', 'M24 13.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z']),
-        ('10,10 30,10 26,28 6,28', ['M2 42h44', 'M3 28h27M6 28v14M27 28v14', 'M8 28l3-14h15l-3 14', 'M33 9h8a2.5 2.5 0 0 1 2.5 2.5V24H30.5V11.5A2.5 2.5 0 0 1 33 9z',
-                                    'M29 24h16v3H29zM37 27v7M31 42l6-8 6 8']),
-        ('14,10 30,10 26,30 10,30', ['M2 44h44', 'M8 44V4h24v40', 'M32 4l10 4.5v31L32 44', 'M38.5 24v4', 'M15 9h10v7H15z', 'M18 11.5h4M18 14h4', 'M12 44V20h16v24']),
+    AX = [   # v725: thinner, each with its own little story
+        ('0,0 0,0 0,0', ['M5 42h38', 'M10 42V28h28v14', 'M10 31c3 3 5 3 7 0s4 3 7 0 4 3 7 0 4 3 7 0', 'M24 28v-8',
+                         'M24 19.5c-2.2-2-2.2-4.2 0-7 2.2 2.8 2.2 5 0 7z', 'M15 36.5h2M27 35.5h2M21 38.5h1M33 38h1']),          # an anniversary cake
+        ('0,0 0,0 0,0', ['M17 5l6 13M31 5l-6 13', 'M24 19a11 11 0 1 0 .01 0', 'M24 22.5a7.5 7.5 0 1 0 .01 0',
+                         'M24 25l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z']),                          # a medal with a star
+        ('0,0 0,0 0,0', ['M3 42h42', 'M3 27h27M7 27v15M26 27v15', 'M11 27l2.4-9h11l-2.4 9', 'M6 27v-3h4v3M8 24c-2-4-1-7 1.5-8 .8 2.6-.2 5.6-1.5 8',
+                         'M34 13.5a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3V25H34z', 'M32 28h14M39 28v6M33 42l6-8 6 8']),                   # a desk, a chair
+        ('0,0 0,0 0,0', ['M15 7a9 9 0 1 0 .01 0', 'M15 12.5a3.5 3.5 0 1 0 .01 0', 'M21.4 22.4L41 42', 'M34 35l4-4M37.5 38.5l3-3',
+                         'M8.5 22c-2.5 5-1.5 9 2 11.5', 'M8 33.5h8v9H8z', 'M11 37h2']),                                          # the office key
     ]
     def _ic2(k):
         blk, ds = AX[k]
