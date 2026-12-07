@@ -15009,3 +15009,5 @@ html:root:root:root:root:root:root:root:root:root:root:root body .form__status:n
 @keyframes form-ok-fade { from { opacity: 0; } to { opacity: 1; } }
 /* v743 the sent message takes focus for screen readers — no visible focus ring around it */
 html:root:root:root:root:root:root:root:root:root:root:root body .form__status:focus { outline: none !important; box-shadow: none !important; }
+/* v744 offices quote sign-off: small, so it takes the full text colour and a little weight */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__sign { color: var(--color-text) !important; font-weight: 600 !important; opacity: 1 !important; }
