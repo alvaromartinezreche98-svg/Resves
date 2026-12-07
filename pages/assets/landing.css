@@ -14892,3 +14892,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #m
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships.mb--home .mb__card > .mb__rows + .mb__foot { margin-top: var(--space-3) !important; }
 /* v716 Private offices · "The right space for your team": no photo inside the title (on request) */
 html:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__slot { display: none !important; }
+/* v717 Private offices · office card buttons: the site's own hover arrow, with room for it — on card hover the label
+   slides left and the arrow appears beside it, inside the pill (it was clipped at the edge) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { overflow: hidden; padding-inline: 22px !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link .btn__t { position: relative; display: inline-block; transition: transform var(--btn-time) var(--btn-curve); }
+@media (hover: hover) and (pointer: fine) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link .btn__t { transform: translate3d(calc((var(--btn-arrow-w) + var(--btn-arrow-gap)) / -2), 0, 0); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col:is(:hover, :focus-within) a.po2__link .btn__t::after { opacity: 1; transform: none; }
+}
