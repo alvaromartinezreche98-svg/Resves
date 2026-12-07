@@ -14966,3 +14966,5 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 5rem !important; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2 { width: 3.6rem !important; } }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2::before { width: 46% !important; height: 46% !important; right: 2% !important; bottom: 4% !important; }
+/* v726 About: no photo in the reviews title (the People photo no longer flies there) */
+html:root:root:root:root:root:root:root:root:root body.lp.ip--about .tm__slot { display: none !important; }

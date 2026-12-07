@@ -3143,7 +3143,8 @@
    title while the page moves on from the held panels (scroll-driven, reversible): first it flies and narrows into a
    thin line between "Our" and "members", then the line opens while the words part (--tg on the slot, 0 → 1) */
 (() => {
-  const sec = document.querySelector('[data-apx]'), slot = document.querySelector('.ip--about [data-tm-slot]');
+  const sec = null, slot = null;   /* v726: no photo flight into the reviews title on About (on request) */
+  if (!sec) return;
   if (!sec || !slot) return;
   const cards = [...sec.querySelectorAll('.apn__card')], last = cards[cards.length - 1], pic = last && last.querySelector('.apn__pic'), img = pic && pic.querySelector('img');
   if (!pic || !img) return;
