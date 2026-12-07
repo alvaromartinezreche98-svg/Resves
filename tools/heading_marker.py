@@ -33,21 +33,28 @@ def split_sub(m):
 # with a drawer, laptop, desk lamp and a plant; the lines draw one by one, then the colour blocks slide in
 # v727: a calmer private office (on request: it was too busy) — the open door with its plate, and a desk with a laptop,
 # on one floor line; two colour blocks only
-ORB_PATHS = ['M22 124h156',                                                 # the floor
-             'M40 124V28h40v96',                                            # the door frame
-             'M80 28l16 8v80l-16 8',                                        # the door, open
-             'M91 76v6',                                                    # its handle
-             'M52 38h16v10H52z',                                            # the number plate
-             'M57.5 40.5a2.3 2.3 0 0 1 4.6.5c0 1.7-4.6 3-4.6 4.8h4.6',     # a small "2"
-             'M112 92h56M118 92v32M162 92v32',                              # the desk
-             'M124 92l6-20h26l-6 20']                                       # the laptop
-ORB_ACCENTS = [('un__acc--y', '44,32 78,32 78,122 44,122'),                 # warm light inside the open door
-               ('un__acc--y', '131,75 154,75 149,90 126,90')]               # the laptop's screen
+# v735 the private-office scene redrawn in the site's icon language: soft rounded corners everywhere, thinner line,
+# the same soft circle behind the drawing as the About / Features icons
+ORB_PATHS = ['M24 124h152',                                                                    # the floor
+             'M42 124V35a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v89',                                   # the door frame, rounded head
+             'M82 31.5l11 5.2a4 4 0 0 1 2.3 3.6v71.4a4 4 0 0 1-2.3 3.6L82 120.5',              # the door, open
+             'M89.5 74v7',                                                                     # its handle
+             'M55.5 38h13a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-5a2.5 2.5 0 0 1 2.5-2.5z',   # the plate
+             'M59.8 41.4a2.2 2.2 0 0 1 4.4.4c0 1.5-4.4 2.4-4.4 4h4.4',                         # a small "2"
+             'M112 93h56M118 93v31M162 93v31',                                                 # the desk
+             'M126 93l4.6-15.4a3 3 0 0 1 2.9-2.1h18.6a1.6 1.6 0 0 1 1.5 2.1L149 93',          # the laptop, rounded screen
+             'M143 93h12',                                                                     # its base on the desk
+             'M114.6 85.5h7.8l-1 6.2a1.6 1.6 0 0 1-1.6 1.3h-2.6a1.6 1.6 0 0 1-1.6-1.3z',       # a small pot
+             'M118.5 85.5c0-3.2-1.6-5.6-4.6-6.6M118.5 85.5c0-3.8 2-6.6 5.4-7.4']              # two leaves
+ORB_ACCENTS = [('un__acc--c', '<circle cx="104" cy="80" r="44"/>'),                                    # the soft circle (as every icon)
+               ('un__acc--y', '<path d="M48.5 32h27a3 3 0 0 1 3 3v87h-33V35a3 3 0 0 1 3-3z"/>'),    # warm light inside the open door
+               ('un__acc--y', '<path d="M134.5 78h16.5l-4.4 14h-16.3z"/>'),
+               ('un__acc--s', '<path d="M115.5 86.5h6l-.8 5.4h-4.4z"/>')]                               # the pot, sage                     # the laptop's screen
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
 
 
 def orb(lang):
-    acc = ''.join(f'<polygon class="un__acc {c}" style="--ai:{i}" points="{pt}"/>' for i, (c, pt) in enumerate(ORB_ACCENTS))
+    acc = ''.join(el.replace(' ', f' class="un__acc {c}" style="--ai:{i}" ', 1) for i, (c, el) in enumerate(ORB_ACCENTS))
     paths = ''.join(f'<path pathLength="1" style="--pi:{i}" d="{d}"/>' for i, d in enumerate(ORB_PATHS))
     return (f'\n        <a class="un__orb" href="#included" data-un-orb aria-label="{ORB_LABEL[lang]}">'
             f'<svg viewBox="20 22 160 106" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '

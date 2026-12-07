@@ -14977,3 +14977,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .a
   html:root:root:root:root:root:root:root:root:root:root:root body.lp .osl__top .osl__price { justify-self: end !important; text-align: right; } }
 /* v734 more air between sections (desktop, every page): the one standard gap grows ≈166 → ≈215px at 1680 */
 @media (min-width: 900px) { :root:root { --sec-gap: clamp(6rem, 2rem + 11vw, 15rem); } }
+/* v735 private-office scene in the icon language: thinner line, soft circle behind (as the About / Features icons) */
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg, html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb path { stroke-width: 2 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--c { fill: var(--ic-c1); opacity: 0.55 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(2) { opacity: 0.45 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(3) { opacity: 1 !important; }
