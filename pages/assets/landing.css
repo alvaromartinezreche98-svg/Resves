@@ -15019,3 +15019,22 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 /* v748 hero title lines: the mask's padding is there from the first paint (it waited for the .js class — the lines
    grew 15px when the scripts ran, a layout shift of 0.11–0.13 on Home / Private offices) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero .uh__title .ln { overflow: hidden; padding-top: 0.12em; padding-left: 0.06em; padding-right: 0.06em; margin-top: -0.12em; margin-left: -0.06em; margin-right: -0.06em; }
+/* v749 PHONES · Home concept (≤767px): no sideways cards — the intro centred on top (no white box), then the three
+   steps one under the other, each a photo with its title and text under it; the counter/progress line and the small
+   step labels (the titles say the same) are hidden so the section stays short */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__track {
+    display: flex !important; flex-direction: column; gap: var(--space-7) !important; overflow: visible !important; scroll-snap-type: none !important;
+    margin-inline: 0 !important; padding-inline: var(--page-gutter) !important; width: auto !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__track > * { flex: none !important; width: 100% !important; scroll-snap-align: none; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__panel--intro {
+    background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important;
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__panel--intro :is(.abs__title, .abs__lead) { margin-inline: auto; max-width: 30ch; text-align: center; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__panel--story {
+    display: flex !important; flex-direction: column; gap: var(--space-4); background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__pic { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__pic img { width: 100%; height: 100%; object-fit: cover; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__cap { padding: 0 !important; display: flex; flex-direction: column; gap: var(--space-2); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) :is(.abs__progress, .abs__step) { display: none !important; }
+}
