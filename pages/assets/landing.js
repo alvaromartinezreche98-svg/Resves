@@ -3513,7 +3513,8 @@
     const kids = [...main.children].filter((e) => e.offsetHeight > 0);
     kids.forEach((k) => k.style.removeProperty('margin-top'));
     if (!wide.matches) return;
-    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-gap')) || 147;
+    const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--sec-gap)';   /* v734: --sec-gap is a clamp() — measure it (parseFloat gave NaN → the 147 fallback) */
+    document.body.appendChild(probe); const gap = probe.offsetHeight || 147; probe.remove();
     const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : span(k); });   /* v728: every section, not only the held scenes — its own inner air counts too */
     /* v643: the Connection photo opens from a clip — the air above that clip (at rest, --cx-g 0) counts as its lead */
     kids.forEach((k, i) => {
@@ -3526,7 +3527,7 @@
     for (let i = 1; i < kids.length; i++) {
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       if (!trail && !lead) continue;
-      const g = parseFloat(getComputedStyle(kids[i]).marginTop) || gap;
+      const g = Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);   /* v734: an old fixed CSS margin never shrinks the standard gap */
       kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24 - ((info[i] && info[i].cut) || 0), g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
