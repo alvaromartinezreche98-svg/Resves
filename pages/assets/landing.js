@@ -3830,8 +3830,7 @@ document.addEventListener('click', (e) => {
   const wi = document.querySelector('[data-wi]') && document.querySelector('main'); if (!wi || !document.querySelector('.wi--flow') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groups = [
     [...wi.querySelectorAll('.po2__head > *, .po2__title, .po2__intro')],
-    [...wi.querySelectorAll('.po2__col')],
-    [...wi.querySelectorAll('.po2__foot')],
+    [...wi.querySelectorAll('.po2__col, .po2__foot')],   /* v740: the foot row plays right after the four cards (one group) */
     [...wi.querySelectorAll('.og__left > *, .og__right > :not(.og__list)')],
     [...wi.querySelectorAll('.og__map, .og__pic[data-og-first]')],
     [...wi.querySelectorAll('.og__list > li')],
@@ -3840,7 +3839,9 @@ document.addEventListener('click', (e) => {
   let armed = [], q = false;
   /* data attributes (some scripts here rewrite these elements' class / style) */
   const ogOne = document.querySelector('.wi--flow .og__one'), ogList = ogOne && ogOne.querySelector('.og__list');
-  const check = () => { q = false; const lim = innerHeight * 0.88; armed = armed.filter((el) => { if (el.getBoundingClientRect().top < lim) { el.dataset.sx = 'in';
+  const check = () => { q = false; const lim = innerHeight * 0.88; armed = armed.filter((el) => { if (el.dataset.sx === 'in') return false;
+    if (el.getBoundingClientRect().top < lim) { el.dataset.sx = 'in';
+    if (el.matches('.po2__col')) wi.querySelectorAll('.po2__foot[data-sx="arm"]').forEach((f) => { f.dataset.sx = 'in'; });   /* v740: with the cards, not when it reaches the screen */
     if (ogOne && ogOne.contains(el)) { ogOne.classList.add('og-go'); ogOne.querySelectorAll('[data-lr]').forEach((x) => x.classList.add('is-lr')); if (ogList) setTimeout(() => ogList.classList.add('is-drawn'), 300); }   /* v712: Location's own reveal, now outside the stage */
     return false; } return true; }); };
   const arm = () => {
