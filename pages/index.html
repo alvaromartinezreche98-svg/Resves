@@ -38,12 +38,12 @@
 }
 </script>
 <script>
-  /* Intro runs once per session (or with ?intro=1); never with reduced motion.
+  /* Intro runs on the first visit only (v718: remembered in localStorage; or with ?intro=1); never with reduced motion.
      Set before first paint so the page never flashes underneath. */
   (function () {
     try {
       var force = /[?&]intro=1/.test(location.search);
-      var seen = sessionStorage.getItem('resves-intro');
+      var seen = localStorage.getItem('resves-intro');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce && (force || !seen)) {
         document.documentElement.classList.add('is-preloading');

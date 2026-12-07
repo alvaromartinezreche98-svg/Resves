@@ -39,12 +39,12 @@
 {"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": "https://schema.org/CoworkingSpace", "@id": "https://resvescowork.pt/#business", "name": "Resvés Cowork", "url": "https://resvescowork.pt/", "inLanguage": "pt-PT", "image": "https://resvescowork.pt/img/og-private-offices.jpg", "telephone": "+351932034939", "email": "hello@resvescowork.pt", "address": {"@type": "PostalAddress", "streetAddress": "Rua Saraiva de Carvalho 1C", "postalCode": "1250-240", "addressLocality": "Lisboa", "addressRegion": "Lisboa", "addressCountry": "PT"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.71853, "longitude": -9.15784}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}], "priceRange": "1.100 €–3.100 € / mês + IVA", "makesOffer": [{"@type": "Offer", "name": "Escritório 1", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Escritório 1", "description": "Escritório privado, 17 m²"}}, {"@type": "Offer", "name": "Escritório 3", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1450, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Escritório 3", "description": "Escritório privado, 25 m²"}}, {"@type": "Offer", "name": "Escritório 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1650, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Escritório 4", "description": "Escritório privado"}}, {"@type": "Offer", "name": "Escritórios 3 + 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 3100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Escritórios 3 + 4", "description": "Escritório privado, 70 m²"}}]}
 </script>
 <script>
-  /* Intro runs once per session (or with ?intro=1); never with reduced motion.
+  /* Intro runs on the first visit only (v718: remembered in localStorage; or with ?intro=1); never with reduced motion.
      Set before first paint so the page never flashes underneath. */
   (function () {
     try {
       var force = /[?&]intro=1/.test(location.search);
-      var seen = sessionStorage.getItem('resves-intro');
+      var seen = localStorage.getItem('resves-intro');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* motion system: hidden start states apply from the first paint; if landing.js never starts, show everything */
       if (!reduce) {

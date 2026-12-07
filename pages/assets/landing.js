@@ -1136,7 +1136,7 @@
     }
     pre.classList.add('is-open');
     root.classList.remove('is-preloading');                           /* scroll unlocked now */
-    try { sessionStorage.setItem('resves-intro', '1'); } catch (e) {}
+    try { localStorage.setItem('resves-intro', '1'); } catch (e) {}
     if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
     dispatchEvent(new Event('preloader:done'));                       /* hero copy rises */
     const shade = document.querySelector('.sf-hero__shade');

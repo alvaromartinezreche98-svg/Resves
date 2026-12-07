@@ -220,7 +220,7 @@
 
   const finish = () => {
     root.classList.remove('is-preloading');
-    try { sessionStorage.setItem('resves-intro', '1'); } catch (e) {}
+    try { localStorage.setItem('resves-intro', '1'); } catch (e) {}
     if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
     pre.remove();
   };
