@@ -626,11 +626,6 @@ def build(lang):
       <p class="cv__text">{c["values"][0]}</p>
       <div class="cv__actions"><a class="btn btn--primary" href="{c["about_page"]}">{c["more_about"]}{ARROW}</a></div>
     </div>
-    <button class="cv__toggle" type="button" aria-pressed="false" data-cv-toggle>
-      <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
-      <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg>
-      <span class="visually-hidden">{pause_l}</span>
-    </button>
     </div>
    </div>
   </section>'''
