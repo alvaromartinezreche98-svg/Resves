@@ -15007,3 +15007,5 @@ html:root:root:root:root:root:root:root:root:root:root:root body .form__status:n
 @keyframes form-ok-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root:root:root:root body .form__status:not([hidden]) { animation: form-ok-fade 200ms ease both; } }
 @keyframes form-ok-fade { from { opacity: 0; } to { opacity: 1; } }
+/* v743 the sent message takes focus for screen readers — no visible focus ring around it */
+html:root:root:root:root:root:root:root:root:root:root:root body .form__status:focus { outline: none !important; box-shadow: none !important; }
