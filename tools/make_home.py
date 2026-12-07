@@ -450,7 +450,7 @@ def build(lang):
                      f'<a class="link" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></article>' for o in c['others'])
     memberships = f'''
   <!-- ============================================ 04 · Memberships & Offices (homepage copy; prices as corrected by the client) -->
-  <section class="section mb mb--home" id="memberships" data-tone="light" aria-labelledby="mb-title">
+  <section class="section mb mb--home" id="memberships" data-tone="soft" aria-labelledby="mb-title">
     <div class="container">
       <header class="mb__head mb__head--split">
         <div class="mb__hmain"><p class="label">{c["mb_label"]}</p>
