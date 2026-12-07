@@ -14972,3 +14972,6 @@ html:root:root:root:root:root:root:root:root:root body.lp.ip--about .tm__slot { 
 /* v729 About numbers: the soft circle sits centred behind each drawing (a lighter tint), not hanging off a corner */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2::before {
   width: 82% !important; height: 82% !important; right: auto !important; bottom: auto !important; left: 9% !important; top: 9% !important; border-radius: 50% !important; opacity: 0.55 !important; }
+/* v733 Home Other solutions: the 01/02 numbers are gone — the price keeps the top-right corner on phones too */
+@media (max-width: 899px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .osl__top { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "price" "name" !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root body.lp .osl__top .osl__price { justify-self: end !important; text-align: right; } }

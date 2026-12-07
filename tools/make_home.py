@@ -435,7 +435,7 @@ def build(lang):
         per = f' <span>{o["per"]}</span>' if o['per'] else ''
         return (f'''
         <li class="osl__row" style="--k:{n}">
-          <div class="osl__top"><span class="osl__n">{n + 1:02d}</span><h3 class="osl__name">{o["name"]}</h3><p class="osl__price"><b>{o["price"]}</b>{per}</p></div>
+          <div class="osl__top"><h3 class="osl__name">{o["name"]}</h3><p class="osl__price"><b>{o["price"]}</b>{per}</p></div>
           <div class="osl__more"><div class="osl__body">
             <div class="osl__copy"><p class="osl__text">{o["text"]}</p><p class="osl__note">{o["note"]}</p>
               <a class="btn btn--outline osl__go" href="{o["cta"][1]}">{o["cta"][0]}{ARROW}</a></div>
