@@ -14989,3 +14989,5 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc
    (the grid's row gap above, the same value as padding below) */
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi--flow .po2 .po2__foot { margin-top: 0 !important; padding-top: clamp(var(--space-6), 4.5vh, var(--space-8)) !important; } }
 @media (min-width: 900px) and (max-height: 820px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi--flow .po2 .po2__foot { margin-top: var(--space-2) !important; padding-top: var(--space-5) !important; } }   /* short screens: row gap 16 + 8 = 24 above, 24 below */
+/* v741 the form pop-ups a little wider (desktop) so the two visit times sit side by side on one line */
+@media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root body.lp dialog.modal { width: min(100% - 2 * var(--space-4), 52rem) !important; max-width: none !important; } }
