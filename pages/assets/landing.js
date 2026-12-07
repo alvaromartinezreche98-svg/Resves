@@ -3110,6 +3110,11 @@
   sec.classList.add('is-armed');
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
   io.observe(sec);
+  /* v724: one reading order, top to bottom, once the title is well on screen — label, the line word by word,
+     COMMUNITY letter by letter, the line under it, then the numbers */
+  const t = sec.querySelector('.ax__title');
+  const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('ax-go'); io2.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+  io2.observe(t);
 })();
 
 
