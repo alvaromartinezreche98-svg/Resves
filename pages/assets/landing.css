@@ -15067,3 +15067,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     display: inline-flex !important; align-self: flex-start; width: auto !important; margin-top: var(--space-2); }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__h .heading-aside :is(.mw, .mw__i) { vertical-align: baseline !important; } }
+/* v753 PHONES / TABLETS (<900px): one gap between sections everywhere, 96px (the gap engine now runs here too) */
+@media (max-width: 899px) { :root:root { --sec-gap: 6rem; } }
+/* v753 PHONES / TABLETS: Location's four lines are always shown (their reveal waited for a class only the desktop
+   pass sets, so on phones they stayed invisible and left a blank block) */
+@media (max-width: 899px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list li > .og__t, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list :is(.og__t, .og__n, .wi__icon) { opacity: 1 !important; transform: none !important; } }
+@media (max-width: 899px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__line path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon::before { --ics: 1 !important; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon { opacity: 1 !important; transform: none !important; }
+}

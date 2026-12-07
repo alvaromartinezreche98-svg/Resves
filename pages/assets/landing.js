@@ -1826,6 +1826,7 @@
 (() => {
   const mq = matchMedia('(max-width: 767px)');
   const secs = [...document.querySelectorAll('main > section.section:not(.abs):not([hidden]), main > .qm')];
+  if (true) return;   /* v753: off — a stretched section added its own air and made the gaps between sections uneven on phones (one gap everywhere now) */
   if (!secs.length) return;
   let lastW = 0;
   const run = () => {
@@ -3516,8 +3517,7 @@
   };
   const fit = () => {
     const kids = [...main.children].filter((e) => e.offsetHeight > 0);
-    kids.forEach((k) => k.style.removeProperty('margin-top'));
-    if (!wide.matches) return;
+    kids.forEach((k) => k.style.removeProperty('margin-top'));   /* v753: phones too (their own --sec-gap) */
     const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--sec-gap)';   /* v734: --sec-gap is a clamp() — measure it (parseFloat gave NaN → the 147 fallback) */
     document.body.appendChild(probe); const gap = probe.offsetHeight || 147; probe.remove();
     const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : span(k); });   /* v728: every section, not only the held scenes — its own inner air counts too */
@@ -3533,13 +3533,14 @@
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       if (!trail && !lead) continue;
       const g = Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);   /* v734: an old fixed CSS margin never shrinks the standard gap */
-      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24 - ((info[i] && info[i].cut) || 0), g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
+      const floor = wide.matches ? 24 - ((info[i] && info[i].cut) || 0) : -trail;   /* v753 phones: the margin may eat into the previous section's empty bottom padding (never its content) */
+      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(floor, g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
     kids[lastI].style.removeProperty('margin-bottom');
     if (foot && info[lastI]) {   /* v728: the same visible gap before the footer's own first content */
       const fl = (span(foot) || { lead: 0 }).lead, tr = info[lastI].trail || 0;
-      kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(24, gap - tr - fl))}px`, 'important');
+      kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(wide.matches ? 24 : -tr, gap - tr - fl))}px`, 'important');
     }
   };
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 200); };
@@ -3849,6 +3850,12 @@ document.addEventListener('click', (e) => {
     if (el.matches('.po2__col')) wi.querySelectorAll('.po2__foot[data-sx="arm"]').forEach((f) => { f.dataset.sx = 'in'; });   /* v740: with the cards, not when it reaches the screen */
     if (ogOne && ogOne.contains(el)) { ogOne.classList.add('og-go'); ogOne.querySelectorAll('[data-lr]').forEach((x) => x.classList.add('is-lr')); if (ogList) setTimeout(() => ogList.classList.add('is-drawn'), 300); }   /* v712: Location's own reveal, now outside the stage */
     return false; } return true; }); };
+  /* v753 phones: Location's lines wait for og-go / is-drawn, which only the desktop pass gave them (they never showed) */
+  if (ogOne && !wide.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; ogOne.classList.add('og-go'); ogOne.querySelectorAll('[data-lr]').forEach((x) => x.classList.add('is-lr'));
+      if (ogList) setTimeout(() => ogList.classList.add('is-drawn'), 300); io.disconnect(); }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(ogOne.closest('section') || ogOne);   /* the panel itself has no box (display: contents) — watch its section */
+  }
   const arm = () => {
     if (!wide.matches) return;
     groups.forEach((g) => g.forEach((el, i) => { if (el.dataset.sx) return; el.dataset.sx = 'arm'; el.dataset.sxi = String(Math.min(i, 7)); armed.push(el); }));
