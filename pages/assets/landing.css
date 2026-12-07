@@ -15040,3 +15040,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 }
 /* v750 PHONES · Home features: the line under each name a size smaller (16 → 14px) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #features .fr .fr__note, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #features .fr .fr__note .fr__nw { font-size: var(--fs-small) !important; line-height: 1.45 !important; } }
+/* v751 PHONES (≤767): every description paragraph is ONE size, 16px — section leads, subtitles and the cards' body
+   text (titles, prices, labels and the smaller feature-card lines stay as they are) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root { --fs-sec-desc: 1rem; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(
+    .uh__sub, .fh__sub, .ahs__sub, .mj__sub,
+    .un__lead, .un__text, .abs__lead, .abs__text, .cx__text, .cv__text,
+    .aw__text, .apn__tag, .apn__note, .ax__lead,
+    .tm__intro p, .mj__otext, .osx__lead, .osx__text,
+    .wi__lead, .wi__text, .og__lead, .og__big, .po2__lead,
+    .fq__intro, .qm__lead, .qm__text, .fu__blead, .fu__lead,
+    .mb__lead, .mb__text, .pk__lead, .pk__text, .hm-lead, .wk__text, .osl__text,
+    .nf__text, .fe__desc, .bp__dek, .bl__lead, .lg__lead
+  ) { font-size: 1rem !important; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #floors#floors#floors .wk__card .wk__text { font-size: 1rem !important; } }
