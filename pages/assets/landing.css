@@ -14983,8 +14983,8 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(1) { opacity: 0.45 !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(2) { opacity: 1 !important; }   /* v737: circle removed → the door light is first */
 /* v738 offices intro: the line under the photo reads in two lines (desktop) — full column width, type eases down a touch on narrower screens */
-@media (min-width: 1100px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .sf-hero .un__side .un__text.un__text { max-width: none !important; font-size: clamp(0.9375rem, 4.5cqi, var(--fs-desc)) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .sf-hero .un__side { container-type: inline-size; } }   /* the type follows the column: 20px where it fits, a touch smaller where the column is narrow */
+@media (min-width: 1100px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp:not(.hp) #main .sf-hero .un__side .un__text.un__text { max-width: none !important; font-size: clamp(0.9375rem, 4.5cqi, var(--fs-desc)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp:not(.hp) #main .sf-hero .un__side { container-type: inline-size; } }   /* v745: offices only (it had reached the home intro too)   /* the type follows the column: 20px where it fits, a touch smaller where the column is narrow */
 /* v740 offices foot row: the rule sits at the same distance from the cards above and from its own content below
    (the grid's row gap above, the same value as padding below) */
 @media (min-width: 900px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi--flow .po2 .po2__foot { margin-top: 0 !important; padding-top: clamp(var(--space-6), 4.5vh, var(--space-8)) !important; } }
@@ -15011,3 +15011,5 @@ html:root:root:root:root:root:root:root:root:root:root:root body .form__status:n
 html:root:root:root:root:root:root:root:root:root:root:root body .form__status:focus { outline: none !important; box-shadow: none !important; }
 /* v744 offices quote sign-off: small, so it takes the full text colour and a little weight */
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__sign { color: var(--color-text) !important; font-weight: 600 !important; opacity: 1 !important; }
+/* v745 home intro: the 'A quiet street…' line a little narrower (still two lines) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #main .sf-hero .un__side .un__text.un__text { max-width: 36rem !important; }
