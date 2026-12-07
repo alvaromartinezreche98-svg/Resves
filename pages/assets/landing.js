@@ -3504,6 +3504,7 @@
     stage.querySelectorAll(SEL).forEach((el) => {
       if (!el.offsetParent) return;   /* v580: decorative pictures and films count too: they fill the screen */
       const cs = getComputedStyle(el); if (cs.display === 'none') return;
+      if (el.closest('.visually-hidden, [hidden], .wi__zoom') || (el.closest('details:not([open])') && !el.closest('summary'))) return;   /* v746: closed answers, screen-reader text and hidden layers are not content you see */
       const y = top(el, stage); if (y == null || el.offsetHeight < 4) return;
       lo = Math.min(lo, y); hi = Math.max(hi, y + el.offsetHeight);
     });
