@@ -15056,3 +15056,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   ) { font-size: 1rem !important; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #floors#floors#floors .wk__card .wk__text { font-size: 1rem !important; } }
+/* v752 PHONES · Home concept steps: each title on one line (full width, type sized to the screen, the small word sits
+   on the line instead of floating), and 'See the features' is a link the width of its words like the site's others */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__h {
+    max-width: none !important; width: auto !important; white-space: nowrap; font-size: min(1.375rem, 5.6vw) !important; line-height: 1.2 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__h .heading-aside { display: inline !important; font-size: 0.62em !important; vertical-align: baseline !important; margin: 0 0.1em !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__h .tw-hl { display: inline !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__cap .link {
+    display: inline-flex !important; align-self: flex-start; width: auto !important; margin-top: var(--space-2); }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__h .heading-aside :is(.mw, .mw__i) { vertical-align: baseline !important; } }
