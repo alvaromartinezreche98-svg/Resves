@@ -1629,7 +1629,9 @@
        section above has gone */
     intro.style.setProperty('--pre', (r.top > 0 ? -Math.min(r.top, innerHeight) * 0.62 : 0).toFixed(1) + 'px');
     if (r.top < innerHeight * 0.55) sec.classList.add('is-seen');
-    set(Math.min(n - 1, Math.floor(p * n * 0.999)));
+    /* v720: the centred title only holds briefly (it took a whole screen of scroll — a quarter of the run); the three
+       stories share the rest */
+    const T0 = 0.07; set(p < T0 ? 0 : Math.min(n - 1, 1 + Math.floor((p - T0) / (1 - T0) * (n - 1) * 0.999)));
     bar.style.setProperty('--p', p.toFixed(4));
   };
   const measure = () => {
