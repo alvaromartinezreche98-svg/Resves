@@ -14917,3 +14917,12 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html.js:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map[data-sx="arm"] { translate: 0 50px; scale: 0.96; }
   html.js:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map[data-sx="in"] { transition: opacity 0.9s ease 0.1s, translate 1.2s var(--ease-out) 0.1s, scale 1.2s var(--ease-out) 0.1s !important; }
 }
+/* v721 Location: map and photo a little wider (the copy column narrower), a little less tall */
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.1fr) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og :is(.og__pic[data-og-first], .og__map) { height: min(calc(100svh - var(--header-h) - var(--space-10, 8rem)), 44rem) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og .og__map { width: 100% !important; margin-inline: 0 !important; }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og :is(.og__pics, .og__map) { max-width: none !important; width: 100% !important; justify-self: stretch !important; }
+}
