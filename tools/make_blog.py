@@ -53,8 +53,8 @@ POSTS = [
       cat=('The space', 'O espaço'), date=('December 2026', 'Dezembro de 2026'), cover='community-coworking',
       cover_alt=('Members at the shared desks of Resvés, under the plant wall', 'Membros nas secretárias partilhadas do Resvés, sob a parede de plantas'),
       title=('Inside Resvés: two floors, 84 seats', 'Por dentro do Resvés: dois pisos, 84 lugares'),
-      dek=('Shared desks and lounges upstairs, four private offices below, and natural light throughout.',
-           'Secretárias partilhadas e lounges em cima, quatro escritórios privados em baixo e luz natural em todo o espaço.'),
+      dek=('Shared desks and lounges on the ground floor, four private offices one floor down, and natural light throughout.',
+           'Secretárias partilhadas e lounges no piso térreo, quatro escritórios privados um piso abaixo e luz natural em todo o espaço.'),
       body=(
         [('p', 'Resvés opened in February 2019 as a locally-owned coworking space for people who value collaboration, authenticity and creativity. Today it has 84 seats over two floors.'),
          ('h2', 'The ground floor'),
@@ -101,11 +101,11 @@ POSTS = [
 
 T = {'en': dict(base='/blog/', label='Blog', title='Stories from <span class="tw-hl">Campo de Ourique</span>', plain='Stories from Campo de Ourique',
                 lead='The space, the neighbourhood and the people who work here.', sample='Sample post', read='min read', more='Read the story',
-                all='All stories', all_s='All', stories='stories', filter='Filter by topic', none='No stories in this topic yet.', cta_t='Come and see it for yourself', cta_l='Visits Monday to Friday, 9:00–18:00. We’ll show you around.',
+                all='All stories', all_s='All', stories='stories', filter='Filter by topic', none='No stories in this topic yet.', cta_t='Come and see it for yourself', cta_l='Visits Monday to Friday, 10:00–17:00. We’ll show you around.',
                 cta='Book a visit', next='More stories', back='All stories', by='Resvés Cowork', home='/', desc='Stories about Resvés Cowork, the space and the neighbourhood of Campo de Ourique, Lisbon.'),
      'pt': dict(base='/pt/blog/', label='Blog', title='Histórias de <span class="tw-hl">Campo de Ourique</span>', plain='Histórias de Campo de Ourique',
                 lead='O espaço, o bairro e as pessoas que trabalham aqui.', sample='Artigo de exemplo', read='min de leitura', more='Ler a história',
-                all='Todas as histórias', all_s='Todas', stories='histórias', filter='Filtrar por tema', none='Ainda não há histórias neste tema.', cta_t='Venha conhecer o espaço', cta_l='Visitas de segunda a sexta, das 9h00 às 18h00. Mostramos-lhe o espaço.',
+                all='Todas as histórias', all_s='Todas', stories='histórias', filter='Filtrar por tema', none='Ainda não há histórias neste tema.', cta_t='Venha conhecer o espaço', cta_l='Visitas de segunda a sexta, das 10h00 às 17h00. Mostramos-lhe o espaço.',
                 cta='Marque uma visita', next='Mais histórias', back='Todas as histórias', by='Resvés Cowork', home='/pt/', desc='Histórias sobre o Resvés Cowork, o espaço e o bairro de Campo de Ourique, em Lisboa.')}
 
 

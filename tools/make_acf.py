@@ -75,7 +75,7 @@ options = [
     rep(o, 'social', 'Social links', [sel(o + ('social',), 'network', 'Network', {'instagram': 'Instagram', 'linkedin': 'LinkedIn', 'facebook': 'Facebook', 'google': 'Google Business Profile'}),
                                      url(o + ('social',), 'url', 'Link', required=1)], 0, 6, 'Add link'),
     text(o, 'team_hours', 'Team on site · hours', default_value='Monday to Friday, 9:00–18:00'),
-    text(o, 'visit_hours', 'Visits · hours', default_value='Monday to Friday, 9:00–18:00', help='PENDING: visit hours not confirmed by the client.'),
+    text(o, 'visit_hours', 'Visits · hours', default_value='Monday to Friday, 10:00–17:00', help='Questionnaire A Q39 (Mon–Fri 10h–17h); B says “every work day, from 10 am”.'),
     rep(o, 'walk_times', 'Walking times (contact page, location)', [text(o + ('walk_times',), 'place', 'Place', 1), text(o + ('walk_times',), 'time', 'Time (e.g. 5 min walk)'),
         text(o + ('walk_times',), 'map_name', 'Name on the map (short)'), url(o + ('walk_times',), 'route_url', 'Route link (Google Maps)')], 0, 6, 'Add place'),
 

@@ -24,7 +24,7 @@ Location: Shared by every page. One copy per language: Site settings → English
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `network` | select | Network |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `url` | url | Link *(required)* |
 | `team_hours` | text | Team on site · hours |
-| `visit_hours` | text | Visits · hours — PENDING: visit hours not confirmed by the client. |
+| `visit_hours` | text | Visits · hours — Questionnaire A Q39 (Mon–Fri 10h–17h); B says “every work day, from 10 am”. |
 | `walk_times` | repeater | Walking times (contact page, location) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `place` | text | Place *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `time` | text | Time (e.g. 5 min walk) |

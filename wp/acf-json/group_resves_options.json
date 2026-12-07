@@ -122,9 +122,9 @@
       "label": "Visits · hours",
       "name": "visit_hours",
       "type": "text",
-      "instructions": "PENDING: visit hours not confirmed by the client.",
+      "instructions": "Questionnaire A Q39 (Mon–Fri 10h–17h); B says “every work day, from 10 am”.",
       "required": 0,
-      "default_value": "Monday to Friday, 9:00–18:00"
+      "default_value": "Monday to Friday, 10:00–17:00"
     },
     {
       "key": "field_5cb1c46641113",
@@ -1228,5 +1228,5 @@
   "active": true,
   "description": "Shared by every page. One copy per language: Site settings → English / Português (read with resves_opt()).",
   "show_in_rest": 1,
-  "modified": 1796636830
+  "modified": 1796636949
 }
