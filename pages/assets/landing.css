@@ -15013,3 +15013,6 @@ html:root:root:root:root:root:root:root:root:root:root:root body .form__status:f
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__sign { color: var(--color-text) !important; font-weight: 600 !important; opacity: 1 !important; }
 /* v745 home intro: the 'A quiet street…' line a little narrower (still two lines) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.hp #main .sf-hero .un__side .un__text.un__text { max-width: 36rem !important; }
+/* v747 About hero 'The space' button: hover fills green like the site's other buttons */
+@media (hover: hover) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:hover, html:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:focus-visible {
+  background: var(--color-primary) !important; border-color: var(--color-primary) !important; color: var(--color-on-primary) !important; } }
