@@ -14968,3 +14968,4 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__ic.ax__ic--v2::before { width: 46% !important; height: 46% !important; right: 2% !important; bottom: 4% !important; }
 /* v726 About: no photo in the reviews title (the People photo no longer flies there) */
 html:root:root:root:root:root:root:root:root:root body.lp.ip--about .tm__slot { display: none !important; }
+@media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero.is-pinned .un__orb { aspect-ratio: 160 / 106 !important; --orb-w: clamp(120px, 9.5vw, 170px); } }
