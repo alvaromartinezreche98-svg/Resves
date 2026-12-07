@@ -3744,6 +3744,18 @@ document.addEventListener('click', (e) => {
   stage.append(inc);
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let geo = null, q = false;
+  /* v739: the dock is no longer scrubbed by the scroll — one small scroll into the scene sets it off and it plays on
+     its own clock (same duration and curve up and down, interruptible from wherever it is) */
+  const DUR = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m-text')) || 1200);
+  let kv = 0, goal = 0, last = 0, ticking = false;
+  const tick = (now) => {
+    const dt = last ? now - last : 16; last = now;
+    const step = dt / Math.max(1, DUR());
+    kv = goal > kv ? Math.min(goal, kv + step) : Math.max(goal, kv - step);
+    render();
+    if (kv !== goal) requestAnimationFrame(tick); else { ticking = false; last = 0; }
+  };
+  const aim = (g) => { if (g === goal && (ticking || kv === g)) return; goal = g; if (!ticking) { ticking = true; last = 0; requestAnimationFrame(tick); } };
   const measure = () => {   /* the statement's own block, untransformed, relative to the stage */
     const kids = [...intro.children].filter((k) => k.offsetHeight);
     if (!kids.length) return null;
@@ -3756,7 +3768,7 @@ document.addEventListener('click', (e) => {
     const lb = leadB != null ? leadB - S.top : bot;
     return { top, h: bot - top, hd: lb - top, origin: top - (I.top - S.top), H: stage.clientHeight, head: header ? header.offsetHeight : 72 };
   };
-  const off = () => { document.documentElement.classList.remove('inc-on'); intro.style.removeProperty('--inc-o'); intro.style.removeProperty('transform'); intro.style.removeProperty('transform-origin'); inc.style.opacity = '0'; inc.style.visibility = 'hidden'; };
+  const off = () => { kv = goal = 0; document.documentElement.classList.remove('inc-on'); intro.style.removeProperty('--inc-o'); intro.style.removeProperty('transform'); intro.style.removeProperty('transform-origin'); inc.style.opacity = '0'; inc.style.visibility = 'hidden'; };
   const render = () => {
     q = false;
     const S = window.resvesSEG;
@@ -3765,7 +3777,8 @@ document.addEventListener('click', (e) => {
     if (!geo) geo = measure(); if (!geo) return;
     const p = clamp(-wi.getBoundingClientRect().top / Math.max(1, wi.offsetHeight - stage.offsetHeight));
     const t = clamp((p - S.s0) / (S.s1 - S.s0));
-    const k = ease(clamp(t / 0.5));                                      /* the statement shrinks and docks (v698: over half the shorter span) */
+    if (t > 0.03) aim(1); else if (t <= 0.005) aim(0);                  /* v739: one scroll in docks it, back to the top undocks it */
+    const k = ease(kv);                                                  /* the statement shrinks and docks, on its own clock */
     const s = 1 - 0.28 * k, dockTop = geo.head + 22;
     intro.style.setProperty('--inc-txt', (1 - clamp(k * 1.6)).toFixed(3));   /* the small line gives way; label, title, lead stay */
     const enter = Math.max(0, wi.getBoundingClientRect().top);          /* v664: while the scene comes up, the statement holds mid-screen */
@@ -3776,12 +3789,12 @@ document.addEventListener('click', (e) => {
     const below = dockTop + geo.hd * 0.72 + 44;                           /* where the boxes start, under the docked statement */
     inc.style.setProperty('--inc-top', `${Math.round(below)}px`);
     const e = wi.querySelector('.po2') ? ease(clamp((p - (S.a0 - 0.012)) / ((S.a1 - S.a0) * 0.4 + 0.012))) : 0;   /* leave before the pricing (v712: none left in the stage — it simply scrolls on) */
-    inc.style.visibility = t > 0.25 && e < 1 ? 'visible' : 'hidden';
+    inc.style.visibility = kv > 0.5 && e < 1 ? 'visible' : 'hidden';
     inc.style.opacity = (1 - e).toFixed(3);
     intro.style.setProperty('--inc-o', (1 - e).toFixed(3));
     /* v672: the boxes no longer follow the scroll — once the statement has docked they play in on their own, one
        after another (CSS), and leave together if the page goes back above */
-    if (t > 0.45) inc.classList.add('is-shown'); else if (t < 0.3) inc.classList.remove('is-shown');
+    if (kv > 0.9 && goal === 1) inc.classList.add('is-shown'); else if (goal === 0) inc.classList.remove('is-shown');
     intro.style.setProperty('--inc-s', s.toFixed(4));
   };
   const queue = () => { if (!q) { q = true; requestAnimationFrame(render); } };
