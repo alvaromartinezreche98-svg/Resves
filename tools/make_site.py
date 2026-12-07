@@ -948,15 +948,13 @@ def about(lang, c, community):
     stars = '<span class="ax__stars" aria-hidden="true">' + '<svg><use href="#i-star"/></svg>' * 5 + '</span>'
     # v697: four drawings of their own, thin, each with a slanted colour block behind its main shape (the client's icon
     #   motif): a calendar with a starred day · a speech bubble with a star · a desk with chair and laptop · an office door
-    AX = [   # v725: thinner, each with its own little story
-        ('0,0 0,0 0,0', ['M5 42h38', 'M10 42V28h28v14', 'M10 31c3 3 5 3 7 0s4 3 7 0 4 3 7 0 4 3 7 0', 'M24 28v-8',
-                         'M24 19.5c-2.2-2-2.2-4.2 0-7 2.2 2.8 2.2 5 0 7z', 'M15 36.5h2M27 35.5h2M21 38.5h1M33 38h1']),          # an anniversary cake
-        ('0,0 0,0 0,0', ['M17 5l6 13M31 5l-6 13', 'M24 19a11 11 0 1 0 .01 0', 'M24 22.5a7.5 7.5 0 1 0 .01 0',
-                         'M24 25l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z']),                          # a medal with a star
+    AX = [   # v729: workplace drawings (the Seats desk kept)
+        ('0,0 0,0 0,0', ['M3 42h42', 'M7 21v21h34V21', 'M4 16h40M4 16c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0c0 4 5 4 5 0',
+                         'M17 6h14v6H17z', 'M20 42V29h8v13', 'M10 27h6v7h-6zM32 27h6v7h-6z']),                               # the coworking's shopfront
+        ('0,0 0,0 0,0', ['M9 11h30v21H9z', 'M4 36h40l-3 4H7z', 'M24 15l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z']),   # a laptop with a review star
         ('0,0 0,0 0,0', ['M3 42h42', 'M3 27h27M7 27v15M26 27v15', 'M11 27l2.4-9h11l-2.4 9', 'M6 27v-3h4v3M8 24c-2-4-1-7 1.5-8 .8 2.6-.2 5.6-1.5 8',
                          'M34 13.5a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3V25H34z', 'M32 28h14M39 28v6M33 42l6-8 6 8']),                   # a desk, a chair
-        ('0,0 0,0 0,0', ['M15 7a9 9 0 1 0 .01 0', 'M15 12.5a3.5 3.5 0 1 0 .01 0', 'M21.4 22.4L41 42', 'M34 35l4-4M37.5 38.5l3-3',
-                         'M8.5 22c-2.5 5-1.5 9 2 11.5', 'M8 33.5h8v9H8z', 'M11 37h2']),                                          # the office key
+        ('0,0 0,0 0,0', ['M3 43h42', 'M12 43V6h20v37', 'M32 6l9 4v29l-9 4', 'M37.5 23v5', 'M16.5 11h11v8h-11z', 'M23.5 12.5l-3.5 4h5M23.5 12.5v5.5']),   # an office door with its plate
     ]
     def _ic2(k):
         blk, ds = AX[k]
