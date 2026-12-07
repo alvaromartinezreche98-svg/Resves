@@ -3514,7 +3514,7 @@
     kids.forEach((k) => k.style.removeProperty('margin-top'));
     if (!wide.matches) return;
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sec-gap')) || 147;
-    const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : null; });
+    const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : span(k); });   /* v728: every section, not only the held scenes — its own inner air counts too */
     /* v643: the Connection photo opens from a clip — the air above that clip (at rest, --cx-g 0) counts as its lead */
     kids.forEach((k, i) => {
       const m = k.matches('.cx.is-live') && k.querySelector('.cx__media'); if (!m) return;
@@ -3530,7 +3530,11 @@
       kids[i].style.setProperty('margin-top', `${Math.round(Math.max(24 - ((info[i] && info[i].cut) || 0), g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
-    if (foot && info[lastI] && info[lastI].trail) { kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(24, gap - info[lastI].trail))}px`, 'important'); }
+    kids[lastI].style.removeProperty('margin-bottom');
+    if (foot && info[lastI]) {   /* v728: the same visible gap before the footer's own first content */
+      const fl = (span(foot) || { lead: 0 }).lead, tr = info[lastI].trail || 0;
+      kids[lastI].style.setProperty('margin-bottom', `${Math.round(Math.max(24, gap - tr - fl))}px`, 'important');
+    }
   };
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 200); };
   addEventListener('load', q); addEventListener('resize', q); wide.addEventListener('change', q); if (document.fonts) document.fonts.ready.then(q); q();
