@@ -86,9 +86,9 @@
      only, so every heavier weight resolves to 700 and lighter ones to 400.
      Both cover Latin Extended-A (ã õ ç á é í ó ú â ê ô). The preview loads
      Google Fonts (display=swap); production self-hosts, latin + latin-ext. */
-  --font-display: "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* headings, display titles, key numbers */
-  --font-text:    "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* body, UI, navigation, forms */
-  --font-label:   "Ubuntu", "PT Sans", "Helvetica Neue", Arial, sans-serif;   /* eyebrows, micro labels */
+  --font-display: "PT Sans", "PT Sans Fallback", "Helvetica Neue", Arial, sans-serif;   /* headings, display titles, key numbers */
+  --font-text:    "PT Sans", "PT Sans Fallback", "Helvetica Neue", Arial, sans-serif;   /* body, UI, navigation, forms */
+  --font-label:   "Ubuntu", "PT Sans", "PT Sans Fallback", "Helvetica Neue", Arial, sans-serif;   /* eyebrows, micro labels */
   --font-body:    var(--font-text);
 
   --weight-display: 700;          /* H1, H2, figures             */

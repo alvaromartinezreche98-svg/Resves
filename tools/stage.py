@@ -169,7 +169,8 @@ def main(out):
             ('/politica-de-privacidade/', '/pt/politica-de-privacidade/'))],
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
-                    {'source': '/(private-offices|membership|the-space|about|contact|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/(private-offices|membership|the-space|about|contact|privacy-policy|politica-de-privacidade|thank-you|blog|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
+                    {'source': '/404.html', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},   # v748: blog + 404 revalidate too (they were cached by browser heuristics)
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
                     {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=86400'}]}],
     }, indent=2) + '\n')

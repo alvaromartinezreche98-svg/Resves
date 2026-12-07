@@ -15016,3 +15016,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 /* v747 About hero 'The space' button: hover fills green like the site's other buttons */
 @media (hover: hover) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:hover, html:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:focus-visible {
   background: var(--color-primary) !important; border-color: var(--color-primary) !important; color: var(--color-on-primary) !important; } }
+/* v748 hero title lines: the mask's padding is there from the first paint (it waited for the .js class — the lines
+   grew 15px when the scripts ran, a layout shift of 0.11–0.13 on Home / Private offices) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .sf-hero .uh__title .ln { overflow: hidden; padding-top: 0.12em; padding-left: 0.06em; padding-right: 0.06em; margin-top: -0.12em; margin-left: -0.06em; margin-right: -0.06em; }

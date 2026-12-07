@@ -564,7 +564,7 @@
     if (!flying) { if (flyer) flyer.style.display = 'none'; return; }
     if (!flyer) {
       flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true');
-      flyer.append(document.createElement('img')); document.body.append(flyer);
+      flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer);
     }
     const fi = flyer.firstChild;
     if (fi.getAttribute('src') !== img.getAttribute('src')) { fi.srcset = img.getAttribute('srcset') || ''; fi.src = img.getAttribute('src'); }
@@ -1827,12 +1827,16 @@
   const mq = matchMedia('(max-width: 767px)');
   const secs = [...document.querySelectorAll('main > section.section:not(.abs):not([hidden]), main > .qm')];
   if (!secs.length) return;
+  let lastW = 0;
   const run = () => {
     const header = document.querySelector('[data-lp-header]'), room = innerHeight - (header ? header.offsetHeight : 72);
-    secs.forEach((s) => {
-      s.classList.remove('is-screen');
-      if (mq.matches && s.offsetHeight <= room) s.classList.add('is-screen');
-    });
+    /* v748: decided once per screen width (the class used to be taken off and put back on every run — load, fonts —
+       which reflowed the phone card rows and counted as a large layout shift on load) */
+    if (lastW === innerWidth) return;   /* the phone's address bar showing / hiding (height only) changes nothing */
+    lastW = innerWidth;
+    secs.forEach((s) => s.classList.remove('is-screen'));
+    const fit = secs.map((s) => mq.matches && s.offsetHeight <= room);
+    secs.forEach((s, i) => { if (fit[i]) s.classList.add('is-screen'); });
   };
   let t = 0;
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 200); });
@@ -3162,7 +3166,7 @@
     slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
     const flying = t > 0 && t < 1 && last.classList.contains('is-in');
     if (!flying) { pic.style.visibility = ''; if (flyer) flyer.style.display = 'none'; if (t > 0 && t < 1) slot.style.setProperty('--slot-o', '1'); return; }
-    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer); }
     const fi = flyer.firstChild;
     if (fi.getAttribute('src') !== img.getAttribute('src')) { fi.srcset = img.getAttribute('srcset') || ''; fi.sizes = '30vw'; fi.src = img.getAttribute('src'); }
     pic.style.visibility = 'visible';
@@ -3365,7 +3369,7 @@
     copy.style.opacity = o; nav.style.opacity = o;
     slidesEl.style.visibility = 'hidden'; shade.style.visibility = 'hidden'; box.style.background = 'transparent';
     if (t >= 1) { if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; return; }
-    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); shown = -1; swapPic(); }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer); shown = -1; swapPic(); }
     const e = ease(t), r0 = rad(box), tr = lerp(r0, P.width / 2, e), br = lerp(r0, Math.min(rad(pic) || r0, 40), e);
     const A0top = A.top + scrollY;   /* v583: start from where the box sat on screen (as if held), not from the box scrolling away under the header */
     Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, P.left, e)}px`, top: `${lerp(A0top, P.top, e)}px`, width: `${lerp(A.width, P.width, e)}px`, height: `${lerp(A.height, P.height, e)}px`,
@@ -3441,7 +3445,7 @@
     if (!os.classList.contains('is-slot3')) { off(false); return; }   /* v577: scrolled past before the slot opened: the card shows as is */
     if (t <= 0 || t >= 1) { off(t < 1); return; }   /* until it leaves, the photo is the title's: Community's card waits empty */
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'os-flyer'; flyer.setAttribute('aria-hidden', 'true');
-      const im = document.createElement('img'); const mi = media.querySelector('img'); im.src = slot.querySelector('img').currentSrc || slot.querySelector('img').src; mi.loading = 'eager'; im.addEventListener('load', () => {}, { once: true }); if (mi.complete && mi.naturalWidth) im.src = mi.currentSrc || mi.src; else mi.addEventListener('load', () => { im.src = mi.currentSrc || mi.src; }, { once: true }); flyer.append(im); document.body.append(flyer); }   /* v573: start from the slot's loaded photo, swap to the large one when ready */
+      const im = document.createElement('img'); im.alt = ''; const mi = media.querySelector('img'); im.src = slot.querySelector('img').currentSrc || slot.querySelector('img').src; mi.loading = 'eager'; im.addEventListener('load', () => {}, { once: true }); if (mi.complete && mi.naturalWidth) im.src = mi.currentSrc || mi.src; else mi.addEventListener('load', () => { im.src = mi.currentSrc || mi.src; }, { once: true }); flyer.append(im); document.body.append(flyer); }   /* v573: start from the slot's loaded photo, swap to the large one when ready */
     const A = slot.getBoundingClientRect();
     const B = { left: vw * 0.27, top: C.top + vh * 0.17, width: vw * 0.46, height: vh * 0.66 };   /* the card Community opens from (home.css --cx-tx / --cx-ty) */
     const e = ease(t), r = lerp(parseFloat(getComputedStyle(slot).borderTopLeftRadius) || 6, 24, e);
@@ -3475,7 +3479,7 @@
     slot.style.setProperty('--slot-o', t >= 1 ? '1' : '0');
     const flying = t > 0 && t < 1;
     if (!flying) { media.style.removeProperty('visibility'); if (flyer) flyer.style.display = 'none'; return; }
-    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(document.createElement('img')); document.body.append(flyer); }
+    if (!flyer) { flyer = document.createElement('div'); flyer.className = 'tm-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer); }
     const fi = flyer.firstChild; if (!fi.src) { fi.srcset = src.getAttribute('srcset') || ''; fi.sizes = '60vw'; fi.src = src.getAttribute('src'); }
     const A = probe.getBoundingClientRect(), B = slot.getBoundingClientRect(), e0 = clamp(t / 0.65), e = e0 * e0 * (3 - 2 * e0);
     const Ln = { left: B.left + B.width / 2 - 1.5, top: B.top, width: 3, height: B.height };
