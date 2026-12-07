@@ -14982,3 +14982,6 @@ html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg, htm
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--c { fill: var(--ic-c1); opacity: 0.55 !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(1) { opacity: 0.45 !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(2) { opacity: 1 !important; }   /* v737: circle removed → the door light is first */
+/* v738 offices intro: the line under the photo reads in two lines (desktop) — full column width, type eases down a touch on narrower screens */
+@media (min-width: 1100px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .sf-hero .un__side .un__text.un__text { max-width: none !important; font-size: clamp(0.9375rem, 4.5cqi, var(--fs-desc)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .sf-hero .un__side { container-type: inline-size; } }   /* the type follows the column: 20px where it fits, a touch smaller where the column is narrow */
