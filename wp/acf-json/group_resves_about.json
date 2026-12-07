@@ -24,15 +24,17 @@
       "name": "hero_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 1,
+      "default_value": "It’s all about the"
     },
     {
       "key": "field_4897542168712",
-      "label": "H1 · coloured part",
+      "label": "H1 · coloured word",
       "name": "hero_title_accent",
       "type": "text",
       "instructions": "",
-      "required": 0
+      "required": 0,
+      "default_value": "people."
     },
     {
       "key": "field_4cf1a654a086e",
@@ -64,7 +66,7 @@
       "label": "Hero · slides",
       "name": "hero_slides",
       "type": "repeater",
-      "instructions": "",
+      "instructions": "PENDING Q27: clips with members’ faces only after the client confirms consent.",
       "layout": "block",
       "min": 1,
       "max": 6,
@@ -72,7 +74,7 @@
       "sub_fields": [
         {
           "key": "field_086c2207b260c",
-          "label": "Video (mp4, muted loop)",
+          "label": "Video (mp4, muted loop · optional)",
           "name": "video",
           "type": "file",
           "instructions": "",
@@ -81,7 +83,7 @@
         },
         {
           "key": "field_edb548015fe78",
-          "label": "Poster / photo",
+          "label": "Photo / poster",
           "name": "poster",
           "type": "image",
           "instructions": "",
@@ -91,7 +93,7 @@
         },
         {
           "key": "field_da6002af07f78",
-          "label": "Name (slide card)",
+          "label": "Name (slide nav / screen readers)",
           "name": "name",
           "type": "text",
           "instructions": "",
@@ -133,7 +135,7 @@
     },
     {
       "key": "field_fcb88d19ab619",
-      "label": "Coloured words in the claim",
+      "label": "Underlined words in the claim",
       "name": "intro_values",
       "type": "repeater",
       "instructions": "",
@@ -171,7 +173,7 @@
     },
     {
       "key": "field_a6ceb373b0f2b",
-      "label": "Photo (the hero photo lands here)",
+      "label": "Photo",
       "name": "intro_image",
       "type": "image",
       "instructions": "",
@@ -179,16 +181,16 @@
       "preview_size": "medium"
     },
     {
-      "key": "field_dc0d815d4eca6",
-      "label": "The space",
-      "name": "tab_the_space",
+      "key": "field_f53f22bc87c68",
+      "label": "Numbers",
+      "name": "tab_numbers",
       "type": "tab",
       "instructions": "",
       "placement": "top"
     },
     {
       "key": "field_5e2f911d07d45",
-      "label": "Eyebrow (small label above the title)",
+      "label": "Eyebrow",
       "name": "space_eyebrow",
       "type": "text",
       "instructions": "",
@@ -196,23 +198,33 @@
     },
     {
       "key": "field_21091b26e8ec2",
-      "label": "Title",
+      "label": "Title (before the big word)",
       "name": "space_title",
-      "type": "text",
-      "instructions": "",
-      "required": 1
-    },
-    {
-      "key": "field_b092827a2b438",
-      "label": "Title · coloured part (clay, shown after the title)",
-      "name": "space_title_accent",
       "type": "text",
       "instructions": "",
       "required": 0
     },
     {
+      "key": "field_b092827a2b438",
+      "label": "Big word (letters fill with the photo)",
+      "name": "space_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "COMMUNITY"
+    },
+    {
+      "key": "field_468869f1e6e06",
+      "label": "Photo inside the big word",
+      "name": "space_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
       "key": "field_ac90f15f691f0",
-      "label": "Lead / description",
+      "label": "Lead",
       "name": "space_lead",
       "type": "textarea",
       "instructions": "",
@@ -224,7 +236,7 @@
       "label": "Number cards",
       "name": "about_numbers",
       "type": "repeater",
-      "instructions": "",
+      "instructions": "Only confirmed numbers (Site settings → Numbers).",
       "layout": "block",
       "min": 1,
       "max": 4,
@@ -232,31 +244,15 @@
       "sub_fields": [
         {
           "key": "field_2b6f32503c619",
-          "label": "Icon",
+          "label": "Drawing",
           "name": "icon",
           "type": "select",
           "instructions": "",
           "choices": {
-            "location": "location",
-            "hours": "hours",
-            "meeting-room": "meeting-room",
-            "phone-booth": "phone-booth",
-            "coffee": "coffee",
-            "lounge": "lounge",
-            "terrace": "terrace",
-            "art-culture": "art-culture",
-            "internet": "internet",
-            "table-chair": "table-chair",
-            "locker": "locker",
-            "print": "print",
-            "mail": "mail",
-            "wellbeing": "wellbeing",
-            "pet": "pet",
-            "cleaning": "cleaning",
-            "staff": "staff",
-            "community": "community",
-            "kitchen": "kitchen",
-            "desk": "desk"
+            "shopfront": "Shopfront (open since)",
+            "laptop": "Laptop + star (rating)",
+            "desk": "Desk + chair (seats)",
+            "door": "Office door (private offices)"
           },
           "default_value": null,
           "return_format": "value"
@@ -289,23 +285,32 @@
       ]
     },
     {
-      "key": "field_f3c8c69272d7f",
-      "label": "Values",
-      "name": "tab_values",
+      "key": "field_d4307b97fda0c",
+      "label": "What we offer",
+      "name": "tab_what_we_offer",
       "type": "tab",
       "instructions": "",
       "placement": "top"
     },
     {
+      "key": "field_4c8d71a53987a",
+      "label": "Label after the count",
+      "name": "values_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "What we offer"
+    },
+    {
       "key": "field_5e13eefd1a9cd",
-      "label": "Values",
+      "label": "Panels",
       "name": "values",
       "type": "repeater",
       "instructions": "",
       "layout": "block",
       "min": 1,
       "max": 4,
-      "button_label": "Add value",
+      "button_label": "Add panel",
       "sub_fields": [
         {
           "key": "field_3433189d5a651",
@@ -316,27 +321,81 @@
           "required": 1
         },
         {
-          "key": "field_fd3a351099679",
+          "key": "field_6f5e089a44807",
           "label": "Text",
-          "name": "text",
+          "name": "tag",
           "type": "textarea",
           "instructions": "",
           "rows": 3,
           "new_lines": "br"
         },
         {
-          "key": "field_6f5e089a44807",
-          "label": "Tag line",
-          "name": "tag",
-          "type": "text",
+          "key": "field_7e1d52b4a5fbb",
+          "label": "Points",
+          "name": "points",
+          "type": "repeater",
           "instructions": "",
-          "required": 0
+          "layout": "block",
+          "min": 0,
+          "max": 6,
+          "button_label": "Add point",
+          "sub_fields": [
+            {
+              "key": "field_cabf51d75df10",
+              "label": "Point",
+              "name": "point",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            }
+          ]
+        },
+        {
+          "key": "field_588e59ce92088",
+          "label": "Photo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium",
+          "required": 1
+        },
+        {
+          "key": "field_c0e8cb29a68e3",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "location": "location",
+            "hours": "hours",
+            "meeting-room": "meeting-room",
+            "phone-booth": "phone-booth",
+            "coffee": "coffee",
+            "lounge": "lounge",
+            "terrace": "terrace",
+            "art-culture": "art-culture",
+            "internet": "internet",
+            "table-chair": "table-chair",
+            "locker": "locker",
+            "print": "print",
+            "mail": "mail",
+            "wellbeing": "wellbeing",
+            "pet": "pet",
+            "cleaning": "cleaning",
+            "staff": "staff",
+            "community": "community",
+            "kitchen": "kitchen",
+            "desk": "desk"
+          },
+          "default_value": null,
+          "return_format": "value"
         }
       ]
     },
     {
       "key": "field_33b98d0aabe13",
-      "label": "Closing line",
+      "label": "Closing line (optional)",
       "name": "values_close",
       "type": "textarea",
       "instructions": "",
@@ -344,9 +403,9 @@
       "new_lines": "br"
     },
     {
-      "key": "field_e27e104f42b4c",
-      "label": "Community",
-      "name": "tab_community",
+      "key": "field_739b027607d38",
+      "label": "Reviews",
+      "name": "tab_reviews",
       "type": "tab",
       "instructions": "",
       "placement": "top"
@@ -380,9 +439,27 @@
       "label": "Text",
       "name": "community_text",
       "type": "textarea",
-      "instructions": "The reviews and the rating come from Site settings.",
+      "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_a2297c45cdacb",
+      "label": "Small photo inside the title (optional)",
+      "name": "community_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_b579335435f37",
+      "label": "Label above the cards",
+      "name": "reviews_label",
+      "type": "text",
+      "instructions": "The rating and the reviews come from Site settings → Reviews.",
+      "required": 0,
+      "default_value": "What our members say"
     },
     {
       "key": "field_50316c8a1d43a",
@@ -393,13 +470,45 @@
       "placement": "top"
     },
     {
+      "key": "field_966956a78771d",
+      "label": "Show the logo band on this page",
+      "name": "partners_on",
+      "type": "true_false",
+      "instructions": "",
+      "ui": 1,
+      "default_value": 1
+    },
+    {
+      "key": "field_9668f7cde8804",
+      "label": "Eyebrow",
+      "name": "partners_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_9ab20e1800e54",
       "label": "Title",
       "name": "partners_title",
       "type": "text",
       "instructions": "",
-      "required": 0,
-      "default_value": "In good company"
+      "required": 0
+    },
+    {
+      "key": "field_2208af63b1e50",
+      "label": "Title · coloured part",
+      "name": "partners_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_63ca53ca27a05",
+      "label": "Logos",
+      "name": "partners_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The logos come from Site settings → Partners."
     }
   ],
   "location": [
@@ -421,5 +530,6 @@
   ],
   "active": true,
   "description": "/about/ · /pt/sobre-nos/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

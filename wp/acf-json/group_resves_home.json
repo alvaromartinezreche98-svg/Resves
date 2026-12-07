@@ -12,7 +12,7 @@
     },
     {
       "key": "field_db17fc6982646",
-      "label": "Eyebrow",
+      "label": "Eyebrow (kicker)",
       "name": "hero_label",
       "type": "text",
       "instructions": "",
@@ -20,24 +20,34 @@
     },
     {
       "key": "field_d6f356bcfa079",
-      "label": "H1",
+      "label": "H1 · first line",
       "name": "hero_title",
       "type": "text",
       "instructions": "",
       "required": 1,
-      "default_value": "Coworking in Lisbon"
+      "default_value": "Coworking"
+    },
+    {
+      "key": "field_3e855bfb39af0",
+      "label": "H1 · second line",
+      "name": "hero_title_line2",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "in"
     },
     {
       "key": "field_7d17953480a4b",
-      "label": "H1 · coloured part",
+      "label": "H1 · coloured word",
       "name": "hero_title_accent",
       "type": "text",
-      "instructions": "",
-      "required": 0
+      "instructions": "Keep the H1 keyword “Coworking in Lisbon” (SEO_ARCHITECTURE).",
+      "required": 0,
+      "default_value": "Lisbon"
     },
     {
       "key": "field_c9939a08e171c",
-      "label": "Subtitle",
+      "label": "Subtitle (one line per row)",
       "name": "hero_subtitle",
       "type": "textarea",
       "instructions": "",
@@ -53,11 +63,48 @@
       "return_format": "array"
     },
     {
+      "key": "field_b778ddf532c84",
+      "label": "Second button",
+      "name": "hero_cta_2",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
+      "key": "field_937464c8f7ae9",
+      "label": "Figures under the buttons",
+      "name": "hero_stats",
+      "type": "repeater",
+      "instructions": "Only confirmed numbers (Site settings → Numbers).",
+      "layout": "block",
+      "min": 0,
+      "max": 4,
+      "button_label": "Add figure",
+      "sub_fields": [
+        {
+          "key": "field_dade99f239b73",
+          "label": "Value (e.g. 4.9, 2019, 84, 5 min)",
+          "name": "value",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_09f6c1e50fab5",
+          "label": "Label",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
       "key": "field_06c018ee3ca85",
       "label": "Hero · slides",
       "name": "hero_slides",
       "type": "repeater",
-      "instructions": "",
+      "instructions": "PENDING Q27: clips with members’ faces only after the client confirms consent.",
       "layout": "block",
       "min": 1,
       "max": 6,
@@ -65,7 +112,7 @@
       "sub_fields": [
         {
           "key": "field_ee931a976b686",
-          "label": "Video (mp4, muted loop)",
+          "label": "Video (mp4, muted loop · optional)",
           "name": "video",
           "type": "file",
           "instructions": "",
@@ -74,7 +121,7 @@
         },
         {
           "key": "field_b1cf5fd50a05b",
-          "label": "Poster / photo",
+          "label": "Photo / poster",
           "name": "poster",
           "type": "image",
           "instructions": "",
@@ -84,7 +131,7 @@
         },
         {
           "key": "field_dc17580295afa",
-          "label": "Name (slide card)",
+          "label": "Name (slide nav / screen readers)",
           "name": "name",
           "type": "text",
           "instructions": "",
@@ -110,8 +157,24 @@
     },
     {
       "key": "field_cafb05623b6bc",
-      "label": "Statement (big line)",
+      "label": "Statement · first line",
       "name": "intro_statement",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_2c03202a27dda",
+      "label": "Statement · coloured word",
+      "name": "intro_statement_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_fe08732164696",
+      "label": "Statement · last words (italic)",
+      "name": "intro_statement_end",
       "type": "text",
       "instructions": "",
       "required": 0
@@ -144,6 +207,15 @@
       "preview_size": "medium"
     },
     {
+      "key": "field_918cdaa10e93b",
+      "label": "Show the private-office “from” price",
+      "name": "intro_price",
+      "type": "true_false",
+      "instructions": "",
+      "ui": 1,
+      "default_value": 1
+    },
+    {
       "key": "field_335548ebf39f0",
       "label": "Button",
       "name": "intro_cta",
@@ -173,11 +245,11 @@
       "name": "concept_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 0
     },
     {
       "key": "field_ecbb60f79f11e",
-      "label": "Title · coloured part (clay, shown after the title)",
+      "label": "Title · coloured part",
       "name": "concept_title_accent",
       "type": "text",
       "instructions": "",
@@ -194,7 +266,7 @@
     },
     {
       "key": "field_d8724da394891",
-      "label": "Concept · panels",
+      "label": "Panels (photo + step)",
       "name": "concept_panels",
       "type": "repeater",
       "instructions": "",
@@ -203,6 +275,14 @@
       "max": 4,
       "button_label": "Add panel",
       "sub_fields": [
+        {
+          "key": "field_8dffa414c91c4",
+          "label": "Step label (e.g. Natural light)",
+          "name": "step",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
         {
           "key": "field_deda15a6da830",
           "label": "Photo",
@@ -220,6 +300,14 @@
           "type": "text",
           "instructions": "",
           "required": 1
+        },
+        {
+          "key": "field_73a94f11bd2f5",
+          "label": "Title · coloured words",
+          "name": "title_accent",
+          "type": "text",
+          "instructions": "",
+          "required": 0
         },
         {
           "key": "field_e05c3297a4a2c",
@@ -266,20 +354,11 @@
     },
     {
       "key": "field_120fa6f6c8313",
-      "label": "Title · coloured part (clay, shown after the title)",
+      "label": "Title · coloured part",
       "name": "features_title_accent",
       "type": "text",
       "instructions": "",
       "required": 0
-    },
-    {
-      "key": "field_259aa144f88a9",
-      "label": "Lead / description",
-      "name": "features_lead",
-      "type": "textarea",
-      "instructions": "",
-      "rows": 3,
-      "new_lines": "br"
     },
     {
       "key": "field_dfa5545c1c176",
@@ -288,6 +367,14 @@
       "type": "link",
       "instructions": "",
       "return_format": "array"
+    },
+    {
+      "key": "field_0e058438ce881",
+      "label": "Cards",
+      "name": "features_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The six cards are the features marked “Show on Home” in Site settings → Features."
     },
     {
       "key": "field_468f78a60e269",
@@ -311,11 +398,11 @@
       "name": "memberships_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 0
     },
     {
       "key": "field_f43c022c32813",
-      "label": "Title · coloured part (clay, shown after the title)",
+      "label": "Title · coloured part",
       "name": "memberships_title_accent",
       "type": "text",
       "instructions": "",
@@ -339,6 +426,14 @@
       "return_format": "array"
     },
     {
+      "key": "field_7af178f65e765",
+      "label": "Cards",
+      "name": "memberships_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The cards and prices come from Site settings → Plans."
+    },
+    {
       "key": "field_a6e845233420c",
       "label": "Other solutions",
       "name": "tab_other_solutions",
@@ -360,45 +455,35 @@
       "name": "other_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 0
     },
     {
       "key": "field_401a7393d0c6b",
-      "label": "Title · coloured part (clay, shown after the title)",
+      "label": "Title · coloured part",
       "name": "other_title_accent",
       "type": "text",
       "instructions": "",
       "required": 0
     },
     {
-      "key": "field_518c4dc191ce0",
-      "label": "Lead / description",
-      "name": "other_lead",
-      "type": "textarea",
+      "key": "field_1ac9a9490f287",
+      "label": "Rows",
+      "name": "other_note",
+      "type": "message",
       "instructions": "",
-      "rows": 3,
-      "new_lines": "br"
+      "message": "The rows are the solutions marked “Show on Home” in Site settings → Other solutions."
     },
     {
-      "key": "field_165d62fd17d9d",
-      "label": "Small photo inside the title",
-      "name": "other_title_image",
-      "type": "image",
-      "instructions": "",
-      "return_format": "id",
-      "preview_size": "medium"
-    },
-    {
-      "key": "field_269a94bc29470",
-      "label": "Connection",
-      "name": "tab_connection",
+      "key": "field_7974bf303c829",
+      "label": "Community film",
+      "name": "tab_community_film",
       "type": "tab",
       "instructions": "",
       "placement": "top"
     },
     {
       "key": "field_493fa51400840",
-      "label": "Eyebrow (small label above the title)",
+      "label": "Eyebrow",
       "name": "connection_eyebrow",
       "type": "text",
       "instructions": "",
@@ -410,11 +495,11 @@
       "name": "connection_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 0
     },
     {
       "key": "field_f3b91f17b2904",
-      "label": "Title · coloured part (clay, shown after the title)",
+      "label": "Title · coloured part",
       "name": "connection_title_accent",
       "type": "text",
       "instructions": "",
@@ -422,7 +507,7 @@
     },
     {
       "key": "field_4cbd9d45342aa",
-      "label": "Lead / description",
+      "label": "Text",
       "name": "connection_lead",
       "type": "textarea",
       "instructions": "",
@@ -430,22 +515,23 @@
       "new_lines": "br"
     },
     {
-      "key": "field_f7f7a2ff602cc",
-      "label": "Highlighted words in the text",
-      "name": "connection_highlight",
-      "type": "textarea",
+      "key": "field_30c3efe70d1a5",
+      "label": "Film (mp4, muted loop)",
+      "name": "connection_video",
+      "type": "file",
       "instructions": "",
-      "rows": 3,
-      "new_lines": "br"
+      "return_format": "url",
+      "mime_types": "mp4,webm"
     },
     {
       "key": "field_869ab9c333532",
-      "label": "Photo",
+      "label": "Poster / photo",
       "name": "connection_image",
       "type": "image",
       "instructions": "",
       "return_format": "id",
-      "preview_size": "medium"
+      "preview_size": "medium",
+      "required": 1
     },
     {
       "key": "field_07789a7081d19",
@@ -456,9 +542,9 @@
       "return_format": "array"
     },
     {
-      "key": "field_a50859f454874",
-      "label": "Community",
-      "name": "tab_community",
+      "key": "field_28dae43cbbeb4",
+      "label": "Reviews",
+      "name": "tab_reviews",
       "type": "tab",
       "instructions": "",
       "placement": "top"
@@ -492,9 +578,27 @@
       "label": "Text",
       "name": "community_text",
       "type": "textarea",
-      "instructions": "The reviews and the rating come from Site settings.",
+      "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_abf077b0cecec",
+      "label": "Small photo inside the title (optional)",
+      "name": "community_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_edd7217c720e9",
+      "label": "Label above the cards",
+      "name": "reviews_label",
+      "type": "text",
+      "instructions": "The rating and the reviews come from Site settings → Reviews.",
+      "required": 0,
+      "default_value": "What our members say"
     },
     {
       "key": "field_21fccd8e6bd63",
@@ -505,13 +609,45 @@
       "placement": "top"
     },
     {
+      "key": "field_d92148771dfdc",
+      "label": "Show the logo band on this page",
+      "name": "partners_on",
+      "type": "true_false",
+      "instructions": "",
+      "ui": 1,
+      "default_value": 1
+    },
+    {
+      "key": "field_028e2b384c154",
+      "label": "Eyebrow",
+      "name": "partners_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_1be4eea391bf9",
       "label": "Title",
       "name": "partners_title",
       "type": "text",
       "instructions": "",
-      "required": 0,
-      "default_value": "In good company"
+      "required": 0
+    },
+    {
+      "key": "field_ba878d895321a",
+      "label": "Title · coloured part",
+      "name": "partners_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_8dcdfdfb7e0b1",
+      "label": "Logos",
+      "name": "partners_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The logos come from Site settings → Partners."
     }
   ],
   "location": [
@@ -540,5 +676,6 @@
   ],
   "active": true,
   "description": "/ · /pt/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

@@ -81,5 +81,6 @@
   ],
   "active": true,
   "description": "/thank-you/visit|quote/ · /pt/obrigado/visita|proposta/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

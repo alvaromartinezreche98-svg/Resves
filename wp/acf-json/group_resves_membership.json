@@ -12,19 +12,58 @@
     },
     {
       "key": "field_6b4e69b097c98",
-      "label": "H1",
+      "label": "H1 · first words",
       "name": "hero_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 1,
+      "default_value": "Coworking is all about"
     },
     {
       "key": "field_816e04445de53",
-      "label": "H1 · coloured words",
+      "label": "H1 · coloured word",
       "name": "hero_title_accent",
       "type": "text",
       "instructions": "",
+      "required": 0,
+      "default_value": "flexibility"
+    },
+    {
+      "key": "field_20ce753d2d7c7",
+      "label": "H1 · “from a day”",
+      "name": "hero_title_from",
+      "type": "text",
+      "instructions": "",
       "required": 0
+    },
+    {
+      "key": "field_e669c1eca37c8",
+      "label": "H1 · “to a year.”",
+      "name": "hero_title_to",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_680f711a9c847",
+      "label": "Words that turn in the middle (passes, hot desk …)",
+      "name": "hero_words",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 8,
+      "button_label": "Add word",
+      "sub_fields": [
+        {
+          "key": "field_87915c5a7583a",
+          "label": "Word(s)",
+          "name": "word",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
     },
     {
       "key": "field_a78217e7f78d6",
@@ -53,7 +92,7 @@
     },
     {
       "key": "field_42b80c00bd41b",
-      "label": "Film",
+      "label": "Film (mp4, muted loop)",
       "name": "hero_video",
       "type": "file",
       "instructions": "",
@@ -67,12 +106,21 @@
       "type": "image",
       "instructions": "",
       "return_format": "id",
-      "preview_size": "medium"
+      "preview_size": "medium",
+      "required": 1
     },
     {
       "key": "field_7c3b2b08caf2f",
       "label": "Text over the film · title",
       "name": "intro_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_23b229ee23ef7",
+      "label": "Text over the film · coloured part",
+      "name": "intro_title_accent",
       "type": "text",
       "instructions": "",
       "required": 0
@@ -85,6 +133,35 @@
       "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_728c3b13aefc6",
+      "label": "Figures over the film (e.g. Day pass 25€)",
+      "name": "intro_figures",
+      "type": "repeater",
+      "instructions": "Only confirmed numbers (Site settings → Numbers).",
+      "layout": "block",
+      "min": 0,
+      "max": 4,
+      "button_label": "Add figure",
+      "sub_fields": [
+        {
+          "key": "field_4fe029d82be74",
+          "label": "Value (e.g. 4.9, 2019, 84, 5 min)",
+          "name": "value",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_f5110983362e3",
+          "label": "Label",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
     },
     {
       "key": "field_6346a5da7f1f3",
@@ -120,12 +197,20 @@
     },
     {
       "key": "field_4a69267e7e124",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "plans_subtitle",
       "type": "textarea",
-      "instructions": "The cards come from Site settings → Plans.",
+      "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_afdcd48e31d4c",
+      "label": "Cards",
+      "name": "plans_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The cards, tags, photos and price lists come from Site settings → Plans."
     },
     {
       "key": "field_827c27776326a",
@@ -161,12 +246,20 @@
     },
     {
       "key": "field_b2295db1041a6",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "other_subtitle",
       "type": "textarea",
       "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_0342b03ccc60f",
+      "label": "Cards",
+      "name": "other_note",
+      "type": "message",
+      "instructions": "",
+      "message": "The three cards come from Site settings → Other solutions."
     }
   ],
   "location": [
@@ -188,5 +281,6 @@
   ],
   "active": true,
   "description": "/membership/ · /pt/planos/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

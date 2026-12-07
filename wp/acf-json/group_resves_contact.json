@@ -11,12 +11,21 @@
       "placement": "top"
     },
     {
+      "key": "field_97be4f5bbd143",
+      "label": "Eyebrow",
+      "name": "hero_eyebrow",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_f96e8bd77dfa4",
       "label": "H1",
       "name": "hero_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 1,
+      "default_value": "Come by for"
     },
     {
       "key": "field_169409823f90c",
@@ -24,16 +33,104 @@
       "name": "hero_title_accent",
       "type": "text",
       "instructions": "",
-      "required": 0
+      "required": 0,
+      "default_value": "a coffee."
     },
     {
       "key": "field_9d3123eb137ba",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "hero_subtitle",
       "type": "textarea",
-      "instructions": "Address, phone, email, WhatsApp and walk times come from Site settings.",
+      "instructions": "Address, phone, email, WhatsApp, hours and walk times come from Site settings → Contact.",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_50e7243e2e404",
+      "label": "Button",
+      "name": "hero_cta",
+      "type": "link",
+      "instructions": "Default: Book a visit (#book).",
+      "return_format": "array"
+    },
+    {
+      "key": "field_e6ccbb62da446",
+      "label": "Getting here",
+      "name": "tab_getting_here",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_30050af97d29f",
+      "label": "Map image (SVG)",
+      "name": "map_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_bdd512bef57bc",
+      "label": "On foot · title",
+      "name": "walk_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "On foot"
+    },
+    {
+      "key": "field_170f082250ae5",
+      "label": "On foot · hint",
+      "name": "walk_hint",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Tap a place to see the route."
+    },
+    {
+      "key": "field_c90810337bcc0",
+      "label": "Other ways (metro, car …)",
+      "name": "ways",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 4,
+      "button_label": "Add way",
+      "sub_fields": [
+        {
+          "key": "field_e644627120cde",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "metro": "Metro",
+            "car": "Car",
+            "bus": "Bus",
+            "bike": "Bike"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
+          "key": "field_499f1f6e72345",
+          "label": "Title",
+          "name": "title",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        },
+        {
+          "key": "field_f06f661fbb53f",
+          "label": "Text",
+          "name": "text",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        }
+      ]
     },
     {
       "key": "field_bbc5d294d5fcd",
@@ -60,8 +157,16 @@
       "required": 0
     },
     {
+      "key": "field_07cbfd24e08a7",
+      "label": "Title · coloured word",
+      "name": "book_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_95b4df6bb0ca4",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "book_subtitle",
       "type": "textarea",
       "instructions": "",
@@ -76,6 +181,14 @@
       "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_d8fe56f213ab8",
+      "label": "Form",
+      "name": "book_note",
+      "type": "message",
+      "instructions": "",
+      "message": "Form options, slots, recipient and the thank-you message: Site settings → Forms."
     }
   ],
   "location": [
@@ -97,5 +210,6 @@
   ],
   "active": true,
   "description": "/contact/ · /pt/contacto/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

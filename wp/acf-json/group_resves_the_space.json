@@ -20,11 +20,19 @@
     },
     {
       "key": "field_702a5229a56f9",
-      "label": "H1",
+      "label": "H1 · first line",
       "name": "hero_title",
       "type": "text",
       "instructions": "",
       "required": 1
+    },
+    {
+      "key": "field_faac8bac39c6d",
+      "label": "H1 · second line",
+      "name": "hero_title_line2",
+      "type": "text",
+      "instructions": "",
+      "required": 0
     },
     {
       "key": "field_32c5a6d2be408",
@@ -35,8 +43,29 @@
       "required": 0
     },
     {
+      "key": "field_b63afcedd7ea4",
+      "label": "Words that turn after the title (optional)",
+      "name": "hero_words",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 8,
+      "button_label": "Add word",
+      "sub_fields": [
+        {
+          "key": "field_9a6e260878090",
+          "label": "Word(s)",
+          "name": "word",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
+    },
+    {
       "key": "field_a0d5e24c580d9",
-      "label": "Subtitle",
+      "label": "Subtitle (one line per row)",
       "name": "hero_subtitle",
       "type": "textarea",
       "instructions": "",
@@ -85,6 +114,24 @@
       "new_lines": "br"
     },
     {
+      "key": "field_a70b6b078528c",
+      "label": "Film (mp4, muted loop)",
+      "name": "space_video",
+      "type": "file",
+      "instructions": "",
+      "return_format": "url",
+      "mime_types": "mp4,webm"
+    },
+    {
+      "key": "field_08b594e10e8e3",
+      "label": "Film · poster",
+      "name": "space_poster",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
       "key": "field_606666da60721",
       "label": "Floors",
       "name": "tab_floors",
@@ -118,7 +165,7 @@
     },
     {
       "key": "field_071aff8b5d964",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "floors_subtitle",
       "type": "textarea",
       "instructions": "",
@@ -130,7 +177,7 @@
       "label": "Floors",
       "name": "floors",
       "type": "repeater",
-      "instructions": "",
+      "instructions": "PENDING D4: the note about floor −1 (no windows?) waits on the client.",
       "layout": "block",
       "min": 1,
       "max": 4,
@@ -213,7 +260,7 @@
         },
         {
           "key": "field_8abd2ab4e1ba2",
-          "label": "Link",
+          "label": "Link (whole card)",
           "name": "link",
           "type": "link",
           "instructions": "",
@@ -255,10 +302,10 @@
     },
     {
       "key": "field_8226111e99786",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "features_subtitle",
       "type": "textarea",
-      "instructions": "The features come from Site settings → Features.",
+      "instructions": "The features come from Site settings → Features (name, coloured word, line).",
       "rows": 3,
       "new_lines": "br"
     }
@@ -282,5 +329,6 @@
   ],
   "active": true,
   "description": "/the-space/ · /pt/o-espaco/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

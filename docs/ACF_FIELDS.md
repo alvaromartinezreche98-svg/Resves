@@ -8,7 +8,7 @@ Private offices also has the older per-element map in `ACF_FIELDS_PRIVATE_OFFICE
 
 ## Site settings
 
-Location: Shared by every page (EN/PT per language).
+Location: Shared by every page. One copy per language: Site settings → English / Português (read with resves_opt()).
 
 | Field | Type | Label / note |
 |---|---|---|
@@ -28,6 +28,11 @@ Location: Shared by every page (EN/PT per language).
 | `walk_times` | repeater | Walking times (contact page, location) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `place` | text | Place *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `time` | text | Time (e.g. 5 min walk) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `map_name` | text | Name on the map (short) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `route_url` | url | Route link (Google Maps) |
+| **Header** | tab | |
+| `header_cta` | link | Header button — Default: Book a visit → /contact/. The menu itself is Appearance → Menus (primary, footer). |
+| `show_whatsapp` | true_false | Floating WhatsApp button on every page |
 | **Legal** | tab | |
 | `company_name` | text | Legal company name |
 | `nif` | text | NIF |
@@ -37,8 +42,10 @@ Location: Shared by every page (EN/PT per language).
 | **Numbers** | tab | |
 | `rating` | text | Google rating |
 | `rating_url` | url | Google reviews link |
-| `since` | text | Open since |
+| `since` | text | Open since — February 2019 (client answers A + B). |
 | `seats` | text | Seats |
+| `offices_count` | text | Private offices |
+| `metro_walk` | text | Walk from Rato metro |
 | `price_from` | text | Private offices · from (price) — Shown on Home, Private offices and Memberships. |
 | `price_from_unit` | text | Private offices · unit |
 | `vat_note` | text | VAT note |
@@ -70,12 +77,16 @@ Location: Shared by every page (EN/PT per language).
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `points` | repeater | Points |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `point` | text | Point *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `note` | text | Note under the price (e.g. One time payment …) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `on_request` | text | Text when there is no price |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `drawing` | select | Drawing |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `cta` | link | Button |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `on_home` | true_false | Show on Home |
 | **Features** | tab | |
 | `features` | repeater | Features (Home row + The space list) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name_accent` | text | Name · coloured word (The space list) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `note_home` | text | Short line (Home) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `note` | text | Line (The space) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `on_home` | true_false | Show on Home (six) |
@@ -83,7 +94,7 @@ Location: Shared by every page (EN/PT per language).
 | `reviews_title` | text | Reviews · card title |
 | `reviews` | repeater | Reviews (Home, Private offices, About) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `role` | text | Role / company |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `role` | text | Source line |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `quote` | textarea | Quote *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `stars` | number | Stars |
 | **Partners** | tab | |
@@ -96,6 +107,7 @@ Location: Shared by every page (EN/PT per language).
 | **Closing block** | tab | |
 | `close_eyebrow` | text | Eyebrow |
 | `close_title` | text | Title |
+| `close_text` | textarea | Text |
 | `close_image` | image | Photo |
 | `close_primary` | link | Primary button |
 | `close_secondary` | link | Secondary button |
@@ -111,7 +123,16 @@ Location: Shared by every page (EN/PT per language).
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Slot (e.g. Morning · 9:00–13:00) *(required)* |
 | `team_sizes` | repeater | Team sizes (visit + quote forms) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Range (e.g. 1–2) *(required)* |
-| `consent` | text | Consent line |
+| `consent` | text | Consent line (the words “privacy policy” link to the policy) |
+| `form_kicker` | text | Pop-up · small line above the title |
+| `visit_title` | text | Visit form · title |
+| `visit_submit` | text | Visit form · button |
+| `visit_success` | textarea | Visit form · thank-you message |
+| `visit_days_note` | text | Visit form · day hint |
+| `quote_title` | text | Quote form · title |
+| `quote_submit` | text | Quote form · button |
+| `quote_success` | textarea | Quote form · thank-you message |
+| `forms_strings` | message | Field labels and errors |
 | `thanks_visit` | link | Thank-you page · visit |
 | `thanks_quote` | link | Thank-you page · quote |
 | **404** | tab | |
@@ -128,65 +149,81 @@ Location: / · /pt/
 | Field | Type | Label / note |
 |---|---|---|
 | **Hero** | tab | |
-| `hero_label` | text | Eyebrow |
-| `hero_title` | text | H1 *(required)* |
-| `hero_title_accent` | text | H1 · coloured part |
-| `hero_subtitle` | textarea | Subtitle |
+| `hero_label` | text | Eyebrow (kicker) |
+| `hero_title` | text | H1 · first line *(required)* |
+| `hero_title_line2` | text | H1 · second line |
+| `hero_title_accent` | text | H1 · coloured word — Keep the H1 keyword “Coworking in Lisbon” (SEO_ARCHITECTURE). |
+| `hero_subtitle` | textarea | Subtitle (one line per row) |
 | `hero_cta` | link | Button |
-| `hero_slides` | repeater | Hero · slides |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop) |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Poster / photo *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide card) |
+| `hero_cta_2` | link | Second button |
+| `hero_stats` | repeater | Figures under the buttons — Only confirmed numbers (Site settings → Numbers). |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `value` | text | Value (e.g. 4.9, 2019, 84, 5 min) *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Label *(required)* |
+| `hero_slides` | repeater | Hero · slides — PENDING Q27: clips with members’ faces only after the client confirms consent. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop · optional) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Photo / poster *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide nav / screen readers) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `caption` | text | Caption |
 | **Intro** | tab | |
-| `intro_statement` | text | Statement (big line) |
+| `intro_statement` | text | Statement · first line |
+| `intro_statement_accent` | text | Statement · coloured word |
+| `intro_statement_end` | text | Statement · last words (italic) |
 | `intro_sub` | textarea | Lead |
 | `intro_text` | textarea | Text |
 | `intro_image` | image | Photo (the hero photo lands here) |
+| `intro_price` | true_false | Show the private-office “from” price |
 | `intro_cta` | link | Button |
 | **Concept** | tab | |
 | `concept_eyebrow` | text | Eyebrow (small label above the title) |
-| `concept_title` | text | Title *(required)* |
-| `concept_title_accent` | text | Title · coloured part (clay, shown after the title) |
+| `concept_title` | text | Title |
+| `concept_title_accent` | text | Title · coloured part |
 | `concept_lead` | textarea | Lead / description |
-| `concept_panels` | repeater | Concept · panels |
+| `concept_panels` | repeater | Panels (photo + step) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `step` | text | Step label (e.g. Natural light) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `title` | text | Title *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `title_accent` | text | Title · coloured words |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `link` | link | Link (optional) |
 | **Features** | tab | |
 | `features_eyebrow` | text | Eyebrow (small label above the title) |
 | `features_title` | text | Title |
-| `features_title_accent` | text | Title · coloured part (clay, shown after the title) |
-| `features_lead` | textarea | Lead / description |
+| `features_title_accent` | text | Title · coloured part |
 | `features_link` | link | Link (All features) |
+| `features_note` | message | Cards |
 | **Memberships** | tab | |
 | `memberships_eyebrow` | text | Eyebrow (small label above the title) |
-| `memberships_title` | text | Title *(required)* |
-| `memberships_title_accent` | text | Title · coloured part (clay, shown after the title) |
+| `memberships_title` | text | Title |
+| `memberships_title_accent` | text | Title · coloured part |
 | `memberships_lead` | textarea | Lead / description |
 | `memberships_link` | link | Link (Compare all plans) |
+| `memberships_note` | message | Cards |
 | **Other solutions** | tab | |
 | `other_eyebrow` | text | Eyebrow (small label above the title) |
-| `other_title` | text | Title *(required)* |
-| `other_title_accent` | text | Title · coloured part (clay, shown after the title) |
-| `other_lead` | textarea | Lead / description |
-| `other_title_image` | image | Small photo inside the title |
-| **Connection** | tab | |
-| `connection_eyebrow` | text | Eyebrow (small label above the title) |
-| `connection_title` | text | Title *(required)* |
-| `connection_title_accent` | text | Title · coloured part (clay, shown after the title) |
-| `connection_lead` | textarea | Lead / description |
-| `connection_highlight` | textarea | Highlighted words in the text |
-| `connection_image` | image | Photo |
+| `other_title` | text | Title |
+| `other_title_accent` | text | Title · coloured part |
+| `other_note` | message | Rows |
+| **Community film** | tab | |
+| `connection_eyebrow` | text | Eyebrow |
+| `connection_title` | text | Title |
+| `connection_title_accent` | text | Title · coloured part |
+| `connection_lead` | textarea | Text |
+| `connection_video` | file | Film (mp4, muted loop) |
+| `connection_image` | image | Poster / photo *(required)* |
 | `connection_cta` | link | Button |
-| **Community** | tab | |
+| **Reviews** | tab | |
 | `community_label` | text | Eyebrow |
 | `community_title` | text | Title |
 | `community_title_accent` | text | Title · coloured part |
-| `community_text` | textarea | Text — The reviews and the rating come from Site settings. |
+| `community_text` | textarea | Text |
+| `community_title_image` | image | Small photo inside the title (optional) |
+| `reviews_label` | text | Label above the cards — The rating and the reviews come from Site settings → Reviews. |
 | **Partners** | tab | |
+| `partners_on` | true_false | Show the logo band on this page |
+| `partners_eyebrow` | text | Eyebrow |
 | `partners_title` | text | Title |
+| `partners_title_accent` | text | Title · coloured part |
+| `partners_note` | message | Logos |
 
 ## Private offices
 
@@ -195,81 +232,103 @@ Location: /private-offices/ · /pt/escritorios-privados/
 | Field | Type | Label / note |
 |---|---|---|
 | **Hero** | tab | |
-| `hero_label` | text | Eyebrow |
-| `hero_title` | text | H1 *(required)* |
-| `hero_title_accent` | text | H1 · coloured part |
+| `hero_label` | text | Eyebrow (kicker) |
+| `hero_title` | text | H1 · first line *(required)* |
+| `hero_title_line2` | text | H1 · second line |
+| `hero_title_accent` | text | H1 · coloured word |
 | `hero_subtitle` | textarea | Subtitle |
 | `hero_cta` | link | Button |
 | `hero_note` | text | Note link text |
-| `hero_slides` | repeater | Hero · slides |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop) |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Poster / photo *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide card) |
+| `hero_slides` | repeater | Hero · slides — PENDING Q27: clips with members’ faces only after the client confirms consent. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop · optional) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Photo / poster *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide nav / screen readers) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `caption` | text | Caption |
 | **Intro** | tab | |
-| `intro_statement` | text | Statement |
+| `intro_statement` | text | Statement · first words |
+| `intro_statement_accent` | text | Statement · coloured words |
+| `intro_statement_end` | text | Statement · last words |
+| `intro_link` | text | Link under the photos (to What’s included) |
 | `intro_text` | textarea | Text |
-| `intro_image` | image | Photo |
+| `intro_image` | image | Photo (the hero photo lands here) |
+| `intro_image_2` | image | Second photo |
 | `intro_cta_quote` | link | Button · quote |
 | `intro_cta_visit` | link | Button · visit |
 | **Included** | tab | |
 | `included_label` | text | Eyebrow |
 | `included_title` | text | Title |
-| `included_subtitle` | text | Subtitle |
+| `included_title_accent` | text | Title · coloured word |
+| `included_title_line2` | text | Title · second line |
+| `included_subtitle` | text | Lead |
 | `included_text` | textarea | Text |
-| `included_groups` | repeater | Groups |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `title` | text | Group title *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo |
+| `included_groups` | repeater | Boxes (three) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `title` | text | Box title *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo (scene behind) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `items` | repeater | Items |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | text | Text *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `tbc` | true_false | To be confirmed (shows the tbc mark) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `tbc` | true_false | To be confirmed (shows the tbc mark) — PENDING: water/electricity, daily cleaning, fruit (brief conflicts). |
 | **Offices** | tab | |
 | `offices_label` | text | Eyebrow |
-| `offices_title` | text | Title |
-| `offices_subtitle` | text | Subtitle |
-| `offices_available` | text | Availability note |
+| `offices_title` | text | Title · first words |
+| `offices_title_accent` | text | Title · coloured word |
+| `offices_title_end` | text | Title · last words |
+| `offices_title_image` | image | Small photo inside the title |
+| `offices_subtitle` | text | Lead |
+| `offices_available` | text | Badge (availability) — PENDING: “Free from January 2027” needs the client’s OK. |
 | `offices` | repeater | Offices |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `area` | text | Area (m²) — empty = "Area to be confirmed" |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `area` | text | Area (m²) — empty = “Area to be confirmed” — Office 4: leave empty (45 vs 55 m² conflict). |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `desks` | number | Desks |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `price` | text | Price / month |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `price` | text | Price / month (e.g. €1,100) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `fit` | text | For whom (e.g. For a small team.) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `status` | select | Status |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `available_from` | text | Available from |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `gallery` | gallery | Photos |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `gallery` | gallery | Photos — PENDING: which photo shows which office. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `cta` | link | Button (default: Request a quote) |
 | `offices_cta` | text | Call line |
 | `offices_cta_quote` | link | Button · quote |
 | `offices_cta_visit` | link | Button · visit |
 | **Location** | tab | |
 | `location_label` | text | Eyebrow |
 | `location_title` | text | Title |
-| `location_subtitle` | text | Subtitle |
-| `location_text` | textarea | Text |
-| `location_image` | image | Photo |
-| `location_find_title` | text | Places · title |
-| `location_find` | repeater | Places nearby |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `place` | text | Place *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `time` | text | Walk time |
-| **Community** | tab | |
+| `location_title_accent` | text | Title · coloured word |
+| `location_subtitle` | text | Lead |
+| `location_area_label` | text | Neighbourhood · label |
+| `location_big` | text | Neighbourhood · big line |
+| `location_text` | textarea | Neighbourhood · text |
+| `location_images` | gallery | Photos (three, they move in turn) |
+| `location_image` | image | Map image (SVG) — Map data © OpenStreetMap contributors — keep the credit in the footer. |
+| `location_find` | repeater | Points (icon + line) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `place` | text | Line *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `time` | text | Walk time (optional) |
+| `location_find_title` | text | Map card · label |
+| **Reviews** | tab | |
 | `community_label` | text | Eyebrow |
 | `community_title` | text | Title |
 | `community_title_accent` | text | Title · coloured part |
-| `community_text` | textarea | Text — The reviews and the rating come from Site settings. |
+| `community_text` | textarea | Text |
+| `community_title_image` | image | Small photo inside the title (optional) |
+| `reviews_label` | text | Label above the cards — The rating and the reviews come from Site settings → Reviews. |
 | **FAQ** | tab | |
 | `faq_label` | text | Eyebrow |
 | `faq_title` | text | Title |
+| `faq_title_accent` | text | Title · coloured word |
 | `faq_intro` | textarea | Intro |
 | `faq` | repeater | Questions |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `question` | text | Question *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `answer` | wysiwyg | Answer *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `schema` | true_false | Add to FAQ rich results (only confirmed answers) |
+| `faq_cta` | link | Button under the questions |
 | **Quote** | tab | |
 | `quote_label` | text | Eyebrow |
 | `quote_title` | text | Title |
-| `quote_subtitle` | text | Subtitle |
+| `quote_title_accent` | text | Title · coloured word |
+| `quote_subtitle` | text | Lead |
 | `quote_text` | textarea | Text |
 | `quote_sign` | text | Sign-off |
+| `quote_note` | message | Form |
 
 ## Memberships
 
@@ -278,25 +337,35 @@ Location: /membership/ · /pt/planos/
 | Field | Type | Label / note |
 |---|---|---|
 | **Hero** | tab | |
-| `hero_title` | text | H1 *(required)* |
-| `hero_title_accent` | text | H1 · coloured words |
+| `hero_title` | text | H1 · first words *(required)* |
+| `hero_title_accent` | text | H1 · coloured word |
+| `hero_title_from` | text | H1 · “from a day” |
+| `hero_title_to` | text | H1 · “to a year.” |
+| `hero_words` | repeater | Words that turn in the middle (passes, hot desk …) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `word` | text | Word(s) *(required)* |
 | `hero_subtitle` | textarea | Subtitle |
 | `hero_cta` | link | Button |
 | `hero_jump` | text | Jump link text (to the plans) |
-| `hero_video` | file | Film |
-| `hero_poster` | image | Film · poster |
+| `hero_video` | file | Film (mp4, muted loop) |
+| `hero_poster` | image | Film · poster *(required)* |
 | `intro_title` | text | Text over the film · title |
+| `intro_title_accent` | text | Text over the film · coloured part |
 | `intro_text` | textarea | Text over the film |
+| `intro_figures` | repeater | Figures over the film (e.g. Day pass 25€) — Only confirmed numbers (Site settings → Numbers). |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `value` | text | Value (e.g. 4.9, 2019, 84, 5 min) *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Label *(required)* |
 | **Plans** | tab | |
 | `plans_eyebrow` | text | Eyebrow |
 | `plans_title` | text | Title |
 | `plans_title_accent` | text | Title · coloured part |
-| `plans_subtitle` | textarea | Subtitle — The cards come from Site settings → Plans. |
+| `plans_subtitle` | textarea | Lead |
+| `plans_note` | message | Cards |
 | **Other solutions** | tab | |
 | `other_eyebrow` | text | Eyebrow |
 | `other_title` | text | Title |
 | `other_title_accent` | text | Title · coloured part |
-| `other_subtitle` | textarea | Subtitle |
+| `other_subtitle` | textarea | Lead |
+| `other_note` | message | Cards |
 
 ## The space
 
@@ -306,32 +375,37 @@ Location: /the-space/ · /pt/o-espaco/
 |---|---|---|
 | **Hero** | tab | |
 | `hero_kicker` | text | Eyebrow |
-| `hero_title` | text | H1 *(required)* |
+| `hero_title` | text | H1 · first line *(required)* |
+| `hero_title_line2` | text | H1 · second line |
 | `hero_title_accent` | text | H1 · coloured words |
-| `hero_subtitle` | textarea | Subtitle |
+| `hero_words` | repeater | Words that turn after the title (optional) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `word` | text | Word(s) *(required)* |
+| `hero_subtitle` | textarea | Subtitle (one line per row) |
 | `hero_cta` | link | Button |
 | `hero_more` | link | Second link |
 | **Statement** | tab | |
 | `space_label` | text | Eyebrow |
 | `space_statement` | textarea | Statement — Wrap words in <em> to colour them. |
+| `space_video` | file | Film (mp4, muted loop) |
+| `space_poster` | image | Film · poster |
 | **Floors** | tab | |
 | `floors_eyebrow` | text | Eyebrow |
 | `floors_title` | text | Title |
 | `floors_title_accent` | text | Title · coloured part |
-| `floors_subtitle` | textarea | Subtitle |
-| `floors` | repeater | Floors |
+| `floors_subtitle` | textarea | Lead |
+| `floors` | repeater | Floors — PENDING D4: the note about floor −1 (no windows?) waits on the client. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `tags` | text | Tags (separate with ·) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Clip (plays on hover / tap) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `link` | link | Link |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `link` | link | Link (whole card) |
 | **Features** | tab | |
 | `features_eyebrow` | text | Eyebrow |
 | `features_title` | text | Title |
 | `features_title_accent` | text | Title · coloured part |
-| `features_subtitle` | textarea | Subtitle — The features come from Site settings → Features. |
+| `features_subtitle` | textarea | Lead — The features come from Site settings → Features (name, coloured word, line). |
 
 ## About
 
@@ -342,46 +416,57 @@ Location: /about/ · /pt/sobre-nos/
 | **Hero** | tab | |
 | `hero_kicker` | text | Eyebrow |
 | `hero_title` | text | H1 *(required)* |
-| `hero_title_accent` | text | H1 · coloured part |
+| `hero_title_accent` | text | H1 · coloured word |
 | `hero_subtitle` | textarea | Subtitle |
 | `hero_cta` | link | Button |
 | `hero_more` | link | Second button |
-| `hero_slides` | repeater | Hero · slides |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop) |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Poster / photo *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide card) |
+| `hero_slides` | repeater | Hero · slides — PENDING Q27: clips with members’ faces only after the client confirms consent. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `video` | file | Video (mp4, muted loop · optional) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `poster` | image | Photo / poster *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name (slide nav / screen readers) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `caption` | text | Caption |
 | **Who we are** | tab | |
 | `intro_eyebrow` | text | Eyebrow |
 | `intro_claim` | text | Claim *(required)* |
-| `intro_values` | repeater | Coloured words in the claim |
+| `intro_values` | repeater | Underlined words in the claim |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `word` | text | Word *(required)* |
 | `purpose_label` | text | Purpose · label |
 | `intro_text` | textarea | Purpose · text |
-| `intro_image` | image | Photo (the hero photo lands here) |
-| **The space** | tab | |
-| `space_eyebrow` | text | Eyebrow (small label above the title) |
-| `space_title` | text | Title *(required)* |
-| `space_title_accent` | text | Title · coloured part (clay, shown after the title) |
-| `space_lead` | textarea | Lead / description |
-| `about_numbers` | repeater | Number cards |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
+| `intro_image` | image | Photo |
+| **Numbers** | tab | |
+| `space_eyebrow` | text | Eyebrow |
+| `space_title` | text | Title (before the big word) |
+| `space_title_accent` | text | Big word (letters fill with the photo) |
+| `space_title_image` | image | Photo inside the big word |
+| `space_lead` | textarea | Lead |
+| `about_numbers` | repeater | Number cards — Only confirmed numbers (Site settings → Numbers). |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Drawing |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `value` | text | Value *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Label *(required)* |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `stars` | true_false | Show stars (rating card) |
-| **Values** | tab | |
-| `values` | repeater | Values |
+| **What we offer** | tab | |
+| `values_label` | text | Label after the count |
+| `values` | repeater | Panels |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `title` | text | Title *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `tag` | text | Tag line |
-| `values_close` | textarea | Closing line |
-| **Community** | tab | |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `tag` | textarea | Text |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `points` | repeater | Points |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `point` | text | Point *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
+| `values_close` | textarea | Closing line (optional) |
+| **Reviews** | tab | |
 | `community_label` | text | Eyebrow |
 | `community_title` | text | Title |
 | `community_title_accent` | text | Title · coloured part |
-| `community_text` | textarea | Text — The reviews and the rating come from Site settings. |
+| `community_text` | textarea | Text |
+| `community_title_image` | image | Small photo inside the title (optional) |
+| `reviews_label` | text | Label above the cards — The rating and the reviews come from Site settings → Reviews. |
 | **Partners** | tab | |
+| `partners_on` | true_false | Show the logo band on this page |
+| `partners_eyebrow` | text | Eyebrow |
 | `partners_title` | text | Title |
+| `partners_title_accent` | text | Title · coloured part |
+| `partners_note` | message | Logos |
 
 ## Contact
 
@@ -390,14 +475,26 @@ Location: /contact/ · /pt/contacto/
 | Field | Type | Label / note |
 |---|---|---|
 | **Hero** | tab | |
+| `hero_eyebrow` | text | Eyebrow |
 | `hero_title` | text | H1 *(required)* |
 | `hero_title_accent` | text | H1 · coloured part |
-| `hero_subtitle` | textarea | Subtitle — Address, phone, email, WhatsApp and walk times come from Site settings. |
+| `hero_subtitle` | textarea | Lead — Address, phone, email, WhatsApp, hours and walk times come from Site settings → Contact. |
+| `hero_cta` | link | Button — Default: Book a visit (#book). |
+| **Getting here** | tab | |
+| `map_image` | image | Map image (SVG) |
+| `walk_title` | text | On foot · title |
+| `walk_hint` | text | On foot · hint |
+| `ways` | repeater | Other ways (metro, car …) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `icon` | select | Icon |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `title` | text | Title *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | text | Text |
 | **Book a visit** | tab | |
 | `book_label` | text | Eyebrow |
 | `book_title` | text | Title |
-| `book_subtitle` | textarea | Subtitle |
+| `book_title_accent` | text | Title · coloured word |
+| `book_subtitle` | textarea | Lead |
 | `contact_more` | textarea | Line under the form |
+| `book_note` | message | Form |
 
 ## Privacy policy
 
@@ -449,17 +546,16 @@ Location: /thank-you/visit|quote/ · /pt/obrigado/visita|proposta/
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `step` | text | Step *(required)* |
 | `cta` | link | Button |
 
-## Theme registration (functions.php)
+## Registration
 
-```php
-add_action('acf/init', function () {
-    acf_add_options_page(['page_title' => 'Site settings', 'menu_slug' => 'resves-site', 'capability' => 'edit_pages', 'icon_url' => 'dashicons-admin-site']);
-});
-add_filter('acf/settings/save_json', fn () => get_stylesheet_directory() . '/acf-json');
-add_filter('acf/settings/load_json', fn ($p) => array_merge($p, [get_stylesheet_directory() . '/acf-json']));
-```
+`wp/resves-acf.php` (copy into the theme as `inc/resves-acf.php` and `require` it from functions.php) registers:
+- **Site settings** (top-level menu) with one sub-page per language — `resves-site-en` / `resves-site-pt` — each saving to its
+  own post_id (`resves_en`, `resves_pt`). Read shared values with `resves_opt('phone')`; it picks the current Polylang language
+  and falls back to English when a PT value is empty.
+- ACF Local JSON load/save path `acf-json/` in the theme (copy `wp/acf-json/` there; Custom Fields → Sync).
+- Menus `primary` (header) and `footer` (Explore column); the header button is Site settings → Header.
 
-Templates: `page-home.php`, `page-private-offices.php`, `page-membership.php`, `page-the-space.php`, `page-about.php`,
-`page-contact.php`, `page-privacy.php`, `page-thanks.php`, `home.php` (blog index), `single.php`, `404.php`. Each section is a
-template part (`template-parts/<page>/<section>.php`) reading its own fields; shared parts (closing block, footer, reviews,
-logos, visit form) read `get_field(..., 'option')`.
+Templates: `page-home.php` (+ front page), `page-private-offices.php`, `page-membership.php`, `page-the-space.php`, `page-about.php`,
+`page-contact.php`, `page-privacy.php`, `page-thanks.php`, `home.php` (blog index), `single.php`, `404.php`. One template part per
+section (`template-parts/<page>/<section>.php`, tab order = page order) reads its own fields; shared parts (reviews, logos, closing
+block, footer, the two form pop-ups, features, plans) read `resves_opt()`. Field labels and form errors are Polylang strings.

@@ -152,8 +152,48 @@
           "type": "text",
           "instructions": "",
           "required": 0
+        },
+        {
+          "key": "field_947d8edce04c2",
+          "label": "Name on the map (short)",
+          "name": "map_name",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_484b21e1339d4",
+          "label": "Route link (Google Maps)",
+          "name": "route_url",
+          "type": "url",
+          "instructions": ""
         }
       ]
+    },
+    {
+      "key": "field_d66fe2fce8c2b",
+      "label": "Header",
+      "name": "tab_header",
+      "type": "tab",
+      "instructions": "",
+      "placement": "top"
+    },
+    {
+      "key": "field_b62edada16b4c",
+      "label": "Header button",
+      "name": "header_cta",
+      "type": "link",
+      "instructions": "Default: Book a visit → /contact/. The menu itself is Appearance → Menus (primary, footer).",
+      "return_format": "array"
+    },
+    {
+      "key": "field_78c65cae8918c",
+      "label": "Floating WhatsApp button on every page",
+      "name": "show_whatsapp",
+      "type": "true_false",
+      "instructions": "",
+      "ui": 1,
+      "default_value": 1
     },
     {
       "key": "field_b8d257a20ed52",
@@ -234,7 +274,7 @@
       "label": "Open since",
       "name": "since",
       "type": "text",
-      "instructions": "",
+      "instructions": "February 2019 (client answers A + B).",
       "required": 0,
       "default_value": "2019"
     },
@@ -246,6 +286,24 @@
       "instructions": "",
       "required": 0,
       "default_value": "84"
+    },
+    {
+      "key": "field_16b0e5280dacb",
+      "label": "Private offices",
+      "name": "offices_count",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "4"
+    },
+    {
+      "key": "field_cca63a94c43ec",
+      "label": "Walk from Rato metro",
+      "name": "metro_walk",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "5 min"
     },
     {
       "key": "field_b0d3abc4724db",
@@ -527,6 +585,23 @@
           ]
         },
         {
+          "key": "field_1778e0a0f351a",
+          "label": "Note under the price (e.g. One time payment …)",
+          "name": "note",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_eff91e6223b22",
+          "label": "Text when there is no price",
+          "name": "on_request",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "default_value": "Upon request"
+        },
+        {
           "key": "field_7fcb04b9b12a4",
           "label": "Drawing",
           "name": "drawing",
@@ -547,6 +622,15 @@
           "type": "link",
           "instructions": "",
           "return_format": "array"
+        },
+        {
+          "key": "field_5fa5dfd955079",
+          "label": "Show on Home",
+          "name": "on_home",
+          "type": "true_false",
+          "instructions": "",
+          "ui": 1,
+          "default_value": 1
         }
       ]
     },
@@ -607,6 +691,14 @@
           "type": "text",
           "instructions": "",
           "required": 1
+        },
+        {
+          "key": "field_6c4c8acda6871",
+          "label": "Name · coloured word (The space list)",
+          "name": "name_accent",
+          "type": "text",
+          "instructions": "",
+          "required": 0
         },
         {
           "key": "field_71638c2f6c619",
@@ -673,11 +765,12 @@
         },
         {
           "key": "field_bc4b1f5068535",
-          "label": "Role / company",
+          "label": "Source line",
           "name": "role",
           "type": "text",
           "instructions": "",
-          "required": 0
+          "required": 0,
+          "default_value": "Google review"
         },
         {
           "key": "field_fbd6c78a4c96e",
@@ -790,6 +883,15 @@
       "instructions": "",
       "required": 0,
       "default_value": "Your next chapter starts here."
+    },
+    {
+      "key": "field_6a8f40bc3422b",
+      "label": "Text",
+      "name": "close_text",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br"
     },
     {
       "key": "field_e00fd9cf42c46",
@@ -935,12 +1037,94 @@
     },
     {
       "key": "field_64d9871273319",
-      "label": "Consent line",
+      "label": "Consent line (the words “privacy policy” link to the policy)",
       "name": "consent",
       "type": "text",
       "instructions": "",
       "required": 0,
-      "default_value": "I accept the privacy policy."
+      "default_value": "I agree to the privacy policy."
+    },
+    {
+      "key": "field_a24856ce086ec",
+      "label": "Pop-up · small line above the title",
+      "name": "form_kicker",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Rua Saraiva de Carvalho 1C · Lisboa"
+    },
+    {
+      "key": "field_d97fc11a55480",
+      "label": "Visit form · title",
+      "name": "visit_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Book a visit"
+    },
+    {
+      "key": "field_4eba508e00a6d",
+      "label": "Visit form · button",
+      "name": "visit_submit",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Book my visit"
+    },
+    {
+      "key": "field_3ffeb8c800c04",
+      "label": "Visit form · thank-you message",
+      "name": "visit_success",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br",
+      "default_value": "Thank you. We will confirm your visit by email."
+    },
+    {
+      "key": "field_a3a71224e127e",
+      "label": "Visit form · day hint",
+      "name": "visit_days_note",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Visits Monday to Friday."
+    },
+    {
+      "key": "field_46e6e355450e9",
+      "label": "Quote form · title",
+      "name": "quote_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Request a quote"
+    },
+    {
+      "key": "field_5ea0eecb26fca",
+      "label": "Quote form · button",
+      "name": "quote_submit",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Get my quote"
+    },
+    {
+      "key": "field_40e6691dbd317",
+      "label": "Quote form · thank-you message",
+      "name": "quote_success",
+      "type": "textarea",
+      "instructions": "",
+      "rows": 3,
+      "new_lines": "br",
+      "default_value": "Thank you. We'll get back to you with the best available options and a tailored quote."
+    },
+    {
+      "key": "field_7e7d08d011bc4",
+      "label": "Field labels and errors",
+      "name": "forms_strings",
+      "type": "message",
+      "instructions": "",
+      "message": "Field labels, “(optional)” and the error lines are theme strings: Languages → Translations (Polylang)."
     },
     {
       "key": "field_5c1127f3593f8",
@@ -1022,7 +1206,14 @@
       {
         "param": "options_page",
         "operator": "==",
-        "value": "resves-site"
+        "value": "resves-site-en"
+      }
+    ],
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "resves-site-pt"
       }
     ]
   ],
@@ -1035,6 +1226,7 @@
     "the_content"
   ],
   "active": true,
-  "description": "Shared by every page (EN/PT per language).",
-  "show_in_rest": 1
+  "description": "Shared by every page. One copy per language: Site settings → English / Português (read with resves_opt()).",
+  "show_in_rest": 1,
+  "modified": 1796636830
 }

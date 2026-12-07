@@ -12,7 +12,7 @@
     },
     {
       "key": "field_8906c1eb9d0cc",
-      "label": "Eyebrow",
+      "label": "Eyebrow (kicker)",
       "name": "hero_label",
       "type": "text",
       "instructions": "",
@@ -20,19 +20,30 @@
     },
     {
       "key": "field_dcdfa29a6dd95",
-      "label": "H1",
+      "label": "H1 · first line",
       "name": "hero_title",
       "type": "text",
       "instructions": "",
-      "required": 1
+      "required": 1,
+      "default_value": "Your next office"
+    },
+    {
+      "key": "field_06357d9b15afe",
+      "label": "H1 · second line",
+      "name": "hero_title_line2",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "in"
     },
     {
       "key": "field_7d26de26f2841",
-      "label": "H1 · coloured part",
+      "label": "H1 · coloured word",
       "name": "hero_title_accent",
       "type": "text",
       "instructions": "",
-      "required": 0
+      "required": 0,
+      "default_value": "Lisbon"
     },
     {
       "key": "field_e32c7c3caa29b",
@@ -64,7 +75,7 @@
       "label": "Hero · slides",
       "name": "hero_slides",
       "type": "repeater",
-      "instructions": "",
+      "instructions": "PENDING Q27: clips with members’ faces only after the client confirms consent.",
       "layout": "block",
       "min": 1,
       "max": 6,
@@ -72,7 +83,7 @@
       "sub_fields": [
         {
           "key": "field_0b0f0a18776ca",
-          "label": "Video (mp4, muted loop)",
+          "label": "Video (mp4, muted loop · optional)",
           "name": "video",
           "type": "file",
           "instructions": "",
@@ -81,7 +92,7 @@
         },
         {
           "key": "field_68119b6256439",
-          "label": "Poster / photo",
+          "label": "Photo / poster",
           "name": "poster",
           "type": "image",
           "instructions": "",
@@ -91,7 +102,7 @@
         },
         {
           "key": "field_2d6c0e632208c",
-          "label": "Name (slide card)",
+          "label": "Name (slide nav / screen readers)",
           "name": "name",
           "type": "text",
           "instructions": "",
@@ -117,8 +128,32 @@
     },
     {
       "key": "field_567b1cb1c4e66",
-      "label": "Statement",
+      "label": "Statement · first words",
       "name": "intro_statement",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_838b69cb9a63c",
+      "label": "Statement · coloured words",
+      "name": "intro_statement_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_b22f9b2568a7c",
+      "label": "Statement · last words",
+      "name": "intro_statement_end",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_018f620d2f294",
+      "label": "Link under the photos (to What’s included)",
+      "name": "intro_link",
       "type": "text",
       "instructions": "",
       "required": 0
@@ -134,8 +169,17 @@
     },
     {
       "key": "field_88d9688424532",
-      "label": "Photo",
+      "label": "Photo (the hero photo lands here)",
       "name": "intro_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_cecb6548666c9",
+      "label": "Second photo",
+      "name": "intro_image_2",
       "type": "image",
       "instructions": "",
       "return_format": "id",
@@ -182,8 +226,24 @@
       "required": 0
     },
     {
+      "key": "field_75979ca2fc071",
+      "label": "Title · coloured word",
+      "name": "included_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_fc4d1d632eb14",
+      "label": "Title · second line",
+      "name": "included_title_line2",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_5fb5de917f684",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "included_subtitle",
       "type": "text",
       "instructions": "",
@@ -200,18 +260,18 @@
     },
     {
       "key": "field_25fe8589c6dc7",
-      "label": "Groups",
+      "label": "Boxes (three)",
       "name": "included_groups",
       "type": "repeater",
       "instructions": "",
       "layout": "block",
       "min": 1,
       "max": 4,
-      "button_label": "Add group",
+      "button_label": "Add box",
       "sub_fields": [
         {
           "key": "field_0e83b5cd1672c",
-          "label": "Group title",
+          "label": "Box title",
           "name": "title",
           "type": "text",
           "instructions": "",
@@ -219,7 +279,7 @@
         },
         {
           "key": "field_def638413e9dd",
-          "label": "Photo",
+          "label": "Photo (scene behind)",
           "name": "image",
           "type": "image",
           "instructions": "",
@@ -281,7 +341,7 @@
               "label": "To be confirmed (shows the tbc mark)",
               "name": "tbc",
               "type": "true_false",
-              "instructions": "",
+              "instructions": "PENDING: water/electricity, daily cleaning, fruit (brief conflicts).",
               "ui": 1,
               "default_value": 0
             }
@@ -307,15 +367,40 @@
     },
     {
       "key": "field_6ef7f8b30db51",
-      "label": "Title",
+      "label": "Title · first words",
       "name": "offices_title",
       "type": "text",
       "instructions": "",
       "required": 0
     },
     {
+      "key": "field_560ede4bb3099",
+      "label": "Title · coloured word",
+      "name": "offices_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_d284932f71c30",
+      "label": "Title · last words",
+      "name": "offices_title_end",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_1b1add0063348",
+      "label": "Small photo inside the title",
+      "name": "offices_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
       "key": "field_5f9f768fbc13d",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "offices_subtitle",
       "type": "text",
       "instructions": "",
@@ -323,10 +408,10 @@
     },
     {
       "key": "field_5af1e3c378067",
-      "label": "Availability note",
+      "label": "Badge (availability)",
       "name": "offices_available",
       "type": "text",
-      "instructions": "",
+      "instructions": "PENDING: “Free from January 2027” needs the client’s OK.",
       "required": 0
     },
     {
@@ -350,10 +435,10 @@
         },
         {
           "key": "field_533078fad2ebc",
-          "label": "Area (m²) — empty = \"Area to be confirmed\"",
+          "label": "Area (m²) — empty = “Area to be confirmed”",
           "name": "area",
           "type": "text",
-          "instructions": "",
+          "instructions": "Office 4: leave empty (45 vs 55 m² conflict).",
           "required": 0
         },
         {
@@ -365,7 +450,7 @@
         },
         {
           "key": "field_94c31853d4a5c",
-          "label": "Price / month",
+          "label": "Price / month (e.g. €1,100)",
           "name": "price",
           "type": "text",
           "instructions": "",
@@ -406,11 +491,19 @@
           "label": "Photos",
           "name": "gallery",
           "type": "gallery",
-          "instructions": "",
+          "instructions": "PENDING: which photo shows which office.",
           "return_format": "id",
           "preview_size": "medium",
-          "min": 1,
+          "min": 0,
           "max": 8
+        },
+        {
+          "key": "field_521760643844b",
+          "label": "Button (default: Request a quote)",
+          "name": "cta",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
         }
       ]
     },
@@ -463,16 +556,41 @@
       "required": 0
     },
     {
+      "key": "field_6e058c87828b7",
+      "label": "Title · coloured word",
+      "name": "location_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_affd35eeb79e9",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "location_subtitle",
       "type": "text",
       "instructions": "",
       "required": 0
     },
     {
+      "key": "field_ebfcbde77967c",
+      "label": "Neighbourhood · label",
+      "name": "location_area_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Campo de Ourique"
+    },
+    {
+      "key": "field_d508f5b2d263f",
+      "label": "Neighbourhood · big line",
+      "name": "location_big",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_0033086c6e196",
-      "label": "Text",
+      "label": "Neighbourhood · text",
       "name": "location_text",
       "type": "textarea",
       "instructions": "",
@@ -480,36 +598,70 @@
       "new_lines": "br"
     },
     {
+      "key": "field_ee57abb5796cd",
+      "label": "Photos (three, they move in turn)",
+      "name": "location_images",
+      "type": "gallery",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium",
+      "min": 0,
+      "max": 3
+    },
+    {
       "key": "field_033dcea1a9781",
-      "label": "Photo",
+      "label": "Map image (SVG)",
       "name": "location_image",
       "type": "image",
-      "instructions": "",
+      "instructions": "Map data © OpenStreetMap contributors — keep the credit in the footer.",
       "return_format": "id",
       "preview_size": "medium"
     },
     {
-      "key": "field_2c25e73f17fb2",
-      "label": "Places · title",
-      "name": "location_find_title",
-      "type": "text",
-      "instructions": "",
-      "required": 0
-    },
-    {
       "key": "field_e0f55125cf983",
-      "label": "Places nearby",
+      "label": "Points (icon + line)",
       "name": "location_find",
       "type": "repeater",
       "instructions": "",
       "layout": "block",
       "min": 0,
       "max": 6,
-      "button_label": "Add place",
+      "button_label": "Add point",
       "sub_fields": [
         {
+          "key": "field_dd2003b74dbdb",
+          "label": "Icon",
+          "name": "icon",
+          "type": "select",
+          "instructions": "",
+          "choices": {
+            "location": "location",
+            "hours": "hours",
+            "meeting-room": "meeting-room",
+            "phone-booth": "phone-booth",
+            "coffee": "coffee",
+            "lounge": "lounge",
+            "terrace": "terrace",
+            "art-culture": "art-culture",
+            "internet": "internet",
+            "table-chair": "table-chair",
+            "locker": "locker",
+            "print": "print",
+            "mail": "mail",
+            "wellbeing": "wellbeing",
+            "pet": "pet",
+            "cleaning": "cleaning",
+            "staff": "staff",
+            "community": "community",
+            "kitchen": "kitchen",
+            "desk": "desk"
+          },
+          "default_value": null,
+          "return_format": "value"
+        },
+        {
           "key": "field_68b9659a82877",
-          "label": "Place",
+          "label": "Line",
           "name": "place",
           "type": "text",
           "instructions": "",
@@ -517,7 +669,7 @@
         },
         {
           "key": "field_2c3dabcda39be",
-          "label": "Walk time",
+          "label": "Walk time (optional)",
           "name": "time",
           "type": "text",
           "instructions": "",
@@ -526,9 +678,18 @@
       ]
     },
     {
-      "key": "field_8594007d1f066",
-      "label": "Community",
-      "name": "tab_community",
+      "key": "field_2c25e73f17fb2",
+      "label": "Map card · label",
+      "name": "location_find_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "default_value": "Find us here"
+    },
+    {
+      "key": "field_95c6d5b4665b9",
+      "label": "Reviews",
+      "name": "tab_reviews",
       "type": "tab",
       "instructions": "",
       "placement": "top"
@@ -562,9 +723,27 @@
       "label": "Text",
       "name": "community_text",
       "type": "textarea",
-      "instructions": "The reviews and the rating come from Site settings.",
+      "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_9a7ed5a1e5399",
+      "label": "Small photo inside the title (optional)",
+      "name": "community_title_image",
+      "type": "image",
+      "instructions": "",
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_7b5169ff72c63",
+      "label": "Label above the cards",
+      "name": "reviews_label",
+      "type": "text",
+      "instructions": "The rating and the reviews come from Site settings → Reviews.",
+      "required": 0,
+      "default_value": "What our members say"
     },
     {
       "key": "field_e1a56099d5af6",
@@ -586,6 +765,14 @@
       "key": "field_0f2087aea0702",
       "label": "Title",
       "name": "faq_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_53d3825f3287e",
+      "label": "Title · coloured word",
+      "name": "faq_title_accent",
       "type": "text",
       "instructions": "",
       "required": 0
@@ -641,6 +828,14 @@
       ]
     },
     {
+      "key": "field_7eeaed0372fd6",
+      "label": "Button under the questions",
+      "name": "faq_cta",
+      "type": "link",
+      "instructions": "",
+      "return_format": "array"
+    },
+    {
       "key": "field_d0828117340d5",
       "label": "Quote",
       "name": "tab_quote",
@@ -665,8 +860,16 @@
       "required": 0
     },
     {
+      "key": "field_012c366506f97",
+      "label": "Title · coloured word",
+      "name": "quote_title_accent",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_36837dc37e2ae",
-      "label": "Subtitle",
+      "label": "Lead",
       "name": "quote_subtitle",
       "type": "text",
       "instructions": "",
@@ -688,6 +891,14 @@
       "type": "text",
       "instructions": "",
       "required": 0
+    },
+    {
+      "key": "field_3b6b13e761a59",
+      "label": "Form",
+      "name": "quote_note",
+      "type": "message",
+      "instructions": "",
+      "message": "Form labels, team sizes, recipient and the thank-you message: Site settings → Forms."
     }
   ],
   "location": [
@@ -709,5 +920,6 @@
   ],
   "active": true,
   "description": "/private-offices/ · /pt/escritorios-privados/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

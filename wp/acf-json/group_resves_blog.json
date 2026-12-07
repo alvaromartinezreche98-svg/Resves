@@ -49,5 +49,6 @@
   ],
   "active": true,
   "description": "/blog/ · /pt/blog/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }

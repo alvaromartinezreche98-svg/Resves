@@ -57,5 +57,6 @@
   "hide_on_screen": [],
   "active": true,
   "description": "/blog/<slug>/",
-  "show_in_rest": 1
+  "show_in_rest": 1,
+  "modified": 0
 }
