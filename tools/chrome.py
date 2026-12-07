@@ -78,8 +78,9 @@ def apply(html, dest):
             footer = footer.replace(fl.group(0), re.sub(r'aria-label="[^"]*"', f'aria-label="{fl.group(1)}"', own_lang.group(0), count=1), 1)
     header, footer = mark_current(header, path), mark_current(footer, path)
     if HEADER.search(html):
-        if dest not in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v183: the offices landing keeps its own header (content map: logo · Private offices · What's included · Location · Get a quote)
-            html = HEADER.sub(lambda m: header, html, count=1)
+        html = HEADER.sub(lambda m: header, html, count=1)   # v715: the offices page takes the site's header too (on request; was its own landing header)
+        if dest in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):
+            html = html.replace('data-open-dialog="visit" data-plan="coworking"', 'data-open-dialog="visit" data-plan="private-office"', 1)
         if dest == 'pt/escritorios-privados/index.html':   # v225: the offices copy is formal (o seu); the shared footer is written in tu (K13/Q35)
             footer = footer.replace('>O teu <', '>O seu <', 1).replace('>Marca uma visita<', '>Marque uma visita<')
         if dest in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):   # v225: Book a visit from the offices page asks about an office
