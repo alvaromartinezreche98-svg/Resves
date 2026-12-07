@@ -15038,3 +15038,5 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__cap { padding: 0 !important; display: flex; flex-direction: column; gap: var(--space-2); }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) :is(.abs__progress, .abs__step) { display: none !important; }
 }
+/* v750 PHONES · Home features: the line under each name a size smaller (16 → 14px) */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #features .fr .fr__note, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #features .fr .fr__note .fr__nw { font-size: var(--fs-small) !important; line-height: 1.45 !important; } }
