@@ -14980,5 +14980,5 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .a
 /* v735 private-office scene in the icon language: thinner line, soft circle behind (as the About / Features icons) */
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb svg, html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb path { stroke-width: 2 !important; }
 html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--c { fill: var(--ic-c1); opacity: 0.55 !important; }
-html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(2) { opacity: 0.45 !important; }
-html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(3) { opacity: 1 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(1) { opacity: 0.45 !important; }
+html:root:root:root:root:root:root:root:root:root:root body.lp .un__orb .un__acc--y:nth-child(2) { opacity: 1 !important; }   /* v737: circle removed → the door light is first */

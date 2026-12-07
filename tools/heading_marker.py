@@ -46,8 +46,7 @@ ORB_PATHS = ['M24 124h152',                                                     
              'M143 93h12',                                                                     # its base on the desk
              'M114.6 85.5h7.8l-1 6.2a1.6 1.6 0 0 1-1.6 1.3h-2.6a1.6 1.6 0 0 1-1.6-1.3z',       # a small pot
              'M118.5 85.5c0-3.2-1.6-5.6-4.6-6.6M118.5 85.5c0-3.8 2-6.6 5.4-7.4']              # two leaves
-ORB_ACCENTS = [('un__acc--c', '<circle cx="104" cy="80" r="44"/>'),                                    # the soft circle (as every icon)
-               ('un__acc--y', '<path d="M48.5 32h27a3 3 0 0 1 3 3v87h-33V35a3 3 0 0 1 3-3z"/>'),    # warm light inside the open door
+ORB_ACCENTS = [('un__acc--y', '<path d="M48.5 32h27a3 3 0 0 1 3 3v87h-33V35a3 3 0 0 1 3-3z"/>'),    # warm light inside the open door
                ('un__acc--y', '<path d="M134.5 78h16.5l-4.4 14h-16.3z"/>'),
                ('un__acc--s', '<path d="M115.5 86.5h6l-.8 5.4h-4.4z"/>')]                               # the pot, sage                     # the laptop's screen
 ORB_LABEL = {'en': "Next: what's included", 'pt': 'Seguinte: serviços incluídos'}
