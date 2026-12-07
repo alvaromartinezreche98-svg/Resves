@@ -175,9 +175,8 @@ T = [
 
   # ---------- community (client PT page 5; the reviews stay in English, as in the client copy)
   ('data-acf="community_label">More than an office · A place to connect<', 'data-acf="community_label">Mais do que um escritório · Um espaço para criar ligações<'),
-  ('<span>Your own <span class="tm__slot"', '<span>O seu espaço <span class="tm__slot"'),
-  ('</span>space,</span></span> <span class="sx__l2"><span><small class="heading-aside">a</small> <span class="tw-hl">community</span> <small class="heading-aside">around you.</small></span></span>',
-   '</span>privado,</span></span> <span class="sx__l2"><span><small class="heading-aside">com uma</small> <span class="tw-hl">comunidade</span> <small class="heading-aside">à sua volta.</small></span></span>'),
+  ('<span>Your own space,</span></span> <span class="sx__l2"><span><small class="heading-aside">a</small> <span class="tw-hl">community</span> <small class="heading-aside">around you.</small></span></span>',
+   '<span>O seu espaço privado,</span></span> <span class="sx__l2"><span><small class="heading-aside">com uma</small> <span class="tw-hl">comunidade</span> <small class="heading-aside">à sua volta.</small></span></span>'),
   ('<p>Enjoy the privacy and focus of your own office while staying connected to everything happening around you.</p>',
    '<p>Desfrute da privacidade e tranquilidade do seu próprio escritório, sem perder a ligação a tudo o que acontece à sua volta.</p>'),
   ('<p>At Resvés, you\'ll find more than a place to work. You\'ll become part of an international community of people sharing ideas, experiences and opportunities.</p>',
