@@ -3378,6 +3378,14 @@
   if (!('IntersectionObserver' in window)) { row.classList.add('is-in'); return; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(row);
+  /* v722: each card plays in when it itself comes into view (the second row had played before it was seen), the cards of
+     one line one after another */
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let cards = [...row.querySelectorAll('.fr')]; cards.forEach((c) => { c.dataset.fs = 'arm'; });
+  const cols = () => { const t0 = cards.length ? cards[0].offsetTop : 0; let n = 0; for (const c of row.querySelectorAll('.fr')) { if (c.offsetTop !== t0) break; n++; } return Math.max(1, n); };
+  let q = false;
+  const check = () => { q = false; const lim = innerHeight * 0.86, n = cols(); cards = cards.filter((c) => { if (c.getBoundingClientRect().top < lim) { c.style.setProperty('--fsi', [...row.children].indexOf(c) % n); c.dataset.fs = 'in'; return false; } return true; }); };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true }); requestAnimationFrame(check);
 })();
 
 

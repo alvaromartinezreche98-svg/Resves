@@ -14926,3 +14926,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media (min-width: 900px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .wi:not(.is-pinned) .og :is(.og__pics, .og__map) { max-width: none !important; width: 100% !important; justify-self: stretch !important; }
 }
+/* v722 no coloured bars on hover anywhere (Home Features, Other solutions, Private offices cards) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr::after { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card::before { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .po2 .po2__col::before { content: none !important; display: none !important; }
+/* v722 Home Features: each card rises in when it comes into view, the cards of one line 140ms apart; inside, icon then copy */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="arm"] { opacity: 0 !important; transform: translate3d(0, 44px, 0) scale(0.96) !important; transition: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="in"] { opacity: 1 !important; transform: none !important;
+    transition: opacity 0.7s ease calc(var(--fsi, 0) * 140ms), transform 1s var(--ease-out) calc(var(--fsi, 0) * 140ms), box-shadow 0.45s var(--ease-out) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="arm"] .fr__icon svg path { stroke-dashoffset: 1 !important; transition: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="in"] .fr__icon svg path { stroke-dashoffset: 0 !important; transition: stroke-dashoffset 0.9s var(--ease-in-out) calc(var(--fsi, 0) * 140ms + 300ms + var(--pj, 0) * 120ms) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="arm"] .fr__icon::before { --ics: 0; transition: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="in"] .fr__icon::before { transition: transform 0.6s var(--ease-out) calc(var(--fsi, 0) * 140ms + 750ms) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="arm"] .fr__copy { opacity: 0; transform: translate3d(0, 12px, 0); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ftr--row .fr[data-fs="in"] .fr__copy { opacity: 1; transform: none; transition: opacity 0.6s ease calc(var(--fsi, 0) * 140ms + 350ms), transform 0.8s var(--ease-out) calc(var(--fsi, 0) * 140ms + 350ms); }
+}
