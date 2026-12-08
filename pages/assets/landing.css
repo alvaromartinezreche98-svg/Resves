@@ -15415,3 +15415,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #i
   html:root:root:root:root:root:root:root:root:root:root body.lp #about-title .heading-aside:first-of-type::before,
   html:root:root:root:root:root:root:root:root:root:root body.lp #about-title .heading-aside:nth-of-type(2)::before { content: "\A"; white-space: pre; }
 }
+
+/* v782 About · Who we are: the values in colour instead of on swatches — the same three tones, deep enough to read
+   as text (sun 700 · clay · green 600); each word turns from ink to its colour one after another. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u::before { content: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u { color: var(--color-text) !important; transition: color 0.9s var(--m-ease, ease) calc(0.35s + var(--k, 0) * 0.28s); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw.is-in .aw__title .aw__u--0 { color: var(--sun-700) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw.is-in .aw__title .aw__u--1 { color: var(--color-clay) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw.is-in .aw__title .aw__u--2 { color: var(--green-600) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u { transition: none; }
+}
