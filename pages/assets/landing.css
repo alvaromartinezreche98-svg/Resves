@@ -15189,3 +15189,25 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     transition-delay: calc(var(--mr, 0) * 80ms) !important; }
 }
 @media (max-width: 767px) { html.js body.lp main [data-mr="done"] { opacity: 1 !important; } }
+/* v765 ONE TYPE SCALE FOR TITLES AND DESCRIPTIONS, every page.
+   Section titles (H2): --fs-sec (≈68px at 1440 · 36px on phones), line-height 1.08.
+   Page titles (H1) of the inner pages: --fs-display (88px at 1440 · 40px on phones) — the Home / Private offices heroes keep theirs.
+   Descriptions: 20px desktop · 16px phones, line-height 1.5.
+   Not section titles (left as they are): card titles, privacy headings, blog card titles, the hero's intro statement
+   and the Community film's title (hero-style). */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main :is(
+  .abs__title, .ftr__title, .mb__title, .os__title, .tm__title, .lgs__title, .wi__title, #offices-title, .og__h, .fq__title, .qm__title,
+  .pk__title, .osx__title, .wk__title, .fz__h2, .aw__title, .ax__title, .fu__btitle, .bl__bar-h, .bl__more-h, .mj__otitle
+) { font-size: var(--fs-sec) !important; line-height: 1.08 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main :is(.fh__title, .fu__title, .ahs__title, .bl__h1, .lg__title, .nf__title) { font-size: var(--fs-display) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(
+  .uh__sub, .fh__sub, .ahs__sub, .mj__sub, .un__lead, .abs__lead, .cx__text, .cv__text, .aw__text, .apn__tag, .apn__note, .ax__lead,
+  .tm__intro p, .mj__otext, .osx__lead, .wi__lead, .wi__text, .og__lead, .og__big, .og__text, .po2__lead,
+  .fq__intro, .qm__lead, .qm__text, .fu__blead, .fu__lead, .mb__lead, .pk__lead, .hm-lead, .nf__text, .fe__desc, .bp__dek, .bl__lead, .lg__lead
+) { line-height: 1.5 !important; }
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.og__text, .og__big, .fu__lead, .mb__lead, .pk__lead, .hm-lead, .po2__lead, .bl__lead, .lg__lead, .cv__text) { font-size: var(--fs-desc) !important; }
+}
+html body.lp #main #floors#floors#floors .wk__title { font-size: var(--fs-sec) !important; line-height: 1.08 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .fu__title { line-height: 0.98 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .un__text { line-height: 1.5 !important; }
