@@ -15407,3 +15407,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #i
 @media (max-width: 767px) {   /* phones: the rhythm script already pulls the title 12px up (label → title 12) */
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__lede { margin-top: calc(var(--aw-g) - 12px - 3px - 0.25em) !important; }
 }
+/* v781 Home · The concept title, 900–1023 (two columns, a narrow text column): three lines instead of four —
+   Natural light, / thoughtful details / & a community. — at a size where "thoughtful details" fits the column. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  html:root:root:root:root:root:root:root:root:root:root body.lp #about-title { --fs-sec: 4.5vw; --fs-hm: 4.5vw; max-width: none !important; }   /* the size comes through --fs-sec (a #main rule) */
+  html[lang^="pt"]:root:root:root:root:root:root:root:root:root body.lp #about-title { --fs-sec: 4.1vw; --fs-hm: 4.1vw; }   /* "e uma comunidade." is the longest line */
+  html:root:root:root:root:root:root:root:root:root:root body.lp #about-title .heading-aside:first-of-type::before,
+  html:root:root:root:root:root:root:root:root:root:root body.lp #about-title .heading-aside:nth-of-type(2)::before { content: "\A"; white-space: pre; }
+}
