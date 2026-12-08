@@ -15322,3 +15322,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root body.lp #values.apn .apn__pic { width: min(30vw, 32rem) !important; max-width: none !important; aspect-ratio: auto !important; }
   html:root:root:root:root:root:root:root body.lp #values.apn .apn__pic img { width: 100% !important; height: 100% !important; object-fit: cover; }
 }
+/* v774 About · What we offer, desktop: the small scenes a little smaller (25rem → 21rem wide) */
+@media (min-width: 1200px) {
+  html:root:root:root:root:root:root:root body.lp #values.apn .apn__scene { width: min(100%, 21rem); }
+}
