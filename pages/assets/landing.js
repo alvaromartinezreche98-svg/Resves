@@ -4020,3 +4020,20 @@ document.addEventListener('click', (e) => {
   document.addEventListener('click', (e) => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 })();
+
+/* v783 Home · The concept title never runs to four lines: wherever it would (a narrow column, a phone with larger
+   system text, browser zoom), it takes its three intended lines — Natural light, / thoughtful details / & a
+   community. — and the size steps down until each line fits. Re-checked on resize and when the fonts arrive. */
+(() => {
+  const h = document.getElementById('about-title'); if (!h) return;
+  const lines = () => { const lh = parseFloat(getComputedStyle(h).lineHeight) || 1; return Math.round(h.getBoundingClientRect().height / lh); };
+  const fit = () => {
+    h.classList.remove('is-3'); h.style.removeProperty('font-size');
+    if (lines() <= 3) return;
+    h.classList.add('is-3');
+    let fs = parseFloat(getComputedStyle(h).fontSize);
+    for (let n = 0; n < 40 && lines() > 3 && fs > 20; n++) { fs *= 0.96; h.style.setProperty('font-size', fs.toFixed(1) + 'px', 'important'); }
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', q); addEventListener('load', q); if (document.fonts) document.fonts.ready.then(q); q();
+})();

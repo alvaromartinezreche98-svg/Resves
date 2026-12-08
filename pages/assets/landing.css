@@ -15426,3 +15426,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.
 @media (prefers-reduced-motion: reduce) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u { transition: none; }
 }
+/* v783 the concept title's three lines, when the script asks for them (it would otherwise run to four) */
+html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3 .heading-aside:first-of-type::before,
+html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3 .heading-aside:nth-of-type(2)::before { content: "\A"; white-space: pre; }
