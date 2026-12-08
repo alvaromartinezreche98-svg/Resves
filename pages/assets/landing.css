@@ -15090,3 +15090,5 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 }
 /* v756 PHONES · About 'Who we are': 'Our purpose' closer to the claim above (52 → ~32px) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__purpose { margin-top: var(--space-2) !important; } }
+/* v757 PHONES · About 'What we offer': no rule between the panels */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__card { border-top: 0 !important; } }
