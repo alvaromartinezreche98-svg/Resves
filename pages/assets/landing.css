@@ -15116,3 +15116,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 }
 /* v759 PHONES · Memberships: after the held film the plans start at the standard 96px (the film's held stage keeps a 24px margin) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main > .mj + #plans { padding-top: 22px !important; } }
+/* v760 PHONES · About 'What we offer': the pill tags become a quiet two-column list — a small coloured dot, the
+   words, no white pill or shadow — so a long set (six values) stays tidy */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__list {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4) !important; row-gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__list li {
+    background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 0 0 var(--space-4) !important;
+    position: relative; font-size: var(--fs-small) !important; font-weight: 600 !important; line-height: 1.35 !important; opacity: 1 !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__list li::before {
+    position: absolute !important; left: 0 !important; top: 0.45em !important; width: 7px !important; height: 7px !important; margin: 0 !important; border-radius: 50% !important; }
+}
