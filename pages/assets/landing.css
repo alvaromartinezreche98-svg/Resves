@@ -15289,3 +15289,31 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root body.lp #values.apn .apn__list { grid-column: 3; grid-row: 5; margin: var(--space-5) 0 0 !important; }
   html:root:root:root:root:root:root body.lp #values.apn .apn__note { grid-column: 3; grid-row: 6; margin: var(--space-4) 0 0 !important; }
 }
+
+/* v772 About · What we offer, desktop (≥1200): label above the title on the same left edge, the block a little lower,
+   and under the title a small scene (three of the office's drawn objects on one floor) instead of the single icon.
+   Phones and tablets keep the icon beside the label (the scene is not shown there). */
+:root body.lp .apn .apn__scene { display: none; }
+@media (min-width: 1200px) {
+  html:root:root:root:root:root:root body.lp #values.apn .apn__card { grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto !important; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__head { display: contents !important; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__ic { display: none !important; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__count { grid-column: 1; grid-row: 1; margin: clamp(var(--space-6), 9vh, var(--space-10)) 0 0 !important; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__title { grid-row: 2; margin-top: var(--space-4) !important; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__scene { display: block; grid-column: 1; grid-row: 3; width: min(100%, 25rem); margin: clamp(var(--space-6), 6vh, var(--space-9)) 0 0; color: var(--color-text); }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__scene svg { width: 100%; height: auto; max-width: none; overflow: visible; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__tag { grid-row: 5; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__list { grid-row: 6; }
+  html:root:root:root:root:root:root body.lp #values.apn .apn__note { grid-row: 7; }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  /* the label had its entrance on the head row, which no longer draws a box: it gets its own */
+  html:root:root:root:root body.lp .apn[data-apx] .apn__card .apn__count { opacity: 0; transform: translateY(26px); transition: opacity 0.35s ease, transform 0.45s ease; }
+  html:root:root:root:root body.lp .apn[data-apx] .apn__card.is-in .apn__count { opacity: 1; transform: none; transition: opacity 0.7s ease 0.1s, transform 0.95s var(--ease-out) 0.1s; }
+  html:root:root:root:root body.lp .apn.is-armed .apn__card.is-in .apn__scene svg { transition-delay: 0.55s, 0.55s; }
+  :root body.lp .apn__scene :is(.fz-parasol, .fz-call, .fz-page, .fz-led) { transform-box: fill-box; }
+  :root body.lp .apn__scene .fz-parasol { transform-origin: 50% 100%; animation: sc-swing 4.4s ease-in-out infinite alternate; }
+  :root body.lp .apn__scene .fz-call { animation: sc-wave 1.8s ease-in-out infinite; } :root body.lp .apn__scene .fz-call--2 { animation-delay: 0.3s; }
+  :root body.lp .apn__scene .fz-page { animation: fz-print 3.4s ease-in-out infinite; }
+  :root body.lp .apn__scene .fz-led { animation: sc-blink 1.6s steps(1) infinite; }
+}

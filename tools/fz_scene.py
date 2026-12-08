@@ -212,3 +212,22 @@ def room(lang):
              if lang == 'en' else 'Um desenho de um canto do Resvés: a conduta amarela, o néon "foi por um triz", plantas suspensas, o balcão de pinho com um portátil e a máquina de café, cacifos, uma mesa de reuniões com cadeiras amarelas, a impressora e uma planta.')
     return (f'<svg class="fh__scene fh__scene--room fz__scene" viewBox="-70 -10 820 450" role="img" aria-labelledby="fzs-t-{lang}">'
             f'<title id="fzs-t-{lang}">{title}</title>' + ''.join(p) + '</svg>')
+
+
+# v772 About panels, desktop: a small scene per panel (three objects on one floor) in place of the single icon
+VIGNETTES = {
+    'light':  (('art', -176), ('window', 0), ('terrace', 186)),
+    'work':   (('printer', -170), ('desk', 0), ('booth', 168)),
+    'people': (('coffee', -190), ('together', 0), ('sofa', 206)),
+}
+
+
+def vignette(name, pad=12):
+    parts, x0, x1, top = [], 0, 0, 0
+    for obj, x in VIGNETTES[name]:
+        w, h, m = OBJ[obj]()
+        parts.append(f'<ellipse class="sc-shadow" cx="{x}" cy="2" rx="{w * 0.38:.0f}" ry="5"/><g transform="translate({x} 0)">{m}</g>')
+        x0, x1, top = min(x0, x - w / 2), max(x1, x + w / 2), max(top, h)
+    floor = f'<line class="sc-ink sc-thin" x1="{x0 - 8:.0f}" y1="0" x2="{x1 + 8:.0f}" y2="0"/>'
+    return (f'<svg class="fh__scene fh__scene--room fz__mini apn__vg" viewBox="{x0 - pad:.0f} {-top - pad:.0f} {x1 - x0 + 2 * pad:.0f} {top + 2 * pad:.0f}" aria-hidden="true" focusable="false">'
+            f'<g class="fz__g">{floor}{"".join(parts)}</g></svg>')

@@ -1000,6 +1000,9 @@ def about(lang, c, community):
     def ic(k):   # v531: the panels' icons drawn as the Features objects (colour, ink line, small loops)
         import fz_scene
         return f'<span class="apn__ic apn__ic--fz" data-ic="{keys[k]}" aria-hidden="true">{fz_scene.svg(("window", "desk", "together")[k], 6)}</span>'
+    def scene(k):   # v772 desktop: a three-object scene under the title (phones keep the icon)
+        import fz_scene
+        return fz_scene.vignette(('light', 'work', 'people')[k])
     close = f'<p class="apn__note" data-acf="values_close">{v[2]}</p>'   # v384: the values line closes the People panel
     for k, (name, pic, ti, items) in enumerate(t['panels']):
         h, _ = _letters(name.upper())
@@ -1011,6 +1014,7 @@ def about(lang, c, community):
           <h3 id="apn-{k}" class="apn__title" aria-label="{name}"><span aria-hidden="true">{h}</span></h3>
           <p class="apn__tag">{tag[ti]}</p>
           <ul class="apn__list">{lis}</ul>{close if k == n - 1 else ""}
+          <span class="apn__ic--fz apn__scene" aria-hidden="true">{scene(k)}</span>
         </div>
         <figure class="apn__pic">{img(pic, lang, "(min-width: 900px) 45vw, 100vw")}<span class="apn__big" aria-hidden="true">{k + 1:02d}</span></figure>
       </article>''')
