@@ -42,7 +42,7 @@ C = {
   desc='A locally-owned coworking space in Campo de Ourique, a 5-minute walk from Rato. Hot desks, dedicated desks and private offices for teams. Book a visit.',
   og_title='Your best coworking space in Lisbon | Resvés Cowork', og_alt='Resvés Cowork, coworking space in Campo de Ourique, Lisbon',
   nav=[('/private-offices/', 'Private offices'), ('/membership/', 'Memberships'), ('/the-space/', 'The space'), ('/about/', 'About')],   # v578: the header as in PROPOSED_SITEMAP §2
-  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/membership/', 'Memberships'), ('/the-space/', 'The space'), ('/about/', 'About and community'), ('/contact/', 'Contact')],
+  foot_nav=[('/', 'Home'), ('/private-offices/', 'Private offices'), ('/membership/', 'Memberships'), ('/the-space/', 'The space'), ('/about/', 'About and community'), ('/blog/', 'Blog'), ('/contact/', 'Contact')],
   more_about='More about us', all_plans='Compare all plans', all_features='All features',
   nav_label='Main', cta='Book a visit',
   kicker='Coworking · Campo de Ourique, Lisbon',
@@ -125,7 +125,7 @@ C = {
   desc='Espaço de coworking local em Campo de Ourique, a 5 minutos do Largo do Rato. Hot desks, secretárias dedicadas e escritórios privados. Marque uma visita.',
   og_title='O seu espaço de coworking em Lisboa | Resvés Cowork', og_alt='Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa',
   nav=[('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós')],   # v578
-  foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/contacto/', 'Contacto')],
+  foot_nav=[('/pt/', 'Início'), ('/pt/escritorios-privados/', 'Escritórios privados'), ('/pt/planos/', 'Planos'), ('/pt/o-espaco/', 'O espaço'), ('/pt/sobre-nos/', 'Sobre nós'), ('/pt/blog/', 'Blog'), ('/pt/contacto/', 'Contacto')],
   more_about='Mais sobre nós', all_plans='Comparar todos os planos', all_features='Todas as características',
   nav_label='Principal', cta='Marque uma visita',
   kicker='Coworking · Campo de Ourique, Lisboa',

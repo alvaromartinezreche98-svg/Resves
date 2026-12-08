@@ -15077,3 +15077,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon::before { --ics: 1 !important; opacity: 1 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .og .og__list .wi__icon { opacity: 1 !important; transform: none !important; }
 }
+/* v754 PHONES · reviews: an empty intro no longer adds a second gap above the rating; the rating sits at the same
+   distance from the title/intro above and from the cards below */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__intro:not(:has(*)):empty, html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__intro:not(:has(p, span, a)) { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__cardhead { margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__rating { margin-block: 0 !important; }
+}
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__grid:has(.tm__intro:empty) .tm__rating { margin-top: calc(6px - var(--space-5)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #community .tm__rating { margin-bottom: 6px !important; }
+}
