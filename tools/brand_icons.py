@@ -22,6 +22,13 @@ SYMBOLS = {
                  ['M24 6a18 18 0 1 0 .01 0', 'M24 14v10l7 5']),
     'bi-ig':    ('sage', 'M26 41l10-32h8L34 41z',
                  ['M14 7h20a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H14a7 7 0 0 1-7-7V14a7 7 0 0 1 7-7z', 'M24 16a8 8 0 1 0 .01 0', 'M34.5 13.5h.01']),
+    # v770 drawn in the same hand for the footer's social pills; used only once their links are set (content/integrations.json)
+    'bi-in':    ('sun',  'M26 41l10-32h8L34 41z',
+                 ['M14 7h20a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H14a7 7 0 0 1-7-7V14a7 7 0 0 1 7-7z', 'M16 21v12', 'M16 15.5h.01', 'M23 33V21', 'M23 27a5 5 0 0 1 10 0v6']),
+    'bi-fb':    ('sand', 'M24 40l11-30h9L33 40z',
+                 ['M24 6a18 18 0 1 0 .01 0', 'M27 42V21a5 5 0 0 1 5-5h2', 'M21 27h12']),
+    'bi-g':     ('sage', 'M25 40l11-30h8L34 40z',
+                 ['M37 14A16 16 0 1 0 40 25H25']),
 }
 
 

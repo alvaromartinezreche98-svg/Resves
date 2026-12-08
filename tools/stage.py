@@ -102,7 +102,7 @@ def main(out):
         pages[dest] = (PAGES / name, 0)
     for dest, name in make_pages.ROUTES.items():
         pages[dest] = (PAGES / name, 0)   # these already use absolute paths   # Vercel serves /404.html for every missing URL, with status 404
-    import os, landing_only   # v304: landing-only publish unless LANDING_ONLY=0
+    import os, landing_only, redirects, integrations   # v304: landing-only publish unless LANDING_ONLY=0
     only = os.environ.get('LANDING_ONLY', '1') != '0'
     if only:   # the home pages still pass through chrome (they give every page its header/footer) but aren't written
         pages = {d: v for d, v in pages.items() if d in landing_only.KEEP or d in ('index.html', 'pt/index.html')}
@@ -140,6 +140,7 @@ def main(out):
         if '<!--lost-scene-->' in html:   # v591 the 404's drawing
             import lost_scene; html = html.replace('<!--lost-scene-->', lost_scene.scene_404())
         html = content_fix.late(html, dest)              # v577: head — og:title, meta descriptions, share image, JSON-LD
+        html = integrations.apply(html, dest, STAMP)     # v770 launch switches (content/integrations.json) + track.js
         if only:
             html = landing_only.apply(html, dest)        # v304: no links to pages that aren't published
         if '../' in re.sub(r'<!--.*?-->', '', html, flags=re.S):
@@ -161,12 +162,7 @@ def main(out):
     (out / 'vercel.json').write_text(json.dumps({
         'trailingSlash': True,
         # old addresses → new pages (content map "نقشه‌ی ریدایرکت"; 301 = permanent)
-        'redirects': [{'source': a, 'destination': b, 'permanent': False} for a, b in landing_only.REDIRECTS] if only else [{'source': a, 'destination': b, 'permanent': True} for a, b in (
-            ('/homepage-pt/', '/pt/'), ('/memberships/', '/membership/'), ('/membership-google/', '/membership/'), ('/features/', '/the-space/'),
-            ('/promo-google-direct-discount/', '/membership/'), ('/promo-google-3-for-2-test/', '/membership/'),
-            ('/promo-meta-direct-discount/', '/membership/'), ('/thank-you-page-google-direct-discount/', '/thank-you/visit/'),
-            ('/you-are-scheduled/', '/thank-you/visit/'), ('/wordpress-resources-at-siteground/', '/'), ('/category/uncategorized/', '/'),
-            ('/politica-de-privacidade/', '/pt/politica-de-privacidade/'))],
+        'redirects': [{'source': a, 'destination': b, 'permanent': False} for a, b in landing_only.REDIRECTS] if only else redirects.vercel(),   # v770 one table: tools/redirects.py
         'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
                     {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
                     {'source': '/(private-offices|membership|the-space|about|contact|privacy-policy|politica-de-privacidade|thank-you|blog|pt)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}]},
@@ -174,7 +170,14 @@ def main(out):
                     {'source': '/(assets|design-system|fonts)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
                     {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=86400'}]}],
     }, indent=2) + '\n')
-    (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview; production: Allow + Sitemap line
+    prod = os.environ.get('PROD') == '1'   # v770 PROD=1: the launch build — crawlable, no blanket noindex header
+    if prod:
+        (out / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: https://resvescowork.pt/sitemap.xml\n')
+        vj = json.loads((out / 'vercel.json').read_text())
+        vj['headers'] = [h for h in vj['headers'] if not any(x['key'] == 'X-Robots-Tag' for x in h['headers'])]
+        (out / 'vercel.json').write_text(json.dumps(vj, indent=2) + '\n')
+    else:
+        (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')   # preview
     def alt(en, pt):
         return ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://resvescowork.pt{u}"/>' for h, u in (('en', en), ('pt-PT', pt), ('x-default', en)))
     pairs = [('/private-offices/', '/pt/escritorios-privados/')] if only else [('/', '/pt/'), ('/private-offices/', '/pt/escritorios-privados/'), ('/membership/', '/pt/planos/'), ('/the-space/', '/pt/o-espaco/'), ('/about/', '/pt/sobre-nos/'), ('/contact/', '/pt/contacto/'), ('/privacy-policy/', '/pt/politica-de-privacidade/')]

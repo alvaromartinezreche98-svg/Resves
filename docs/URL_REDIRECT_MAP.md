@@ -2,6 +2,8 @@
 
 Phase 02, 18 November 2026. Every URL found in Phase 01 (`CURRENT_SITEMAP.md`) with a proposed disposition. **Nothing here has been executed.** Redirects are set up only at launch, on the new site, after the approvals below.
 
+**2026-12-08 (v770):** the table is now code: `tools/redirects.py` writes `deploy/redirects/` (.htaccess, nginx, Redirection-plugin CSV) and the preview's vercel.json, and `tools/redirects.py check <site>` verifies it after launch. Rows that need client approval are switched off (`#APPROVE`). See `deploy/README.md`.
+
 Dispositions: **Keep** (same URL, same purpose), **Update** (same URL, new content), **301** (permanent redirect), **Noindex** (stays reachable, out of search), **410** (gone).
 
 ## 1. Existing URLs

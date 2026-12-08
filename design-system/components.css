@@ -616,6 +616,12 @@ input[type="date"].field__input::-webkit-date-and-time-value, input[type="time"]
 .form__note { font-size: var(--text-caption); color: var(--color-text-muted); max-width: 44ch; }
 .form__status { padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg-alt); font-size: var(--text-sm); }
 .form__status[hidden] { display: none; }
+/* v770 a send that failed (only once forms really send): crimson line, kept next to the button */
+:is(.lp, body) form.form p.form__error.form__error { margin: var(--space-3) 0 0; padding: 0; border: 0; background: none; color: var(--color-error); font-size: var(--text-sm); font-weight: 600; }
+.form__error[hidden] { display: none; }
+form.form p.form__alt { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.form__alt a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+form[aria-busy="true"] [type="submit"] { cursor: progress; opacity: .7; }
 
 /* ==========================================================================
    10. Modal (native <dialog>)

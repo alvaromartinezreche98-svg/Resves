@@ -1,0 +1,7 @@
+source,target,regex,code
+/membership-google/,/membership/,0,301
+/promo-google-direct-discount/,/membership/,0,301
+/promo-google-3-for-2-test/,/membership/,0,301
+/promo-meta-direct-discount/,/membership/,0,301
+/thank-you-page-google-direct-discount/,/thank-you/visit/,0,301
+/you-are-scheduled/,/thank-you/visit/,0,301

@@ -69,6 +69,8 @@ The thank-you pages describe steps 1–3 only, with the reply time once confirme
 
 ## 5. Conversion tracking (RECOMMENDED; needs GTM/GA4/Ads access)
 
+**2026-12-08 (v770):** implemented in `pages/assets/track.js` (dataLayer events below + ad attribution as hidden form fields) and `wp/mu-plugins/resves-leads.php` (endpoint, storage, email). Switched on per setting in `content/integrations.json` / ACF Integrations. See `deploy/README.md`.
+
 | Event | Fires when | Replaces |
 | --- | --- | --- |
 | `visit_request` | Visit form sent or Calendly booking confirmed → `/thank-you/visit/` | `/you-are-scheduled/`, Book Your Membership popup |

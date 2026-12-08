@@ -254,10 +254,38 @@
     form.addEventListener('submit', (ev) => {
       const inputs = [...form.querySelectorAll('input, select, textarea')].filter((i) => i.willValidate);
       const bad = inputs.filter((i) => !check(i));
-      ev.preventDefault();                       // design system: never really sends
+      ev.preventDefault();                       // preview: never really sends (no data-endpoint)
       if (bad.length) { bad[0].focus(); return; }
       const status = form.querySelector('.form__status');
-      if (status) { status.hidden = false; status.focus(); }
+      const done = () => { if (status) { status.hidden = false; status.focus(); } };
+      const url = form.dataset.endpoint;          // v770 set at launch (content/integrations.json → form_endpoint)
+      if (!url) { done(); return; }
+      if (form.getAttribute('aria-busy') === 'true') return;
+      const btn = form.querySelector('[type="submit"]');
+      let err = form.querySelector('.form__error');
+      if (err) err.hidden = true;
+      form.setAttribute('aria-busy', 'true');
+      if (btn) btn.disabled = true;
+      const val = (n) => (form.elements[n] && form.elements[n].value) || '';
+      fetch(url, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => {
+          if (!ok || !d || !d.ok) throw new Error((d && d.message) || 'send failed');
+          form.dispatchEvent(new CustomEvent('resves:lead', { bubbles: true, detail: { service: val('service'), plan: val('need'), office: val('office'), team_size: val('team_size') } }));
+          const go = d.redirect || form.dataset.thanks;
+          if (go) location.assign(go); else { form.reset(); done(); }
+        })
+        .catch(() => {
+          if (!err) {
+            err = document.createElement('p');
+            err.className = 'form__error';
+            err.setAttribute('role', 'alert');
+            (btn ? btn.parentNode : form).insertAdjacentElement(btn ? 'afterend' : 'beforeend', err);
+          }
+          err.textContent = form.dataset.errorText || 'Sorry, your message did not send. Please try again, or write to us on WhatsApp.';
+          err.hidden = false;   // role=alert announces it; focus stays where it was
+        })
+        .finally(() => { form.removeAttribute('aria-busy'); if (btn) btn.disabled = false; });
     });
     form.addEventListener('input', (ev) => { if (fieldOf(ev.target)?.classList.contains('is-invalid')) check(ev.target); });
     form.addEventListener('change', (ev) => { if (fieldOf(ev.target)?.classList.contains('is-invalid')) check(ev.target); });

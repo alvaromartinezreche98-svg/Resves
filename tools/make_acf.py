@@ -163,6 +163,14 @@ options = [
     F(o, 'forms_strings', 'Field labels and errors', 'message', message='Field labels, “(optional)” and the error lines are theme strings: Languages → Translations (Polylang).'),
     link(o, 'thanks_visit', 'Thank-you page · visit'), link(o, 'thanks_quote', 'Thank-you page · quote'),
 
+    tab(o, 'Integrations'),   # v770 launch switches (content/integrations.json on the prototype; read with resves_opt)
+    F(o, 'integrations_note', 'How these work', 'message', message='Fill these in the English settings only; Portuguese pages use the English value when theirs is empty. An empty field switches that feature off.'),
+    text(o, 'gtm_id', 'Google Tag Manager container ID', placeholder='GTM-XXXXXXX', help='GA4, Google Ads conversions and the Meta Pixel are set up inside GTM. The live site today uses GTM-T43V7BQH (PENDING: reuse it or start a new container).'),
+    text(o, 'cookiebot_cbid', 'Cookiebot domain group ID', help='From the Cookiebot account (the live site uses the Cookiebot plugin). Loaded before GTM; consent mode starts with everything denied.'),
+    url(o, 'booking_url', 'Visit calendar link (Calendly)', help='When set, every visit form shows “Prefer to choose a time yourself? Open our calendar”. Today: calendly.com/resvescowork/15min (PENDING Q39).'),
+    url(o, 'nexudus_hot_desk', 'Nexudus · Hot Desk “Book now” link', default_value='https://portal.resvescowork.pt/home?&v=latest'),
+    url(o, 'nexudus_virtual_office', 'Nexudus · Virtual Office “Buy online” link', help='When set, the Virtual Office card’s “Contact us” becomes “Buy online” (PENDING Q38).'),
+    num(o, 'leads_retention_months', 'Keep form entries for (months)', default_value=24, min=1, max=120, help='Older entries are deleted automatically each night (GDPR: keep personal data only as long as needed). PENDING: the client’s retention period.'),
     tab(o, '404'),
     text(o, 'nf_title', 'Title', default_value='This page has moved'), text(o, 'nf_title_accent', 'Title · coloured part', default_value='or no longer exists.'),
     area(o, 'nf_text', 'Text', default_value='The link may be old or mistyped. Let’s get you back on track.'),

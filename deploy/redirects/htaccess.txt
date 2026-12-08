@@ -1,0 +1,29 @@
+# Resvés — old URLs (tools/redirects.py, docs/URL_REDIRECT_MAP.md). Paste ABOVE the "# BEGIN WordPress" block.
+# Lines starting "#APPROVE" wait for the client (live ads use them): remove "#APPROVE " to switch one on.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# new PT home under /pt/
+RewriteRule ^homepage-pt/?$ /pt/ [R=301,L]
+# PT pages live under /pt/
+RewriteRule ^politica-de-privacidade/?$ /pt/politica-de-privacidade/ [R=301,L]
+# plural spelling of the Memberships page
+RewriteRule ^memberships/?$ /membership/ [R=301,L]
+# Features page is called The space
+RewriteRule ^features/?$ /the-space/ [R=301,L]
+# old Google Ads copy of /membership/
+#APPROVE RewriteRule ^membership-google/?$ /membership/ [R=301,L]
+# expired 20%-for-life offer
+#APPROVE RewriteRule ^promo-google-direct-discount/?$ /membership/ [R=301,L]
+# test page of an expired offer
+#APPROVE RewriteRule ^promo-google-3-for-2-test/?$ /membership/ [R=301,L]
+# expired offer, Meta Ads version
+#APPROVE RewriteRule ^promo-meta-direct-discount/?$ /membership/ [R=301,L]
+# old conversion page (check GA4/Ads goals)
+#APPROVE RewriteRule ^thank-you-page-google-direct-discount/?$ /thank-you/visit/ [R=301,L]
+# Calendly redirect target (check Calendly)
+#APPROVE RewriteRule ^you-are-scheduled/?$ /thank-you/visit/ [R=301,L]
+# 2018 hosting sample post
+RewriteRule ^wordpress-resources-at-siteground/?$ - [G,L]
+# empty default archive
+RewriteRule ^category/uncategorized/?$ - [G,L]
+</IfModule>

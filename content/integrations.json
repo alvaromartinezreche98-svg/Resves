@@ -1,0 +1,24 @@
+{
+  "_about": "Launch switches. Every empty value = that feature is OFF and the page stays exactly as the preview. Mirrors ACF Site settings → Integrations (wp/acf-json/group_resves_options.json). Read by tools/integrations.py at stage time. Do not put the client's live GTM/Cookiebot IDs here for the public preview: they would record preview traffic in the client's analytics.",
+  "gtm_id": "",
+  "cookiebot_cbid": "",
+  "form_endpoint": "",
+  "booking_url": "",
+  "social": {
+    "linkedin": "",
+    "facebook": "",
+    "google": ""
+  },
+  "nexudus": {
+    "_about": "hot_desk = the Hot Desk card's 'Book now' (today the portal home, as on the live site). virtual_office = when set, the Virtual Office card's 'Contact us' becomes 'Buy online'.",
+    "hot_desk": "https://portal.resvescowork.pt/home?&v=latest",
+    "virtual_office": ""
+  },
+  "_found_on_live_site_2026_12_08": {
+    "gtm_id": "GTM-T43V7BQH",
+    "ga4": "G-PYFVQBMCT4",
+    "meta_pixel": "894739107628348 (PixelYourSite plugin)",
+    "consent": "Cookiebot (WordPress plugin; cbid not visible in the page)",
+    "booking": "https://calendly.com/resvescowork/15min"
+  }
+}

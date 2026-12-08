@@ -1,0 +1,7 @@
+source,target,regex,code
+/homepage-pt/,/pt/,0,301
+/politica-de-privacidade/,/pt/politica-de-privacidade/,0,301
+/memberships/,/membership/,0,301
+/features/,/the-space/,0,301
+/wordpress-resources-at-siteground/,,0,410
+/category/uncategorized/,,0,410

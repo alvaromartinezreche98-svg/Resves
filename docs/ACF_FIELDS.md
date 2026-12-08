@@ -135,6 +135,14 @@ Location: Shared by every page. One copy per language: Site settings → English
 | `forms_strings` | message | Field labels and errors |
 | `thanks_visit` | link | Thank-you page · visit |
 | `thanks_quote` | link | Thank-you page · quote |
+| **Integrations** | tab | |
+| `integrations_note` | message | How these work |
+| `gtm_id` | text | Google Tag Manager container ID — GA4, Google Ads conversions and the Meta Pixel are set up inside GTM. The live site today uses GTM-T43V7BQH (PENDING: reuse it or start a new container). |
+| `cookiebot_cbid` | text | Cookiebot domain group ID — From the Cookiebot account (the live site uses the Cookiebot plugin). Loaded before GTM; consent mode starts with everything denied. |
+| `booking_url` | url | Visit calendar link (Calendly) — When set, every visit form shows “Prefer to choose a time yourself? Open our calendar”. Today: calendly.com/resvescowork/15min (PENDING Q39). |
+| `nexudus_hot_desk` | url | Nexudus · Hot Desk “Book now” link |
+| `nexudus_virtual_office` | url | Nexudus · Virtual Office “Buy online” link — When set, the Virtual Office card’s “Contact us” becomes “Buy online” (PENDING Q38). |
+| `leads_retention_months` | number | Keep form entries for (months) — Older entries are deleted automatically each night (GDPR: keep personal data only as long as needed). PENDING: the client’s retention period. |
 | **404** | tab | |
 | `nf_title` | text | Title |
 | `nf_title_accent` | text | Title · coloured part |
