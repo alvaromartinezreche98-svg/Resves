@@ -15127,3 +15127,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__list li::before {
     position: absolute !important; left: 0 !important; top: 0.45em !important; width: 7px !important; height: 7px !important; margin: 0 !important; border-radius: 50% !important; }
 }
+/* v761 PHONES · The space hero: the content sits together in the middle of the screen — the drawing takes only its
+   own height (it filled all the spare space and scattered title, drawing and buttons), standard gaps between */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh > .container { justify-content: center !important; flex: 1 1 auto; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh .fh__art { flex: 0 0 auto !important; min-height: 0 !important; height: auto !important; margin-top: var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh .fh__foot { margin-top: var(--space-5) !important; flex: 0 0 auto !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh .label { margin-bottom: var(--space-3) !important; }
+}
