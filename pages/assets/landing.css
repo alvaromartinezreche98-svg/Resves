@@ -15370,3 +15370,29 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__and {
   font-family: var(--font-body); font-weight: 400; font-size: 0.42em; letter-spacing: 0; color: var(--color-clay); vertical-align: 0.35em; margin-right: 0.15em;
 }
+
+/* v778 About · Who we are, take two (v777's numbered rows with hairlines read as a template): the values flow as one
+   big sentence again, each carrying the client's own icon trick — a flat colour shape set a little off behind the
+   drawing (sun · sand · sage, as in their icon family) — drawn in one after another, slightly tilted like a marker. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__vals {
+  display: block; border: 0; margin-top: clamp(var(--space-4), 2vw, var(--space-6));
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12;
+  font-size: clamp(2.25rem, 1.1rem + 3.4vw, 4rem); color: var(--color-text); max-width: 13em; text-wrap: balance;
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__v { display: inline; padding: 0; border: 0; white-space: nowrap; }   /* a value keeps its comma / full stop */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__n { display: none; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__vt { display: inline; font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; white-space: nowrap !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__and { font: inherit; font-weight: 400; vertical-align: baseline; margin: 0; color: var(--color-text-body); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u { position: relative !important; display: inline-block !important; z-index: 0; white-space: nowrap; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u::before {
+  content: ""; position: absolute; z-index: -1; left: -0.1em; right: -0.14em; top: 0.48em; bottom: 0.02em;
+  background: var(--sw); border-radius: 0.32em 0.14em 0.38em 0.18em; transform: rotate(var(--tilt)) scaleX(0); transform-origin: left center;
+  transition: transform 0.9s var(--ease-out) calc(0.35s + var(--k, 0) * 0.28s);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__u--0 { --sw: var(--sun-500); --tilt: -1.6deg; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__u--1 { --sw: var(--clay-300); --tilt: 1.1deg; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__u--2 { --sw: var(--sage-300); --tilt: -0.8deg; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw.is-in .aw__title .aw__u::before { transform: rotate(var(--tilt)) scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u::before { transform: rotate(var(--tilt)); transition: none; }
+}
