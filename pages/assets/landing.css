@@ -15166,3 +15166,18 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child)::before { top: 50%; margin-top: -2.25rem; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) > :is(.fz__name, .fz__txt) { justify-self: start !important; text-align: left !important; width: 100%; } }
+/* v763 PHONES · The space floor cards, compact: tighter padding, the tags small enough for one line, a wide (16:9)
+   photo, 12px gaps (ID-weight selectors: the floor cards' older rules carry two #floors) */
+@media (max-width: 767px) {
+  html body.lp #main #floors#floors#floors .wk__card { padding: var(--space-4) !important; border-radius: var(--radius-card) !important; }
+  html body.lp #main #floors#floors#floors .wk__card + .wk__card { margin-top: var(--space-4) !important; }
+  html body.lp #main #floors#floors#floors .wk__link { display: flex !important; flex-direction: column; gap: var(--space-3) !important; }
+  html body.lp #main #floors#floors#floors .wk__meta { min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+  html body.lp #main #floors#floors#floors .wk__name { font-size: 1.5rem !important; line-height: 1.1 !important; }
+  html body.lp #main #floors#floors#floors .wk__chips { flex-wrap: wrap !important; white-space: normal !important; overflow: visible !important; margin-top: var(--space-1) !important;
+    font-size: 0.6875rem !important; letter-spacing: 0.08em !important; row-gap: 0 !important; }
+  html body.lp #main #floors#floors#floors .wk__pic { aspect-ratio: 16 / 9 !important; height: auto !important; max-height: none !important; margin: 0 !important; border-radius: var(--radius-md) !important; }
+  html body.lp #main #floors#floors#floors .wk__pic img { width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body.lp #main #floors#floors#floors .wk__text { margin: 0 !important; }
+}
+@media (max-width: 767px) { html body.lp #main #floors#floors#floors .wk__chips li { font-size: 0.6875rem !important; letter-spacing: 0.08em !important; } }
