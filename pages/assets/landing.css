@@ -15330,3 +15330,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media (min-width: 1200px) {
   html:root:root:root:root:root:root:root:root body.lp #values.apn .apn__pic { height: 92% !important; align-self: end !important; }
 }
+/* v776 About · The space (COMMUNITY): the five rows — label, title line, the big word, the line under it, the numbers —
+   sit the same distance apart, measured on the letters (not their line boxes). --ax-g is that one distance; each
+   margin takes away the empty part of its row's line box (the big word's in em, so it holds at every width). */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root body.lp #the-space.ax { --ax-g: clamp(32px, 2.4vw, 48px); }
+  html:root:root:root:root:root:root body.lp #the-space.ax .ax__wrap { row-gap: 0 !important; }
+  html:root:root:root:root:root:root body.lp #the-space.ax .ax__title { row-gap: 0 !important; margin-top: calc(var(--ax-g) - 12px) !important; }
+  html:root:root:root:root:root:root body.lp #the-space.ax .ax__word { margin-top: calc(var(--ax-g) - 0.074em) !important; margin-bottom: -0.1em !important; }
+  html:root:root:root:root:root:root body.lp #the-space.ax .ax__lead { margin-top: calc(var(--ax-g) - 1px) !important; }
+  html:root:root:root:root:root:root body.lp #the-space.ax .ax__stats { margin-top: calc(var(--ax-g) - 9px) !important; }
+}
