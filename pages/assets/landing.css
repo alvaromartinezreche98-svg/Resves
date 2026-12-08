@@ -15326,3 +15326,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media (min-width: 1200px) {
   html:root:root:root:root:root:root:root body.lp #values.apn .apn__scene { width: min(100%, 21rem); }
 }
+/* v775 About · What we offer, desktop: the photo a touch shorter, kept on the bottom line so the text on the right still ends with it */
+@media (min-width: 1200px) {
+  html:root:root:root:root:root:root:root:root body.lp #values.apn .apn__pic { height: 92% !important; align-self: end !important; }
+}
