@@ -15341,3 +15341,32 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root body.lp #the-space.ax .ax__lead { margin-top: calc(var(--ax-g) - 1px) !important; }
   html:root:root:root:root:root:root body.lp #the-space.ax .ax__stats { margin-top: calc(var(--ax-g) - 9px) !important; }
 }
+
+/* v777 About · Who we are: the long claim in two voices. The opening reads as a lead line (body face, large); the
+   three values become an index — 01 · 02 · 03 in clay, one value per line at title size, a hairline between them,
+   "and / e" small before the last. Same words and order (the h2 is still one sentence). */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title.aw__title--split {
+  max-width: none !important; font-size: inherit !important; line-height: inherit; text-wrap: initial; display: block;
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__lede {
+  display: block; max-width: 30ch; font-family: var(--font-body); font-weight: 400; letter-spacing: 0;
+  font-size: clamp(1.25rem, 0.95rem + 0.9vw, 1.75rem); line-height: 1.4; color: var(--color-text-body);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__vals {
+  display: grid; margin-top: clamp(var(--space-5), 3vw, var(--space-7)); border-top: 1px solid var(--color-border);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__v {
+  display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: baseline;
+  padding-block: clamp(var(--space-3), 1.4vw, var(--space-4)); border-bottom: 1px solid var(--color-border);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__n {
+  font-family: var(--font-body); font-style: normal; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--color-clay);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__vt {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+  font-size: clamp(2.25rem, 1.1rem + 3.4vw, 4rem); color: var(--color-text);
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u { color: var(--color-text) !important; display: inline !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__and {
+  font-family: var(--font-body); font-weight: 400; font-size: 0.42em; letter-spacing: 0; color: var(--color-clay); vertical-align: 0.35em; margin-right: 0.15em;
+}

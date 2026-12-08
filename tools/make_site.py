@@ -935,6 +935,21 @@ def AW_U(text):
     return text
 
 
+def AW_SPLIT(text):
+    """v777 Who we are: the long claim in two voices — the opening as a lead line, the three values as an index
+    (01 · 02 · 03), one per line, at title size. Same words, same order; the h2 still reads as one sentence."""
+    m = re.search(r'\b(collaboration|colaboração)\b,\s*(\S+)\s+(and|e)\s+(\S+?)\.\s*$', text)
+    if not m:
+        return AW_U(text)
+    lede = text[:m.start()].strip()
+    a, b, conj, c = m.group(1), m.group(2), m.group(3), m.group(4)
+    v = lambda k, inner: f'<span class="aw__v aw__v--{k}"><i class="aw__n" aria-hidden="true">{k + 1:02d}</i><span class="aw__vt">{inner}</span></span>'
+    return (f'<span class="aw__lede">{lede}</span> <span class="aw__vals">'
+            + v(0, f'<span class="aw__u aw__u--0">{a}</span>,') + ' '
+            + v(1, f'<span class="aw__u aw__u--1">{b}</span>') + ' '
+            + v(2, f'<span class="aw__and">{conj}</span> <span class="aw__u aw__u--2">{c}</span>.') + '</span>')
+
+
 def about(lang, c, community):
     en = lang == 'en'; t = AB[lang]; v = c['values']; ab = c['about']
     # 1 · v497 one screen: who we are + our purpose, the big word filled with a photo of the space (letters rise one by
@@ -974,7 +989,7 @@ def about(lang, c, community):
     <div class="container aw__wrap">
       <div class="aw__copy">
         <p class="label aw__lab">{"Who we are" if en else "Quem somos"}</p>
-        <h2 id="aw-title" class="aw__title hm" data-hm data-m-words data-acf="intro_claim">{AW_U(t["claim"])}</h2>
+        <h2 id="aw-title" class="aw__title aw__title--split hm" data-hm data-m-words data-acf="intro_claim">{AW_SPLIT(t["claim"])}</h2>
         <div class="aw__purpose"><p class="aw__sub"><i class="aw__sun" aria-hidden="true"></i>{"Our purpose" if en else "O nosso objetivo"}</p>
           <p class="aw__text" data-acf="intro_text">{v[0]}</p></div>
       </div>
