@@ -15317,3 +15317,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   :root body.lp .apn__scene .fz-page { animation: fz-print 3.4s ease-in-out infinite; }
   :root body.lp .apn__scene .fz-led { animation: sc-blink 1.6s steps(1) infinite; }
 }
+/* v773 About · What we offer, desktop: the arched photo a little narrower (was ≈ 36vw), still full height */
+@media (min-width: 1200px) {
+  html:root:root:root:root:root:root:root body.lp #values.apn .apn__pic { width: min(30vw, 32rem) !important; max-width: none !important; aspect-ratio: auto !important; }
+  html:root:root:root:root:root:root:root body.lp #values.apn .apn__pic img { width: 100% !important; height: 100% !important; object-fit: cover; }
+}
