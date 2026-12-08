@@ -15105,3 +15105,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 }
 /* v758 PHONES · About number cards: a long label ('PRIVATE OFFICES') wraps inside its card instead of running out of it */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__l { white-space: normal !important; overflow-wrap: anywhere; letter-spacing: 0.1em !important; } }
+/* v759 PHONES · About 'What we offer' on the site's phone rhythm: photo → icon row 24, title → text 16,
+   text → tags 24, panel → next panel 32; the drawing a little smaller */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__card { padding-block: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__copy { row-gap: var(--space-4) !important; gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__list { margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__head { align-items: center !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__ic { width: 64px !important; height: auto !important; }
+}
+/* v759 PHONES · Memberships: after the held film the plans start at the standard 96px (the film's held stage keeps a 24px margin) */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main > .mj + #plans { padding-top: 22px !important; } }

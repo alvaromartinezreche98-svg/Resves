@@ -3520,7 +3520,7 @@
     kids.forEach((k) => k.style.removeProperty('margin-top'));   /* v753: phones too (their own --sec-gap) */
     const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--sec-gap)';   /* v734: --sec-gap is a clamp() — measure it (parseFloat gave NaN → the 147 fallback) */
     document.body.appendChild(probe); const gap = probe.offsetHeight || 147; probe.remove();
-    const info = kids.map((k) => { const st = stageOf(k); return st ? span(st) : span(k); });   /* v728: every section, not only the held scenes — its own inner air counts too */
+    const info = kids.map((k) => { const st = stageOf(k); const sp = st ? span(st) : span(k); if (sp) sp.held = !!st; return sp; });   /* v728: every section, not only the held scenes — its own inner air counts too */
     /* v643: the Connection photo opens from a clip — the air above that clip (at rest, --cx-g 0) counts as its lead */
     kids.forEach((k, i) => {
       const m = k.matches('.cx.is-live') && k.querySelector('.cx__media'); if (!m) return;
@@ -3533,7 +3533,7 @@
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       if (!trail && !lead) continue;
       const g = Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);   /* v734: an old fixed CSS margin never shrinks the standard gap */
-      const floor = wide.matches ? 24 - ((info[i] && info[i].cut) || 0) : -trail;   /* v753 phones: the margin may eat into the previous section's empty bottom padding (never its content) */
+      const floor = wide.matches || (info[i - 1] && info[i - 1].held) ? 24 - ((info[i] && info[i].cut) || 0) : -trail;   /* v759: never over a held (sticky) scene */   /* v753 phones: the margin may eat into the previous section's empty bottom padding (never its content) */
       kids[i].style.setProperty('margin-top', `${Math.round(Math.max(floor, g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
@@ -3863,4 +3863,83 @@ document.addEventListener('click', (e) => {
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true });
   arm(); wide.addEventListener('change', arm);
+})();
+
+/* v759 PHONES (≤767px): one spacing rhythm inside every section. Each section's visible blocks are read in order
+   (labels, titles, texts, buttons, pictures, cards — never the inside of a card) and the gap between two stacked
+   blocks is set from one table, whatever the old margins / gaps / paddings were. Heroes, held (sticky) scenes and
+   positioned layers are left alone. Runs before the section-gap engine (which then sees the final heights). */
+(() => {
+  const main = document.querySelector('main'); if (!main) return;
+  const mq = matchMedia('(max-width: 767px)');
+  const T = {   /* previous kind → next kind: px */
+    label: { head: 12, sub: 12, text: 12, act: 16, card: 24, label: 12 },
+    head: { label: 24, head: 12, sub: 16, text: 16, act: 24, card: 32 },
+    sub: { label: 24, head: 24, sub: 12, text: 8, act: 16, card: 16 },
+    text: { label: 32, head: 32, sub: 24, text: 12, act: 24, card: 32 },
+    act: { label: 32, head: 32, sub: 24, text: 16, act: 12, card: 32 },
+    card: { label: 32, head: 32, sub: 16, text: 12, act: 24, card: 16 },
+  };
+  const MEDIA = /^(FIGURE|IMG|VIDEO|PICTURE|FORM|SVG|CANVAS|IFRAME|DETAILS|TABLE)$/;
+  const kind = (e) => {
+    if (e.matches('.label, .eyebrow, [class*="__kicker"], [class*="__step"]')) return 'label';
+    if (/^H[12]$/.test(e.tagName)) return 'head';
+    if (/^H[3-6]$/.test(e.tagName)) return 'sub';
+    if (e.matches('.btn, .actions, a.link, button, [class*="__actions"]')) return 'act';
+    if (/^(P|BLOCKQUOTE|DL|LI)$/.test(e.tagName)) return 'text';
+    return 'card';
+  };
+  const cardish = (e) => { const c = getComputedStyle(e);
+    const clear = /,\s*0\)$|transparent/.test(c.backgroundColor);   /* a fully transparent ground */
+    if (parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none' && e.offsetWidth > 200) return true;   /* a row with a rule on top moves as one */
+    return c.backgroundImage !== 'none' || ((!clear || parseFloat(c.borderTopWidth) > 0) && parseFloat(c.borderTopLeftRadius) > 6); };
+  const shown = (e) => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden' && e.offsetHeight > 3 && e.offsetWidth > 3; };
+  const loose = (e) => { const p = getComputedStyle(e).position; return p === 'absolute' || p === 'fixed' || p === 'sticky'; };
+  const top = (el) => { let y = 0, e = el; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+  const blocksOf = (sec) => {
+    const out = [];
+    const walk = (el) => { for (const k of el.children) {
+      if (k.matches('[hidden], .visually-hidden, dialog, [aria-hidden="true"], script, style, template')) continue;
+      if (getComputedStyle(k).display === 'contents') { walk(k); continue; }
+      if (!shown(k) || loose(k)) continue;
+      if (k.tagName === 'LI' && !cardish(k)) { if (k.textContent.trim() || k.querySelector('img, svg')) out.push(k); continue; }   /* a list line is one block (its icon and text together) */
+      if (MEDIA.test(k.tagName.toUpperCase()) || /^(H[1-6]|P|BLOCKQUOTE|DL)$/.test(k.tagName) || k.matches('.btn, .actions, a.link, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      walk(k);
+    } };
+    walk(sec); return out;
+  };
+  const skipSec = (sec, i) => i === 0 || sec.matches('.sf-hero, .ahs, .mj, .fh, .bl__hero, .bp__hero, .lg__hero, .cv, .fv, .apn, [data-sf-hero]') ||
+    [sec, ...sec.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky');
+  const done = new Set();
+  const run = () => {
+    done.forEach((e) => e.style.removeProperty('margin-top')); done.clear();
+    if (!mq.matches) return;
+    [...main.children].filter((s) => s.offsetHeight > 0).forEach((sec, i) => {
+      if (skipSec(sec, i)) return;
+      const bl = blocksOf(sec);
+      let prev = null, prevB = 0;
+      bl.forEach((b) => {
+        const t = top(b);
+        if (prev && t >= prevB - 2 && getComputedStyle(b).display !== 'inline') {
+          /* an item of a multi-column grid / wrapping row: the first one moves the whole grid (its row stays level),
+             the others keep the grid's own gaps */
+          const par = b.parentElement, pc = par && getComputedStyle(par);
+          const multi = pc && (pc.display.includes('grid') ? pc.gridTemplateColumns.split(' ').length > 1 : (pc.display.includes('flex') && pc.flexDirection.startsWith('row') && pc.flexWrap !== 'nowrap'));
+          const first = multi && [...par.children].find((c) => shown(c)) === b;
+          const mover = multi ? (first ? par : null) : b;
+          if (mover) {
+            const want = T[kind(prev)][kind(b)];
+            const d = Math.round(want - (t - prevB));
+            if (Math.abs(d) > 1) { mover.style.setProperty('margin-top', `${(parseFloat(getComputedStyle(mover).marginTop) || 0) + d}px`, 'important'); done.add(mover); }
+          }
+        }
+        const bt = top(b), bb = bt + b.offsetHeight;
+        if (!prev || bb > prevB) { prev = b; prevB = bb; }
+      });
+    });
+  };
+  let w = 0;
+  const go = () => { if (w === innerWidth) return; w = innerWidth; run(); };
+  go(); addEventListener('resize', () => { clearTimeout(go.t); go.t = setTimeout(go, 200); });
+  if (document.fonts) document.fonts.ready.then(() => { w = 0; go(); });
 })();
