@@ -15217,3 +15217,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { display: block !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col ul { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); }
 }
+/* v767 PHONES · text pages start their content 32px under the header (Privacy was 120, Blog 96, Contact 24) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main > .lg__hero, html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > .lg__hero { padding-top: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > .bl__hero { padding-top: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > section.fu:first-child { padding-top: calc(var(--header-h, 72px) + var(--space-5)) !important; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp main > .bp__hero { padding-top: var(--space-6) !important; } }
