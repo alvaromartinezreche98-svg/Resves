@@ -3943,3 +3943,47 @@ document.addEventListener('click', (e) => {
   go(); addEventListener('resize', () => { clearTimeout(go.t); go.t = setTimeout(go, 200); });
   if (document.fonts) document.fonts.ready.then(() => { w = 0; go(); });
 })();
+
+/* v764 PHONES (≤767px): one entrance for every section (header and footer untouched). Each content block — label,
+   title, text, button, picture, card — waits hidden 20px low and rises in as it reaches the screen; blocks that
+   arrive together follow each other 80ms apart (one wave). Heroes and held scenes keep their own entrances.
+   Reduced motion: no entrance. */
+(() => {
+  const main = document.querySelector('main'); if (!main) return;
+  if (!matchMedia('(max-width: 767px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const shown = (e) => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden' && e.offsetHeight > 3 && e.offsetWidth > 3; };
+  const loose = (e) => { const p = getComputedStyle(e).position; return p === 'absolute' || p === 'fixed' || p === 'sticky'; };
+  const cardish = (e) => { const c = getComputedStyle(e); const clear = /,\s*0\)$|transparent/.test(c.backgroundColor);
+    return c.backgroundImage !== 'none' || ((!clear || parseFloat(c.borderTopWidth) > 0) && parseFloat(c.borderTopLeftRadius) > 6); };
+  const BLOCK = /^(H[1-6]|P|BLOCKQUOTE|DL|FIGURE|IMG|VIDEO|PICTURE|FORM|SVG|DETAILS|TABLE)$/;
+  const blocksOf = (sec) => {
+    const out = [];
+    const walk = (el) => { for (const k of el.children) {
+      if (k.matches('[hidden], .visually-hidden, dialog, [aria-hidden="true"], script, style, template')) continue;
+      if (getComputedStyle(k).display === 'contents') { walk(k); continue; }
+      if (!shown(k) || loose(k)) continue;
+      /* a sideways row (scroller, marquee) enters as one piece — its items slide in from the side otherwise */
+      const kc = getComputedStyle(k);
+      if (k.children.length >= 1 && (/auto|scroll|hidden|clip/.test(kc.overflowX) && k.scrollWidth > k.clientWidth + 4)) { out.push(k); continue; }
+      if (k.tagName === 'LI' || BLOCK.test(k.tagName.toUpperCase()) || k.matches('.btn, .actions, a.link, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      walk(k);
+    } };
+    walk(sec); return out;
+  };
+  const skip = (sec, i) => (i === 0 && !sec.matches('.fu, .ct')) || sec.matches('.sf-hero, .ahs, .mj, .fh, .cv, .fv, [data-sf-hero]') ||   /* the contact page's one section is not a hero */
+    [sec, ...sec.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky');
+  let batch = [], t = 0;
+  const flush = () => { t = 0; batch.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    .forEach((el, k) => { const n = Math.min(k, 5); el.style.setProperty('--mr', n); el.dataset.mr = 'in';
+      setTimeout(() => { el.dataset.mr = 'done'; el.style.removeProperty('--mr'); }, 900 + n * 80); }); batch = []; };   /* then back to its own transitions (hover etc.) */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); batch.push(e.target); if (!t) t = requestAnimationFrame(flush); }),
+    { rootMargin: '0px 0px -8% 0px' });
+  const arm = () => {
+    [...main.children].filter((s) => s.offsetHeight > 0).forEach((sec, i) => {
+      if (skip(sec, i)) return;
+      blocksOf(sec).forEach((b) => { if (b.dataset.mr || b.getBoundingClientRect().top < innerHeight * 0.92) return; b.dataset.mr = 'arm'; io.observe(b); });   /* on screen / passed already: left as it is */
+    });
+  };
+  if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true });
+  setTimeout(arm, 1200);   /* also once everything has settled (late layout) */
+})();

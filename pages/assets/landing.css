@@ -15181,3 +15181,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html body.lp #main #floors#floors#floors .wk__text { margin: 0 !important; }
 }
 @media (max-width: 767px) { html body.lp #main #floors#floors#floors .wk__chips li { font-size: 0.6875rem !important; letter-spacing: 0.08em !important; } }
+/* v764 PHONES: the one section entrance (landing.js data-mr): hidden 20px low, then up and in on one curve */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  html.js body.lp main [data-mr="arm"] { opacity: 0 !important; translate: 0 20px; }
+  html.js body.lp main [data-mr="in"] { opacity: 1 !important; translate: 0 0;
+    transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), translate 0.8s cubic-bezier(0.23, 1, 0.32, 1) !important;
+    transition-delay: calc(var(--mr, 0) * 80ms) !important; }
+}
+@media (max-width: 767px) { html.js body.lp main [data-mr="done"] { opacity: 1 !important; } }
