@@ -15396,3 +15396,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #i
 @media (prefers-reduced-motion: reduce) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title .aw__u::before { transform: rotate(var(--tilt)); transition: none; }
 }
+
+/* v779 About · Who we are: label → lead line → values one distance apart (on the letters); --aw-g scales with the
+   screen. The lead's and the values' empty line-box space is taken off in their own em. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw { --aw-g: clamp(22px, 0.75rem + 1.9vw, 44px); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__lab { margin-bottom: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__title { margin-top: 0 !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__lede { margin-top: calc(var(--aw-g) - 24px - 7px - 0.25em) !important; margin-bottom: -0.32em !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__vals { margin-top: calc(var(--aw-g) - 0.2em) !important; }
+@media (max-width: 767px) {   /* phones: the rhythm script already pulls the title 12px up (label → title 12) */
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro.aw .aw__lede { margin-top: calc(var(--aw-g) - 12px - 3px - 0.25em) !important; }
+}
