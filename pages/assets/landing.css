@@ -15211,3 +15211,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html body.lp #main #floors#floors#floors .wk__title { font-size: var(--fs-sec) !important; line-height: 1.08 !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .fu__title { line-height: 0.98 !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .un__text { line-height: 1.5 !important; }
+/* v766 PHONES · the footer's Explore links on every page, Private offices too (a v319 rule from the standalone-landing
+   days still hid them on the page with the quote bar) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col { display: block !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col ul { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); }
+}
