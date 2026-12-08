@@ -3987,3 +3987,33 @@ document.addEventListener('click', (e) => {
   if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true });
   setTimeout(arm, 1200);   /* also once everything has settled (late layout) */
 })();
+
+/* v768 PHONES · privacy contents: a compact bar that stays at the top while reading — where you are (03 / 08 + the
+   section's title) and a thin progress line; tap it to open the full list, pick a section to jump and close it. */
+(() => {
+  const nav = document.querySelector('.lg__toc'); if (!nav) return;
+  const links = [...nav.querySelectorAll('[data-lg-toc]')]; if (!links.length) return;
+  const en = !(document.documentElement.lang || '').startsWith('pt');
+  const bar = document.createElement('button');
+  bar.type = 'button'; bar.className = 'lg__mbar'; bar.setAttribute('aria-expanded', 'false');
+  bar.innerHTML = `<span class="lg__mbar-n"><b>01</b> / ${String(links.length).padStart(2, '0')}</span><span class="lg__mbar-t"></span><span class="lg__mbar-c" aria-hidden="true"></span><i class="lg__mbar-p" aria-hidden="true"></i>`;
+  bar.setAttribute('aria-label', en ? 'Contents' : 'Índice');
+  nav.prepend(bar);
+  const n = bar.querySelector('b'), t = bar.querySelector('.lg__mbar-t'), p = bar.querySelector('.lg__mbar-p');
+  const name = (a) => [...a.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join('').trim();
+  const set = (i) => { n.textContent = String(i + 1).padStart(2, '0'); t.textContent = name(links[i]); };
+  set(0);
+  const secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const on = () => {
+    let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) k = i; }); set(k);
+    const first = secs[0].getBoundingClientRect().top + scrollY, last = secs[secs.length - 1];
+    const end = last.getBoundingClientRect().bottom + scrollY - innerHeight;
+    p.style.transform = `scaleX(${Math.max(0, Math.min(1, (scrollY - first + innerHeight * 0.35) / Math.max(1, end - first))).toFixed(3)})`;
+  };
+  let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; on(); }); } }, { passive: true }); on();
+  const close = () => { nav.classList.remove('is-open'); bar.setAttribute('aria-expanded', 'false'); };
+  bar.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); bar.setAttribute('aria-expanded', String(o)); });
+  links.forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('click', (e) => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();
