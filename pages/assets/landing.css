@@ -15135,3 +15135,34 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh .fh__foot { margin-top: var(--space-5) !important; flex: 0 0 auto !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fh .label { margin-bottom: var(--space-3) !important; }
 }
+/* v762 PHONES · The space 'Every feature, in detail': a tile wall instead of a plain icon grid — each feature on a
+   light tile, its drawing on a soft coloured circle (sun / clay / sage in turn, the site's icon language), name and
+   line under it; in every group of six the first and last tiles run full width with the drawing beside the words.
+   The decorative scene above the title and the 01 / 03 counter are hidden, so the section opens on its title. */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz :is(.fz__art, .fz__arch, .fz__count) { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__sets { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--space-3) !important; margin-top: var(--space-6) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__it {
+    position: relative !important; inset: auto !important; transform: none !important; opacity: 1 !important; translate: none !important;
+    display: flex !important; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--space-2) !important;
+    text-align: left !important; background: var(--papel-0) !important; border-radius: var(--radius-md) !important; padding: var(--space-4) !important;
+    box-shadow: var(--shadow-rest) !important; overflow: hidden; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__it::before {
+    content: '' !important; position: absolute; left: var(--space-3); top: var(--space-3); width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: var(--ic-c1); opacity: 0.55; z-index: 0; pointer-events: none; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:nth-child(3n+2)::before { background: var(--ic-c2); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:nth-child(3n)::before { background: var(--ic-c3); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__it > * { position: relative; z-index: 1; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__obj { display: block !important; width: 4rem !important; height: 4rem !important; margin: 0 0 var(--space-2) !important; transform: none !important; opacity: 1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__obj svg { width: 100% !important; height: 100% !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__name { font-size: 1.0625rem !important; line-height: 1.2 !important; margin: 0 !important; text-align: left !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__txt { font-size: var(--fs-small) !important; line-height: 1.45 !important; margin: 0 !important; text-align: left !important; color: var(--color-text-muted) !important; max-width: none !important; }
+  /* the wide tiles: drawing on the left, the words beside it */
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) {
+    grid-column: 1 / -1; display: grid !important; grid-template-columns: 4.5rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--space-4) !important; row-gap: var(--space-1) !important; align-items: center; background: var(--cream-100) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) .fz__obj { grid-row: 1 / span 2; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) .fz__name { align-self: end; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) .fz__txt { align-self: start; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child)::before { top: 50%; margin-top: -2.25rem; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it:is(:first-child, :last-child) > :is(.fz__name, .fz__txt) { justify-self: start !important; text-align: left !important; width: 100%; } }
