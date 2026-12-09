@@ -4100,7 +4100,7 @@ document.addEventListener('click', (e) => {
   const names = cards.map((c) => (c.querySelector('.pk__name') || {}).textContent || '');
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   let on = false, dist = 0, hold = 0, top = 0, run = 0, cur = -1, tl = 0, x0 = 0;
-  const reset = () => { sec.style.removeProperty('height'); track.style.removeProperty('--x'); cards.forEach((c) => { c.style.removeProperty('--d'); c.style.removeProperty('--ad'); }); };
+  const reset = () => { sec.style.removeProperty('height'); track.style.removeProperty('transform'); line.style.removeProperty('transform'); cards.forEach((c) => { c.style.removeProperty('opacity'); }); document.querySelectorAll('#plans .pk__pic img').forEach((im) => im.style.removeProperty('transform')); };
   const measure = () => {
     const live = wide.matches && !still.matches;
     root.classList.toggle('pk-hx', live); root.classList.toggle('pk-hx-still', wide.matches && still.matches);
@@ -4114,27 +4114,48 @@ document.addEventListener('click', (e) => {
     run = dist + hold * 2;
     sec.style.height = `${Math.round(vh + run)}px`;
     top = sec.getBoundingClientRect().top + scrollY;
-    frame();
+    frame(true);
   };
-  const frame = () => {
-    if (!on) return;
-    const y = scrollY - top;
-    const p = dist ? clamp((y - hold) / dist) : 0;
-    const x = x0 - dist * ease(p);
-    track.style.setProperty('--x', `${x.toFixed(1)}px`);
-    const mid = innerWidth / 2, half = innerWidth / 2;
+  /* v822 smoother: the row's place follows the scroll through a light spring (each frame closes 16% of the gap), and it
+     is written straight to transform / opacity — no CSS variables, so no style recalculation down the cards — and the
+     work stops once the row has settled. Offsets (offsetLeft / width) are read once per measure. */
+  let geo = [], xs = 0, xt = 0, ps = 0, loop = 0;
+  const imgs = cards.map((c) => c.querySelector('.pk__pic img'));
+  const target = () => { const y = scrollY - top, p = dist ? clamp((y - hold) / dist) : 0; return { x: x0 - dist * ease(p), p: ease(p) }; };
+  const draw = (x, p) => {
+    track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    const mid = innerWidth / 2;
     let best = 0, bd = Infinity;
-    cards.forEach((c, i) => {
-      const cx = tl + c.offsetLeft + x + c.offsetWidth / 2;
-      const d = Math.max(-1, Math.min(1, (cx - mid) / half));
-      c.style.setProperty('--d', d.toFixed(3)); c.style.setProperty('--ad', Math.abs(d).toFixed(3));
-      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+    geo.forEach((g, i) => {
+      const d = Math.max(-1, Math.min(1, (tl + g.c + x - mid) / mid)), ad = Math.abs(d);
+      cards[i].style.setProperty('opacity', (1 - ad * 0.28).toFixed(3), 'important');
+      if (imgs[i]) imgs[i].style.transform = `translate3d(${(-d * 28).toFixed(1)}px,0,0) scale(1.12)`;
+      if (ad < bd) { bd = ad; best = i; }
     });
-    line.style.setProperty('--p', ease(p).toFixed(3));
+    line.style.transform = `scaleX(${p.toFixed(4)})`;
     if (best !== cur) { cur = best; nB.textContent = String(best + 1).padStart(2, '0'); name.textContent = names[best]; }
   };
-  let q = false;
-  addEventListener('scroll', () => { if (on && !q) { q = true; requestAnimationFrame(() => { q = false; frame(); }); } }, { passive: true });
+  const spin = () => {
+    loop = 0; if (!on) return;
+    const t = target(); xt = t.x;
+    xs += (xt - xs) * 0.2; ps += (t.p - ps) * 0.2;
+    if (Math.abs(xt - xs) < 0.15) { xs = xt; ps = t.p; }
+    draw(xs, ps);
+    if (xs !== xt) loop = requestAnimationFrame(spin);
+  };
+  const frame = (snap) => {
+    if (!on) return;
+    geo = cards.map((c) => ({ c: c.offsetLeft + c.offsetWidth / 2 }));
+    if (snap) { const t = target(); xs = xt = t.x; ps = t.p; draw(xs, ps); return; }
+    if (!loop) loop = requestAnimationFrame(spin);
+  };
+  addEventListener('scroll', () => { if (on && !loop) loop = requestAnimationFrame(spin); }, { passive: true });
+  /* v822: the four cards come in together (one after another) as soon as the section is reached — not each one late,
+     when it slides into view from the right */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || !on) return; cards.forEach((c, i) => setTimeout(() => c.classList.add('is-in'), i * 110)); io.disconnect(); }, { threshold: 0.12 });
+    io.observe(sec);
+  }
   let t = 0; const re = () => { clearTimeout(t); t = setTimeout(measure, 150); };
   addEventListener('resize', re); wide.addEventListener('change', re); still.addEventListener('change', re);
   addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
