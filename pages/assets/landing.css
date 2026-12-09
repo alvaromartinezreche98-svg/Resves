@@ -15799,3 +15799,13 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
     opacity: 0; translate: 0 22px; transition: opacity 0.6s ease var(--oi-d, 0ms), translate 0.8s var(--ease-out) var(--oi-d, 0ms); }
   html.og-seq:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location.og-in :is(.og__side > *, .og__list > li) { opacity: 1; translate: 0 0; }
 }
+/* v826 Membership desktop: "Prices are shown without VAT." joins the lead's line (it sat right on top of the cards);
+   the head keeps a clear 24px+ above the row */
+@media (min-width: 1024px) {
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__vat { display: inline !important; margin: 0 0 0 0.35em !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side { margin-bottom: var(--space-3) !important; }
+}
+@media (min-width: 1024px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side { max-width: 64rem !important; } html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead { max-width: none !important; white-space: nowrap; } }   /* v826: the lead + VAT note on one line (EN/PT) */
+@media (min-width: 1024px) and (max-height: 820px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__pic { height: 64px !important; } html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__rows li { padding-block: 4px !important; } }   /* v826: PT's longer lines still fit 768-tall screens */
+@media (min-width: 1024px) and (max-height: 740px) { html[lang^="pt"].pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__pic { display: none !important; } }
+@media (min-width: 1024px) and (max-width: 1199px) and (max-height: 820px) { html[lang^="pt"].pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__pic { display: none !important; } }   /* v826: PT on 1024×768 */
