@@ -15430,3 +15430,7 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
 html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3 .heading-aside:nth-of-type(2)::before { content: "\A"; white-space: pre; }
 /* v784 Contact · the title "Come by for a coffee." back at its own size from before v765 (68 @1440 · 36 phones, line-height 1.12):
    taken out of the --fs-display list, which had made it 88 */
+/* v785 PHONES · Home, The concept lead: the full column width instead of 30ch, so it reads in three lines, not four */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__panel--intro .abs__lead { max-width: none; }
+}
