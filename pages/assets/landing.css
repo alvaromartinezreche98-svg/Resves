@@ -15482,3 +15482,20 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__desc { margin: 0 !important; align-self: center; padding-right: var(--space-3); }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { margin: 0 !important; justify-self: end; align-self: center; }
 }
+/* v791 PHONES · Membership, the plan cards tighter: no photo (it doubled the height), smaller padding and gaps,
+   price rows closer together, the chips on one line where they fit */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card { padding: var(--space-5) !important; row-gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card > .pk__top { margin-top: 0 !important; padding-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__pic { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__chips { flex-wrap: nowrap !important; white-space: nowrap; font-size: min(var(--fs-eyebrow), 2.9vw) !important; letter-spacing: 0.04em !important; margin-top: var(--space-1) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__chips li { font-size: inherit !important; letter-spacing: inherit !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__buy { flex-wrap: wrap !important; align-items: center !important; gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__price { white-space: nowrap !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__price b:only-child { font-size: var(--fs-card-title, 1.5rem) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card > :is(.pk__line, .pk__text) { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card > .pk__foot { margin-top: var(--space-3) !important; padding-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__rows { margin-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__rows li { padding-block: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__note { margin-top: var(--space-2) !important; }
+}
