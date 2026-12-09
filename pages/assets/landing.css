@@ -15768,3 +15768,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.
    beside the button */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot { position: relative !important; padding-bottom: calc(1.45em + var(--space-2)) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__price small { position: absolute !important; left: 0; right: 0; bottom: 0; white-space: nowrap; max-width: none !important; margin: 0 !important; overflow: hidden; text-overflow: ellipsis; }
+/* v821 Memberships hero: the changing plan name sits optically centred between "from a day" and "to a year" (its
+   capitals were 24px from the line above and 41px from the line below at 1440 — the line box has more room above the
+   caps); nudged down by 0.1em at every width */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { translate: 0 calc(var(--mjh) * 0.068) !important; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { translate: 0 calc(var(--mjh) * 0.2) !important; } }   /* v821 phones: centred between the film and "to a year" */
