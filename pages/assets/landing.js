@@ -2693,9 +2693,13 @@
   /* v817: the word box takes the width of the word on show, so the film + word row stays centred and the film glides
      as the plan name changes */
   const stk = hero.querySelector('.mj__stk');
-  const fitStk = () => { if (!stk) return; if (innerWidth < 768) { stk.style.width = ''; return; } const r = document.createRange(); r.selectNodeContents(ws[k]); stk.style.width = `${Math.ceil(r.getBoundingClientRect().width + 4)}px`; };
+  const fitStk = () => {   /* v819: one fixed width — the longest plan name — so the film never moves when the word changes */
+    if (!stk) return; if (innerWidth < 768) { stk.style.width = ''; return; }
+    let m = 0; ws.forEach((w) => { const r = document.createRange(); r.selectNodeContents(w); m = Math.max(m, r.getBoundingClientRect().width); });
+    stk.style.width = `${Math.ceil(m + 4)}px`; requestAnimationFrame(() => dispatchEvent(new Event('scroll')));
+  };
   setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
-    k = (k + 1) % ws.length; ws[k].classList.add('is-on'); fitStk(); }, 2400);
+    k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);
   addEventListener('resize', fitStk); if (document.fonts) document.fonts.ready.then(fitStk); setTimeout(fitStk, 300);
   hero.classList.add('is-armed');
   /* v403: the film title split into masked words (the offices' heading reveal), the accent span kept */
