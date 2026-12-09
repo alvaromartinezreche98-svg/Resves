@@ -2912,6 +2912,35 @@
 (() => {
   const sec = document.querySelector('[data-fv]'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const zoom = sec.querySelector('.fv__zoom'), shade = sec.querySelector('.fv__shade'), copy = sec.querySelector('.fv__copy'), vid = sec.querySelector('video');
+  /* v828 PHONES: the wordmark set like the logo — RES over VÉS — in a portrait frame, each line ~88% of the screen's
+     width, the two lines centred; the zoom goes into the wide foot of the V (a clean, solid opening) so the film fills
+     the screen without the slanted letter edges sweeping across it */
+  const svg = sec.querySelector('.fv__cover');
+  const phoneWord = () => {
+    if (!svg || innerWidth > 767) return;
+    svg.setAttribute('viewBox', '0 0 900 1600');
+    const texts = [...svg.querySelectorAll('.fv__word, .fv__edge')];
+    const W = 900, CX = 450, want = W * 0.88;
+    let fs = 560;
+    const lay = () => texts.forEach((t) => {
+      t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); t.style.fontSize = `${fs}px`; t.style.letterSpacing = '-0.03em';
+      t.setAttribute('x', CX);
+      const ts = t.querySelectorAll('tspan');
+      ts.forEach((x, i) => { x.removeAttribute('x'); x.removeAttribute('y'); x.removeAttribute('dy'); if (i === 0 || i === 3) x.setAttribute('x', CX); });
+      ts[0].setAttribute("y", 800 - fs * 0.06); if (ts[3]) ts[3].setAttribute("y", 800 - fs * 0.06 + fs * 1.0);
+    });
+    const lineW = (t, a, b) => { let l = Infinity, r = -Infinity; for (let i = a; i <= b; i++) { const e = t.getExtentOfChar(i); l = Math.min(l, e.x); r = Math.max(r, e.x + e.width); } return r - l; };
+    lay();
+    const ref = texts[0];
+    try { const w = Math.max(lineW(ref, 0, 2), lineW(ref, 3, 5)); if (w > 0) { fs = fs * want / w; lay(); } } catch (e) { return; }
+    /* centre the pair vertically */
+    try { const b = ref.getBBox(), dy = 800 - (b.y + b.height / 2);
+      texts.forEach((t) => { const ts = t.querySelectorAll('tspan'); [0, 3].forEach((i) => { if (ts[i]) ts[i].setAttribute('y', (parseFloat(ts[i].getAttribute('y')) + dy).toFixed(1)); }); }); } catch (e) { /* ignore */ }
+    /* zoom origin: inside the V's foot */
+    try { const v = ref.getExtentOfChar(3); zoom.style.transformOrigin = `${(v.x + v.width / 2).toFixed(1)}px ${(v.y + v.height * 0.74).toFixed(1)}px`; } catch (e) { /* ignore */ }
+    sec.classList.add('fv--phone');
+  };
+  phoneWord(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(phoneWord);
   /* v436: the line split into masked words (the accent <em>s kept) so it can rise in word by word */
   const line = sec.querySelector('.fv__text'); let wi = 0, lastW = null;
   if (line && !line.dataset.split) { line.dataset.split = '1'; line.setAttribute('aria-label', line.textContent.replace(/\s+/g, ' ').trim());
