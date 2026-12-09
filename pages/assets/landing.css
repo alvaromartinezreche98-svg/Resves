@@ -15473,3 +15473,12 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links :is(li, a) { font-size: inherit !important; letter-spacing: normal !important; white-space: nowrap; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links .fe__xs { display: none; } }   /* v789 the short OSM credit on phones */
+/* v790 PHONES · Private offices, the office cards tighter: smaller padding and gaps, the line and the Request-a-quote
+   button share the last row (line left, button right) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col { padding: var(--space-4) var(--space-5) !important; row-gap: var(--space-2) !important; grid-template-areas: "name desks" "area price" "desc link" !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-rows: none !important; grid-auto-rows: auto !important; align-items: center; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__name { padding-right: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col > :is(.po2__area, .po2__price) { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col .po2__desc { margin: 0 !important; align-self: center; padding-right: var(--space-3); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__col a.po2__link { margin: 0 !important; justify-self: end; align-self: center; }
+}
