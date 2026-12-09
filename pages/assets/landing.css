@@ -15637,3 +15637,9 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main a.link:not(.po2__link) { min-height: 0 !important; height: auto !important; padding-block: 0 !important; line-height: 1.2 !important; position: relative; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main a.link:not(.po2__link)::after { content: ""; position: absolute; inset: -12px -8px; }
 }
+/* v812 About hero buttons like the Home hero's: Book a visit in sun yellow with dark text, The space a clear pill with
+   a white line and white text (the hero's green overlay made the green button disappear) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.btn--primary { background: var(--sun-500) !important; color: var(--color-text) !important; box-shadow: inset 0 0 0 1px transparent !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.btn--primary:is(:hover, :focus-visible) { background: var(--color-text-on-dark) !important; color: var(--color-text) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost { background: transparent !important; color: var(--color-text-on-dark) !important; box-shadow: inset 0 0 0 1px var(--color-text-on-dark) !important; border-color: transparent !important; backdrop-filter: blur(6px); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:is(:hover, :focus-visible) { background: var(--color-text-on-dark) !important; color: var(--color-text) !important; }
