@@ -3711,7 +3711,8 @@ document.addEventListener('click', (e) => {
   const orb = document.querySelector('.un__orb'), cap = document.querySelector('.un__caption'); if (!orb || !cap) return;
   const wide = matchMedia('(min-width: 768px)');
   const place = () => {
-    cap.style.removeProperty('margin-top'); orb.style.removeProperty('top'); orb.classList.remove('is-placed');
+    cap.style.removeProperty('margin-top');
+    if (orb.classList.contains('is-placed')) { orb.style.removeProperty('top'); orb.classList.remove('is-placed'); }   /* v796: only undo its own placement — on phones the drawing's top is set by placeOrb (v299), wiping it threw the drawing up under the header */
     if (!wide.matches || !orb.closest('.sf-hero.is-pinned') || orb.offsetParent !== cap.offsetParent) return;
     const gap = 20;   /* v663: the icon under the line (on request) */
     orb.style.top = `${cap.offsetTop + cap.offsetHeight + gap}px`; orb.classList.add('is-placed');
