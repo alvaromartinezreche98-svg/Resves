@@ -15543,3 +15543,13 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap { row-gap: var(--space-4) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap > :is(.fe__col, .fe__contact) { padding-top: var(--space-3) !important; }
 }
+/* v797 PHONES · the quote form tighter: less padding in its box, fields closer together (label 6px over the field),
+   a shorter message box, the consent and the button closer (fields stay 44px tall for the thumb) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form.qm__in { padding: var(--space-5) var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form form { row-gap: var(--space-4) !important; gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form .form-grid { row-gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form .field { gap: 6px !important; row-gap: 6px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form .field__label { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form textarea.field__input { min-height: 5.5rem !important; height: 5.5rem; }
+}
