@@ -15530,3 +15530,9 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more > .bl__card { grid-row: 2; scroll-snap-align: start; min-width: 0; height: 100%; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more .bl__meta { flex-wrap: wrap; row-gap: var(--space-1); }
 }
+/* v794 PHONES · Home intro title in two lines ("Locally-owned coworking / in Lisbon."): the first two words share a line,
+   the size follows the screen width so they fit */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro-title.un__title { font-size: min(2.25rem, 8.3vw) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro-title :is(.un__t1, .un__t2) { white-space: nowrap; }
+}
