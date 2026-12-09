@@ -15582,17 +15582,14 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
 }
 /* v802 PHONES · lighter pages: what repeats something already on the screen, or only adds a second line of the same
    message, is hidden on phones (desktop unchanged)
-   · the footer's full-screen invitation photo on the pages that already end with their own form (Private offices:
-     the quote form, Contact: the visit form) — the form right above is the call to action
    · Private offices: the "Let's find your space" row under the office cards (every card has its own Request a quote,
      and the quote bar stays at the bottom); the sign-off line under the quote contacts
    · Home memberships + Membership plans: the second description line of each plan (the bold line says it; prices,
      hours and rows stay) */
 @media (max-width: 767px) {
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp:has(#main #quote) .fe__invite,
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.ip--contact .fe__invite { display: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .wi .po2 .po2__foot { display: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm .qm__sign { display: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #memberships .mb__card .mb__text { display: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__text { display: none !important; }
 }
+/* v803 the footer invitation is back on Private offices and Contact (phones): hiding it in v802 broke the footer's opening */
