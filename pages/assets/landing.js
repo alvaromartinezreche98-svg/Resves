@@ -3357,7 +3357,7 @@
     if (flyer) { const fi = flyer.firstChild; fi.srcset = pimg.srcset; fi.sizes = '60vw'; fi.src = pimg.src; }
   };
   const rest = () => { flying = false; if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; slidesEl.style.visibility = ''; shade.style.visibility = ''; box.style.background = '';
-    copy.style.removeProperty('--ahs-o'); copy.style.opacity = ''; nav.style.opacity = ''; };
+    copy.style.removeProperty('--ahs-o'); copy.style.opacity = ''; nav.style.opacity = ''; sec.classList.remove('is-away'); };
   const render = () => {
     q = false;
     if (!live.matches) { rest(); return; }
@@ -3365,9 +3365,9 @@
     const D = Math.max(1, P.top + scrollY - (innerHeight - P.height) / 2);
     const t = clamp(scrollY / D);
     if (t <= 0) { rest(); return; }
+    if (t <= 0.06) sec.classList.remove('is-away');
     if (!flying) { flying = true; swapPic(); }
-    const o = String(clamp(1 - t * 4).toFixed(3));
-    copy.style.opacity = o; nav.style.opacity = o;
+    sec.classList.toggle('is-away', t > 0.06);   /* v815: the words leave quickly once the photo sets off, and come straight back (with their motion) when you scroll back — no more scroll-tied fade */
     slidesEl.style.visibility = 'hidden'; shade.style.visibility = 'hidden'; box.style.background = 'transparent';
     if (t >= 1) { if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; return; }
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer); shown = -1; swapPic(); }

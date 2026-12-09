@@ -15708,3 +15708,17 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word .l
 }
 @media (min-width: 1024px) and (max-height: 740px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic { height: 64px !important; } html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__title { font-size: clamp(2rem, 1rem + 2vw, 2.75rem) !important; } }   /* v814 720-tall screens */
 @media (min-width: 1024px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side .eyebrow .lw__i { transform: none !important; opacity: 1 !important; } }   /* v814: the label's line reveal never fired inside the held scene — shown as is */
+/* v815 About hero: quicker, one-after-another entrance on load (no more ~1.7 s wait); when the photo flies to "Who
+   we are" the words leave fast (rise out), and when you scroll back up they come straight back in the same order
+   (landing.js toggles .is-away). The arch in "Who we are" a little smaller so the section fits one screen. */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs.is-in :is(.ahs__kicker, .ahs__title, .ahs__sub, .ahs__actions, .ahs__nav) {
+    transition: opacity 0.55s ease var(--d, 0s), transform 0.7s var(--ease-out) var(--d, 0s) !important; }
+  html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs .ahs__kicker { --d: 0s; } html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs .ahs__title { --d: 0.06s; } html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs .ahs__sub { --d: 0.12s; } html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs .ahs__actions { --d: 0.18s; } html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs .ahs__nav { --d: 0.26s; }
+  html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs.is-in .ahs__box { transition-duration: 0.8s !important; }
+  html.m-js:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs.is-in.is-away :is(.ahs__kicker, .ahs__title, .ahs__sub, .ahs__actions, .ahs__nav) {
+    opacity: 0 !important; transform: translate3d(0, -18px, 0) !important; transition: opacity 0.25s ease, transform 0.3s ease !important; }
+}
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__pic { width: min(100%, calc((100svh - var(--header-h, 72px) - 6rem) * 0.8)) !important; justify-self: end; }
+}
