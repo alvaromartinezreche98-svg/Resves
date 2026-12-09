@@ -15722,3 +15722,11 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word .l
 @media (min-width: 900px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .aw .aw__pic { width: min(100%, calc((100svh - var(--header-h, 72px) - 6rem) * 0.8)) !important; justify-self: end; }
 }
+/* v816 Membership desktop row: the cards stand straight and level (no tilt, no dip — the side ones only soften a
+   little) and all four are the same height, the price block at each card's foot */
+@media (min-width: 1024px) {
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { align-items: stretch !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card { transform: none !important; opacity: calc(1 - var(--ad, 0) * 0.28) !important;
+    display: flex !important; flex-direction: column; height: auto !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__foot { margin-top: auto !important; }
+}
