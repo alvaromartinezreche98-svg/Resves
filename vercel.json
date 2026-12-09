@@ -2,129 +2,54 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "source": "/homepage-pt/",
+      "destination": "/pt/",
+      "permanent": true
     },
     {
-      "source": "/pt/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
+      "source": "/politica-de-privacidade/",
+      "destination": "/pt/politica-de-privacidade/",
+      "permanent": true
     },
     {
       "source": "/memberships/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/membership/",
+      "permanent": true
     },
     {
       "source": "/features/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/about/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/homepage-pt/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/membership/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/the-space/",
+      "permanent": true
     },
     {
       "source": "/membership-google/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/membership/",
+      "permanent": true
     },
     {
       "source": "/promo-google-direct-discount/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/membership/",
+      "permanent": true
     },
     {
       "source": "/promo-google-3-for-2-test/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/membership/",
+      "permanent": true
     },
     {
       "source": "/promo-meta-direct-discount/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/membership/",
+      "permanent": true
     },
     {
       "source": "/thank-you-page-google-direct-discount/",
-      "destination": "/private-offices/",
-      "permanent": false
+      "destination": "/thank-you/visit/",
+      "permanent": true
     },
     {
       "source": "/you-are-scheduled/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/wordpress-resources-at-siteground/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/category/uncategorized/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/contact/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/thank-you/quote/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/thank-you/visit/",
-      "destination": "/private-offices/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/planos/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/o-espaco/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/sobre-nos/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/contacto/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/obrigado/proposta/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/obrigado/visita/",
-      "destination": "/pt/escritorios-privados/",
-      "permanent": false
-    },
-    {
-      "source": "/pt/politica-de-privacidade/",
-      "destination": "/politica-de-privacidade/",
-      "permanent": false
+      "destination": "/thank-you/visit/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -147,7 +72,16 @@
       ]
     },
     {
-      "source": "/(private-offices|memberships|features|about|privacy-policy|politica-de-privacidade|thank-you|pt)/(.*)",
+      "source": "/(private-offices|membership|the-space|about|contact|privacy-policy|politica-de-privacidade|thank-you|blog|pt)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/404.html",
       "headers": [
         {
           "key": "Cache-Control",
