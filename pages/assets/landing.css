@@ -15643,3 +15643,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.btn--primary:is(:hover, :focus-visible) { background: var(--color-text-on-dark) !important; color: var(--color-text) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost { background: transparent !important; color: var(--color-text-on-dark) !important; box-shadow: inset 0 0 0 1px var(--color-text-on-dark) !important; border-color: transparent !important; backdrop-filter: blur(6px); }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ahs a.btn.ahs__ghost:is(:hover, :focus-visible) { background: var(--color-text-on-dark) !important; color: var(--color-text) !important; }
+/* v813 About 'COMMUNITY': the last letter (Y / E) no longer cut on the right — the word's negative tracking made the
+   last letter's box (and the word's clip) narrower than its glyph; both get a little room on the right */
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word { padding-right: 0.08em !important; }
+html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word .lt:last-child { padding-right: 0.08em; margin-right: -0.08em; }
