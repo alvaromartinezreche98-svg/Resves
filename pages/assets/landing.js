@@ -4169,3 +4169,16 @@ document.addEventListener('click', (e) => {
   });
   measure();
 })();
+
+/* v825 Private offices · Location: the copy column's parts (label, title, lead, label, big line, text, the four facts)
+   play in one after another (80ms apart) once the section is a fifth on screen */
+(() => {
+  const sec = document.querySelector('#location'); if (!sec || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const parts = [...sec.querySelectorAll('.og__side > *, .og__list > li')].filter((e) => !e.matches('.og__list'));
+  if (!parts.length) return;
+  parts.forEach((e, i) => e.style.setProperty('--oi-d', `${i * 80}ms`));
+  document.documentElement.classList.add('og-seq');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('og-in'); io.disconnect(); } }, { threshold: 0.2 });
+  io.observe(sec);
+})();

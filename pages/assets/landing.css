@@ -15785,3 +15785,17 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
 @media (min-width: 1024px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { padding-top: calc(var(--header-h, 72px) + var(--space-5)) !important; } }
 @media (min-width: 1024px) and (max-height: 880px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { padding-top: calc(var(--header-h, 72px) + var(--space-4)) !important; } }
 @media (min-width: 1024px) and (max-height: 740px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { padding-top: calc(var(--header-h, 72px) + var(--space-3)) !important; } }
+/* v825 Private offices · Location, the copy column (desktop/tablet ≥768): shorter, one even rhythm — 12px from each
+   label to what follows, 20px between the other blocks, 28px between the two halves, the four facts 10px apart; and
+   every part plays in, one after another, as the section reaches the screen (landing.js v825) */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location .og__one { row-gap: 28px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location .og__side { row-gap: 20px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location .og__side > .og__label { margin-bottom: -8px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location .og__list { margin-top: 0 !important; gap: 10px !important; row-gap: 10px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.og-seq:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location :is(.og__side > *, .og__list > li) {
+    opacity: 0; translate: 0 22px; transition: opacity 0.6s ease var(--oi-d, 0ms), translate 0.8s var(--ease-out) var(--oi-d, 0ms); }
+  html.og-seq:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #location.og-in :is(.og__side > *, .og__list > li) { opacity: 1; translate: 0 0; }
+}
