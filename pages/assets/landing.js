@@ -4057,3 +4057,69 @@ document.addEventListener('click', (e) => {
   }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el) => io.observe(el));
 })();
+
+/* v814 desktop (≥1024) · Membership 'Pick your plan' held horizontal scene (see landing.css v814): the section gets the
+   length of the row's travel (plus a short hold at each end); while it holds, the page scroll moves the row left (--x);
+   each card's place against the screen centre (--d −1…1, --ad = |d|) drives its arc, tilt, softening and photo drift;
+   the counter, line and plan name follow the card in the middle. Keyboard focus inside an off-screen card scrolls the
+   page to it. Reduced motion: html.pk-hx-still (a plain horizontal scroller). */
+(() => {
+  const sec = document.querySelector('#plans[data-pk-sec]'); if (!sec) return;
+  const grid = sec.querySelector('.pk__grid'), track = sec.querySelector('.pk__cards');
+  const cards = track ? [...track.querySelectorAll('[data-pk-card]')] : [];
+  if (!grid || cards.length < 2) return;
+  const wide = matchMedia('(min-width: 1024px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const hx = document.createElement('div'); hx.className = 'pk__hx'; hx.setAttribute('aria-hidden', 'true');
+  hx.innerHTML = `<span class="pk__hx-n"><b>01</b> / ${String(cards.length).padStart(2, '0')}</span><span class="pk__hx-line"><i></i></span><span class="pk__hx-name"></span>`;
+  track.after(hx);
+  const nB = hx.querySelector('b'), line = hx.querySelector('i'), name = hx.querySelector('.pk__hx-name');
+  const names = cards.map((c) => (c.querySelector('.pk__name') || {}).textContent || '');
+  const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  let on = false, dist = 0, hold = 0, top = 0, run = 0, cur = -1, tl = 0, x0 = 0;
+  const reset = () => { sec.style.removeProperty('height'); track.style.removeProperty('--x'); cards.forEach((c) => { c.style.removeProperty('--d'); c.style.removeProperty('--ad'); }); };
+  const measure = () => {
+    const live = wide.matches && !still.matches;
+    root.classList.toggle('pk-hx', live); root.classList.toggle('pk-hx-still', wide.matches && still.matches);
+    on = live; reset(); if (!on) return;
+    const vh = innerHeight;
+    tl = track.getBoundingClientRect().left;
+    const cen = (c) => tl + c.offsetLeft + c.offsetWidth / 2;
+    x0 = innerWidth / 2 - cen(cards[0]);                  /* the first plan starts in the middle… */
+    dist = Math.max(0, cen(cards[cards.length - 1]) - cen(cards[0]));   /* …and the row travels until the last one is there */
+    hold = Math.round(vh * 0.18);
+    run = dist + hold * 2;
+    sec.style.height = `${Math.round(vh + run)}px`;
+    top = sec.getBoundingClientRect().top + scrollY;
+    frame();
+  };
+  const frame = () => {
+    if (!on) return;
+    const y = scrollY - top;
+    const p = dist ? clamp((y - hold) / dist) : 0;
+    const x = x0 - dist * ease(p);
+    track.style.setProperty('--x', `${x.toFixed(1)}px`);
+    const mid = innerWidth / 2, half = innerWidth / 2;
+    let best = 0, bd = Infinity;
+    cards.forEach((c, i) => {
+      const cx = tl + c.offsetLeft + x + c.offsetWidth / 2;
+      const d = Math.max(-1, Math.min(1, (cx - mid) / half));
+      c.style.setProperty('--d', d.toFixed(3)); c.style.setProperty('--ad', Math.abs(d).toFixed(3));
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+    });
+    line.style.setProperty('--p', ease(p).toFixed(3));
+    if (best !== cur) { cur = best; nB.textContent = String(best + 1).padStart(2, '0'); name.textContent = names[best]; }
+  };
+  let q = false;
+  addEventListener('scroll', () => { if (on && !q) { q = true; requestAnimationFrame(() => { q = false; frame(); }); } }, { passive: true });
+  let t = 0; const re = () => { clearTimeout(t); t = setTimeout(measure, 150); };
+  addEventListener('resize', re); wide.addEventListener('change', re); still.addEventListener('change', re);
+  addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
+  track.addEventListener('focusin', (e) => {
+    if (!on) return; const c = e.target.closest('[data-pk-card]'); if (!c) return;
+    const i = cards.indexOf(c), e2 = cards.length > 1 ? i / (cards.length - 1) : 0;
+    const p = e2 < 0.5 ? Math.sqrt(e2 / 2) : 1 - Math.sqrt(2 * (1 - e2)) / 2;   /* the scroll point where the eased row shows this card */
+    scrollTo({ top: top + hold + dist * p, behavior: 'auto' });
+  });
+  measure();
+})();

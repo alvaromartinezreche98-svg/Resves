@@ -15647,3 +15647,64 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
    last letter's box (and the word's clip) narrower than its glyph; both get a little room on the right */
 html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word { padding-right: 0.08em !important; }
 html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word .lt:last-child { padding-right: 0.08em; margin-right: -0.08em; }
+/* v814 DESKTOP (≥1024) · Membership 'Pick your plan' as a held horizontal scene: the head centred at the top, the four
+   plan cards in one row under it; the section holds while the page scroll carries the row to the left (no real
+   horizontal page scroll). The cards ride a gentle arc — the one in the middle sits level and full, the ones to the
+   sides dip, tilt and soften; each photo drifts against the movement. Under the row: 01 / 04, a progress line and the
+   plan in the middle. landing.js (v814) sets the section's length, --x on the row and --d / --ad on each card.
+   With reduced motion: the same row as a plain horizontal scroller (scroll-snap). Phones and tablets unchanged. */
+@media (min-width: 1024px) {
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans { overflow-x: clip !important; padding-block: 0 !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid {
+    display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: clamp(var(--space-5), 3.4vh, var(--space-7)) !important;
+    grid-template-columns: none !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { position: sticky !important; top: 0; height: 100svh; padding-top: var(--header-h, 72px) !important; padding-bottom: var(--space-5) !important; box-sizing: border-box; }
+  html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { padding-block: var(--space-8) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side {
+    position: static !important; min-height: 0 !important; display: flex !important; flex-direction: column; align-items: center; text-align: center;
+    gap: var(--space-3) !important; margin: 0 !important; padding: 0 !important; width: 100%; max-width: 46rem; top: auto !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side > *, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side > * { margin: 0 !important; text-align: center; justify-self: center; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead { display: block; text-align: center; word-spacing: normal !important; letter-spacing: normal !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__vat, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__vat { display: block; margin-top: var(--space-1); }
+  /* the row */
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards {
+    display: flex !important; flex-direction: row !important; align-items: stretch; gap: clamp(var(--space-5), 2.2vw, var(--space-7)) !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; justify-self: auto !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; padding-block: var(--space-5) var(--space-6) !important; }
+  html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-5) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card {
+    flex: 0 0 clamp(400px, 33vw, 500px) !important; width: auto !important; max-width: none !important; margin: 0 !important;
+    padding: clamp(var(--space-5), 1.8vw, var(--space-6)) !important; row-gap: var(--space-2) !important; gap: var(--space-2) !important;
+    position: relative !important; top: auto !important; scroll-snap-align: center; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card {
+    transform: translate3d(0, calc(var(--ad, 0) * 34px), 0) rotate(calc(var(--d, 0) * 3.2deg)) scale(calc(1 - var(--ad, 0) * 0.05)) !important;
+    transform-origin: 50% 120%; opacity: calc(1 - var(--ad, 0) * 0.32) !important; transition: none !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic { height: clamp(110px, 17svh, 190px) !important; aspect-ratio: auto !important; margin-top: var(--space-2) !important; overflow: hidden; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic img { transform: translate3d(calc(var(--d, 0) * -28px), 0, 0) scale(1.12); will-change: transform; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__rows li, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__rows li { padding-block: 6px !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__note, html.pk-hx-still:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__note { margin-top: var(--space-1) !important; }
+  /* counter · progress line · plan in the middle */
+  .pk__hx { display: none; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx { display: flex; align-items: center; gap: var(--space-4); width: min(36rem, 100%); font-family: var(--font-label); font-size: var(--fs-small); color: var(--color-text-muted); }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx-n { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; white-space: nowrap; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx-n b { color: var(--color-text); font-weight: 700; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx-line { position: relative; flex: 1; height: 2px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-text) 14%, transparent); overflow: hidden; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx-line i { position: absolute; inset: 0; background: var(--color-clay); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__hx-name { min-width: 9.5rem; text-align: right; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text); white-space: nowrap; }
+}
+@media (min-width: 1024px) {   /* v814: the held scene fits one screen (head, row, counter) */
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__title { font-size: clamp(2.25rem, 1rem + 2.6vw, 3.6rem) !important; line-height: 1.04 !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead { font-size: var(--fs-body) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { gap: clamp(var(--space-3), 2.4vh, var(--space-6)) !important; padding-top: calc(var(--header-h, 72px) + var(--space-3)) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic { height: clamp(96px, 14svh, 170px) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { align-items: center; padding-block: var(--space-3) var(--space-5) !important; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {   /* v814 short screens (720–820): the second description line goes, the photo and gaps shrink */
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__text { display: none !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic { height: clamp(80px, 11svh, 110px) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card { padding: var(--space-4) var(--space-5) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { gap: var(--space-3) !important; padding-top: calc(var(--header-h, 72px) + var(--space-2)) !important; padding-bottom: var(--space-3) !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { padding-block: var(--space-2) var(--space-4) !important; }
+}
+@media (min-width: 1024px) and (max-height: 740px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__pic { height: 64px !important; } html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__title { font-size: clamp(2rem, 1rem + 2vw, 2.75rem) !important; } }   /* v814 720-tall screens */
+@media (min-width: 1024px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__side .eyebrow .lw__i { transform: none !important; opacity: 1 !important; } }   /* v814: the label's line reveal never fired inside the held scene — shown as is */
