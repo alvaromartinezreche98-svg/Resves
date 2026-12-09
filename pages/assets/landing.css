@@ -15464,3 +15464,12 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
 /* v788 PHONES · the logos band (Home, About): the title sits closer to the logos (24px); the gap above and below the band
    is now the standard one on phones (landing.js) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .lgs .lgs__head { margin-bottom: var(--space-5) !important; } }
+/* v789 PHONES · footer legal: the company line and the links row each on one line — the type follows the screen width
+   (the caption size where it fits, ≈11px on a 393 phone), the links closer together */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > p,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links { font-size: min(var(--text-caption), 2.78vw) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links { column-gap: 0.9em !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__legal > .fe__links :is(li, a) { font-size: inherit !important; letter-spacing: normal !important; white-space: nowrap; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__links .fe__xs { display: none; } }   /* v789 the short OSM credit on phones */

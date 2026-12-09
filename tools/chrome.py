@@ -20,7 +20,12 @@ canon = {}
 
 def clean_footer(f):
     f = re.sub(r'\s*<div class="fe__bg" aria-hidden="true">.*?</div>', '', f, count=1, flags=re.S)
-    f = re.sub(r'\s*<nav class="lang"[^>]*>.*?</nav>', '', f, count=1, flags=re.S)   # v142: no language switch in the footer (the header has it)
+    f = re.sub(r'\s*<nav class="lang"[^>]*>.*?</nav>', '', f, count=1, flags=re.S)
+    # v789 phones: the OSM credit shortens to "© OpenStreetMap" (OSM's own short form) so the links fit one line; full text for screen readers
+    f = f.replace('rel="noopener">Map data © OpenStreetMap contributors</a>',
+                  'rel="noopener" aria-label="Map data © OpenStreetMap contributors"><span class="fe__xs">Map data </span>© OpenStreetMap<span class="fe__xs"> contributors</span></a>')
+    f = f.replace('rel="noopener">Dados do mapa © colaboradores do OpenStreetMap</a>',
+                  'rel="noopener" aria-label="Dados do mapa © colaboradores do OpenStreetMap"><span class="fe__xs">Dados do mapa </span>© <span class="fe__xs">colaboradores do </span>OpenStreetMap</a>')   # v142: no language switch in the footer (the header has it)
     if 'fe--clean' not in f:
         f = f.replace('<footer class="fe on-dark"', '<footer class="fe on-dark fe--clean"', 1)
     return f
