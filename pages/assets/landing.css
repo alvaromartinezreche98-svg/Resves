@@ -15817,10 +15817,9 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
   html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { padding-bottom: var(--space-3) !important; }
 }
 @media (min-width: 1024px) and (max-height: 820px) { html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__pic { height: 64px !important; } }
-/* v828 PHONES · The space wordmark (landing.js v828 sets RES / VÉS in a portrait frame): the film it opens into fills the
-   whole screen — no box, no margin, no rounded corners */
+/* v828 PHONES · The space wordmark (landing.js v828 sets RES / VÉS in a portrait frame) — v830: the film it opens into
+   stays in the site's box (gutters, under the header, rounded), like every other section */
 @media (max-width: 767px) {
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fv.fv--phone :is(.fv__vid, .fv__shade) { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fv.fv--phone .fv__edge { stroke-width: 3; }
 }
 /* v829 Membership desktop head: the lead and the VAT note on one line read as one sentence pair — same size, same
