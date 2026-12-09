@@ -15461,3 +15461,6 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__price b:only-child { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.02em; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__note { max-width: calc(100% - 5.5rem); }
 }
+/* v788 PHONES · the logos band (Home, About): the title sits closer to the logos (24px); the gap above and below the band
+   is now the standard one on phones (landing.js) */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root body.lp .lgs .lgs__head { margin-bottom: var(--space-5) !important; } }
