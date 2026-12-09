@@ -15601,3 +15601,13 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__br { display: none; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe :is(.fe__addr, .fe__hours) { width: 100% !important; max-width: none !important; }
 }
+/* v805 PHONES · Privacy policy (EN/PT) hero in one screen with air: smaller drawing, tighter gaps, the two facts
+   (Applies to · Questions) side by side, the block centred in the screen under the header */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { min-height: calc(100svh - var(--header-h, 72px)); display: flex !important; flex-direction: column; justify-content: center; padding-top: var(--space-5) !important; padding-bottom: var(--space-5) !important; box-sizing: border-box; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__hero-in { row-gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__art { width: min(8.5rem, 42%) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4) !important; padding-top: var(--space-4) !important; margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta li { min-width: 0; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta span { overflow-wrap: anywhere; }
+}
