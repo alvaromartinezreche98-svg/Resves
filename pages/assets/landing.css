@@ -15503,8 +15503,9 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
    less padding, the price and the button on one row in every card (the note under the price) */
 @media (max-width: 767px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card { position: relative; padding: var(--space-5) !important; row-gap: var(--space-2) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card :is(.osx__icon, .osx__draw) { position: absolute !important; top: var(--space-4) !important; right: var(--space-4) !important; left: auto !important; width: 44px !important; height: 44px !important; margin: 0 !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__blk { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__icon { position: absolute !important; top: calc(var(--space-5) + 0.825rem - 22px) !important; right: var(--space-5) !important; left: auto !important; width: 44px !important; height: 44px !important; margin: 0 !important; }   /* v799: centred on the title's line */
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__icon .osx__draw { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; margin: 0 !important; z-index: 1; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__blk { display: block !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__body { margin: 0 !important; padding: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__name { padding-right: 56px; margin: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__text { margin: var(--space-2) 0 0 !important; padding: 0 !important; }
@@ -15556,3 +15557,4 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
 /* v798 PHONES · Private offices, quote section: the lead ("Your next office in Lisbon is closer than you think.") and the
    line under it at the full column width */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__copy > :is(.qm__lead, .qm__text) { max-width: none !important; width: 100%; } }
+/* v799 PHONES · Membership, Other solutions: the drawing centred on the title line, its coloured circle back behind it */
