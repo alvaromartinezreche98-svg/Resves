@@ -4149,7 +4149,9 @@ document.addEventListener('click', (e) => {
     if (snap) { const t = target(); xs = xt = t.x; ps = t.p; draw(xs, ps); return; }
     if (!loop) loop = requestAnimationFrame(spin);
   };
-  addEventListener('scroll', () => { if (on && !loop) loop = requestAnimationFrame(spin); }, { passive: true });
+  /* v824: while the scene holds, the header has no ground or shadow (the scene's own ground runs under it) */
+  const hdr = () => { const y = scrollY - top; root.classList.toggle('pk-hx-hold', on && y >= -1 && y <= run + 1); };
+  addEventListener('scroll', () => { hdr(); if (on && !loop) loop = requestAnimationFrame(spin); }, { passive: true });
   /* v822: the four cards come in together (one after another) as soon as the section is reached — not each one late,
      when it slides into view from the right */
   if ('IntersectionObserver' in window) {
