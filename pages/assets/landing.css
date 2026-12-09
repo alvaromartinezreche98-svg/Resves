@@ -15553,3 +15553,6 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form .field__label { margin: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__form textarea.field__input { min-height: 5.5rem !important; height: 5.5rem; }
 }
+/* v798 PHONES · Private offices, quote section: the lead ("Your next office in Lisbon is closer than you think.") and the
+   line under it at the full column width */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__copy > :is(.qm__lead, .qm__text) { max-width: none !important; width: 100%; } }
