@@ -15773,3 +15773,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
    caps); nudged down by 0.1em at every width */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { translate: 0 calc(var(--mjh) * 0.068) !important; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { translate: 0 calc(var(--mjh) * 0.2) !important; } }   /* v821 phones: centred between the film and "to a year" */
+/* v823 Membership Other solutions: the button sits centred on the whole price block (price + the note under it), not
+   only on the price line — the foot keeps a fixed room for the note and the button's box gives the same room back */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot { --nb: calc(1.125rem + var(--space-2)); padding-bottom: var(--nb) !important; align-items: center !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__price small { line-height: 1.125rem; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot > .btn { margin-bottom: calc(var(--nb) * -1) !important; }
