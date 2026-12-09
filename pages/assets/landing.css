@@ -15611,3 +15611,15 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta li { min-width: 0; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta a { white-space: nowrap; }   /* v806: the e-mail never breaks (its column takes the width it needs) */
 }
+/* v807 PHONES · Privacy (EN/PT) text cards tighter: less inner padding, shorter gaps, list rows closer, a smaller
+   icon row, the body text at line-height 1.55 */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec { padding: var(--space-5) var(--space-4) !important; row-gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec > * { margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec > h3 { margin-top: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec :is(p, li) { max-width: none !important; text-wrap: wrap !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sechead svg { width: 40px !important; height: 40px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__num { font-size: 1.25rem !important; line-height: 1.2 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec :is(p, li) { line-height: 1.55 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec li { padding: var(--space-2) 0 var(--space-2) var(--space-5) !important; }
+}
