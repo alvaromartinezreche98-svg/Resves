@@ -15516,3 +15516,17 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__price small { display: block; max-width: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot .btn { flex: 0 0 auto; margin: 0 !important; min-height: 44px !important; padding-inline: var(--space-5) !important; }
 }
+/* v793 PHONES · blog post, More stories: a swipe row (scroll-snap, the next card peeking at the edge) instead of a stack;
+   the title stays put while the cards move */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more {
+    display: grid !important; grid-template-columns: none !important; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: 84%;
+    column-gap: var(--space-3) !important; row-gap: var(--space-5) !important; align-items: stretch;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none; padding-bottom: var(--space-2) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more::-webkit-scrollbar { display: none; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more > .bl__more-h { grid-row: 1; grid-column: 1; position: sticky; left: 0; width: max-content; max-width: calc(100vw - 2 * var(--page-gutter)); margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more > .bl__card { grid-row: 2; scroll-snap-align: start; min-width: 0; height: 100%; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .bl__grid--more .bl__meta { flex-wrap: wrap; row-gap: var(--space-1); }
+}
