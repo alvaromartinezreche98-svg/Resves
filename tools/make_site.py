@@ -446,7 +446,7 @@ def memberships(lang, c):
       <header class="pk__side"><span id="compare" class="mb__anchor" aria-hidden="true"></span>
         <p class="label">{c["mb_label"]}</p>
         <h2 id="mb-title" class="pk__title" data-acf="plans_title">{MS[lang]["plans_title"]}</h2>
-        <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>{pk_scene()}
+        <p class="pk__lead hm-lead" data-acf="plans_subtitle">{"Four ways to work at Resvés." if en else "Quatro formas de trabalhar no Resvés."} <span class="pk__vat">{vat}</span></p>
       </header>
       <div class="pk__cards">{cards}
       </div>
