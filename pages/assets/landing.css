@@ -15630,3 +15630,10 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp :is(#main #main, #main, footer, dialog) .btn:not(.lp-header__cta) .btn__t { white-space: nowrap; }
 }
 @media (max-width: 767px) and (max-height: 760px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__art { width: min(6.5rem, 34%) !important; } }   /* v808 short phones: the Privacy hero still fits */
+/* v809 PHONES · text links (All features, Compare all plans, See the features…): the box is the text itself, so the
+   spacing rhythm (landing.js v759 table: 20px above and below a button or link) reads true; the 44px tap area is kept
+   by an invisible ::after */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main a.link:not(.po2__link) { min-height: 0 !important; height: auto !important; padding-block: 0 !important; line-height: 1.2 !important; position: relative; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main a.link:not(.po2__link)::after { content: ""; position: absolute; inset: -12px -8px; }
+}

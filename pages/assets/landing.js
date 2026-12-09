@@ -3878,11 +3878,11 @@ document.addEventListener('click', (e) => {
   const mq = matchMedia('(max-width: 767px)');
   const T = {   /* previous kind → next kind: px */
     label: { head: 12, sub: 12, text: 12, act: 16, card: 24, label: 12 },
-    head: { label: 24, head: 12, sub: 16, text: 16, act: 24, card: 32 },
+    head: { label: 24, head: 12, sub: 16, text: 16, act: 20, card: 32 },
     sub: { label: 24, head: 24, sub: 12, text: 8, act: 16, card: 16 },
-    text: { label: 32, head: 32, sub: 24, text: 12, act: 24, card: 32 },
-    act: { label: 32, head: 32, sub: 24, text: 16, act: 12, card: 32 },
-    card: { label: 32, head: 32, sub: 16, text: 12, act: 24, card: 16 },
+    text: { label: 32, head: 32, sub: 24, text: 12, act: 20, card: 32 },
+    act: { label: 32, head: 32, sub: 20, text: 20, act: 12, card: 20 },   /* v809: a button / link sits as far from what is under it as from what is above it (20) */
+    card: { label: 32, head: 32, sub: 16, text: 12, act: 20, card: 16 },
   };
   const MEDIA = /^(FIGURE|IMG|VIDEO|PICTURE|FORM|SVG|CANVAS|IFRAME|DETAILS|TABLE)$/;
   const kind = (e) => {
