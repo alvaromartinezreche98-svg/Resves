@@ -15443,3 +15443,21 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships .mb__grid > * { flex: 0 0 auto; width: 100%; }
 }
+/* v787 PHONES · Home, Other solutions: tighter cards — name and price on one line, a smaller name, the copy full width,
+   the drawing small in the bottom-right corner beside the button, less padding and gap */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl { gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__row { padding: var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__top {
+    grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "name price" !important; align-items: baseline; gap: var(--space-3) !important; padding: 0 0 var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__name { grid-area: name !important; font-size: 1.5rem !important; line-height: 1.15; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__price { grid-area: price !important; font-size: var(--fs-small); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__price b { font-size: 1.125rem; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__body { display: block !important; position: relative; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__copy { gap: var(--space-2) !important; padding: 0 !important; max-width: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__text { font-size: var(--fs-body) !important; max-width: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__go { margin-top: var(--space-2) !important; min-height: 44px; padding-block: 0; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__art { position: absolute !important; right: 0; bottom: 0; width: 4.75rem !important; padding: 0 !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__price b:only-child { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.02em; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #other-solutions .osl__note { max-width: calc(100% - 5.5rem); }
+}
