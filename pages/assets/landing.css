@@ -15823,3 +15823,11 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fv.fv--phone :is(.fv__vid, .fv__shade) { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fv.fv--phone .fv__edge { stroke-width: 3; }
 }
+/* v829 Membership desktop head: the lead and the VAT note on one line read as one sentence pair — same size, same
+   baseline, the note only quieter, a centred dot between them */
+@media (min-width: 1024px) {
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead { font-size: var(--fs-body) !important; line-height: 1.5 !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat { display: inline !important; font: inherit !important; line-height: inherit !important; letter-spacing: normal !important; vertical-align: baseline !important; color: var(--color-text-muted) !important; margin: 0 !important; padding: 0 !important; translate: none !important; transform: none !important; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.7; margin: 0 0.6em; vertical-align: middle; position: relative; top: -0.42em; }
+  html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat :is(.lw, .lw__i) { vertical-align: baseline !important; }
+}
