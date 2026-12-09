@@ -15558,3 +15558,19 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
    line under it at the full column width */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .qm__copy > :is(.qm__lead, .qm__text) { max-width: none !important; width: 100%; } }
 /* v799 PHONES · Membership, Other solutions: the drawing centred on the title line, its coloured circle back behind it */
+/* v800 PHONES · The space, Every feature: every tile wide like the first (drawing on the left, words beside it, one
+   column), and the tiles come in one after another as they reach the screen (landing.js adds .is-in; .fz-seq on <html>) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__sets { grid-template-columns: minmax(0, 1fr) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it {
+    grid-column: 1 / -1; display: grid !important; grid-template-columns: 4.5rem minmax(0, 1fr); grid-template-rows: auto auto;
+    column-gap: var(--space-4) !important; row-gap: var(--space-1) !important; align-items: center; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it .fz__obj { grid-row: 1 / span 2; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it .fz__name { align-self: end; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it .fz__txt { align-self: start; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it > :is(.fz__name, .fz__txt) { justify-self: start !important; text-align: left !important; width: 100%; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it::before { top: 50%; margin-top: -2.25rem; }
+  html.fz-seq:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it {
+    opacity: 0 !important; translate: 0 18px !important; transition: opacity 0.5s ease var(--fz-d, 0ms), translate 0.7s var(--ease-out) var(--fz-d, 0ms) !important; }
+  html.fz-seq:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it.is-in { opacity: 1 !important; translate: 0 0 !important; }
+}

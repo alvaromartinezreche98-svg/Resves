@@ -4038,3 +4038,22 @@ document.addEventListener('click', (e) => {
   let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 120); };
   addEventListener('resize', q); addEventListener('load', q); if (document.fonts) document.fonts.ready.then(q); q();
 })();
+
+/* v800 phones · The space, Every feature: the tiles come in one after another — each batch that reaches the screen
+   together is staggered 90ms apart, in reading order */
+(() => {
+  const items = [...document.querySelectorAll('.fz .fz__set > .fz__it')];
+  if (!items.length || !('IntersectionObserver' in window)) return;
+  if (!matchMedia('(max-width: 767px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('fz-seq');
+  let batch = [], t = 0;
+  const flush = () => {
+    batch.sort((a, b) => items.indexOf(a) - items.indexOf(b)).forEach((el, i) => { el.style.setProperty('--fz-d', `${i * 90}ms`); el.classList.add('is-in'); });
+    batch = [];
+  };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { batch.push(e.target); io.unobserve(e.target); } });
+    clearTimeout(t); t = setTimeout(flush, 30);
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
+})();
