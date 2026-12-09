@@ -15536,3 +15536,10 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro-title.un__title { font-size: min(2.25rem, 8.3vw) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #intro-title :is(.un__t1, .un__t2) { white-space: nowrap; }
 }
+/* v795 PHONES · the footer fits one screen with the big "Resvés" word whole: the small brand row goes (the stuck header
+   already shows the logo right above it), the columns sit a little closer */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__brand { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap { row-gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__wrap > :is(.fe__col, .fe__contact) { padding-top: var(--space-3) !important; }
+}
