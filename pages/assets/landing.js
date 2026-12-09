@@ -2690,8 +2690,13 @@
     return;
   }
   let k = 0;
+  /* v817: the word box takes the width of the word on show, so the film + word row stays centred and the film glides
+     as the plan name changes */
+  const stk = hero.querySelector('.mj__stk');
+  const fitStk = () => { if (!stk) return; if (innerWidth < 768) { stk.style.width = ''; return; } const r = document.createRange(); r.selectNodeContents(ws[k]); stk.style.width = `${Math.ceil(r.getBoundingClientRect().width + 4)}px`; };
   setInterval(() => { if (document.hidden) return; const a = ws[k]; a.classList.remove('is-on'); a.classList.add('is-out'); setTimeout(() => a.classList.remove('is-out'), 700);
-    k = (k + 1) % ws.length; ws[k].classList.add('is-on'); }, 2400);
+    k = (k + 1) % ws.length; ws[k].classList.add('is-on'); fitStk(); }, 2400);
+  addEventListener('resize', fitStk); if (document.fonts) document.fonts.ready.then(fitStk); setTimeout(fitStk, 300);
   hero.classList.add('is-armed');
   /* v403: the film title split into masked words (the offices' heading reveal), the accent span kept */
   const ot = hero.querySelector('.mj__otitle');
@@ -2719,7 +2724,7 @@
      the middle row keeps only the changing word, centred and larger */
   const s1 = hero.querySelector('.mj__s1'), ttl = hero.querySelector('.mj__title'), wideMj = matchMedia('(min-width: 768px)');
   const placeSlot = () => {
-    const on = wideMj.matches && hero.classList.contains('mj--c') && s1 && ttl;
+    const on = false;   /* v817: the film stays in the middle row, beside the changing plan name (no longer tilted up by "Coworking") */
     hero.classList.toggle('mj--tl', !!on);
     if (!on) { slot.style.left = slot.style.top = ''; return; }
     const T = (slot.offsetParent || ttl).getBoundingClientRect(), S = s1.getBoundingClientRect(), w = slot.offsetWidth, h = slot.offsetHeight;
@@ -2734,17 +2739,30 @@
   placeSlot(); addEventListener('resize', placeSlot); addEventListener('load', placeSlot); if (document.fonts) document.fonts.ready.then(placeSlot);
   [900, 1800, 3000].forEach((t) => setTimeout(placeSlot, t));   /* v686: again once the title has risen into place */
   let q = false;
+  /* v817: the film's opening no longer follows the scroll position. The first scroll down (past 8px into the hero)
+     starts it and it runs on its own, slow and smooth (1.5 s), to the full "Every plan…" view; back at the top it
+     closes the same way. mjP is the progress 0…1; tick() draws it. */
+  let mjP = 0, mjTo = 0, mjA = null;
+  const DUR = 1500, inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const runTo = (to) => {
+    if (mjTo === to) return; mjTo = to;
+    const from = mjP, t0 = performance.now(), span = Math.abs(to - from) * DUR;
+    cancelAnimationFrame(mjA);
+    const step = (now) => { const k = span ? Math.min(1, (now - t0) / span) : 1; mjP = from + (to - from) * inOut(k); tick(); if (k < 1) mjA = requestAnimationFrame(step); };
+    mjA = requestAnimationFrame(step);
+  };
+  addEventListener('scroll', () => { const y = -hero.getBoundingClientRect().top; runTo(y > 8 ? 1 : 0); }, { passive: true });
   const tick = () => {
     q = false;
     const pr = pin.getBoundingClientRect(), sr = slot.getBoundingClientRect();
-    const p = ease(clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - innerHeight * 2) * 1.15));   /* v516: opens over the first stretch, then holds one more screen */
+    const p = clamp(mjP);   /* v817: time-driven (see below) — the first scroll starts the opening, it then runs on its own */
     /* v371: it opens to the page's content box (container width, under the header), not the whole screen */
     const wr = wrap.getBoundingClientRect(), hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 72;
     const tx = wr.left - pr.left, ty = hh + 16, tw = wr.width, th = pr.height - ty - 32;
     const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
     const tilt = c && hero.classList.contains('mj--tl') ? lerp(-11, 0, p) : 0;   /* v684: the small film sits tilted by "Coworking" and straightens as it opens */
-    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(c ? lerp(24, 22, p) : lerp(sr.height / 2, 36, p)).toFixed(1)}px;transform:rotate(${tilt.toFixed(2)}deg)`;
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${lerp(sr.height / 2, 22, p).toFixed(1)}px;transform:rotate(${tilt.toFixed(2)}deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
        closes again, so it plays each time */
@@ -2755,6 +2773,7 @@
   };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); addEventListener('load', tick); tick();
+  if (stk) { let raf = 0; const follow = () => { tick(); raf = requestAnimationFrame(follow); }; stk.addEventListener('transitionrun', () => { cancelAnimationFrame(raf); follow(); }); stk.addEventListener('transitionend', () => { cancelAnimationFrame(raf); tick(); }); }   /* v817: the film follows its slot while the row re-centres */
 })();
 
 /* v374 other solutions: each panel rises in and its icon draws when it comes into view */

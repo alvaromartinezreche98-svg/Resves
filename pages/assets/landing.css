@@ -15730,3 +15730,17 @@ html:root:root:root:root:root:root:root:root:root:root:root body.lp .ax__word .l
     display: flex !important; flex-direction: column; height: auto !important; }
   html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card > .pk__foot { margin-top: auto !important; }
 }
+/* v817 Memberships hero: the film sits IN the sentence — a straight pill in the middle row, right before the changing
+   plan name ("from a day · [film] hot desk · to a year"); the row is one centred group, as tight as the lines above
+   and below. Its opening to "Every plan…" is time-driven (landing.js v817) and the pinned hero is shorter (the open
+   view holds about one screen). */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__mid { display: flex !important; align-items: center !important; justify-content: center !important; gap: calc(var(--mjh) * 0.28) !important; margin-block: calc(var(--mjh) * 0.06) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__slot { position: relative !important; left: auto !important; top: auto !important; translate: none !important; transform: none !important;
+    width: calc(var(--mjh) * 0.66 * 2.5) !important; height: calc(var(--mjh) * 0.66) !important; aspect-ratio: auto !important; margin: 0 !important; flex: 0 0 auto; border-radius: 999px; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__stk { margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__w { font-size: calc(var(--mjh) * 0.68) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { text-align: left !important; justify-items: start !important; }
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj.is-armed { height: 200svh !important; }
+@media (min-width: 768px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__stk { transition: width 0.6s var(--ease-in-out); max-width: none !important; } html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .mj--c .mj__rot { width: max-content; } }   /* v817: the word box eases to each word's width */
