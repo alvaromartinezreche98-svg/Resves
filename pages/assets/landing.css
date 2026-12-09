@@ -15434,3 +15434,12 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
 @media (max-width: 767px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .abs:not(.is-pinned) .abs__panel--intro .abs__lead { max-width: none; }
 }
+/* v786 PHONES · Home, Memberships: the plan cards stacked one under the other, full width, instead of a swipe row —
+   every plan and its prices readable without swiping (v166 row kept for the offices' cards and the About panels) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships .mb__grid {
+    display: flex !important; flex-direction: column; flex-wrap: nowrap; gap: var(--space-4) !important; overflow: visible;
+    scroll-snap-type: none; margin-inline: 0; padding-inline: 0; padding-bottom: 0;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #memberships .mb__grid > * { flex: 0 0 auto; width: 100%; }
+}
