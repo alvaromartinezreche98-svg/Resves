@@ -15607,7 +15607,7 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__hero { min-height: calc(100svh - var(--header-h, 72px)); display: flex !important; flex-direction: column; justify-content: center; padding-top: var(--space-5) !important; padding-bottom: var(--space-5) !important; box-sizing: border-box; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__hero-in { row-gap: var(--space-4) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__art { width: min(8.5rem, 42%) !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4) !important; padding-top: var(--space-4) !important; margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta { display: grid !important; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2) !important; padding-top: var(--space-3) !important; margin-top: 0 !important; }   /* v808: stacked again (on request), closer
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta li { min-width: 0; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__meta a { white-space: nowrap; }   /* v806: the e-mail never breaks (its column takes the width it needs) */
 }
@@ -15623,3 +15623,10 @@ html:root:root:root:root:root:root:root:root:root:root body.lp #about-title.is-3
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec :is(p, li) { line-height: 1.55 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__sec li { padding: var(--space-2) 0 var(--space-2) var(--space-5) !important; }
 }
+/* v808 PHONES · one button shape everywhere in the page and footer: 44px tall, 24px each side (some were 52px tall
+   with 32px sides, others 44px with only 8–12px sides); the header's small Book a visit keeps its own size */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp :is(#main #main, #main, footer, dialog) .btn:not(.lp-header__cta) { min-height: 44px !important; height: auto !important; padding: 0 var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp :is(#main #main, #main, footer, dialog) .btn:not(.lp-header__cta) .btn__t { white-space: nowrap; }
+}
+@media (max-width: 767px) and (max-height: 760px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__art { width: min(6.5rem, 34%) !important; } }   /* v808 short phones: the Privacy hero still fits */
