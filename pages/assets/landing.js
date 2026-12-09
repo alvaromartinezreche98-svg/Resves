@@ -2155,7 +2155,7 @@
       trav.style.visibility = 'hidden'; circ.style.visibility = 'hidden';
       ['trav-on', 'trav-past', 'trav-fade'].forEach((c) => document.documentElement.classList.remove(c));
       const unE = hero.querySelector('.sf-next.un');
-      if (unE) { const yy = scrollY, H = innerHeight; unE.classList.toggle('is-erased', yy >= hero.getBoundingClientRect().top + yy + hero.offsetHeight - H - H * 0.02); }
+      if (unE) unE.classList.remove('is-erased');   /* v810 phones: the drawing is drawn once and stays (it used to erase as the hero left) */
       return;
     }
     document.documentElement.classList.toggle('trav-ready', !!on);
