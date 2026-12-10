@@ -15890,3 +15890,20 @@ html.pk-hx .pk__hx { display: flex; }
     -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.is-photo .lt { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; transform: none !important; translate: none !important; animation: none !important; display: inline !important; }
 }
+/* v843 PHONES · About numbers: livelier cards — each on a soft ground of its own icon colour (sun · clay · sage · sun),
+   the figure large at the top left, the small drawing top right, the label at the foot; the rating's stars under 4.9;
+   the cards rise in one after another */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats { gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat { position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: "n ic" "st st" "l l";
+    align-items: start; gap: 2px var(--space-2) !important; padding: var(--space-4) !important; min-height: 136px; border-radius: var(--radius-lg) !important; box-shadow: none !important; border: 0 !important; overflow: hidden; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat:nth-child(1) { background: color-mix(in srgb, var(--ic-c1) 26%, var(--color-card)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat:nth-child(2) { background: color-mix(in srgb, var(--ic-c2) 26%, var(--color-card)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat:nth-child(3) { background: color-mix(in srgb, var(--ic-c3) 30%, var(--color-card)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat:nth-child(4) { background: color-mix(in srgb, var(--ic-c1) 26%, var(--color-card)) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__n { grid-area: n; white-space: nowrap; font-size: min(2.5rem, 9.2vw) !important; line-height: 1 !important; color: var(--color-text) !important; letter-spacing: -0.02em; margin: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic { grid-area: ic; width: 40px !important; height: 40px !important; margin: 0 !important; justify-self: end; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic::before { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__stars { grid-area: st; position: static !important; margin: 6px 0 0 !important; display: flex; gap: 2px; align-self: start; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__l { grid-area: l; margin: var(--space-3) 0 0 !important; align-self: end; color: var(--color-text) !important; opacity: 0.78; }
+}
