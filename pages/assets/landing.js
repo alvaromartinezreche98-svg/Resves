@@ -3991,7 +3991,7 @@ document.addEventListener('click', (e) => {
           const first = multi && [...par.children].find((c) => shown(c)) === b;
           const mover = multi ? (first ? par : null) : b;
           if (mover) {
-            const want = T[kind(prev)][kind(b)];
+            const want = b.matches('.ax__lead') ? 2 : T[kind(prev)][kind(b)];   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
             const d = Math.round(want - (t - prevB));
             if (Math.abs(d) > 1) { mover.style.setProperty('margin-top', `${(parseFloat(getComputedStyle(mover).marginTop) || 0) + d}px`, 'important'); done.add(mover); }
           }

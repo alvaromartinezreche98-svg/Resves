@@ -15881,3 +15881,12 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__row .wl__time { flex: none; margin-left: auto !important; white-space: nowrap; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__back { display: flex !important; justify-content: center !important; text-align: center !important; } }   /* v840 phones · Privacy: Back to top centred */
+/* v842 PHONES · About, 'Natural light, thoughtful details & a COMMUNITY' + 'A few numbers about the place.': one sentence,
+   so the three lines sit the same distance apart (≈12px between the letters); COMMUNITY shows the photo inside its
+   letters like on desktop — painted on the whole word (not per moving letter, the case that left it blank on iOS) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__title { row-gap: 7px !important; gap: 7px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.is-photo { background-image: var(--img) !important; background-size: cover !important; background-position: 50% 46% !important; background-repeat: no-repeat !important;
+    -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.is-photo .lt { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; transform: none !important; translate: none !important; animation: none !important; display: inline !important; }
+}
