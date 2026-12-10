@@ -15908,3 +15908,13 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__l { grid-area: l; margin: var(--space-3) 0 0 !important; align-self: end; color: var(--color-text) !important; opacity: 0.78; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__card .apn__ic { display: none !important; } }   /* v844 phones · About What we offer: the three drawings hidden (the label leads each card) */
+/* v845 PHONES · Testimonials (About, Home, Private offices): lighter — the line under the title goes (the 4.9 Google
+   rating right under it says it), each review's own five stars and the quote mark go (the rating above covers them),
+   the gaps a little tighter */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__intro { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tc .tc__stars, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__cardhead, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tc .tc__q, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__q { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__rating { margin-top: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__main { gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__stage { margin-top: var(--space-5) !important; }
+}
