@@ -16093,3 +16093,8 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp dialog.modal .pill span { padding: 6px 12px !important; font-size: 0.8125rem !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp dialog.modal :is(.check, .form__foot) { margin-top: 4px !important; }
 }
+/* v878 form boxes: one even 28px radius on every corner, all screens (the quote box had an odd 12px corner on phones,
+   the Contact visit box 18px) — like the desktop quote form; dialogs keep 28px on top (sheet on phones) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp :is(#main .qm__form, #main .fu__book) { border-radius: 28px !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp dialog.modal { border-radius: 28px !important; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp dialog.modal { border-radius: 28px 28px 0 0 !important; } }
