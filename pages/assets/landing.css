@@ -15830,3 +15830,12 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
   html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.7; margin: 0 0.6em; vertical-align: middle; position: relative; top: -0.42em; }
   html.pk-hx:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat :is(.lw, .lw__i) { vertical-align: baseline !important; }
 }
+/* v832 PHONES · Home, The concept: one section, one picture — the first story keeps its photo, the other two read as
+   text under it (title + words), divided by a hairline; much less scroll */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__track { gap: var(--space-4) !important; row-gap: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3) .abs__pic { display: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3) { padding-top: var(--space-4) !important; border: 0 !important; border-top: 1px solid var(--color-line) !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; margin-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3)::before, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3)::after { content: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story { min-height: 0 !important; height: auto !important; }
+}
