@@ -4243,9 +4243,9 @@ document.addEventListener('click', (e) => {
     const t = document.createElementNS(NS, 'text');
     t.textContent = word; t.setAttribute('x', '0'); t.setAttribute('y', '0');
     Object.assign(t.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '100px', letterSpacing: '-0.035em' });
-    t.setAttribute('fill', `url(#${id})`);
+    t.setAttribute('fill', 'var(--color-card)'); t.style.fill = 'var(--color-card)';   /* v863: white letters with the fine ink outline (the photo inside read badly on phones) */
     /* v861: a fine ink outline over the photo letters, so the word reads even where the photo is light */
-    const o = t.cloneNode(true); o.setAttribute('fill', 'none'); o.setAttribute('stroke', 'currentColor'); o.setAttribute('stroke-width', '1.6'); o.setAttribute('stroke-opacity', '0.55'); o.setAttribute('aria-hidden', 'true');
+    const o = t.cloneNode(true); o.setAttribute('fill', 'none'); o.setAttribute('stroke', 'currentColor'); o.setAttribute('stroke-width', '1.8'); o.setAttribute('stroke-opacity', '0.8'); o.setAttribute('aria-hidden', 'true');
     svg.append(t, o);
     w.textContent = ''; w.append(svg); w.classList.add('ax__word--svg');
     const b = t.getBBox();
