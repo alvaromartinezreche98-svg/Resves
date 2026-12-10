@@ -3561,7 +3561,7 @@
   const main = document.querySelector('main'); if (!main) return;
   const wide = matchMedia('(min-width: 900px)');
   const small = () => (matchMedia('(max-width: 767px)').matches ? 1 : 0.55);   /* v780 the logos band's gap, as a share of --sec-gap · v788 phones: the full standard gap (it read cramped) */
-  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__card"],[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"],.osx__panel';   /* v613: a held panel's own ground counts (Other solutions) */
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,button,[class*="__nav"],.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__card"],[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"],.osx__panel';   /* v613: a held panel's own ground counts (Other solutions) */
   const top = (el, root) => { let y = 0, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; if (e && !root.contains(e)) return null; } return e === root ? y : null; };
   const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky' && !e.matches('.pk__side')) || null;   /* v613: Pick your plan's sticky side column is not a held scene (the cards set its end) */
   const span = (stage) => {
@@ -3593,9 +3593,10 @@
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
       const near = kids[i].matches('.lgs') || kids[i - 1].matches('.lgs');   /* v780 the logos band (Home, About): a smaller gap above and below it, on request */
       if (!trail && !lead && !near) continue;
-      const g = near ? Math.round(gap * small()) : Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);   /* v734: an old fixed CSS margin never shrinks the standard gap */
+      const g = near ? Math.round(gap * small()) : Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);
+      const gx = g + (!wide.matches && kids[i - 1].matches('.tm') ? 40 : 0);   /* v850 phones: the testimonials' slider row (cards stacked, arrows) reads tighter than it is — a little more air after it */   /* v734: an old fixed CSS margin never shrinks the standard gap */
       const floor = wide.matches || (info[i - 1] && info[i - 1].held) ? 24 - ((info[i] && info[i].cut) || 0) : -trail;   /* v759: never over a held (sticky) scene */   /* v753 phones: the margin may eat into the previous section's empty bottom padding (never its content) */
-      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(floor, g - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
+      kids[i].style.setProperty('margin-top', `${Math.round(Math.max(floor, gx - trail - lead))}px`, 'important');   /* v580: never below a small gap — no overlap */
     }
     const lastI = kids.length - 1, foot = document.querySelector('footer');
     kids[lastI].style.removeProperty('margin-bottom');
