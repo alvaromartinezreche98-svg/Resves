@@ -15852,3 +15852,4 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card .pk__chips li::before { content: none !important; display: none !important; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .pk .pk__card > :is(.pk__line, .pk__text) { max-width: none !important; } }   /* v834: the plan line runs the card width */
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot > .btn { margin-bottom: 0 !important; } }   /* v835 phones: the button sits on the price line, the note runs under both (it ran under the button) */
