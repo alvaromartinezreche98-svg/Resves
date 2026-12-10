@@ -15941,3 +15941,4 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav
 /* v851 dialogs: the page behind holds still by overflow alone (no position change); the sheet keeps its own scroll */
 html.dlg-lock, html.dlg-lock body { overflow: hidden !important; }
 dialog.modal { overscroll-behavior: contain; }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__how { width: 100% !important; max-width: none !important; margin-inline: 0 !important; } html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__how > .fu__row { width: 100% !important; box-sizing: border-box; margin-inline: 0 !important; } }   /* v852 phones · Contact getting-here boxes as wide as the contact cards under them */
