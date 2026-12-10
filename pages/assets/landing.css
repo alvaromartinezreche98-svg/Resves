@@ -16062,3 +16062,17 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic::before { inset: 0 !important; opacity: 0.5 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic svg { width: 28px !important; height: 28px !important; }
 }
+/* v876 PHONES · Contact visit form: inner padding = the page gutter (20px) all round; a little tighter — smaller title,
+   closer fields (label 4px over its field, 10px between fields), 44px fields, the time pills smaller */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book { padding: var(--page-gutter) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book :is(h2, .fu__btitle) { font-size: clamp(1.75rem, 8vw, 2.125rem) !important; margin-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .form-grid { row-gap: 10px !important; gap: 10px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .field { gap: 4px !important; row-gap: 4px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .field__label { font-size: 0.8125rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book :is(input.field__input, select.field__input) { min-height: 44px !important; height: 44px !important; padding-block: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book textarea.field__input { min-height: 80px !important; height: 80px; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .field__hint, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .field small { font-size: 0.75rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .pills { gap: 6px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__book .pill span { padding: 6px 12px !important; font-size: 0.8125rem !important; }
+}
