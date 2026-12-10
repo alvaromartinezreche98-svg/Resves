@@ -16048,7 +16048,8 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__name { font-size: 1.25rem !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__go { width: 32px !important; height: 32px !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card li { font-size: 0.625rem !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card :is(img, .wk__vid, figure) { max-height: 170px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card .wk__pic { aspect-ratio: auto !important; height: 170px !important; max-height: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card .wk__pic :is(img, video) { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__text { font-size: var(--fs-small) !important; line-height: 1.5 !important; }
 }
 /* v874 PHONES · About COMMUNITY letters one by one after the line above; number cards: figures a size smaller, each
