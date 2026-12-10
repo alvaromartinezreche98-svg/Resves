@@ -3995,7 +3995,8 @@ document.addEventListener('click', (e) => {
             const want = b.matches('.ax__lead') ? 2 : T[kind(prev)][kind(b)];   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
             const d = Math.round(want - (t - prevB));
             let mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + d;
-            if (mover.matches('.ox__h')) mt = Math.max(mt, 24);   /* v851: a group title never slides up under the cream box above it */
+            if (mover.matches('.ox__h')) mt = Math.max(mt, 24);
+            if (mover.matches('#about .abs__panel--story:nth-child(n+3) .abs__h')) mt = 0;   /* v860: each concept story after the first opens 40px below the one before (its panel's own padding) */   /* v851: a group title never slides up under the cream box above it */
             if (Math.abs(d) > 1 || mover.matches('.ox__h')) { mover.style.setProperty('margin-top', `${mt}px`, 'important'); done.add(mover); }
           }
         }
