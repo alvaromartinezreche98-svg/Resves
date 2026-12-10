@@ -16033,3 +16033,10 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe--clean .fe__invite :is(.fe__actions) { margin-top: var(--space-2) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe--clean .fe__foot { margin-top: var(--space-7) !important; }
 }
+/* v871 PHONES · Membership plans: the head sits 28px above the first card (was 48); the featured plan (Private Offices)
+   stands out — a white card with a green outline instead of a green tint that melted into the page */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__grid { row-gap: 28px !important; gap: 28px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card.pk__card--featured { background: var(--color-card) !important; box-shadow: inset 0 0 0 2px var(--color-primary), 0 10px 24px -14px color-mix(in srgb, var(--color-shadow) 22%, transparent) !important; }
+}
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { margin-top: -20px !important; } }   /* v871: the head 28px from the first card (the row carried 20px of its own on top) */
