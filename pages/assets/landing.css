@@ -15880,3 +15880,4 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__row .wl__name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__row .wl__time { flex: none; margin-left: auto !important; white-space: nowrap; }
 }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .lg--v2 .lg__back { display: flex !important; justify-content: center !important; text-align: center !important; } }   /* v840 phones · Privacy: Back to top centred */
