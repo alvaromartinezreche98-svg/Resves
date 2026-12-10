@@ -140,6 +140,18 @@ def main(out):
         if '<!--lost-scene-->' in html:   # v591 the 404's drawing
             import lost_scene; html = html.replace('<!--lost-scene-->', lost_scene.scene_404())
         html = content_fix.late(html, dest)              # v577: head — og:title, meta descriptions, share image, JSON-LD
+        # v831: the opening hero clip starts downloading while the page is still being read — its two cuts as <source>s
+        # picked by media query (phones the light 640 one), so no script (which waits for the stylesheet) is needed
+        def _srcs(m):
+            tag, inner = m.group(1), m.group(2)
+            sm = re.search(r'data-src-sm="([^"]+)"', tag); full = re.search(r'data-src-mp4="([^"]+)"', tag)
+            if not full: return m.group(0)
+            srcs = (f'<source src="{sm.group(1)}" type="video/mp4" media="(max-width: 759px)">' if sm else '') + f'<source src="{full.group(1)}" type="video/mp4">'
+            tag = tag.replace('<video ', '<video autoplay ', 1)   # plays as soon as it can, without waiting for landing.js
+            return tag + srcs + inner + '</video>'
+        html = re.sub(r'(?<=<div class="hs hs--video is-on")([^>]*>)', lambda m: m.group(1), html, count=1)
+        html = re.sub(r'(<video\b[^>]*data-src-mp4="[^"]+"[^>]*>)(.*?)</video>(?=</div>)', lambda m: _srcs(m) if '<source' not in m.group(2) else m.group(0), html, count=1, flags=re.S) if 'hs hs--video is-on' in html else html
+        html = html.replace('class="mj__film" data-mj-film><video aria-hidden="true" muted loop playsinline autoplay preload="metadata"', 'class="mj__film" data-mj-film><video aria-hidden="true" muted loop playsinline autoplay preload="auto"')   # v831 Memberships hero film: fetched at once
         html = integrations.apply(html, dest, STAMP)     # v770 launch switches (content/integrations.json) + track.js
         if only:
             html = landing_only.apply(html, dest)        # v304: no links to pages that aren't published

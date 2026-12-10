@@ -858,10 +858,12 @@
   const toggle = hero.querySelector('[data-hs-toggle]');
   const label = toggle.querySelector('.visually-hidden');
   const vidOf = (s) => s.querySelector('video');
+  const srcOf = (v) => v.getAttribute('src') || v.currentSrc || '';   /* v831: the opening clip may carry <source>s (its src attribute stays empty) */
+  const hasSrc = (v) => !!(v.getAttribute('src') || v.currentSrc || v.querySelector('source'));
   const startOf = (v) => parseFloat(v.dataset.start || '0');
-  const ready = (v) => !v || (v.src && v.readyState >= 3 && Math.abs(v.currentTime - startOf(v)) < 0.35);
+  const ready = (v) => !v || (hasSrc(v) && v.readyState >= 3 && Math.abs(v.currentTime - startOf(v)) < 0.35);
   const cue = (s) => {                                       /* first frame on screen, paused */
-    const v = vidOf(s); if (!v || !v.src) return;
+    const v = vidOf(s); if (!v || !hasSrc(v)) return;
     v.pause();
     if (Math.abs(v.currentTime - startOf(v)) > 0.05) v.currentTime = startOf(v);
   };
@@ -873,13 +875,16 @@
     v.currentTime = startOf(v); v.play().catch(() => {});   /* travelled into the intro arch keeps playing (it never froze) */
   });
   const loadOne = (s) => {
-    const v = vidOf(s); if (!v || v.src) return;
-    /* phones get the 640-wide cut (≈ a third of the bytes); larger screens the 1280 one */
-    v.src = (innerWidth < 760 && v.dataset.srcSm) || v.dataset.srcMp4 || v.dataset.tempSrc;
+    const v = vidOf(s); if (!v || v.dataset.ld) return;
+    v.dataset.ld = '1';
+    /* phones get the 640-wide cut (≈ a third of the bytes); larger screens the 1280 one. v831: the opening clip may
+       already be loading — stage.py gives it <source>s, so the browser picks and fetches its cut while reading the page */
+    if (!v.getAttribute('src') && !v.querySelector('source')) v.src = (innerWidth < 760 && v.dataset.srcSm) || v.dataset.srcMp4 || v.dataset.tempSrc;
     v.preload = 'auto';
     const rate = parseFloat(v.dataset.rate || '1');
     v.defaultPlaybackRate = rate; v.playbackRate = rate;
-    v.addEventListener('loadedmetadata', () => { v.currentTime = startOf(v); }, { once: true });
+    if (v.readyState >= 1) v.currentTime = startOf(v);
+    else v.addEventListener('loadedmetadata', () => { v.currentTime = startOf(v); }, { once: true });
     v.addEventListener('error', () => { s.dataset.broken = '1'; }, { once: true });
     keepInCut(v);
   };
@@ -888,14 +893,16 @@
   /* the opening slide is a clip: it loads first, straight away (the preloader waits for it) */
   const first = slides[0], fv = vidOf(first);
   if (fv) loadOne(first);
-  if (document.readyState === 'complete') setTimeout(loadClips, 300); else addEventListener('load', () => setTimeout(loadClips, 300), { once: true });
+  /* v831 phones: the next clip waits until the opening one is playing (they shared a slow connection) */
+  if (innerWidth < 760 && fv) { const nx = () => setTimeout(loadClips, 300); if (!fv.paused && fv.currentTime > 0) nx(); else { fv.addEventListener('playing', nx, { once: true }); setTimeout(loadClips, 9000); } }
+  else if (document.readyState === 'complete') setTimeout(loadClips, 300); else addEventListener('load', () => setTimeout(loadClips, 300), { once: true });
   let idx = 0, t0 = performance.now(), done = 0, paused = false, visible = true, frozen = false, started = !fv, wasRun = false;
   /* the slideshow starts with the opening clip: when the preloader sets it playing, or once it can play */
   const begin = () => {
     if (started) return;
     started = true;
     const v = vidOf(first) || fv;
-    if (v && v.src && !paused) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+    if (v && hasSrc(v) && !paused) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
   };
   if (fv) {
     if (root.classList.contains('is-preloading')) addEventListener('preloader:play', begin, { once: true });
@@ -920,7 +927,7 @@
     idx = next;
     const cur = slides[idx], v = vidOf(cur);
     if (v) v.style.animation = v.style.transform = '';
-    if (v && v.src) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
+    if (v && hasSrc(v)) { v.playbackRate = parseFloat(v.dataset.rate || '1'); v.play().catch(() => {}); }
     cur.classList.add('is-on');
     loadOne(slides[nextIndex(idx + 1)]);                     /* fetch the next clip now… */
     cue(slides[nextIndex(idx + 1)]);                         /* get the one after ready now */
@@ -944,7 +951,7 @@
   requestAnimationFrame(tick);
   const hold = (on) => {                                                   /* pause / resume the clip (the timer follows tick) */
     const v = vidOf(slides[idx]);
-    if (v && v.src) { if (on) v.pause(); else v.play().catch(() => {}); }
+    if (v && hasSrc(v)) { if (on) v.pause(); else v.play().catch(() => {}); }
   };
   /* Scrolling away from the top keeps the slide that is on screen: that picture or clip
      is the one that travels into the frame beside the intro title (a clip keeps playing).
@@ -956,7 +963,7 @@
     const cur = slides[idx], v = vidOf(cur), im = cur.querySelector('img');
     const sImg = slot.querySelector('img');
     let sVid = slot.querySelector('video');
-    if (v && v.src && !cur.dataset.broken) {
+    if (v && hasSrc(v) && !cur.dataset.broken) {
       if (!sVid) {
         sVid = document.createElement('video');
         sVid.muted = true; sVid.playsInline = true; sVid.loop = false; sVid.preload = 'auto';
@@ -967,7 +974,7 @@
       if (v.poster) sVid.poster = v.poster;
       const t = v.currentTime, rate = parseFloat(v.dataset.rate || '1');
       const run = () => { sVid.currentTime = t; sVid.defaultPlaybackRate = rate; sVid.playbackRate = rate; sVid.play().catch(() => {}); };
-      if (sVid.getAttribute('src') !== v.getAttribute('src')) { sVid.src = v.getAttribute('src'); sVid.addEventListener('loadedmetadata', run, { once: true }); } else run();
+      if (sVid.getAttribute('src') !== srcOf(v)) { sVid.src = srcOf(v); sVid.addEventListener('loadedmetadata', run, { once: true }); } else run();
       sVid.style.display = ''; if (sImg) sImg.style.display = 'none';
     } else if (im && sImg) {
       if (sVid) { sVid.pause(); sVid.style.display = 'none'; }
@@ -991,7 +998,7 @@
     if (!paused && was !== visible) hold(!visible);
   }).observe(hero);
   /* v201 the film always runs while the hero is on screen: back from another tab, or a clip that stopped on its own */
-  const keepOn = () => { if (!paused && visible && !document.hidden && started) { const v = vidOf(slides[idx]); if (v && v.src && v.paused) v.play().catch(() => {}); } };
+  const keepOn = () => { if (!paused && visible && !document.hidden && started) { const v = vidOf(slides[idx]); if (v && hasSrc(v) && v.paused) v.play().catch(() => {}); } };
   document.addEventListener('visibilitychange', keepOn);
   setInterval(keepOn, 1500);
 })();

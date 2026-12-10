@@ -10,6 +10,8 @@ import re
 LATER = ('<script>(function(){var done=false;function go(){if(done)return;done=true;'
          'document.querySelectorAll("video[data-poster]").forEach(function(v){v.poster=v.dataset.poster;v.removeAttribute("data-poster")});'
          'document.querySelectorAll("image[data-href]").forEach(function(i){i.setAttribute("href",i.getAttribute("data-href"));i.removeAttribute("data-href")});}'
+         # v831 phones: nothing else downloads until the opening clip plays (it shared a slow connection with these)
+         'if(innerWidth<760){var v=document.querySelector(".hs.is-on video");if(v&&!v.paused&&v.currentTime>0)go();else if(v){v.addEventListener("playing",go,{once:true});setTimeout(go,9000)}else{addEventListener("load",go)}return}'
          'addEventListener("preloader:done",go);addEventListener("load",go);setTimeout(go,2500);})();</script>')
 
 
@@ -19,7 +21,8 @@ def apply(html):
         tag = re.sub(r'\s(src|srcset)="', r' data-\1="', tag)
         tag = tag.replace(' fetchpriority="high"', '')
         swap = ('<script>(function(i){if(document.documentElement.classList.contains("is-preloading")&&i){'
-                'if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.fetchPriority="high"}})'
+                'var l=innerWidth<760&&document.querySelector(\'link[rel="preload"][as="image"]\');'   # v831 phones: the opening clip's own poster (already on its way, ~16 KB) instead of a 67 KB photo
+                'if(l){i.src=l.href;i.removeAttribute("sizes")}else{if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=i.dataset.src}i.fetchPriority="high"}})'
                 '(document.currentScript.previousElementSibling)</script>')
         return tag + swap
     html = re.sub(r'<img class="preloader__still[^>]*>', still, html, count=1)
