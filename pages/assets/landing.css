@@ -15835,7 +15835,6 @@ html.pk-hx-hold:root:root:root:root:root:root:root body.lp .lp-header.is-stuck {
 @media (max-width: 767px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__track { gap: var(--space-4) !important; row-gap: var(--space-4) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3) .abs__pic { display: none !important; }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3) { padding-top: var(--space-4) !important; border: 0 !important; border-top: 1px solid var(--color-line) !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; margin-top: 0 !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3)::before, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3)::after { content: none !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story { min-height: 0 !important; height: auto !important; }
 }
@@ -15942,3 +15941,18 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav
 html.dlg-lock, html.dlg-lock body { overflow: hidden !important; }
 dialog.modal { overscroll-behavior: contain; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__how { width: 100% !important; max-width: none !important; margin-inline: 0 !important; } html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .ct .fu__how > .fu__row { width: 100% !important; box-sizing: border-box; margin-inline: 0 !important; } }   /* v852 phones · Contact getting-here boxes as wide as the contact cards under them */
+/* v853 PHONES · Home, The concept: the photo plain (no ring around it); the three stories as one editorial list —
+   no rules between them, each led by its number (01 · 02 · 03) and a short colour bar in its own tone (sun · clay ·
+   sage), the words set off the bar */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__pic { outline: 0 !important; box-shadow: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__pic::before, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__pic::after { content: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(n+3) { border: 0 !important; padding-top: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story .abs__cap { position: relative; padding-left: var(--space-4) !important; margin-top: var(--space-4) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story .abs__cap::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; border-radius: 3px; background: var(--ic-c1); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(3) .abs__cap::before { background: var(--ic-c2); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story:nth-child(4) .abs__cap::before { background: var(--ic-c3); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story .abs__step { display: block !important; margin: 0 0 var(--space-1) !important; font-family: var(--font-label); font-size: var(--fs-eyebrow) !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted) !important; opacity: 1 !important; transform: none !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #about .abs__panel--story .abs__step b { color: var(--color-clay); margin-right: 0.4em; }
+}
