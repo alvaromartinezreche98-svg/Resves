@@ -15855,3 +15855,13 @@ html.pk-hx .pk__hx { display: flex; }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .osx--grid .osx__card .osx__foot > .btn { margin-bottom: 0 !important; } }   /* v835 phones: the button sits on the price line, the note runs under both (it ran under the button) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .sf-hero .un__side .un__text { max-width: none !important; width: 100%; } }   /* v836 phones · Private offices intro: the line under the photo at full width */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fz .fz__set > .fz__it { background: var(--color-card) !important; } }   /* v837 phones · The space features: every tile on the same white card ground */
+/* v838 PHONES · About, Who we are: the photo first, then the words, all on one screen — a shorter photo (≈30% of the
+   screen), tighter gaps, the title a touch smaller */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__wrap { display: flex !important; flex-direction: column; row-gap: var(--space-5) !important; gap: var(--space-5) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__pic { order: -1; width: 100% !important; max-width: none !important; height: clamp(150px, 30svh, 260px) !important; aspect-ratio: auto !important; margin: 0 !important; border-radius: 999px 999px var(--radius-lg) var(--radius-lg) / 160px 160px var(--radius-lg) var(--radius-lg) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__pic img { width: 100%; height: 100%; object-fit: cover; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__copy { gap: var(--space-3) !important; row-gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__title { margin-top: 0 !important; font-size: clamp(1.5rem, 7.4vw, 2rem) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main .aw .aw__purpose { margin-top: var(--space-2) !important; }
+}
