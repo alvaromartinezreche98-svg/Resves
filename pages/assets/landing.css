@@ -16051,3 +16051,13 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card :is(img, .wk__vid, figure) { max-height: 170px !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__text { font-size: var(--fs-small) !important; line-height: 1.5 !important; }
 }
+/* v874 PHONES · About COMMUNITY letters one by one after the line above; number cards: figures a size smaller, each
+   drawing centred in a full soft round ground of its colour */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.axl-armed .axl { opacity: 0; transition: opacity 0.45s ease calc(var(--i) * 70ms); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.axl-armed.axl-in .axl { opacity: 1; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__n { font-size: min(2rem, 8vw) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic { width: 44px !important; height: 44px !important; display: grid !important; place-items: center; border-radius: 50%; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic::before { inset: 0 !important; opacity: 0.5 !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__ic svg { width: 28px !important; height: 28px !important; }
+}

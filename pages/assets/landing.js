@@ -4244,13 +4244,19 @@ document.addEventListener('click', (e) => {
     im.setAttribute('href', src); im.setAttribute('width', '1'); im.setAttribute('height', '1'); im.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     pat.append(im); defs.append(pat); svg.append(defs);
     const t = document.createElementNS(NS, 'text');
-    t.textContent = word; t.setAttribute('x', '0'); t.setAttribute('y', '0');
+    [...word].forEach((ch, i) => { const sp = document.createElementNS(NS, 'tspan'); sp.textContent = ch; sp.setAttribute('class', 'axl'); sp.style.setProperty('--i', i); t.append(sp); });   /* v874: one tspan a letter — they come in one by one */ t.setAttribute('x', '0'); t.setAttribute('y', '0');
     Object.assign(t.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '100px', letterSpacing: '-0.035em' });
     t.setAttribute('fill', 'var(--color-card)'); t.style.fill = 'var(--color-card)';   /* v863: white letters with the fine ink outline (the photo inside read badly on phones) */
     /* v861: a fine ink outline over the photo letters, so the word reads even where the photo is light */
     const o = t.cloneNode(true); o.setAttribute('fill', 'none'); o.setAttribute('stroke', 'currentColor'); o.setAttribute('stroke-width', '1.8'); o.setAttribute('stroke-opacity', '0.8'); o.setAttribute('aria-hidden', 'true');
     svg.append(t, o);
     w.textContent = ''; w.append(svg); w.classList.add('ax__word--svg');
+    /* v874: the letters appear one by one, after the line above has risen (the section's own entrance) */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      w.classList.add('axl-armed');
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setTimeout(() => w.classList.add('axl-in'), 650); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(w);
+    }
     const b = t.getBBox();
     svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${(b.y + b.height * 0.075).toFixed(1)} ${b.width.toFixed(1)} ${(b.height * 0.8).toFixed(1)}`);
   };
