@@ -1678,6 +1678,7 @@
 (() => {
   const fe = document.querySelector('.fe--clean'), inv = fe && fe.querySelector('.fe__invite'), foot = fe && fe.querySelector('.fe__foot');
   if (!inv || !foot || !inv.querySelector('.fe__photo') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(max-width: 767px)').matches) return;   /* v870 phones: the final call is a plain photo card (no pinned strip, no shrink) */
   let raf = 0, on = false, last = -1;
   const run = () => {
     raf = 0;
