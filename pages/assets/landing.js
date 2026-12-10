@@ -3992,7 +3992,7 @@ document.addEventListener('click', (e) => {
           const first = multi && [...par.children].find((c) => shown(c)) === b;
           const mover = multi ? (first ? par : null) : b;
           if (mover) {
-            const want = b.matches('.ax__lead') ? 2 : T[kind(prev)][kind(b)];   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
+            const want = b.matches('.ax__lead') ? 2 : (sec.id === 'other-solutions' && (b.matches('.os__title') || b.closest('.os__desk'))) ? 28 : T[kind(prev)][kind(b)];   /* v864: Other solutions — label, title and cards one even 28px apart */   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
             const d = Math.round(want - (t - prevB));
             let mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + d;
             if (mover.matches('.ox__h')) mt = Math.max(mt, 24);
