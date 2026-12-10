@@ -4218,3 +4218,32 @@ document.addEventListener('click', (e) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('og-in'); io.disconnect(); } }, { threshold: 0.2 });
   io.observe(sec);
 })();
+
+/* v847 phones · About 'COMMUNITY': the photo inside the letters drawn as SVG (text filled with an image pattern) — the
+   CSS text clip (background-clip: text) left the word blank on iPhones. The word keeps its size: the SVG's viewBox is
+   the text's own box, the SVG fills the word's width. */
+(() => {
+  const w = document.querySelector('.ax__word.is-photo'); if (!w || innerWidth > 767) return;
+  const m = (w.getAttribute('style') || '').match(/--img:\s*url\(([^)]+)\)/); if (!m) return;
+  const src = m[1].replace(/['"]/g, '').replace('-1600.', '-800.');
+  const word = w.textContent.replace(/\s+/g, '').toUpperCase();
+  const NS = 'http://www.w3.org/2000/svg';
+  const build = () => {
+    const cs = getComputedStyle(w);
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    const id = 'axp' + Math.random().toString(36).slice(2, 7);
+    const defs = document.createElementNS(NS, 'defs'), pat = document.createElementNS(NS, 'pattern'), im = document.createElementNS(NS, 'image');
+    pat.setAttribute('id', id); pat.setAttribute('patternUnits', 'objectBoundingBox'); pat.setAttribute('patternContentUnits', 'objectBoundingBox'); pat.setAttribute('width', '1'); pat.setAttribute('height', '1');
+    im.setAttribute('href', src); im.setAttribute('width', '1'); im.setAttribute('height', '1'); im.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    pat.append(im); defs.append(pat); svg.append(defs);
+    const t = document.createElementNS(NS, 'text');
+    t.textContent = word; t.setAttribute('x', '0'); t.setAttribute('y', '0');
+    Object.assign(t.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '100px', letterSpacing: '-0.035em' });
+    t.setAttribute('fill', `url(#${id})`);
+    svg.append(t);
+    w.textContent = ''; w.append(svg); w.classList.add('ax__word--svg');
+    const b = t.getBBox();
+    svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${(b.y + b.height * 0.075).toFixed(1)} ${b.width.toFixed(1)} ${(b.height * 0.8).toFixed(1)}`);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+})();
