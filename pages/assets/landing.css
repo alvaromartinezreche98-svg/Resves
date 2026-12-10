@@ -15907,3 +15907,4 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__stars { grid-area: st; position: static !important; margin: 6px 0 0 !important; display: flex; gap: 2px; align-self: start; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__stats > .ax__stat > .ax__l { grid-area: l; margin: var(--space-3) 0 0 !important; align-self: end; color: var(--color-text) !important; opacity: 0.78; }
 }
+@media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .apn .apn__card .apn__ic { display: none !important; } }   /* v844 phones · About What we offer: the three drawings hidden (the label leads each card) */
