@@ -16015,3 +16015,9 @@ dialog.modal { overscroll-behavior: contain; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__pills .fe__wa { min-height: 36px !important; padding: 0 14px !important; font-size: 0.6875rem !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe .fe__pills .fe__wa .bi { width: 16px !important; height: 16px !important; }
 }
+/* v868 PHONES · Membership plans: head lines one even ~10px apart; cards 28px apart (landing.js) with a soft, light
+   shadow (the deep one ran into the next card) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__lead .pk__vat { display: block !important; margin-top: 6px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__card { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--color-shadow) 22%, transparent) !important; }
+}
