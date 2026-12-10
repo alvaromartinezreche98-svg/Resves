@@ -15918,3 +15918,4 @@ html.pk-hx .pk__hx { display: flex; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__main { gap: var(--space-2) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #community .tm__stage { margin-top: var(--space-5) !important; }
 }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .tm .tm__count { display: none !important; }   /* v846 testimonials: the 01 / 03 count removed (all screens); the arrows stay */
