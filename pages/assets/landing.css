@@ -15933,3 +15933,8 @@ html.dlg-lock { overflow: hidden; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe__invite :is(.fe__actions, [class*="__actions"]) { display: grid !important; grid-template-columns: minmax(0, 15rem) !important; justify-content: center !important; gap: var(--space-3) !important; }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe__invite :is(.fe__actions, [class*="__actions"]) > .btn { width: 100% !important; justify-content: center !important; margin: 0 !important; }
 }
+/* v849 footer Explore links: the small arrow shows only on hover / keyboard focus (and on the page you are on) —
+   never as a resting mark, so on phones (no hover) the links read clean */
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a .fe__go { opacity: 0 !important; transform: translateX(-4px) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a:is(:hover, :focus-visible) .fe__go { opacity: 1 !important; transform: none !important; }
+@media (hover: none) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a .fe__go { display: none !important; } }
