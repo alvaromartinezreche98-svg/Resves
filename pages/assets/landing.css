@@ -15938,3 +15938,6 @@ html.dlg-lock { overflow: hidden; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a .fe__go { opacity: 0 !important; transform: translateX(-4px) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a:is(:hover, :focus-visible) .fe__go { opacity: 1 !important; transform: none !important; }
 @media (hover: none) { html:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe nav.fe__col a .fe__go { display: none !important; } }
+/* v851 dialogs: the page behind holds still by overflow alone (no position change); the sheet keeps its own scroll */
+html.dlg-lock, html.dlg-lock body { overflow: hidden !important; }
+dialog.modal { overscroll-behavior: contain; }

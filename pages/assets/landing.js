@@ -3994,7 +3994,9 @@ document.addEventListener('click', (e) => {
           if (mover) {
             const want = b.matches('.ax__lead') ? 2 : T[kind(prev)][kind(b)];   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
             const d = Math.round(want - (t - prevB));
-            if (Math.abs(d) > 1) { mover.style.setProperty('margin-top', `${(parseFloat(getComputedStyle(mover).marginTop) || 0) + d}px`, 'important'); done.add(mover); }
+            let mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + d;
+            if (mover.matches('.ox__h')) mt = Math.max(mt, 24);   /* v851: a group title never slides up under the cream box above it */
+            if (Math.abs(d) > 1 || mover.matches('.ox__h')) { mover.style.setProperty('margin-top', `${mt}px`, 'important'); done.add(mover); }
           }
         }
         const bt = top(b), bb = bt + b.offsetHeight;
