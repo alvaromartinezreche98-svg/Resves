@@ -4229,7 +4229,7 @@ document.addEventListener('click', (e) => {
 (() => {
   const w = document.querySelector('.ax__word.is-photo'); if (!w || innerWidth > 767) return;
   const m = (w.getAttribute('style') || '').match(/--img:\s*url\(([^)]+)\)/); if (!m) return;
-  const src = m[1].replace(/['"]/g, '').replace('-1600.', '-800.');
+  const src = '/img/kitchen-coffee-corner-800.webp';   /* v861: a warmer, more colourful photo (yellow chairs, wood) — the coworking floor read as a pale grey wash in the letters */
   const word = w.textContent.replace(/\s+/g, '').toUpperCase();
   const NS = 'http://www.w3.org/2000/svg';
   const build = () => {
@@ -4244,7 +4244,9 @@ document.addEventListener('click', (e) => {
     t.textContent = word; t.setAttribute('x', '0'); t.setAttribute('y', '0');
     Object.assign(t.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '100px', letterSpacing: '-0.035em' });
     t.setAttribute('fill', `url(#${id})`);
-    svg.append(t);
+    /* v861: a fine ink outline over the photo letters, so the word reads even where the photo is light */
+    const o = t.cloneNode(true); o.setAttribute('fill', 'none'); o.setAttribute('stroke', 'currentColor'); o.setAttribute('stroke-width', '1.6'); o.setAttribute('stroke-opacity', '0.55'); o.setAttribute('aria-hidden', 'true');
+    svg.append(t, o);
     w.textContent = ''; w.append(svg); w.classList.add('ax__word--svg');
     const b = t.getBBox();
     svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${(b.y + b.height * 0.075).toFixed(1)} ${b.width.toFixed(1)} ${(b.height * 0.8).toFixed(1)}`);
