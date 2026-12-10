@@ -15926,3 +15926,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.ax__word--svg svg { display: block; width: 100%; height: auto; overflow: visible; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .ax .ax__word.ax__word--svg { margin-top: -8px !important; margin-bottom: 0 !important; } }   /* v847: same gap above and below the SVG word */
+/* v848 dialogs: the page behind holds still (components.js .dlg-lock) */
+html.dlg-lock { overflow: hidden; }
+/* v848 PHONES · footer invitation: the two buttons the same width, one under the other, centred */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe__invite :is(.fe__actions, [class*="__actions"]) { display: grid !important; grid-template-columns: minmax(0, 15rem) !important; justify-content: center !important; gap: var(--space-3) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe__invite :is(.fe__actions, [class*="__actions"]) > .btn { width: 100% !important; justify-content: center !important; margin: 0 !important; }
+}

@@ -91,6 +91,13 @@
   }
 
   /* ---------- Modal (Book a visit) ---------- */
+  /* v848: the page behind an open dialog holds still (phones scrolled it under the sheet); its scroll place comes back */
+  let lockY = 0;
+  const lockPage = (on) => {
+    const b = document.body, h = document.documentElement;
+    if (on) { if (h.classList.contains('dlg-lock')) return; lockY = scrollY; h.classList.add('dlg-lock'); Object.assign(b.style, { position: 'fixed', top: `${-lockY}px`, left: '0', right: '0', width: '100%' }); }
+    else { if (!h.classList.contains('dlg-lock')) return; h.classList.remove('dlg-lock'); ['position', 'top', 'left', 'right', 'width'].forEach((k) => b.style.removeProperty(k)); scrollTo(0, lockY); }
+  };
   const closeDialog = (dlg) => {
     if (!dlg.open || dlg.classList.contains('is-closing')) return;
     if (reduce.matches) { dlg.close(); return; }
@@ -105,12 +112,17 @@
       const plan = btn.dataset.plan;
       const select = dlg.querySelector('select[name="service"]');
       if (plan && select) select.value = plan;
+      lockPage(true);
       dlg.showModal();
-      const first = dlg.querySelector('input:not([type="hidden"]), select, textarea');
-      if (first) first.focus();
+      /* v848: on touch screens the first field is not focused on open — the keyboard jumped up and threw the sheet
+         around; focus goes to the dialog's close button instead (still inside the dialog for screen readers) */
+      const touch = matchMedia('(hover: none), (max-width: 767px)').matches;
+      const first = touch ? (dlg.querySelector('[data-close]') || dlg) : dlg.querySelector('input:not([type="hidden"]), select, textarea');
+      if (first) first.focus({ preventScroll: true });
     });
   });
   document.querySelectorAll('dialog.modal').forEach((dlg) => {
+    dlg.addEventListener('close', () => lockPage(false));
     dlg.addEventListener('cancel', (ev) => { ev.preventDefault(); closeDialog(dlg); });
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) closeDialog(dlg); });
     dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeDialog(dlg)));
