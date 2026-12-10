@@ -3993,6 +3993,7 @@ document.addEventListener('click', (e) => {
           const first = multi && [...par.children].find((c) => shown(c)) === b;
           const mover = multi ? (first ? par : null) : b;
           if (mover) {
+            if (sec.id === 'floors' && b.matches('.wk__card')) { if (b.previousElementSibling && b.previousElementSibling.matches('.wk__card')) { b.style.setProperty('margin-top', '12px', 'important'); done.add(b); } prev = b; prevB = top(b) + b.offsetHeight; return; }   /* v873: floor cards box to box */
             if (sec.id === 'plans' && b.matches('.pk__card')) { if (b.previousElementSibling && b.previousElementSibling.matches('.pk__card')) { b.style.setProperty('margin-top', '16px', 'important'); done.add(b); } prev = b; prevB = top(b) + b.offsetHeight; return; }   /* v868: plan cards 28px apart, box to box */
             const want = b.matches('.ax__lead') ? 2 : (sec.id === 'other-solutions' && (b.matches('.os__title') || b.closest('.os__desk'))) ? 28 : (sec.id === 'plans' && b.matches('.pk__title, .pk__lead')) ? 10 : T[kind(prev)][kind(b)];   /* v864: Other solutions — label, title and cards one even 28px apart */   /* v842: the line under COMMUNITY continues the title's sentence — about 13px between the letters, like the lines above */
             const d = Math.round(want - (t - prevB));

@@ -16041,3 +16041,13 @@ dialog.modal { overscroll-behavior: contain; }
 }
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #plans .pk__cards { margin-top: -20px !important; } }   /* v871: the head 28px from the first card (the row carried 20px of its own on top) */
 @media (max-width: 767px) { html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp .fe--clean .fe__foot { background: transparent !important; } }   /* v872 phones: the footer has no ground of its own — the page tone turns green as a whole when the final call comes in (no visible seam) */
+/* v873 PHONES · The space floors: lighter cards — a soft short shadow, more air between them, finer parts (smaller
+   name, arrow and tags, a shorter photo, the line in the small size) */
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--color-shadow) 22%, transparent) !important; padding: 14px !important; row-gap: var(--space-2) !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__name { font-size: 1.25rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__go { width: 32px !important; height: 32px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card li { font-size: 0.625rem !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__card :is(img, .wk__vid, figure) { max-height: 170px !important; }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp #main #floors#floors .wk__text { font-size: var(--fs-small) !important; line-height: 1.5 !important; }
+}
