@@ -19315,3 +19315,18 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp [data-f
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .fv__copy.is-on .fv__text .mo-w__i { transition: transform 0.6s var(--ease-out) calc(0.1s + var(--i) * 35ms) !important; }
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .fv__copy.is-on #fv-label { transition: opacity 0.5s ease 0s, letter-spacing 0.7s var(--ease-out) 0s !important; }
 }
+
+/* 2026-12-20 (user: the Memberships hero took ~3 s to finish) — same order and motions, compressed like The space hero:
+   every line, the film, the sticker word, the sub and the calls are in within ≈1.5 s (the calls landed at ≈3.3 s) */
+@media (prefers-reduced-motion: no-preference) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c :is(.mj__s1, .mj__s2, .mj__big, .mj__stk, .mj__sub, .mj__actions) { animation-duration: 0.75s !important; animation-delay: var(--d) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__s1 { --d: 0.05s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__s2 { --d: 0.14s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__big:nth-of-type(3) { --d: 0.24s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__stk { --d: 0.42s; animation-duration: 0.8s !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__big:nth-of-type(5) { --d: 0.52s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__sub { --d: 0.62s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__actions { --d: 0.72s; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__film { animation-delay: 0.3s !important; animation-duration: 0.45s !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__film video { animation-delay: 0.3s !important; animation-duration: 0.95s !important; }
+}
