@@ -900,3 +900,4 @@ Measured on all 27 pages at 1440 and 390 (section heads: top title, title, descr
 - 2026-12-20 · Reviews on phones: fixed the front card drifting off screen after a swipe (the old row slide `translate` still ran); the three reviews loop in place; the peeking side cards show as clean edges (their text only on the front card).
 - 2026-12-20 · Footer on phones: copyright line and legal links closer (−12px).
 - 2026-12-20 · About on phones: the photos (aw__pic, apn__pic) are plain rounded boxes, no arch tops.
+- 2026-12-20 · Homepage Memberships: the hours/access note is a compact chip (16px icon, 13px text, 26px high; phones 12px, one line, wraps only under 360px).

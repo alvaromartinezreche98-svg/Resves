@@ -19393,3 +19393,11 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) 
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track > .tc > * { transition: opacity 0.35s ease; }
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track > .tc:not([data-pos="0"]) > * { opacity: 0 !important; }
 }
+
+/* 2026-12-20 (user): homepage Memberships — the hours / access note is a compact chip (it was a tall pill for one line) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp.hp #memberships .mb__card .mb__note { gap: 6px !important; padding: 4px 12px 4px 8px !important; min-height: 0 !important; font-size: 0.8125rem !important; line-height: 1.35 !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp.hp #memberships .mb__card .mb__note .mb__ic { width: 16px !important; height: 16px !important; flex: none; }
+@media (max-width: 767px) {   /* phones: the chip stays one line, only as wide as its words */
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp.hp #memberships .mb__card .mb__note { align-self: flex-start !important; width: fit-content !important; max-width: 100% !important; padding: 4px 10px 4px 7px !important; font-size: 0.75rem !important; white-space: nowrap !important; }
+}
+@media (max-width: 359px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp.hp #memberships .mb__card .mb__note { white-space: normal !important; border-radius: 14px !important; } }
