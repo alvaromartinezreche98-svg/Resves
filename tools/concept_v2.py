@@ -376,6 +376,21 @@ def about_intro(html, lang, out):
     return html
 
 
+def cs_icons(html):
+    """2026-12-20 (user): on phones The space cards show an icon instead of the photo (shorter section). The icons are the
+    Features section's own line icons: art · coffee (the kitchen, booths, terrace) · conversation (the people)."""
+    pick = ['art-culture', 'coffee', 'meeting-room']
+    svgs = []
+    for k in pick:
+        m = re.search(r'<li class="fr fr--' + k + r'"[^>]*><span class="fr__icon" aria-hidden="true">(<svg.*?</svg>)</span>', html, re.S)
+        svgs.append(m.group(1) if m else '')
+    rows = list(re.finditer(r'<li class="cs__row">', html))
+    for m, svg in zip(reversed(rows), reversed(svgs[:len(rows)])):
+        if svg:
+            html = html[:m.end()] + f'<span class="cs__ic" aria-hidden="true">{svg}</span>' + html[m.end():]
+    return html
+
+
 def features_after_offices(html):
     """2026-12-20 (user): Features ("Everything included.") comes right under the private offices, before Other solutions"""
     a, b = _section(html, 'features')
@@ -788,6 +803,7 @@ def finish(out):
         html = ux_copy(html, lang, out)
         html = plans_rail(html, lang)
         html = features_after_offices(html)
+        html = cs_icons(html)
         html = pt_fix(html, dest)
         f.write_text(html)
         used |= set(re.findall(r'"/((?:img|assets)/[^"?\s]+)', html)) | set(re.findall(r'/(img/[\w./-]+\.webp)', html))

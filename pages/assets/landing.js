@@ -4043,7 +4043,8 @@ document.addEventListener('click', (e) => {
             if (b.matches('#included article.ox__stage') && prev && prev.matches('.wi__lead') && document.body.hasAttribute('data-cta-v2')) mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + (40 - (t - prevB));   /* phones: 40px from the description to the first box (user, 2026-12-16) */
             if (mover.matches('.ofx__div-t') && document.body.hasAttribute('data-cta-v2')) mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + (56 - (t - prevB));   /* phones: the Team Space heading keeps 56px from the last office card (user, 2026-12-16) */   /* offices landings: the two quote lines are two lines, 12px apart (user, 2026-12-16) */
             if (mover.matches('#about .abs__panel--story:nth-child(n+3) .abs__h')) mt = 0;   /* v860: each concept story after the first opens 40px below the one before (its panel's own padding) */   /* v851: a group title never slides up under the cream box above it */
-            if (mover.closest && mover.closest('#community .rv2--solo')) { prev = b; prevB = top(b) + b.offsetHeight; return; }   /* reviews on phones are re-ordered with CSS order (Google button after the cards): the DOM-order rhythm must not move them (2026-12-16) */
+            if (mover.closest && mover.closest('#community .rv2--solo')) { prev = b; prevB = top(b) + b.offsetHeight; return; }
+            if (mover.closest && (mover.closest('.mb__pills') || (innerWidth < 900 && mover.closest('#community .tm__grid')))) { prev = b; prevB = top(b) + b.offsetHeight; return; }   /* 2026-12-20: the plan pills and the phone reviews (re-ordered with CSS: cards, then the Google rating) keep their own spacing */   /* reviews on phones are re-ordered with CSS order (Google button after the cards): the DOM-order rhythm must not move them (2026-12-16) */
             if (Math.abs(d) > 1 || mover.matches('.ox__h')) { mover.style.setProperty('margin-top', `${mt}px`, 'important'); done.add(mover); }
           }
         }
@@ -4846,6 +4847,8 @@ document.addEventListener('click', (e) => {
     tabs.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-done', k < i); });
     slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
     if (nameEl) nameEl.textContent = tabs[i] ? tabs[i].querySelector('.ho__tab-n').textContent : '';
+    const row = tabs[i] && tabs[i].closest('.ho__tabs');
+    if (row && row.scrollWidth > row.clientWidth + 2) { const li = tabs[i].parentElement; row.scrollTo({ left: Math.max(0, li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2), behavior: still.matches ? 'auto' : 'smooth' }); }
     restartFill(i);
   };
   const go = (i) => {
@@ -4955,4 +4958,54 @@ document.addEventListener('click', (e) => {
   const set = (el) => el.style.setProperty('--arch-r', `${(el.offsetWidth / 2).toFixed(1)}px`);
   els.forEach(set);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver((es) => es.forEach((e) => set(e.target))); els.forEach((el) => ro.observe(el)); }
+})();
+
+/* 2026-12-20 (user, phones) · Memberships: the swipe gets the plan names as its nav — a row of pills under the cards
+   (the active one dark, a tap goes to that plan); replaces "01 / 04" + line below 1024px */
+(() => {
+  const sec = document.querySelector('#memberships'), rail = sec && sec.querySelector('[data-mb-rail]');
+  if (!rail) return;
+  const slots = [...rail.querySelectorAll('[data-mb-slot]')]; if (slots.length < 2) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const row = document.createElement('div'); row.className = 'mb__pills'; row.setAttribute('role', 'group');
+  const lab = sec.querySelector('h2'); row.setAttribute('aria-label', lab ? lab.textContent.replace(/\s+/g, ' ').trim() : 'Plans');
+  const pills = slots.map((s, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mb__pill';
+    const nm = s.querySelector('.mb__name'); b.textContent = nm ? nm.textContent.replace(/\s+/g, ' ').trim() : String(k + 1);
+    b.addEventListener('click', () => rail.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' }));
+    row.append(b); return b;
+  });
+  const vp = sec.querySelector('.mb__vp'); (vp || rail).after(row);
+  let cur = -1;
+  const mark = () => {
+    const x = rail.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
+    slots.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
+    if (x + rail.clientWidth >= rail.scrollWidth - 4) best = slots.length - 1;
+    if (best === cur) return; cur = best;
+    pills.forEach((b, k) => (k === best ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    if (row.scrollWidth > row.clientWidth + 2) row.scrollTo({ left: Math.max(0, pills[best].offsetLeft - (row.clientWidth - pills[best].offsetWidth) / 2), behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  let q = 0; rail.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true });
+  mark();
+})();
+
+/* 2026-12-20 (user, phones) · Reviews: the card in front is large, the two others peek at the sides; a swipe or a tap on
+   a peeking card brings it forward; under them, one segment per review (the active one fills while it is on) */
+(() => {
+  const tm = document.querySelector('#community [data-tm]'); if (!tm) return;
+  const cards = [...tm.querySelectorAll('[data-tc]')], prev = tm.querySelector('[data-tm-prev]'), next = tm.querySelector('[data-tm-next]');
+  if (cards.length < 2 || !prev || !next) return;
+  const phone = matchMedia('(max-width: 899px)');
+  const segs = document.createElement('div'); segs.className = 'tm__segs'; segs.setAttribute('aria-hidden', 'true');
+  cards.forEach(() => { const i = document.createElement('i'); i.append(document.createElement('b')); segs.append(i); });
+  const nav = tm.querySelector('.tm__nav'); if (nav) nav.insertBefore(segs, next); else tm.append(segs);
+  const sync = () => cards.forEach((c, k) => { const on = c.dataset.pos === '0'; segs.children[k].classList.toggle('is-on', on);
+    segs.children[k].firstChild.style.transform = on ? `scaleX(${parseFloat(c.style.getPropertyValue('--tp')) || 0})` : ''; });
+  new MutationObserver(sync).observe(tm, { subtree: true, attributes: true, attributeFilter: ['data-pos', 'style'] });
+  sync();
+  cards.forEach((c) => c.addEventListener('click', () => { if (!phone.matches) return; if (c.dataset.pos === '1') next.click(); else if (c.dataset.pos === '-1') prev.click(); }));
+  let x0 = null, y0 = 0;
+  tm.addEventListener('touchstart', (e) => { if (!phone.matches) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  tm.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev).click(); }, { passive: true });
 })();

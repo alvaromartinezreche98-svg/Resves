@@ -19201,3 +19201,110 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) 
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp.hp .sf-hero .un.is-on .un__tl .un__text .wd { opacity: 1; transform: none; }
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp.hp .sf-hero.is-pinned .un .un__tl .un__text.un__fade { opacity: 1 !important; transform: none !important; }   /* the words carry the motion, not the paragraph */
 }
+
+/* ==========================================================================
+   2026-12-20 (user) · PHONES, homepage round
+   ========================================================================== */
+/* The space: an icon instead of the photo on phones (a much shorter section); the photo stays from 600px */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #about.cs .cs__ic { display: none; }
+@media (max-width: 599px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__row { grid-template-columns: 52px minmax(0, 1fr) !important; gap: 14px !important; align-items: center !important; padding: 16px 16px 16px 14px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__thumb { display: none !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--color-bg-alt); color: var(--color-text); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__ic svg { width: 28px; height: 28px; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__rt { padding: 0 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__h { font-size: 1.0625rem !important; margin-bottom: 4px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #about.cs .cs__text { font-size: 0.9375rem !important; line-height: 1.5 !important; }
+}
+
+/* Features on phones: larger icons */
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #features .fr > .fr__icon { width: 58px !important; height: 58px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #features .fr > .fr__icon svg { width: 32px !important; height: 32px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #features .ftr__row .fr { padding: 18px 20px !important; column-gap: 16px !important; }
+}
+
+/* Memberships below 1024: the plan names as pills under the swipe (no "01 / 04"); tighter cards on phones */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #memberships .mb__pills { display: none; }
+@media (max-width: 1023px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__bar { display: none !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__pills { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin: 18px calc(-1 * var(--page-gutter)) 0; padding: 2px var(--page-gutter); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__pills::-webkit-scrollbar { display: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__pill { all: unset; box-sizing: border-box; flex: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); font-family: var(--font-display); font-weight: var(--weight-heading); font-size: 0.875rem; color: var(--color-text-muted); white-space: nowrap; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__pill[aria-current] { background: var(--color-text); color: var(--color-text-on-dark); box-shadow: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #memberships .mb__pill:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #memberships .mb__card { padding: 20px 18px !important; gap: 10px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #memberships .mb__card .mb__rows li { padding-block: 3px !important; font-size: 0.875rem; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #memberships .mb__card .mb__foot { padding-top: 10px !important; gap: 10px !important; }
+}
+
+/* Private offices on phones: the office names as pills (the active one dark, its line fills while the slide is on), cards
+   of one height, the price with the pause beside it, the two calls side by side */
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__track { align-items: stretch !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__card { flex: 1 !important; padding: 16px 12px 10px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__card .ho__more { margin-top: auto !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tabs { display: flex !important; gap: 8px !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin: 16px calc(-1 * var(--page-gutter)) 0 !important; padding: 2px var(--page-gutter) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tabs::-webkit-scrollbar { display: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tabs > li { flex: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab { position: relative; display: inline-flex !important; align-items: center; min-height: 36px; padding: 0 14px !important; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); overflow: hidden; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab-n { position: static !important; width: auto !important; height: auto !important; clip: auto !important; overflow: visible !important; font-size: 0.875rem; color: var(--color-text-muted); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab[aria-current] { background: var(--color-text); box-shadow: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab[aria-current] .ho__tab-n { color: var(--color-text-on-dark); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab-t { position: absolute !important; left: 14px; right: 14px; bottom: 5px; height: 2px !important; background: transparent !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab:not([aria-current]) .ho__tab-t { display: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__tab[aria-current] .ho__tab-t i { background: var(--color-text-on-dark) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__bar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__nav { order: 2; margin-left: auto; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__nav :is([data-ho-prev], [data-ho-next], .ho__now) { display: none !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__price { order: 1; margin: 0 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__acts { order: 3; flex: 1 0 100%; display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__acts .btn { width: 100% !important; min-width: 0 !important; padding-inline: 8px !important; font-size: 0.6875rem !important; letter-spacing: 0.06em !important; white-space: nowrap; }
+}
+
+/* Reviews on phones: the card in front large, the others peeking at the sides; segments between the arrows; the Google
+   rating under the reviews */
+@media (max-width: 899px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community.tm { overflow-x: clip; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__grid { display: flex !important; flex-direction: column !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community :is(.tm__head, .tm__aside) { display: contents !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__main { order: 1; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__stage { order: 2; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__rating { order: 3; align-self: center; margin: 22px auto 0 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__intro:empty { display: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__stage, html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__card { overflow: visible !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track { display: grid !important; width: 82% !important; margin: 0 auto !important; transform: none !important; overflow: visible !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track > .tc { grid-area: 1 / 1 !important; position: relative !important; inset: auto !important; display: flex !important; visibility: visible !important; width: auto !important; margin: 0 !important; transition: transform 520ms var(--m-ease), opacity 420ms var(--ease-out) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track > .tc[data-pos="0"] { transform: none !important; opacity: 1 !important; z-index: 2; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track > .tc[data-pos="1"] { transform: translateX(calc(100% + 12px)) scale(0.92) !important; opacity: 0.55 !important; z-index: 1; cursor: pointer; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track > .tc[data-pos="-1"] { transform: translateX(calc(-100% - 12px)) scale(0.92) !important; opacity: 0.55 !important; z-index: 1; cursor: pointer; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__track > .tc :is(.tc__bar) { display: none !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__nav { display: flex !important; align-items: center; justify-content: center; gap: 14px; margin-top: 18px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__segs { display: flex; gap: 6px; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__segs > i { position: relative; display: block; width: 18px; height: 3px; border-radius: 3px; background: var(--color-border); overflow: hidden; transition: width 300ms var(--ease-out); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__segs > i.is-on { width: 44px; background: var(--color-line-strong); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #community .tm__segs > i > b { position: absolute; inset: 0; background: var(--color-text); transform: scaleX(0); transform-origin: left center; }
+}
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #community .tm__segs { display: none; }
+@media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__segs { display: flex; } }
+
+/* Footer, phones: the copyright line and the legal links apart, the links easy to tap */
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp .fe .fe__legal > p { margin: 0 0 14px !important; line-height: 1.6 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp .fe .fe__links { display: flex !important; flex-wrap: wrap !important; justify-content: center; gap: 4px 18px !important; margin: 0 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp .fe .fe__links a { display: inline-flex !important; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 1023px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #memberships .mb__pills { align-items: center !important; height: auto !important; min-height: 0 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #memberships .mb__pill { height: 36px !important; min-height: 36px !important; line-height: 1 !important; padding: 0 14px !important; }
+}
+@media (max-width: 899px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track > .tc { flex-direction: column !important; align-items: stretch !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__main { order: 1 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__stage { order: 2 !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__rating { order: 3 !important; }
+}
+@media (max-width: 1023px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #memberships .mb__pills > .mb__pill { margin: 0 !important; } }   /* an older [aria-current] rule pulled the active one up */
+@media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #community .tm__stage { display: block !important; } }   /* an older phone rule made it display: contents — its cards jumped above the head */
