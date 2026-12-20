@@ -19186,3 +19186,18 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) 
 }
 @media (prefers-reduced-motion: reduce) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-t i { animation: none !important; } }
 @media (min-width: 1200px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__slide.is-on { box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-rest); } }   /* no dark ring: the timeline says which office is on */
+
+/* 2026-12-20 (user) · The space statement: the film fades in behind the open letters when the section arrives (replaces
+   the letter-by-letter mask animation); the wordmark layer is scaled + faded as one composited layer by landing.js */
+@media (prefers-reduced-motion: no-preference) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp [data-fv]:not(.fv--still) .fv__vid { transition: opacity 700ms var(--ease-out); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp [data-fv]:not(.fv--still):not(.fv-in) .fv__vid { opacity: 0; }
+}
+
+/* 2026-12-20 (user) · Home section 2: the purpose line enters with the section — its words rise one after another (after
+   the lead), the same kind of motion as the heads; they still light up with the scroll as before */
+@media (prefers-reduced-motion: no-preference) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp.hp .sf-hero .un__tl .un__text .wd { display: inline-block; opacity: 0; transform: translateY(0.55em); transition: opacity 520ms var(--m-ease), transform 620ms var(--m-ease), color var(--m-ui) var(--m-ease-ui); transition-delay: calc(220ms + var(--wi, 0) * 28ms), calc(220ms + var(--wi, 0) * 28ms), 0ms; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp.hp .sf-hero .un.is-on .un__tl .un__text .wd { opacity: 1; transform: none; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html) body.lp.hp .sf-hero.is-pinned .un .un__tl .un__text.un__fade { opacity: 1 !important; transform: none !important; }   /* the words carry the motion, not the paragraph */
+}

@@ -52,7 +52,8 @@
         document.documentElement.classList.add('m-js');
         setTimeout(function () { if (!document.documentElement.classList.contains('m-live')) document.documentElement.classList.remove('m-js'); }, 3500);
       }
-      if (!reduce && force) {   /* 2026-12-18: off by default (client: no waiting before the content) — ?intro=1 still plays it */
+      var seenNow = false; try { seenNow = sessionStorage.getItem('resves-intro-s') === '1'; } catch (e) {}
+      if (!reduce && (force || !seenNow)) {   /* 2026-12-20 (user): the intro plays again on the homepage only, on the first load of a visit (once per browser session); ?intro=1 always plays it */
         document.documentElement.classList.add('is-preloading');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         /* the intro's motion engine, only when the intro plays (GSAP + MorphSVG, self-hosted next to the stylesheet) */
