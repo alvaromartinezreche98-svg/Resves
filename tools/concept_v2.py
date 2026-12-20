@@ -374,6 +374,15 @@ def about_intro(html, lang, out):
     return html
 
 
+def features_after_offices(html):
+    """2026-12-20 (user): Features ("Everything included.") comes right under the private offices, before Other solutions"""
+    a, b = _section(html, 'features')
+    block = html[a:b]
+    html = html[:a].rstrip() + '\n  ' + html[b:].lstrip()
+    c, d = _section(html, 'offices-home')
+    return html[:d] + '\n\n  ' + block + html[d:]
+
+
 def offices_after_plans(html):
     """2026-12-20 (user): the offices section comes right under Memberships (the plans first, then the offices up close)"""
     a, b = _section(html, 'offices-home')
@@ -776,6 +785,7 @@ def finish(out):
         html = film_after_offices(html)
         html = ux_copy(html, lang, out)
         html = plans_rail(html, lang)
+        html = features_after_offices(html)
         html = pt_fix(html, dest)
         f.write_text(html)
         used |= set(re.findall(r'"/((?:img|assets)/[^"?\s]+)', html)) | set(re.findall(r'/(img/[\w./-]+\.webp)', html))

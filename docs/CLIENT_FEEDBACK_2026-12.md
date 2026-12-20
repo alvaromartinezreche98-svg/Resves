@@ -876,3 +876,8 @@ Measured on all 27 pages at 1440 and 390 (section heads: top title, title, descr
 - Not changed (needs approval — contrast): white on the footer green; "All features" green link; orange words in headings.
 - Home · Features: horizontal cards on every width (icon left, name + note right, centred); two columns 768–1199, three from 1200, one on phones.
 - Home · The space cards on phones (<600px): stacked — photo across the top (inset, 20px corners, 2:1), title + text below at the phone body size (the thumbnail-left layout squeezed the text into ~210px).
+
+## 2026-12-20 · Published (user)
+- Every page now carries the homepage's footer (EN/PT): build step concept_v2.footers_like_home() — keeps a page's id="contact" anchor and marks its own Explore link aria-current.
+- Deployed: Resves main 04bc0e5 → resves.vercel.app (Vercel READY, production), stamp 202612201351 (new stylesheet name = browser/CDN cache reset). Source: master → origin/source 28a92d2. /private-offices-v1/ and -v2/ (+ PT) untouched: 12 files md5-checked before/after; v2 still loads its own app-v2/landing-v2 files.
+- (2026-12-20, user) Home: Features moved right under the private offices (order: hero → The space → Memberships → Private offices → Features → Other solutions → Community → Reviews), EN + PT; concept_v2.features_after_offices.
