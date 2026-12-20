@@ -19365,3 +19365,31 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__ot
 html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__otext { max-width: 46ch; margin-inline: auto; }
 /* 2026-12-20 (user, one icon family): no coloured dots / blocks behind icons anywhere — the line icon alone */
 html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html) body.lp :is(.wi__icon, .ic-mark)::before { content: none !important; display: none !important; }
+
+/* 2026-12-20 (user) · Membership Other solutions: the cards start and end on the page's container edges like every other
+   section (they were held to 1420px); its icons lose the coloured dot (one icon family) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html) body.lp .osx--grid .osx__panel { width: min(100% - 2 * var(--page-gutter), var(--page-max)) !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp .osx__blk { display: none !important; }
+
+/* 2026-12-20 (user) · Reviews on phones: the front card never drifts off — the old row slide (--tm-shift, a `translate`)
+   is switched off; the three cards loop in place (front, the others peeking left and right) */
+@media (max-width: 899px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track { translate: none !important; }
+}
+
+/* 2026-12-20 (user) · Footer on phones: the copyright line and the legal links a little closer */
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp .fe .fe__legal > p { margin: 0 0 2px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp .fe .fe__links a { min-height: 28px; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp .fe .fe__legal > .fe__links { margin-top: -12px !important; }   /* the legal block is display:contents — its parent's gap sits between the two lines */
+}
+
+/* 2026-12-20 (user) · About on phones: the photos are plain rounded boxes (no arch tops) */
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp main :is(.aw__pic, .apn__pic) { border-radius: var(--radius-card) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp main :is(.aw__pic, .apn__pic) img { border-radius: inherit !important; clip-path: none !important; }
+}
+@media (max-width: 899px) {   /* the peeking cards show as clean card edges, their words only on the card in front */
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track > .tc > * { transition: opacity 0.35s ease; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #community .tm__track > .tc:not([data-pos="0"]) > * { opacity: 0 !important; }
+}

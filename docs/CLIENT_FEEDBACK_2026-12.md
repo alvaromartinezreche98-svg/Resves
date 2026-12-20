@@ -896,3 +896,7 @@ Measured on all 27 pages at 1440 and 390 (section heads: top title, title, descr
 - 2026-12-20 · One icon family (user): plain line icons on a 48 grid (the homepage Features set). The client's raster icons (img/icons/*.webp) are replaced by line drawings of the same thing (concept_v2.icons_all, all pages except the v1/v2 copies); coloured blocks/dots behind icons removed; every line icon drawn at the same on-screen stroke (landing.js: 1.6px, 1.4px/1.25px for small icons).
 - 2026-12-20 · The space: RESVÉS letters now enter one by one (rise + fill, 110 ms apart, 700 ms each) as soon as the visitor scrolls out of the hero (desktop/tablet; phones keep the plain statement box).
 - 2026-12-20 · Membership hero: the small film is a full capsule again (site-wide card radius had overridden it); the opened film's copy ("Every plan…") is centred over an even shade, desktop and phone.
+- 2026-12-20 · Membership Other solutions: the cards now sit on the page container's edges like every other section (were held to 1420px); the coloured dots behind its icons removed.
+- 2026-12-20 · Reviews on phones: fixed the front card drifting off screen after a swipe (the old row slide `translate` still ran); the three reviews loop in place; the peeking side cards show as clean edges (their text only on the front card).
+- 2026-12-20 · Footer on phones: copyright line and legal links closer (−12px).
+- 2026-12-20 · About on phones: the photos (aw__pic, apn__pic) are plain rounded boxes, no arch tops.
