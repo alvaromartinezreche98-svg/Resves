@@ -2045,13 +2045,14 @@
     /* a "to confirm" mark rises as one word */
     el.querySelectorAll('.tbc').forEach((t) => { if (t.parentElement.classList.contains('lw__i')) return; const m = document.createElement('span'); m.className = 'lw'; const i = document.createElement('span'); i.className = 'lw__i'; t.replaceWith(m); i.appendChild(t); m.appendChild(i); });
   };
-  const lines = (el) => {
+  const lines = (el) => {   /* 2026-12-20 speed: every word measured first, then every --li written (one layout, not one per word) */
     let li = -1, top = null;
-    el.querySelectorAll('.lw').forEach((w) => {
-      const t = Math.round(w.getBoundingClientRect().top);
-      if (top === null || Math.abs(t - top) > w.offsetHeight * 0.5) { li += 1; top = t; }
-      w.firstElementChild && w.firstElementChild.style.setProperty('--li', li);
+    const ws = [...el.querySelectorAll('.lw')], idx = ws.map((w) => {
+      const r = w.getBoundingClientRect(), t = Math.round(r.top);
+      if (top === null || Math.abs(t - top) > r.height * 0.5) { li += 1; top = t; }
+      return li;
     });
+    ws.forEach((w, k) => { const c = w.firstElementChild; if (c && c.style.getPropertyValue('--li') !== String(idx[k])) c.style.setProperty('--li', idx[k]); });
     el.style.setProperty('--lines', li + 1);
   };
   /* a paragraph waits a beat for the heading of its own block */
@@ -3743,14 +3744,16 @@ document.addEventListener('click', (e) => {
    counts from 2010); skipped with reduced motion */
 (() => {
   if (!document.body.classList.contains('hp') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.sf-hero .uh__facts li').forEach((li, i) => {
+  const facts = [...document.querySelectorAll('.sf-hero .uh__facts li')];
+  const pre = facts.map((li) => { const b = li.querySelector('b'); return b ? [(parseFloat(getComputedStyle(li).animationDelay) || 0) * 1000, b.getBoundingClientRect().width] : null; });   /* 2026-12-20 speed: all reads first */
+  facts.forEach((li, i) => {
     const b = li.querySelector('b'); if (!b) return;
     const raw = b.textContent.trim(), m = raw.match(/^(\d+)([.,]\d+)?(.*)$/); if (!m) return;
     const dec = m[2] ? m[2].length - 1 : 0, sep = m[2] ? m[2][0] : '', end = parseFloat(m[1] + (m[2] ? '.' + m[2].slice(1) : ''));
     const from = end > 1000 ? end - 9 : 0, fmt = (v) => (dec ? v.toFixed(dec).replace('.', sep) : String(Math.round(v))) + m[3];
-    const delayMs = (parseFloat(getComputedStyle(li).animationDelay) || 0) * 1000;
+    const delayMs = pre[i][0];
     if (window.__heroReadyAt && performance.now() - window.__heroReadyAt > delayMs - 60) return;   /* 2026-12-20: the stat already rose (the first paint started the hero): it keeps its number */
-    b.style.minWidth = b.getBoundingClientRect().width + 'px'; b.style.justifyContent = 'center';
+    b.style.minWidth = pre[i][1] + 'px'; b.style.justifyContent = 'center';
     b.textContent = fmt(from);
     const go = () => setTimeout(() => {
       const t0 = performance.now(), d = 1100;
@@ -4981,9 +4984,10 @@ document.addEventListener('click', (e) => {
 (() => {
   const els = document.querySelectorAll('.cs__arch, .apn__pic, .nf__arch, .og__pic, .qm__pic, .aw__pic, .un__frame');
   if (!els.length) return;
-  const set = (el) => el.style.setProperty('--arch-r', `${(el.offsetWidth / 2).toFixed(1)}px`);
-  els.forEach(set);
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver((es) => es.forEach((e) => set(e.target))); els.forEach((el) => ro.observe(el)); }
+  const put = (el, w) => { const v = `${(w / 2).toFixed(1)}px`; if (el.style.getPropertyValue('--arch-r') !== v) el.style.setProperty('--arch-r', v); };
+  /* 2026-12-20 speed: the ResizeObserver reports every width at once (its first callback runs for all of them), no forced layout */
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver((es) => es.forEach((e) => put(e.target, e.borderBoxSize && e.borderBoxSize[0] ? e.borderBoxSize[0].inlineSize : e.target.offsetWidth))); els.forEach((el) => ro.observe(el)); }
+  else { const ws = [...els].map((el) => el.offsetWidth); els.forEach((el, k) => put(el, ws[k])); }
 })();
 
 /* 2026-12-20 (user, phones) · Memberships: the swipe gets the plan names as its nav — a row of pills under the cards
@@ -5042,16 +5046,18 @@ document.addEventListener('click', (e) => {
 (() => {
   const SEL = '.fr__icon svg, .rv-ic, .ax__ic svg, .osx__draw, .fu__ic, .fu__chi, .wl__icon, .lg__ic, .bl__mi, .cs__ic svg, .wi__line, [data-icn], .os3__tick, .mb__ic';
   const PX = 1.6;
-  const run = () => document.querySelectorAll(SEL).forEach((s) => {
-    const vb = s.viewBox && s.viewBox.baseVal; const w = parseFloat(getComputedStyle(s).width) || 0;   /* layout width: a reveal's scale() must not count */
-    if (!vb || !vb.width || !w) return;
+  /* 2026-12-20 speed: a ResizeObserver gives every icon's layout width (no getComputedStyle per icon, no read/write
+     interleaving); content-box size is the layout size, a reveal's scale() does not count */
+  const paint = (s, w) => {
+    const vb = s.viewBox && s.viewBox.baseVal; if (!vb || !vb.width || !w) return;
     const sw = ((w < 24 ? 1.25 : w < 36 ? 1.4 : PX) * vb.width / w).toFixed(3);   /* small icons a touch lighter so their counters stay open */
+    if (s.dataset.sw === sw) return; s.dataset.sw = sw;
     s.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse').forEach((el) => {
       if (el.getAttribute('stroke') === 'none' || /stroke:\s*none/.test(el.getAttribute('style') || '')) return;
       el.style.strokeWidth = sw;
     });
-  });
-  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(run, 150); };
+  };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => paint(e.target, e.contentBoxSize && e.contentBoxSize[0] ? e.contentBoxSize[0].inlineSize : e.contentRect.width))) : null;
+  const run = () => { if (ro) document.querySelectorAll(SEL).forEach((s) => ro.observe(s)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  addEventListener('load', run); addEventListener('resize', later);
 })();

@@ -901,3 +901,4 @@ Measured on all 27 pages at 1440 and 390 (section heads: top title, title, descr
 - 2026-12-20 · Footer on phones: copyright line and legal links closer (−12px).
 - 2026-12-20 · About on phones: the photos (aw__pic, apn__pic) are plain rounded boxes, no arch tops.
 - 2026-12-20 · Homepage Memberships: the hours/access note is a compact chip (16px icon, 13px text, 26px high; phones 12px, one line, wraps only under 360px).
+- 2026-12-20 · Speed pass (user): layout read/write interleaving removed in landing.js (heading line split, hero number counters, arch radii, icon strokes) — fewer forced style/layout recalculations on load.
