@@ -19330,3 +19330,38 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp [data-f
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__film { animation-delay: 0.3s !important; animation-duration: 0.45s !important; }
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj--c .mj__film video { animation-delay: 0.3s !important; animation-duration: 0.95s !important; }
 }
+
+/* 2026-12-20 (user): the offices slider nav is the common one — ← dots → on one line (no names row, no pause button).
+   The active dot is a short pill whose fill runs while autoplay is on; the first click / swipe stops autoplay. */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__pager { display: flex; align-items: center; gap: 12px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dots { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dots > li { margin: 0; display: flex; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; min-width: 24px; height: 32px; padding: 0 4px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot::before { content: ""; grid-area: 1 / 1; width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--color-text) 22%, transparent); transition: width 300ms var(--ease-out), background-color 200ms var(--ease-out); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot:hover::before { background: color-mix(in srgb, var(--color-text) 45%, transparent); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot i { grid-area: 1 / 1; justify-self: start; width: 8px; height: 8px; border-radius: 999px; background: var(--color-text); transform-origin: left center; transform: scaleX(1); opacity: 0; transition: width 300ms var(--ease-out); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot[aria-current]::before, html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot[aria-current] i { width: 28px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot[aria-current] i { opacity: 1; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home.is-auto:not(.is-stopped) .ho__dot[aria-current] i { animation: ho-fill 6s linear both; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home.is-auto.is-held .ho__dot[aria-current] i { animation-play-state: paused; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 999px; }
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__bar { margin-top: 14px !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__pager { order: 0; flex: 1 0 100%; justify-content: center; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #offices-home .ho__dot i { animation: none !important; } }
+
+/* 2026-12-20 (user): one type family site-wide — PT Sans (the client's brand face) for headings, text, labels, buttons and
+   the menu. Ubuntu is no longer loaded (pages/fonts/fonts.css); its 500 buttons become PT Sans bold. */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html) { --font-label: "PT Sans", "PT Sans Fallback", "Helvetica Neue", Arial, sans-serif; --btn-weight: 700; }
+
+/* 2026-12-20 (user): Membership hero — the small film is a full capsule again (the site-wide card radius had overridden
+   the radius the opening animation sets: capsule → 28px card), and the opened film's copy sits in the middle of the
+   box like the other video sections, over an even shade. */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp main .mj__film { border-radius: var(--mj-r, var(--radius-pill)) !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__over { align-content: center; justify-items: center; text-align: center; padding-inline: clamp(20px, 6vw, 96px); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__over::before { background: color-mix(in srgb, var(--color-scrim) 52%, transparent); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__otitle { max-width: 18ch; margin-inline: auto; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .mj__otext { max-width: 46ch; margin-inline: auto; }
+/* 2026-12-20 (user, one icon family): no coloured dots / blocks behind icons anywhere — the line icon alone */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html) body.lp :is(.wi__icon, .ic-mark)::before { content: none !important; display: none !important; }

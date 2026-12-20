@@ -2798,7 +2798,7 @@
     const x = lerp(sr.left - pr.left, tx, p), y = lerp(sr.top - pr.top, ty, p), w = lerp(sr.width, tw, p), h = lerp(sr.height, th, p);
     const c = hero.classList.contains('mj--c');   /* v372: centred variant — a tilted card with small corners that straightens */
     const tilt = c && hero.classList.contains('mj--tl') ? lerp(-11, 0, p) : 0;   /* v684: the small film sits tilted by "Coworking" and straightens as it opens */
-    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${lerp(sr.height / 2, 22, p).toFixed(1)}px;transform:rotate(${tilt.toFixed(2)}deg)`;
+    film.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;--mj-r:${lerp(sr.height / 2, 28, p).toFixed(1)}px;border-radius:var(--mj-r);transform:rotate(${tilt.toFixed(2)}deg)`;
     film.style.setProperty('--op', clamp((p - 0.6) / 0.35).toFixed(3));
     /* v403: once the film has opened, its copy comes in in order (title words, then the text); it resets when the film
        closes again, so it plays each time */
@@ -3043,14 +3043,22 @@
      mask each frame — Safari and Firefox cache a <mask> and never repaint it when its contents change through CSS */
   const mLetters = [...sec.querySelectorAll('.fv__l')], paper = sec.querySelector('.fv__paper'), mref = paper && paper.getAttribute('mask');
   const refresh = () => { if (!paper) return; paper.removeAttribute('mask'); void paper.getBBox(); paper.setAttribute('mask', mref); };
-  const paint = (k) => mLetters.forEach((l, i) => { const t = Math.max(0, Math.min(1, (k - i * 70) / 380)); l.setAttribute('fill-opacity', (t * (2 - t)).toFixed(3)); });
+  /* 2026-12-20 (user): a real letter-by-letter entrance as soon as the visitor scrolls out of the hero — each letter rises
+     into place while it fills (110 ms apart, 700 ms each, ease-out). A tspan's dy is relative to the glyph before it, so
+     each letter gets its own offset minus the previous one; the outline twin (.fv__le) moves with it. */
+  const eLetters = [...sec.querySelectorAll('.fv__le')], GAP = 110, LDUR = 700, RISE = 150;
+  const paint = (k) => { let prev = 0;
+    mLetters.forEach((l, i) => { const t = Math.max(0, Math.min(1, (k - i * GAP) / LDUR)), e = 1 - Math.pow(1 - t, 3);
+      const o = (1 - e) * RISE, dy = (o - prev).toFixed(2); prev = o;
+      l.setAttribute('fill-opacity', Math.min(1, t * 1.6).toFixed(3)); l.setAttribute('dy', dy);
+      if (eLetters[i]) { eLetters[i].setAttribute('dy', dy); eLetters[i].setAttribute('stroke-opacity', e.toFixed(3)); } }); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { centreWord(); refresh(); });            /* the cut-out redrawn in the display face */
   centreWord(); addEventListener('resize', () => { centreWord(); refresh(); });
   /* the letters open one by one when the section arrives (2026-12-20: quicker — 70 ms apart, 380 ms each; was 140 / 600) */
   paint(0); refresh();
-  const openLetters = () => { sec.classList.add('fv-in'); const t0 = performance.now(), end = (mLetters.length - 1) * 70 + 380;
+  const openLetters = () => { sec.classList.add('fv-in'); const t0 = performance.now(), end = (mLetters.length - 1) * GAP + LDUR;
     const step = (now) => { const k = now - t0; paint(k); refresh(); if (k < end) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { openLetters(); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }
+  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { openLetters(); lio.disconnect(); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' }); lio.observe(sec); }   /* the first scroll out of the hero starts it */
   else { paint(1e4); refresh(); }
   /* v476: the clip is short (3.6 s) — it is loaded once into memory (blob) so the loop never re-fetches or stalls,
      and plays a little slower so the loop comes round less often */
@@ -4857,13 +4865,12 @@ document.addEventListener('click', (e) => {
   const playBtn = root.querySelector('[data-ho-pause]'), nameEl = root.querySelector('[data-ho-name]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let cur = -1, lockUntil = 0, userPaused = false, hover = false, focus = false, seen = false;
-  const fillOf = (i) => tabs[i] && tabs[i].querySelector('.ho__tab-t i');
+  const fillOf = (i) => tabs[i] && tabs[i].querySelector('i');
   const restartFill = (i) => { const f = fillOf(i); if (!f) return; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; };
   const mark = (i, force) => {
     if (i === cur && !force) return; cur = i;
     tabs.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-done', k < i); });
     slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    if (nameEl) nameEl.textContent = tabs[i] ? tabs[i].querySelector('.ho__tab-n').textContent : '';
     const row = tabs[i] && tabs[i].closest('.ho__tabs');
     if (row && row.scrollWidth > row.clientWidth + 2) { const li = tabs[i].parentElement; row.scrollTo({ left: Math.max(0, li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2), behavior: still.matches ? 'auto' : 'smooth' }); }
     restartFill(i);
@@ -4878,6 +4885,7 @@ document.addEventListener('click', (e) => {
     const run = !still.matches && !userPaused && !hover && !focus && seen && !document.hidden;
     root.classList.toggle('is-auto', !still.matches);
     root.classList.toggle('is-held', !run);
+    root.classList.toggle('is-stopped', userPaused);
     if (playBtn) { const p = userPaused; playBtn.setAttribute('aria-pressed', String(p)); playBtn.setAttribute('aria-label', p ? playBtn.dataset.lPlay : playBtn.dataset.lPause); playBtn.classList.toggle('is-paused', p); }
   };
   tabs.forEach((b, k) => { const f = fillOf(k); if (f) f.addEventListener('animationend', () => { if (k === cur && !still.matches) go(cur + 1); }); });
@@ -4893,21 +4901,22 @@ document.addEventListener('click', (e) => {
       mark(best);
     });
   }, { passive: true });
-  tabs.forEach((b) => b.addEventListener('click', () => go(+b.dataset.hoGo)));
-  if (prev) prev.addEventListener('click', () => go(cur - 1));
-  if (next) next.addEventListener('click', () => go(cur + 1));
+  const stop = () => { if (!userPaused) { userPaused = true; sync(); } };   /* 2026-12-20 (user): simple arrows + dots, no pause button — the first hand on it stops the autoplay */
+  tabs.forEach((b) => b.addEventListener('click', () => { stop(); go(+b.dataset.hoGo); }));
+  if (prev) prev.addEventListener('click', () => { stop(); go(cur - 1); });
+  if (next) next.addEventListener('click', () => { stop(); go(cur + 1); });
   if (playBtn) playBtn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
   track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); }
   });
   const zone = root.querySelector('.ho__slider');
-  [zone, root.querySelector('.ho__tabs')].forEach((z) => { if (!z) return;
+  [zone, root.querySelector('.ho__dots')].forEach((z) => { if (!z) return;
     z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
     z.addEventListener('pointerleave', () => { hover = false; sync(); }); });
   root.addEventListener('focusin', (e) => { focus = e.target.matches(':focus-visible'); sync(); });   /* keyboard focus waits; a mouse click does not stop it */
   root.addEventListener('focusout', (e) => { focus = !!(e.relatedTarget && root.contains(e.relatedTarget) && e.relatedTarget.matches(':focus-visible')); sync(); });
-  track.addEventListener('pointerdown', () => restartFill(cur), { passive: true });   /* a swipe: this office gets its full time again */
+  track.addEventListener('pointerdown', stop, { passive: true });   /* a swipe: the visitor drives from here */
   document.addEventListener('visibilitychange', sync);
   still.addEventListener('change', sync);
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(track);
@@ -5025,4 +5034,24 @@ document.addEventListener('click', (e) => {
   tm.addEventListener('touchstart', (e) => { if (!phone.matches) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   tm.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev).click(); }, { passive: true });
+})();
+
+/* 2026-12-20 (user): one icon family — every line icon draws with the same stroke on screen (1.6px), whatever its grid or
+   size (48-grid icons at 20px and at 80px used to range from 0.7px to 2.7px). Icons drawn through <use> keep their
+   symbol's own non-scaling stroke (var(--icon-stroke)). */
+(() => {
+  const SEL = '.fr__icon svg, .rv-ic, .ax__ic svg, .osx__draw, .fu__ic, .fu__chi, .wl__icon, .lg__ic, .bl__mi, .cs__ic svg, .wi__line, [data-icn], .os3__tick, .mb__ic';
+  const PX = 1.6;
+  const run = () => document.querySelectorAll(SEL).forEach((s) => {
+    const vb = s.viewBox && s.viewBox.baseVal; const w = parseFloat(getComputedStyle(s).width) || 0;   /* layout width: a reveal's scale() must not count */
+    if (!vb || !vb.width || !w) return;
+    const sw = ((w < 24 ? 1.25 : w < 36 ? 1.4 : PX) * vb.width / w).toFixed(3);   /* small icons a touch lighter so their counters stay open */
+    s.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse').forEach((el) => {
+      if (el.getAttribute('stroke') === 'none' || /stroke:\s*none/.test(el.getAttribute('style') || '')) return;
+      el.style.strokeWidth = sw;
+    });
+  });
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(run, 150); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  addEventListener('load', run); addEventListener('resize', later);
 })();

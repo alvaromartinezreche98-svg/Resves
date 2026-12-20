@@ -83,8 +83,7 @@ def offices(src, lang):
     quote = _plain(_one(r'<a class="btn btn--outline ofx__quote"[^>]*>(.*?)</a>', src, 'quote label').group(1))
     # 2026-12-20 (user): no team-size numbers; the nav is the offices themselves — one segment per office, its name over a
     # thin line that fills while the slide is on (autoplay), a click goes straight to it
-    tabs = ''.join(f'<li><button type="button" class="ho__tab" data-ho-go="{k}" aria-controls="ho-s{k}"{" aria-current=\"true\"" if k == 0 else ""}>'
-                   f'<span class="ho__tab-n">{d["plain"]}</span><span class="ho__tab-t" aria-hidden="true"><i></i></span></button></li>' for k, d in enumerate(slides))
+    tabs = ''.join(f'<li><button type="button" class="ho__dot" data-ho-go="{k}" aria-controls="ho-s{k}" aria-label="{d["plain"]}"{" aria-current=\"true\"" if k == 0 else ""}><i></i></button></li>' for k, d in enumerate(slides))
     lis = ''
     for k, d in enumerate(slides):
         lis += (f'<li class="ho__slide" id="ho-s{k}" role="group" aria-roledescription="slide" aria-label="{k + 1} / {n}: {d["plain"]}" data-ho-slide>'
@@ -105,13 +104,11 @@ def offices(src, lang):
       <div class="ho__slider" data-ho role="region" aria-roledescription="carousel" aria-label="{f["slides"]}">
         <ul class="ho__track" data-ho-track tabindex="0">{lis}</ul>
       </div>
-      <ul class="ho__tabs" aria-label="{f["tabs"]}">{tabs}</ul>
       <div class="ho__bar">
-        <div class="ho__nav">
+        <div class="ho__pager">
           <button type="button" class="ho__arrow" data-ho-prev aria-label="{f["prev"]}">{chev(-1)}</button>
-          <button type="button" class="ho__arrow ho__play" data-ho-pause aria-label="{f["pause"]}" data-l-pause="{f["pause"]}" data-l-play="{f["play"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ho__ic-pause" d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ho__ic-play" d="M9 6.8v10.4L17.2 12z" fill="currentColor"/></svg></button>
+          <ul class="ho__dots" aria-label="{f["tabs"]}">{tabs}</ul>
           <button type="button" class="ho__arrow" data-ho-next aria-label="{f["next"]}">{chev(1)}</button>
-          <p class="ho__now" aria-hidden="true" data-ho-name>{slides[0]["plain"]}</p>
         </div>
         <p class="ho__price"><small>{f["from"]}</small> <b>{cheapest}</b> <span>{f["month"]}</span></p>
         <div class="ho__acts">
@@ -779,6 +776,56 @@ def footers_like_home(out):
     return used
 
 
+# 2026-12-20 (user): one icon family site-wide — plain line icons on a 48 grid, currentColor, round caps (the homepage
+# Features set). The client's raster icons (img/icons/*.webp) become line drawings of the same thing, and the coloured
+# blocks behind icons (icon-tint / bi-acc / ax__blk) go. Stroke weight is evened out at runtime (landing.js, [data-icn]).
+_LINE_EXTRA = {   # drawings for the raster names the homepage Features set does not have (tools/make_icons.py, without the blocks)
+    'table-chair': '<rect x="15" y="8" width="18" height="12" rx="2"/><path d="M24 20v4M6 24h36M10 24v16M38 24v16M28 24v7h10"/><path d="M31 28h4"/>',
+    'internet': '<path d="M11.3 23.3a18 18 0 0 1 25.4 0M15.5 27.5a12 12 0 0 1 17 0M19.8 31.8a6 6 0 0 1 8.4 0"/><circle cx="24" cy="36" r="2" fill="currentColor"/>',
+    'cleaning': '<rect x="16" y="9" width="12" height="7" rx="1.5"/><path d="M28 12.5h5l-2 4M20 16v4M25 16v4M15 22.5a2.5 2.5 0 0 1 2.5-2.5h9a2.5 2.5 0 0 1 2.5 2.5V40a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z"/>',
+    'community': '<circle cx="17" cy="16" r="5.5"/><path d="M6 38a11 11 0 0 1 22 0"/><circle cx="33" cy="18" r="4.5"/><path d="M28.5 28.6A9 9 0 0 1 42 36.5"/>',
+    'print': '<path d="M14 17V7h20v10"/><rect x="7" y="17" width="34" height="15" rx="3"/><path d="M14 27h20v14H14zM18 32h12M18 36h8"/>',
+    'staff': '<circle cx="24" cy="18" r="7"/><path d="M14 20v-2a10 10 0 0 1 20 0v2"/><rect x="11.5" y="17" width="4" height="7" rx="2"/><rect x="32.5" y="17" width="4" height="7" rx="2"/><path d="M34.5 24v1a4 4 0 0 1-4 4H27M10 42a14 14 0 0 1 28 0"/>',
+    'locker': '<rect x="12" y="6" width="24" height="36" rx="2"/><path d="M24 6v36M19 20v4M29 20v4"/>',
+    'pet': '<circle cx="14" cy="20" r="3.5"/><circle cx="34" cy="20" r="3.5"/><circle cx="20" cy="12" r="3.5"/><circle cx="28" cy="12" r="3.5"/><path d="M24 24c-5 0-10 7-10 12a4 4 0 0 0 6 3l4-2 4 2a4 4 0 0 0 6-3c0-5-5-12-10-12z"/>',
+    'wellbeing': '<path d="M24 40V22M24 30c-8 0-13-6-13-14 8 0 13 6 13 14zM24 26c0-7 4-12 12-12 0 7-4 12-12 12z"/><path d="M15 40h18"/>',
+}
+_ATTR = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"'
+
+
+def _line_set(out):
+    h = (out / 'index.html').read_text()
+    lib = dict(_LINE_EXTRA)
+    for m in re.finditer(r'<li class="fr fr--([\w-]+)"[^>]*><span class="fr__icon" aria-hidden="true"><svg[^>]*>(.*?)</svg>', h, re.S):
+        lib[m.group(1)] = re.sub(r' (?:pathLength="1"|style="--pj:\d+")', '', m.group(2))
+    return lib
+
+
+def icons_unify(html, lib):
+    def img(m):
+        name, cls, w, hh = m.group('n'), (m.group('c') or '').replace(' is-raster', ''), m.group('w'), m.group('h')
+        if name not in lib: return m.group(0)
+        c = f' class="{cls} is-line"' if cls else ' class="is-line"'
+        return f'<svg{c} data-icn viewBox="0 0 48 48" width="{w}" height="{hh}" {_ATTR} aria-hidden="true" focusable="false">{lib[name]}</svg>'
+    html = re.sub(r'<img(?: class="(?P<c>[^"]*)")? src="/img/icons/(?P<n>[\w-]+)\.webp" width="(?P<w>\d+)" height="(?P<h>\d+)"[^>]*>', img, html)
+    def sym(m):
+        name = m.group(2)
+        if name not in lib: return m.group(0)
+        return f'<symbol id="{m.group(1)}" viewBox="0 0 48 48" {_ATTR}>{lib[name]}</symbol>'
+    html = re.sub(r'<symbol id="([\w-]+)" viewBox="0 0 192 192"><image (?:data-)?href="/?img/icons/([\w-]+)\.webp" width="192" height="192"/></symbol>', sym, html)
+    html = re.sub(r'<(?:path|polygon|rect)\b[^>]*(?:fill:\s*var\(--icon-tint|fill:\s*var\(--bi-acc|class="ax__blk")[^>]*/>', '', html)
+    return html
+
+
+def icons_all(out):
+    lib = _line_set(out)
+    for f in sorted(out.rglob('*.html')):
+        if re.search(r'-v[12]/', f.as_posix()):
+            continue
+        h = f.read_text(); n = icons_unify(h, lib)
+        if n != h: f.write_text(n)
+
+
 def finish(out):
     """after every page is written: the homepages get the offices intro + the new concept; returns the assets they use"""
     used = set()
@@ -808,6 +855,7 @@ def finish(out):
         f.write_text(html)
         used |= set(re.findall(r'"/((?:img|assets)/[^"?\s]+)', html)) | set(re.findall(r'/(img/[\w./-]+\.webp)', html))
     used |= footers_like_home(out)
+    icons_all(out)
     import os as _os
     if _os.environ.get('PT_FIX_REPORT'):
         print('pt_fix:', {k[:50]: v for k, v in PT_HITS.items()})
