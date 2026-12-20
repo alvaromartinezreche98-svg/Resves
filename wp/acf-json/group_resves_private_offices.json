@@ -25,7 +25,7 @@
       "type": "text",
       "instructions": "",
       "required": 1,
-      "default_value": "Your next office"
+      "default_value": "Private offices"
     },
     {
       "key": "field_06357d9b15afe",
@@ -34,7 +34,7 @@
       "type": "text",
       "instructions": "",
       "required": 0,
-      "default_value": "in"
+      "default_value": "in the heart of"
     },
     {
       "key": "field_7d26de26f2841",
@@ -53,6 +53,27 @@
       "instructions": "",
       "rows": 3,
       "new_lines": "br"
+    },
+    {
+      "key": "field_e1bfa528abc4f",
+      "label": "Facts under the price",
+      "name": "hero_facts",
+      "type": "repeater",
+      "instructions": "",
+      "layout": "block",
+      "min": 0,
+      "max": 4,
+      "button_label": "Add fact",
+      "sub_fields": [
+        {
+          "key": "field_17a971f2b0ee1",
+          "label": "Fact",
+          "name": "text",
+          "type": "text",
+          "instructions": "",
+          "required": 1
+        }
+      ]
     },
     {
       "key": "field_bdeebae6c2c7e",
@@ -438,12 +459,12 @@
           "label": "Area (m²) — empty = “Area to be confirmed”",
           "name": "area",
           "type": "text",
-          "instructions": "Office 4: leave empty (45 vs 55 m² conflict).",
+          "instructions": "Client, Dec 2026: Office 1 17 · Office 3 30 · Office 4 40 · Offices 3 + 4 70.",
           "required": 0
         },
         {
           "key": "field_5fa7c71331fee",
-          "label": "Desks",
+          "label": "Capacity (people)",
           "name": "desks",
           "type": "number",
           "instructions": ""
@@ -501,6 +522,130 @@
           "key": "field_521760643844b",
           "label": "Button (default: Request a quote)",
           "name": "cta",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_3cb1e039eba37",
+      "label": "Premium Team Space (client, Dec 2026)",
+      "name": "team_space",
+      "type": "group",
+      "instructions": "",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_14c5a93d60d63",
+          "label": "Eyebrow",
+          "name": "label",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_465b1b6f96062",
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 1,
+          "default_value": "Premium Team Space"
+        },
+        {
+          "key": "field_f3b62157963f0",
+          "label": "Text",
+          "name": "text",
+          "type": "textarea",
+          "instructions": "",
+          "rows": 3,
+          "new_lines": "br"
+        },
+        {
+          "key": "field_5c43d8c5aa319",
+          "label": "Photo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "return_format": "id",
+          "preview_size": "medium"
+        },
+        {
+          "key": "field_493b6bddd366a",
+          "label": "Area (m², approx.)",
+          "name": "area",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "default_value": "90"
+        },
+        {
+          "key": "field_e030ee0a67c3e",
+          "label": "Capacity (people)",
+          "name": "people",
+          "type": "number",
+          "instructions": ""
+        },
+        {
+          "key": "field_a05d0a787d7bb",
+          "label": "Tables line",
+          "name": "tables",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "default_value": "large eight-person tables"
+        },
+        {
+          "key": "field_21212278b5abe",
+          "label": "Features",
+          "name": "features",
+          "type": "repeater",
+          "instructions": "",
+          "layout": "block",
+          "min": 0,
+          "max": 8,
+          "button_label": "Add feature",
+          "sub_fields": [
+            {
+              "key": "field_301737354abe9",
+              "label": "Feature",
+              "name": "text",
+              "type": "text",
+              "instructions": "",
+              "required": 1
+            }
+          ]
+        },
+        {
+          "key": "field_71bd7425d61ae",
+          "label": "Price / month",
+          "name": "price",
+          "type": "text",
+          "instructions": "Indicative (€6,000 + VAT) until the client confirms.",
+          "required": 0
+        },
+        {
+          "key": "field_e6bbbca02a654",
+          "label": "Price label",
+          "name": "price_label",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "default_value": "Indicative price"
+        },
+        {
+          "key": "field_f838839d7cd23",
+          "label": "Button · visit",
+          "name": "cta_visit",
+          "type": "link",
+          "instructions": "",
+          "return_format": "array"
+        },
+        {
+          "key": "field_8b57d9beff073",
+          "label": "Button · quote",
+          "name": "cta_quote",
           "type": "link",
           "instructions": "",
           "return_format": "array"
@@ -921,5 +1066,5 @@
   "active": true,
   "description": "/private-offices/ · /pt/escritorios-privados/",
   "show_in_rest": 1,
-  "modified": 0
+  "modified": 1797148667
 }

@@ -20,7 +20,7 @@ REDIRECTS = [('/', '/private-offices/'), ('/pt/', '/pt/escritorios-privados/')] 
 
 
 EXPLORE = {'en': [('offices', 'Private offices'), ('included', "What's included"), ('location', 'Location'), ('quote', 'Get a quote')],
-           'pt': [('offices', 'Escritórios privados'), ('included', 'Serviços incluídos'), ('location', 'Localização'), ('quote', 'Peça uma proposta')]}
+           'pt': [('offices', 'Escritórios privados'), ('included', 'Serviços incluídos'), ('location', 'Localização'), ('quote', 'Pede uma proposta')]}
 
 
 def explore(html, dest):
@@ -33,7 +33,27 @@ def explore(html, dest):
     return re.sub(r'(<nav class="fe__col"[^>]*>\s*<h2 class="fe__h">[^<]*</h2>\s*<ul>).*?(\s*</ul>)', lambda m: m.group(1) + items + m.group(2), html, count=1, flags=re.S)
 
 
+NAV = {'en': [('offices', 'Offices'), ('included', "What's included"), ('community', 'Reviews'), ('location', 'Location'), ('faq', 'FAQ')],
+       'pt': [('offices', 'Escritórios'), ('included', 'Incluído'), ('community', 'Avaliações'), ('location', 'Localização'), ('faq', 'FAQ')]}
+
+
+def anchors(html, dest):
+    """Client-review preview (2026-12-16): the header menu points to this page's own sections, as in the first
+    landing; nothing on the page leads to pages that aren't published (contact fallbacks go to the quote form)."""
+    if dest not in ('private-offices/index.html', 'pt/escritorios-privados/index.html'):
+        return html
+    lang = 'pt' if dest.startswith('pt/') else 'en'
+    items = ''.join(f'\n        <li><a href="#{a}">{t}</a></li>' for a, t in NAV[lang])
+    html = re.sub(r'(<nav class="lp-nav"[^>]*>\s*<ul>).*?(\s*</ul>)', lambda m: m.group(1) + items + m.group(2), html, count=1, flags=re.S)
+    html = re.sub(r'href="/(?:contact|pt/contacto)/"', 'href="#quote"', html)
+    # client review copy: no entrance / scroll motion (client email §1: no waiting for content), see landing.css html.no-motion
+    html = re.sub(r'<html lang="([^"]+)">', r'<html lang="\1" class="no-motion">', html, count=1)
+    html = re.sub(r'(<a class="btn btn--primary btn--sm lp-header__cta") href="[^"]*"', r'\1 href="#quote"', html)
+    return html
+
+
 def apply(html, dest=''):
+    html = anchors(html, dest)
     # the logo: a mark, not a link
     def unlink(m):
         tag = m.group(0)

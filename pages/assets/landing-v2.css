@@ -1,0 +1,207 @@
+/* Offices landing v2 (client feedback, Dec 2026) — compact, photo-led, no scroll or entrance motion.
+   Loaded after app.css, only on the two offices landings (tools/landing_v2.py). Tokens from design-system/tokens.css. */
+
+.lv {
+  --lv-pad: clamp(3rem, 2rem + 3.5vw, 5.5rem);          /* section padding: was up to 12rem */
+  --lv-gap: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
+  --lv-line: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --lv-card: var(--color-bg-light);
+  --lv-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --lv-h2: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
+  --lv-h3: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  background: var(--color-bg-soft);
+}
+.lv *, .lv *::before, .lv *::after { animation: none; }
+.lv-sec { padding-block: var(--lv-pad); }
+.lv-sec--tight { padding-block: 0 var(--lv-pad); }
+.lv-sec--alt { background: var(--color-bg-alt); }
+
+/* type */
+.lv .lv-eyebrow { margin: 0 0 var(--space-3); color: var(--color-label, inherit); }
+.lv-h2 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--lv-h2); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.lv-h3 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--lv-h3); line-height: 1.25; }
+.lv-lead { font-size: var(--text-lead); line-height: 1.4; color: var(--color-text); }
+.lv p { margin: 0 0 var(--space-3); }
+.lv p:last-child { margin-bottom: 0; }
+.lv-head { display: grid; gap: var(--space-4) var(--space-8); margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.lv-head__side { color: var(--color-text-body); max-width: 36rem; }
+@media (min-width: 900px) { .lv-head--row { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; } }
+.lv-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* 01 hero: copy + the offices film side by side; on phones the film first, compact */
+.lv-hero { padding-block: calc(var(--header-h, 72px) + var(--space-5)) var(--space-6); }
+.lv-hero__grid { display: grid; gap: var(--space-6); align-items: center; }
+.lv-hero__copy { display: grid; justify-items: start; }
+.lv-hero__title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--lv-h1); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.lv-hero__l2 { display: block; }
+.lv-hero__l2 small { font-size: 0.55em; font-weight: var(--weight-regular); letter-spacing: 0; text-transform: uppercase; vertical-align: 0.2em; }
+.lv-hero__sub { font-size: var(--text-lead); line-height: 1.4; color: var(--color-text-body); max-width: 30rem; }
+.lv-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: var(--space-2) 0 var(--space-4); }
+.lv-price__from, .lv-price__per { font-family: var(--font-label); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+.lv-price b { font-family: var(--font-display); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1; }
+.lv-facts { display: grid; gap: var(--space-2); margin: 0 0 var(--space-5); padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-text-body); }
+.lv-facts li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.lv-facts svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-primary, currentColor); }
+.lv-hero__media { position: relative; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 4 / 3; background: var(--color-bg-alt); }
+.lv-hero__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lv-film-btn { position: absolute; right: var(--space-3); bottom: var(--space-3); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--ink, #151A16) 55%, transparent); color: #fff; cursor: pointer; transition: background-color 160ms ease; }
+.lv-film-btn:hover { background: color-mix(in srgb, var(--ink, #151A16) 75%, transparent); }
+.lv-film-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.lv-film-btn__i { width: 12px; height: 14px; border-inline: 4px solid currentColor; box-sizing: border-box; }
+.lv-film-btn[aria-pressed="true"] .lv-film-btn__i { width: 0; height: 0; border: 0; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.lv-trust { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-6) 0 0; padding: var(--space-4) 0 0; list-style: none; border-top: 1px solid var(--lv-line);
+  font-size: var(--text-sm); color: var(--color-text-muted); }
+.lv-trust b { color: var(--color-text); }
+@media (max-width: 899px) {
+  .lv-hero__media { order: -1; aspect-ratio: 16 / 10; }
+  .lv-hero { padding-top: calc(var(--header-h, 64px) + var(--space-3)); }
+}
+@media (min-width: 900px) {
+  .lv-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); }
+  .lv-hero__media { aspect-ratio: 5 / 4; max-height: calc(100svh - var(--header-h, 72px) - 7rem); width: 100%; }
+}
+
+/* 02 offices: photo cards */
+.lv-offices { padding-top: var(--space-7); }
+.lv-offices__grid { display: grid; gap: var(--lv-gap); }
+@media (min-width: 640px) { .lv-offices__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .lv-offices__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lv-office { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-card); background: var(--lv-card); box-shadow: 0 1px 0 var(--lv-line); }
+.lv-office__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-bg-alt); }
+.lv-office__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) { .lv-office:hover .lv-office__pic img { transform: scale(1.03); } }
+.lv-office__body { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); padding: var(--space-5); }
+.lv-office__name { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-label); font-size: var(--text-label); font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; }
+.lv-tag { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-bg-sage); font-size: 0.6875rem; letter-spacing: 0.06em; }
+.lv-office__spec { display: flex; gap: var(--space-4); margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.lv-office__spec b { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--color-text); }
+.lv-office__price { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.lv-office__price b { font-family: var(--font-display); font-size: var(--text-h5); color: var(--color-text); }
+.lv-office__desc { flex: 1; font-size: var(--text-sm); color: var(--color-text-body); }
+.lv-office__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-2); }
+.lv-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.lv-link svg { width: 14px; height: 14px; transition: transform 160ms ease; }
+.lv-link:hover svg { transform: translateX(3px); }
+
+/* 03 Premium Team Space: the premium offer, a dark band, photo-led */
+.lv-team { display: grid; overflow: hidden; border-radius: var(--radius-card); background: var(--color-surface-darkest); color: var(--color-text-on-dark); }
+.lv-team__pic { margin: 0; aspect-ratio: 3 / 2; }
+.lv-team__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lv-team__body { display: grid; align-content: center; gap: var(--space-3); padding: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.lv-team__body > * { margin: 0; }
+.lv-team .lv-eyebrow { color: var(--color-text-muted-on-dark); margin: 0; }
+.lv-team__facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: var(--space-2) 0; padding: var(--space-3) 0; list-style: none; border-block: 1px solid var(--color-line-on-dark); }
+.lv-team__facts b { font-family: var(--font-display); font-size: var(--text-h4); }
+.lv-team__facts span { font-size: var(--text-sm); }
+.lv-team__list { display: grid; gap: var(--space-1); padding-left: 1.1em; font-size: var(--text-sm); color: var(--color-text-muted-on-dark); }
+.lv-team__price { font-size: var(--text-sm); color: var(--color-text-muted-on-dark); }
+.lv-team__price span:first-child { display: block; font-family: var(--font-label); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; }
+.lv-team__price b { font-family: var(--font-display); font-size: var(--text-h4); color: var(--color-text-on-dark); }
+@media (min-width: 900px) { .lv-team { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .lv-team__pic { aspect-ratio: auto; min-height: 100%; } }
+
+/* 04 included: three compact columns with the icon lists */
+.lv-inc__grid { display: grid; gap: var(--space-6) var(--lv-gap); }
+@media (min-width: 760px) { .lv-inc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lv-inc__col { padding: var(--space-5); border-radius: var(--radius-card); background: var(--lv-card); }
+.lv .lv-inc .wi__list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.lv .lv-inc .wi__list li { display: flex; align-items: center; gap: var(--space-3); opacity: 1; transform: none; font-size: var(--text-sm); color: var(--color-text-body); }
+.lv .lv-inc .wi__icon, .lv .lv-loc .wi__icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-bg-sage); color: var(--color-text); }
+.lv .lv-inc .wi__icon svg, .lv .lv-loc .wi__icon svg { width: 20px; height: 20px; }
+
+
+/* 05 identity, community, reviews */
+.lv-id__grid { display: grid; gap: var(--space-6); align-items: center; }
+@media (min-width: 900px) { .lv-id__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); } }
+.lv-id__copy p { color: var(--color-text-body); max-width: 34rem; }
+.lv-id__copy .lv-h2 { margin-bottom: var(--space-4); }
+.lv-rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.lv-rating b { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--color-text); }
+.lv-stars { display: inline-flex; gap: 2px; color: var(--color-accent); }
+.lv-stars svg { width: 18px; height: 18px; fill: currentColor; }
+.lv-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.lv-mosaic__i { margin: 0; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 4 / 3; }
+.lv-mosaic__i img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lv-mosaic__i--0 { grid-column: span 2; aspect-ratio: 16 / 7; }
+.lv-reviews__title { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.lv-reviews { display: grid; gap: var(--lv-gap); }
+@media (min-width: 900px) { .lv-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lv-review { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: var(--space-5); border-radius: var(--radius-card); background: var(--lv-card); }
+.lv-review blockquote { flex: 1; margin: 0; font-size: var(--text-sm); line-height: 1.55; color: var(--color-text-body); }
+.lv-review figcaption { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+.lv-review figcaption small { display: block; color: var(--color-text-muted); }
+.lv-review__av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-bg-sage); font-family: var(--font-label); font-size: 0.8125rem; }
+
+/* 06 location: copy + the drawn map */
+.lv-loc__grid { display: grid; gap: var(--space-6); align-items: center; }
+@media (min-width: 900px) { .lv-loc__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); } }
+.lv-loc__copy > p { color: var(--color-text-body); max-width: 34rem; }
+.lv-loc__list { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.lv-loc__list li { display: flex; align-items: center; gap: var(--space-3); }
+.lv .lv-loc__map { position: relative; display: block; min-height: 0; height: auto; padding: 0; }
+.lv .lv-loc__map .og__map { position: relative; inset: auto; display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; border-radius: var(--radius-card); opacity: 1; transform: none; clip-path: none; }
+.lv .lv-loc__map .og__map > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 07 FAQ + 08 quote: the existing sections, tighter */
+.lv-page .fq, .lv-page .qm { padding-block: var(--lv-pad, 4.5rem); }
+
+/* phones: one bottom bar (price + WhatsApp + quote), no floating WhatsApp over the content */
+.lv-bar-wa { display: none; }
+@media (max-width: 767px) {
+  .lv-page .fab-wa { display: none; }
+  .lv-page .quote-bar { gap: var(--space-3); }
+  .lv-bar-wa { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; }
+  .lv-bar-wa svg { width: 22px; height: 22px; }
+}
+
+/* the footer without the final banner */
+.lv-page .fe--clean .fe__foot { padding-top: var(--space-8); }
+.lv-page .preloader { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .lv * { transition: none !important; } }
+
+/* ---- beat the old page's global heading / section rules (they use long :root chains) */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv-hero__title { font-size: var(--lv-h1); line-height: 1.04; text-transform: none; letter-spacing: -0.025em; margin: 0 0 var(--space-4); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv-hero__l2 small { font-size: 0.5em; text-transform: uppercase; letter-spacing: 0.04em; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv-h2, :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .fq h2, :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .qm h2 { font-size: var(--lv-h2, clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)); line-height: 1.1; text-transform: none; letter-spacing: -0.015em; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv-h3 { font-size: var(--lv-h3); text-transform: none; letter-spacing: 0; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv-team .lv-eyebrow { color: var(--color-text-muted-on-dark); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .fq { padding-block: var(--lv-pad-x, clamp(3rem, 2rem + 3.5vw, 5.5rem)) 0; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .qm { padding-block: clamp(3rem, 2rem + 3.5vw, 5.5rem); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .fe__word { display: none; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .fe--clean .fe__foot { padding-top: var(--space-8); }
+
+/* icons: the line drawings (the client likes this graphic language), drawn, no stroke animation */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .wi__icon .wi__ic { display: none; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .wi__icon .wi__line { display: block; position: static; width: 24px; height: 24px; opacity: 1; transform: none; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .wi__icon .wi__line path { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; animation: none; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .lv-inc .wi__list li { padding: var(--space-2) 0; border: 0; min-height: 0; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .lv-inc .wi__icon, :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .lv-loc .wi__icon { width: 40px; height: 40px; position: static; }
+/* header over the light hero: dark text from the start (the old hero was a dark film) */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lp-header, :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lp-header .site-logo, :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lp-header .lp-nav a { color: var(--color-text); text-shadow: none; }
+
+/* the old page sizes section headings and gaps with !important rules driven by these variables: set them for v2 */
+body.lp.lv-page { --fs-sec: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); --fs-h2: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); --sec-gap: 0px; }
+.lv .lv-h2, .lv .fq h2, .lv .qm h2, .lv .lv-hero__title, .lv .lv-h3 { text-transform: none !important; }
+/* sections: their padding is forced to 0 by the old sheet, so the inner container carries the spacing */
+.lv-sec > .container { padding-block: var(--lv-pad); }
+.lv-sec--tight > .container { padding-block: 0 var(--lv-pad); }
+.lv-offices > .container { padding-top: var(--space-6); }
+.lv-hero__l2 { white-space: nowrap; }
+body.lp.lv-page .lv .lv-hero__l2 small { font-size: 0.42em; letter-spacing: 0.06em; vertical-align: 0.35em; }
+.lv .lv-loc__map .og__map { aspect-ratio: 1 / 1; max-height: 520px; }
+body.lp.lv-page .fe--clean .fe__foot { padding-top: var(--space-7); }
+@media (max-width: 420px) { .lv-hero__l2 { white-space: normal; } }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .lv .lv-loc__map .og__map { position: relative; inset: auto; height: clamp(320px, 40vw, 460px); aspect-ratio: auto; max-height: none; border-radius: var(--radius-card); overflow: hidden; }
+@media (max-width: 639px) {
+  .lv-office__pic { aspect-ratio: 16 / 9; }
+  .lv-office__body { padding: var(--space-4) var(--space-5) var(--space-5); }
+  .lv-office__desc { flex: none; }
+  .lv-team__pic { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 767px) { body.lp.lv-page .quote-bar .quote-bar__info .label { display: none; } }
+/* guidelines pass: anchors clear the sticky header; figures line up */
+.lv section[id], .lv-page #quote, .lv-page #faq { scroll-margin-top: calc(var(--header-h, 72px) + var(--space-4)); }
+.lv-price b, .lv-office__spec b, .lv-office__price b, .lv-team__facts b, .lv-team__price b { font-variant-numeric: tabular-nums lining-nums; }
+.lv a, .lv button { touch-action: manipulation; }
+@media (max-width: 767px) { :root:root:root:root:root:root:root:root:root:root:root:root:root:root body.lp.lv-page .quote-bar .quote-bar__info .label { display: none; } }

@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202611200907">
 <link rel="stylesheet" href="assets/landing.css?v=202611200907">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": "https://schema.org/CoworkingSpace", "@id": "https://resvescowork.pt/#business", "name": "Resvés Cowork", "url": "https://resvescowork.pt/", "inLanguage": "en-GB", "image": "https://resvescowork.pt/img/og-private-offices.jpg", "telephone": "+351932034939", "email": "hello@resvescowork.pt", "address": {"@type": "PostalAddress", "streetAddress": "Rua Saraiva de Carvalho 1C", "postalCode": "1250-240", "addressLocality": "Lisboa", "addressRegion": "Lisboa", "addressCountry": "PT"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.71853, "longitude": -9.15784}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}], "priceRange": "€1,100–€3,100 / month + VAT", "makesOffer": [{"@type": "Offer", "name": "Office 1", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 1", "description": "Private office, 17 m²"}}, {"@type": "Offer", "name": "Office 3", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1450, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 3", "description": "Private office, 25 m²"}}, {"@type": "Offer", "name": "Office 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1650, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 4", "description": "Private office"}}, {"@type": "Offer", "name": "Offices 3 + 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 3100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Offices 3 + 4", "description": "Private office, 70 m²"}}]}
+{"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": "https://schema.org/CoworkingSpace", "@id": "https://resvescowork.pt/#business", "name": "Resvés Cowork", "url": "https://resvescowork.pt/", "inLanguage": "en-GB", "image": "https://resvescowork.pt/img/og-private-offices.jpg", "telephone": "+351932034939", "email": "hello@resvescowork.pt", "address": {"@type": "PostalAddress", "streetAddress": "Rua Saraiva de Carvalho 1C", "postalCode": "1250-240", "addressLocality": "Lisboa", "addressRegion": "Lisboa", "addressCountry": "PT"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.71853, "longitude": -9.15784}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}], "priceRange": "€1,100–€3,100 / month + VAT", "makesOffer": [{"@type": "Offer", "name": "Office 1", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 1", "description": "Private office, 17 m²"}}, {"@type": "Offer", "name": "Office 3", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1450, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 3", "description": "Private office, 30 m²"}}, {"@type": "Offer", "name": "Office 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 1650, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Office 4", "description": "Private office, 40 m²"}}, {"@type": "Offer", "name": "Offices 3 + 4", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 3100, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Offices 3 + 4", "description": "Private office, 70 m²"}}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://resvescowork.pt/"}, {"@type": "ListItem", "position": 2, "name": "Private offices", "item": "https://resvescowork.pt/private-offices/"}]}
@@ -67,7 +67,7 @@
         document.documentElement.classList.add('m-js');
         setTimeout(function () { if (!document.documentElement.classList.contains('m-live')) document.documentElement.classList.remove('m-js'); }, 3500);
       }
-      if (!reduce && (force || !seen)) {
+      if (!reduce && force) {   /* 2026-12-18: off by default (client: no waiting before the content) — ?intro=1 still plays it */
         document.documentElement.classList.add('is-preloading');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         /* the intro's motion engine, only when the intro plays (GSAP + MorphSVG, self-hosted next to the stylesheet) */
@@ -182,9 +182,9 @@
              played a touch slower; poster = each clip's first frame. Source is 480p: replace with the
              original file when the client sends it (Q49). -->
         <div class="hs hs--video is-on" data-hs data-duration="4.3"><video data-rate="0.85" data-len="3.7" data-start="0" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="img/hero/hero-office-door.webp" data-src-mp4="img/hero/hero-office-door.mp4" data-src-sm="img/hero/hero-office-door-640.mp4"></video></div>
-        <div class="hs hs--video" data-hs data-duration="4.1"><video data-rate="0.85" data-len="3.5" data-start="0" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="img/hero/hero-reception.webp" data-src-mp4="img/hero/hero-reception.mp4" data-src-sm="img/hero/hero-reception-640.mp4"></video></div>
+        <div class="hs hs--video" data-hs data-duration="2.7"><video data-rate="0.85" data-len="1.9" data-start="0" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="img/hero/hero-office-team.webp" data-src-mp4="img/hero/hero-office-team.mp4" data-src-sm="img/hero/hero-office-team-640.mp4"></video></div>
         <div class="hs hs--video" data-hs data-duration="4.1"><video data-rate="0.85" data-len="3.5" data-start="0" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="img/hero/hero-office-desks.webp" data-src-mp4="img/hero/hero-office-desks.mp4" data-src-sm="img/hero/hero-office-desks-640.mp4"></video></div>
-        <div class="hs hs--video" data-hs data-duration="3.9"><video data-rate="0.85" data-len="3.3" data-start="0" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="img/hero/hero-entrance.webp" data-src-mp4="img/hero/hero-entrance.mp4" data-src-sm="img/hero/hero-entrance-640.mp4"></video></div>
+        <div class="hs hs--video" data-hs data-duration="3.9"><video data-rate="0.85" data-len="3.3" data-start="0" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="img/hero/hero-office-rooms.webp" data-src-mp4="img/hero/hero-office-rooms.mp4" data-src-sm="img/hero/hero-office-rooms-640.mp4"></video></div>
         <div class="sf-hero__shade" aria-hidden="true"></div>
       </div>
 
@@ -195,17 +195,18 @@
         <div class="container uh__inner">
           <div class="uh__block">
           <p class="uh__kicker sf-in" style="--d:1" data-acf="hero_label">Private Offices · Lisbon</p>
-          <h1 id="hero-title" class="uh__title" data-acf="hero_title"><span class="uh__l1 sf-hero__half sf-hero__half--a"><span class="ln"><span>Your <small class="heading-aside">next</small> office</span></span></span> <span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em><small class="heading-aside">in</small> <span class="uh__hl">Lisbon</span></em></span></span></h1>
+          <h1 id="hero-title" class="uh__title" data-acf="hero_title"><span class="uh__l1 sf-hero__half sf-hero__half--a"><span class="ln"><span>Private offices</span></span></span> <span class="uh__rule" aria-hidden="true"></span> <span class="uh__l2 sf-hero__half sf-hero__half--b"><span class="ln"><em><small class="heading-aside">in the heart of</small> <span class="uh__hl">Lisbon</span></em></span></span></h1>
           </div>
           <div class="uh__foot sf-in" style="--d:6">
             <div class="uh__glass">
               <p class="uh__sub" data-acf="hero_subtitle">A <mark class="uh__mark">private</mark> space for your team.<br>Everything else, taken care of.</p>
               <p class="uh__price" data-acf="hero_price"><span class="uh__from">From</span> <b>€1,100</b> <span class="uh__per">/ office / month + VAT</span></p>
+              <ul class="uh__facts" data-acf="hero_facts"><li>Campo de Ourique, 5 min from Rato</li><li>Offices for up to 20 people · Team space for 24</li><li>Fully equipped, move-in ready, services included</li></ul>
             </div>
             <div class="uh__offer">
               <div class="uh__actions">
-                <a class="btn btn--primary" data-acf="hero_cta_quote" href="#quote">Get your quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--on-dark" href="/#contact" data-open-dialog="visit" data-plan="private-office" data-acf="hero_cta">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--primary" href="/#contact" data-open-dialog="visit" data-plan="private-office" data-acf="hero_cta">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--on-dark" data-acf="hero_cta_quote" href="#quote">Request a quote</a>
               </div>
             </div>
             <!-- the film plays as one continuous video (the clips cut straight into each other); only pause / play, the band's last column -->
@@ -236,8 +237,8 @@
           <p class="un__text" data-words data-acf="intro_text">Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.</p>
           <p class="lp-price" data-acf="options.price_from"><span class="lp-price__from">From</span> <b>€1,100</b> <span class="lp-price__per">/ office / month + VAT</span></p>
           <div class="actions" data-page-cta>
-            <a class="btn btn--primary" data-acf="intro_cta_quote" href="#quote">Get your quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--outline" data-acf="intro_cta_visit" href="/#contact" data-open-dialog="visit" data-plan="private-office">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--primary" data-acf="intro_cta_visit" href="/#contact" data-open-dialog="visit" data-plan="private-office">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline" data-acf="intro_cta_quote" href="#quote">Request a quote</a>
           </div>
         </div>
       </div>
@@ -320,23 +321,23 @@
             <article class="po2__col reveal" style="--i:0" aria-labelledby="po-office1">
               <h3 class="po2__name" id="po-office1">Office 1</h3>
               <p class="po2__area"><span class="po2__fig">17</span><span class="po2__unit">m²</span></p>
-              <p class="po2__desks">6 desks</p>
+              <p class="po2__desks">6 people</p>
               <p class="po2__price"><b>€1,100</b> <span>/ month + VAT</span></p>
               <p class="po2__desc">A comfortable private office for a small team.</p>
               <a class="po2__link link" href="#quote" data-office="Office 1">Request a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </article>
             <article class="po2__col reveal" style="--i:1" aria-labelledby="po-office3">
               <h3 class="po2__name" id="po-office3">Office 3</h3>
-              <p class="po2__area"><span class="po2__fig">25</span><span class="po2__unit">m²</span></p>
-              <p class="po2__desks">8 desks</p>
+              <p class="po2__area"><span class="po2__fig">30</span><span class="po2__unit">m²</span></p>
+              <p class="po2__desks">8 people</p>
               <p class="po2__price"><b>€1,450</b> <span>/ month + VAT</span></p>
               <p class="po2__desc">More room for your team and everyday collaboration.</p>
               <a class="po2__link link" href="#quote" data-office="Office 3">Request a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </article>
             <article class="po2__col reveal" style="--i:2" aria-labelledby="po-office4">
               <h3 class="po2__name" id="po-office4">Office 4</h3>
-              <p class="po2__area po2__area--tbc" title="To confirm with the client: 45 or 55 m²"><span class="po2__fig" aria-hidden="true">—</span><span class="po2__unit" aria-hidden="true">m²</span><span class="visually-hidden">Area to be confirmed</span></p>
-              <p class="po2__desks">12 desks</p>
+              <p class="po2__area"><span class="po2__fig">40</span><span class="po2__unit">m²</span></p>
+              <p class="po2__desks">12 people</p>
               <p class="po2__price"><b>€1,650</b> <span>/ month + VAT</span></p>
               <p class="po2__desc">A spacious environment for larger teams.</p>
               <a class="po2__link link" href="#quote" data-office="Office 4">Request a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -344,17 +345,39 @@
             <article class="po2__col po2__col--combined reveal" style="--i:3" aria-labelledby="po-offices34">
               <h3 class="po2__name" id="po-offices34">Offices 3 + 4</h3>
               <p class="po2__area"><span class="po2__fig">70</span><span class="po2__unit">m²</span></p>
-              <p class="po2__desks">20 desks</p>
+              <p class="po2__desks">20 people</p>
               <p class="po2__price"><b>€3,100</b> <span>/ month + VAT</span></p>
               <p class="po2__desc">A combined space for teams that need room to grow together.</p>
               <a class="po2__link link" href="#quote" data-office="Offices 3 + 4">Request a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </article>
           </div>
+          <article class="po2__team on-dark" data-tone="dark" data-acf="team_space" aria-labelledby="po-team">
+            <figure class="po2__team-pic"><img src="img/team-space-upper-floor-1600.webp" srcset="img/team-space-upper-floor-800.webp 800w, img/team-space-upper-floor-1600.webp 1600w, img/team-space-upper-floor-2400.webp 2400w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1067" alt="Open-plan team space on the upper floor, with long shared tables and daylight from the entrance" loading="lazy" decoding="async"></figure>
+            <div class="po2__team-body">
+              <p class="label po2__team-label">Upper floor · Open plan · Natural light</p>
+              <h3 class="po2__team-name" id="po-team">Premium Team Space</h3>
+              <p class="po2__team-text">An open-plan area on the upper floor, near the entrance, with generous space and abundant natural light, rented as a whole to a single company or team.</p>
+              <ul class="po2__team-facts">
+                <li><span class="po2__fig">90</span><span class="po2__unit">m² approx.</span></li>
+                <li><span class="po2__fig">24</span><span class="po2__unit">people</span></li>
+                <li><span class="po2__fig">3</span><span class="po2__unit">large eight-person tables</span></li>
+              </ul>
+              <ul class="po2__team-list">
+                <li>Dedicated exclusively to your team, in an independent area, without a full physical separation from the other coworking areas</li>
+                <li>Access to Resvés' shared amenities and facilities</li>
+              </ul>
+              <p class="po2__team-price"><span class="po2__team-from">Indicative price</span> <b>€6,000</b> <span>/ month + VAT</span></p>
+              <div class="actions">
+                <a class="btn btn--primary" href="/#contact" data-open-dialog="visit" data-plan="Premium Team Space">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--on-dark" href="#quote" data-office="Premium Team Space">Request a quote</a>
+              </div>
+            </div>
+          </article>
           <div class="po2__foot reveal" data-page-cta>
             <p class="po2__foot-title" data-acf="offices_cta">Let's find your space</p>
             <div class="actions">
-              <a class="btn btn--primary" data-acf="offices_cta_quote" href="#quote">Request a quote<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--outline" data-acf="offices_cta_visit" href="/#contact" data-open-dialog="visit" data-plan="private-office">Book a visit</a>
+              <a class="btn btn--primary" data-acf="offices_cta_visit" href="/#contact" data-open-dialog="visit" data-plan="private-office">Book a visit<svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--outline" data-acf="offices_cta_quote" href="#quote">Request a quote</a>
             </div>
           </div>
         </div>
@@ -503,11 +526,11 @@
         <div class="qm__form qm__in" style="--k:2">
           <form class="form" data-validate novalidate action="/thank-you/quote/" data-acf="quote_form">
             <input type="hidden" name="service" value="private-office">
-            <input type="hidden" name="office" value="" data-office-field>
-            <div class="form-grid">
+                        <div class="form-grid">
               <div class="field"><label class="field__label" for="q-name">Name</label><input class="field__input" id="q-name" name="name" autocomplete="name" required aria-describedby="q-name-e"><span class="field__error" id="q-name-e">Please add your name.</span></div>
               <div class="field"><label class="field__label" for="q-email">Work email</label><input class="field__input" id="q-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" spellcheck="false" required aria-describedby="q-email-e"><span class="field__error" id="q-email-e">Please add an email we can reply to.</span></div>
               <div class="field"><label class="field__label" for="q-co">Company name <span class="opt">(optional)</span></label><input class="field__input" id="q-co" name="company" autocomplete="organization"></div><div class="field"><label class="field__label" for="q-date">When would you like to move in?</label><input class="field__input" id="q-date" name="move_in" type="date" data-min-today required aria-describedby="q-date-e"><span class="field__error" id="q-date-e">Please pick a date.</span></div>
+              <div class="field field--select"><label class="field__label" for="q-office">Which space are you interested in?</label><span class="sel"><select class="field__input" id="q-office" name="office" data-office-field required aria-describedby="q-office-e"><option value="" disabled selected>Choose one</option><option value="Office 1">Office 1 · 17 m² · 6 people</option><option value="Office 3">Office 3 · 30 m² · 8 people</option><option value="Office 4">Office 4 · 40 m² · 12 people</option><option value="Offices 3 + 4">Offices 3 + 4 · 70 m² · 20 people</option><option value="Premium Team Space">Premium Team Space · 90 m² · 24 people</option><option value="not-sure">Not sure yet</option></select></span><span class="field__error" id="q-office-e">Please choose a space.</span></div>
               <fieldset class="field field--pills span-2"><legend class="field__label" id="q-size">How many people are on your team?</legend><div class="pills" role="presentation" data-acf="quote_form.team_sizes"><label class="pill"><input type="radio" name="team_size" value="1–2" required aria-describedby="q-size-e"><span>1–2</span></label><label class="pill"><input type="radio" name="team_size" value="3–5" aria-describedby="q-size-e"><span>3–5</span></label><label class="pill"><input type="radio" name="team_size" value="6–10" aria-describedby="q-size-e"><span>6–10</span></label><label class="pill"><input type="radio" name="team_size" value="11–20" aria-describedby="q-size-e"><span>11–20</span></label><label class="pill"><input type="radio" name="team_size" value="20+" aria-describedby="q-size-e"><span>20+</span></label></div><span class="field__error" id="q-size-e">Please add your team size.</span></fieldset>
               <div class="field span-2"><label class="field__label" for="q-msg">Tell us more about what you're looking for <span class="opt">(optional)</span></label><textarea class="field__input" id="q-msg" name="message" rows="2" placeholder="Desks, budget, anything that matters to you…"></textarea></div>
             </div>
@@ -588,7 +611,7 @@
 
 <div class="quote-bar" role="region" aria-label="Quick quote">
   <div class="quote-bar__info"><span class="label">Private offices</span><span class="quote-bar__price">From <b>€1,100</b> / office / month + VAT</span></div>
-  <a class="btn btn--primary btn--sm" href="#quote">Get your quote</a>
+  <a class="btn btn--primary btn--sm" href="#quote">Request a quote</a>
 </div>
 
 <a class="fab-wa" href="https://wa.me/351932034939" rel="noopener" aria-label="Ask on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab-wa__label">Ask on WhatsApp</span></a>

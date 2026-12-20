@@ -245,6 +245,8 @@ Location: /private-offices/ · /pt/escritorios-privados/
 | `hero_title_line2` | text | H1 · second line |
 | `hero_title_accent` | text | H1 · coloured word |
 | `hero_subtitle` | textarea | Subtitle |
+| `hero_facts` | repeater | Facts under the price |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | text | Fact *(required)* |
 | `hero_cta` | link | Button |
 | `hero_note` | text | Note link text |
 | `hero_slides` | repeater | Hero · slides — PENDING Q27: clips with members’ faces only after the client confirms consent. |
@@ -286,14 +288,28 @@ Location: /private-offices/ · /pt/escritorios-privados/
 | `offices_available` | text | Badge (availability) — PENDING: “Free from January 2027” needs the client’s OK. |
 | `offices` | repeater | Offices |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `area` | text | Area (m²) — empty = “Area to be confirmed” — Office 4: leave empty (45 vs 55 m² conflict). |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `desks` | number | Desks |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `area` | text | Area (m²) — empty = “Area to be confirmed” — Client, Dec 2026: Office 1 17 · Office 3 30 · Office 4 40 · Offices 3 + 4 70. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `desks` | number | Capacity (people) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `price` | text | Price / month (e.g. €1,100) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `fit` | text | For whom (e.g. For a small team.) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `status` | select | Status |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `available_from` | text | Available from |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `gallery` | gallery | Photos — PENDING: which photo shows which office. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `cta` | link | Button (default: Request a quote) |
+| `team_space` | group | Premium Team Space (client, Dec 2026) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `label` | text | Eyebrow |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `name` | text | Name *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `image` | image | Photo |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `area` | text | Area (m², approx.) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `people` | number | Capacity (people) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `tables` | text | Tables line |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `features` | repeater | Features |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | text | Feature *(required)* |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `price` | text | Price / month — Indicative (€6,000 + VAT) until the client confirms. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `price_label` | text | Price label |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `cta_visit` | link | Button · visit |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `cta_quote` | link | Button · quote |
 | `offices_cta` | text | Call line |
 | `offices_cta_quote` | link | Button · quote |
 | `offices_cta_visit` | link | Button · visit |

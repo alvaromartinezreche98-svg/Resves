@@ -49,6 +49,10 @@ CSS_ORDER = ['design-system/tokens.css', 'design-system/base.css', 'design-syste
 def build_css(out):
     """one minified stylesheet (5 render-blocking requests → 1)"""
     css = '\n'.join(minify_css((ROOT / f).read_text()) for f in CSS_ORDER)
+    # 2026-12-20 (user: the 1.8 MB stylesheet): the specificity chains ':root:root:root…' (≈760 KB) become '.r.r.r…' —
+    # the same specificity per step (one pseudo-class = one class), every page's <html> carries class "r"
+    # (concept_v2.apply), so the cascade is unchanged; a single ':root' (the token blocks) stays as it is
+    css = re.sub(r'(?::root){2,}', lambda m: '.r' * (len(m.group(0)) // 5), css)
     (out / 'assets').mkdir(parents=True, exist_ok=True)
     (out / 'assets' / f'app.{STAMP}.css').write_text(css)
     return f'/assets/app.{STAMP}.css'
@@ -88,6 +92,7 @@ def main(out):
     import short_copy
     import quote_dialog
     import po_flow
+    import hero_merge
     import heading_marker
     import features
     import btn_label
@@ -133,6 +138,7 @@ def main(out):
         html = features.apply(html, dest)                # v260: What's included = 3 × 5 features, line icons on cream circles
         html = heading_marker.apply(html, dest)          # v229: offices section titles: one size, marker reveal
         html = heading_marker.home(html, dest)           # v502: the homepage's section titles the same way
+        html = hero_merge.apply(html, dest)              # Dec 2026: hero + introduction in one hero; offices right after it (after features: it looks for the offices after What's included)
         html = btn_label.apply(html)                     # v232: button labels in a span (hover arrow)
         html = rating_card.apply(html)                   # v249: the Google rating card, short, with the G mark
         html = brand_icons.apply(html)                   # v282: contact + footer icons in the client's icon family
@@ -161,7 +167,19 @@ def main(out):
         used |= set(re.findall(r'/(fonts/[\w.-]+\.woff2)', (ROOT / 'pages' / 'fonts' / 'fonts.css').read_text()))
         used |= set(re.findall(r'/(img/[\w./-]+\.(?:webp|png|svg|jpg|mp4))', html))
         (out / dest).parent.mkdir(parents=True, exist_ok=True)
+        if hero_merge.PAGES.get(dest):                   # Dec 2026: the visit pop-up's office list, added late, gets the Hub names too
+            html = hero_merge.hub_names(html)
+        import cta_v2; html = cta_v2.apply(html, dest)   # Dec 2026 §9: one CTA system, short campaign forms, phone bar, no footer banner
+        import copy_v3; html = copy_v3.apply(html, dest)   # Dec 2026: final copy — PT "tu", natural EU-PT, shorter EN/PT
+        import hero_deck; html = hero_deck.apply(html, dest)   # Dec 2026: hero key-facts box hangs from the hero bottom, outside it
+        if os.environ.get('LANDING_ONLY', '1') != '0': html = landing_only.anchors(html, dest)   # preview: late steps add links too (quote bar)
+        import head_reveal; html = head_reveal.apply(html)   # Dec 2026: eyebrow → title → description, one wave per section head
+        import pt_tu; html = pt_tu.apply(html, dest)   # 2026-12-17: the PT site speaks "tu" everywhere (client)
+        import copy_site; html = copy_site.apply(html, dest)   # 2026-12-18: copy concise + the same in EN and PT (client point 10)
+        import concept_v2; html = concept_v2.apply(html, dest)   # 2026-12-19/20: homepage offices intro + concept (the homepages are finished in concept_v2.finish, after the offices pages)
+        used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html)) | set(re.findall(r'/(img/[\w./-]+\.(?:webp|png|svg|jpg|mp4))', html))   # assets the late steps add
         (out / dest).write_text(html)
+    import concept_v2; used |= concept_v2.finish(out)   # the homepages need the built offices pages (chrome.py needs the homepages first)
     used |= {'assets/vendor/gsap.min.js', 'assets/vendor/MorphSVGPlugin.min.js'}   # loaded by the <head> intro script
     for rel in sorted(used):
         src = (PAGES / rel) if not rel.startswith('design-system/') else (ROOT / rel)

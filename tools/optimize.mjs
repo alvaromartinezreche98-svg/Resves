@@ -6,6 +6,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import postcss from 'postcss'; import sp from 'postcss-selector-parser';
 import * as esbuild from 'esbuild';
+import { slim } from './slim_css.mjs';
 const out = process.argv[2];
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
 const files = walk(out);
@@ -34,6 +35,8 @@ root.walkRules((r) => {
 });
 root.walkAtRules((a) => { if (/^(media|supports|container|layer)$/.test(a.name) && a.nodes && !a.nodes.length) a.remove(); });
 css = root.toString();
+/* 2026-12-18: shorter specificity chains, same cascade (tools/slim_css.mjs) */
+{ const r = slim(css); css = r.css; console.log(r.note); }
 /* no second minifier: lightningcss reordered / merged rules here and moved the features' icon circles on phones;
    the stage's own minify_css already compacts the file */
 const min = { code: Buffer.from(css) };

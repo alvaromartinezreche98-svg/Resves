@@ -21,11 +21,12 @@ DROP = ['<p class="label un__eyebrow eyebrow" data-acf="intro_label"><span class
 EN = [
     # hero / intro
     ('>Explore our office options and find the right fit for your team.<', '>Find the right office for your team.<'),
-    # v248 section 02 title: "Private offices in the heart of Lisbon." (what's included follows right after)
+    # Dec 2026 (client feedback): the hero H1 now reads "Private offices in the heart of Lisbon", so section 02 carries
+    # the client's tagline "Work independently, not alone." instead of repeating it (was v248)
     ('<span class="un__t1"><span class="w" style="--w:0">Discover</span> <span class="w" style="--w:1">fully</span> <span class="w" style="--w:2">equipped</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">private</span> <span class="w" style="--w:4">offices</span></span></span>',
-     '<span class="un__t1"><span class="w" style="--w:0">Private</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:1">offices</span></span></span>'),
+     '<span class="un__t1"><span class="w" style="--w:0">Work</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:1">independently,</span></span></span>'),
     ('<small class="heading-aside w" style="--w:5">in the heart of</small> <span class="w" style="--w:6">Lisbon.</span>',
-     '<small class="heading-aside w" style="--w:2">in the heart of</small> <span class="w" style="--w:3">Lisbon.</span>'),
+     '<small class="heading-aside w" style="--w:2">not</small> <span class="w" style="--w:3">alone.</span>'),
     ('>Move in, make yourself at home and get straight to work, with the flexibility of a coworking space and a community that brings people together.<',
      '>Move in and get straight to work, with the flexibility of coworking and a community around you.<'),
     # what's included: card titles, plain and short
@@ -83,9 +84,9 @@ EN = [
 PT = [
     ('>Explore os nossos espaços e encontre a solução ideal para a sua equipa.<', '>Encontre o escritório certo para a sua equipa.<'),
     ('<span class="un__t1"><span class="w" style="--w:0">Descubra</span> <span class="w" style="--w:1">os</span> <span class="w" style="--w:2">nossos</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:3">escritórios</span> <span class="w" style="--w:4">privados,</span></span></span>',
-     '<span class="un__t1"><span class="w" style="--w:0">Escritórios</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:1">privados</span></span></span>'),
+     '<span class="un__t1"><span class="w" style="--w:0">Trabalho</span></span> <span class="un__t2"><span class="tw-hl"><span class="w" style="--w:1">independente,</span></span></span>'),
     ('<small class="heading-aside w" style="--w:5">totalmente equipados e no coração de</small> <span class="w" style="--w:6">Lisboa.</span>',
-     '<small class="heading-aside w" style="--w:2">no coração de</small> <span class="w" style="--w:3">Lisboa.</span>'),
+     '<small class="heading-aside w" style="--w:2">não</small> <span class="w" style="--w:3">sozinho.</span>'),
     ('>Entre, sinta-se em casa e comece logo a trabalhar. Desfrute da privacidade de um escritório próprio, com a flexibilidade de um coworking e uma comunidade que aproxima pessoas e ideias.<',
      '>Entre e comece logo a trabalhar, com a flexibilidade de um coworking e uma comunidade à sua volta.<'),
     ('<small class="heading-aside">O seu</small> escritório, <small class="heading-aside">totalmente</small> equipado</h3>', 'O seu escritório</h3>'),
@@ -141,11 +142,9 @@ DROP_RE = [r'\s*<h3 id="wi-g04"[^>]*>.*?</h3>\s*<ul class="wi__list">.*?</ul>', 
            r'\s*<p class="po2__text"[^>]*data-acf="offices_text"[^>]*>.*?</p>']   # v237: the offices head keeps one line
 
 
-# v241 hero: one call, centred — "Book a visit" (client copy) as the primary; "Get your quote" stays in the header and
-# the phone quote bar
-REGEX = [(r'(<div class="uh__actions">)\s*<a class="btn btn--primary"[^>]*href="#quote">.*?</a>\s*', r'\1\n                '),
-         (r'(<div class="uh__actions">\s*<a class="btn) btn--on-dark(" href="[^"]*" data-open-dialog="visit")', r'\1 btn--primary\2'),
-         (r'\s*<p class="uh__price" data-acf="hero_price">.*?</p>', '')]   # v244: the price is shown in the next section
+# Dec 2026 (client feedback §3/§9): the hero keeps one call, "Book a visit" (primary); the price stays in the hero with
+# the commercial facts. "Request a quote" stays in the header, the offices section and the phone quote bar.
+REGEX = [(r'\s*<a class="btn btn--on-dark" data-acf="hero_cta_quote" href="#quote">.*?</a>', '')]
 
 
 def apply(html, dest):

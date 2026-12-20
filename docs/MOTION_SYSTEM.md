@@ -108,3 +108,28 @@ Dead CSS is removed with `tools/prune_css.py <staged-dir> <css…> --write`, alw
 - The right-hand list box of What's included (and its white arch) is hidden on desktop; its lists feed the view
   (cloned at run time — the source keeps them for phones and screen readers). The statement stays hidden once carried.
 - Phones, reduced motion, no script: unchanged (lists in the box).
+
+## v900 Head reveal: one rule for every section head (15 Dec 2026)
+On every page (EN + PT, home, offices, memberships, the space, about, contact, blog, thank-you, 404), every section's head enters as one wave. Only the head trio is involved; cards, lists, buttons and scenes keep their own motion.
+
+| Element | Role | Starts | Duration | Motion |
+|---|---|---|---|---|
+| Eyebrow (top title) | Support | 0 ms | 620 ms | fade + 8px rise |
+| Title (h1/h2) | Lead | 100 ms | 900 ms | fade + 22px rise |
+| Description | Support | 170 ms | 760 ms | fade + 12px rise |
+
+- The gaps shrink (100, then 70 ms), so the trio reads as a wave, not a metronome. Without an eyebrow the steps are 0 / 80 ms.
+- **Build:** `tools/head_reveal.py`, run by stage.py last before each page is written.
+  - It marks `data-hr="0|1|2"` on the eyebrow, the title and the description.
+  - On those three elements only, it removes `data-m`, `data-m-k`, `style="--k"`, `*__in` and `sf-in`.
+  - It skips the privacy policy's body, blog cards and article content.
+- **Runtime:** landing.js v900.
+  - One IntersectionObserver per head, on its title, with `rootMargin -10%`. Each head plays once.
+  - Heads above the fold wait for `preloader:done`.
+  - On pages without `m-js` (blog, thank-you, privacy), heads already on screen at load are shown at once (no flash); the rest wait.
+- **CSS:** at the end of landing.css.
+  - The animation runs on `filter: opacity()` + `translate`, so the old `!important` opacity/transform states of the section systems (`.ax`, `.tm`, `.fq`, `.wi`…) can't fight it.
+  - Inner word/line masks inside the trio (`.ln`, `.mw__i`, `.lw__i`, `.sx__l1/2`) are switched off.
+- **Other systems skip `[data-hr]`:** word lines (lw), eyebrow tracking (ey), m-auto (v588, v614), the offices rv entrance and the phone section entrance (v764 `data-mr`).
+- **Reduced motion or no script:** nothing hidden, nothing moves.
+- The heading marker (`.hm`, the outline-to-fill style of the titles) is unchanged; it is the titles' style, not their entrance.

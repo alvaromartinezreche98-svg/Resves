@@ -21,9 +21,9 @@ TXT = {
     'en': {'error': 'Sorry, your message did not send. Please try again, or write to us on WhatsApp.',
            'calendar': 'Prefer to choose a time yourself? Open our calendar',
            'buy': 'Buy online', 'trap': 'Leave this field empty'},
-    'pt': {'error': 'Lamentamos, a mensagem não foi enviada. Tente novamente ou escreva-nos pelo WhatsApp.',
-           'calendar': 'Prefere escolher a hora? Abra o nosso calendário',
-           'buy': 'Comprar online', 'trap': 'Deixe este campo vazio'},
+    'pt': {'error': 'Lamentamos, a mensagem não foi enviada. Tenta novamente ou escreve-nos pelo WhatsApp.',
+           'calendar': 'Preferes escolher a hora? Abre o nosso calendário',
+           'buy': 'Comprar online', 'trap': 'Deixa este campo vazio'},
 }
 SOCIAL = {'linkedin': ('bi-in', 'LinkedIn'), 'facebook': ('bi-fb', 'Facebook'), 'google': ('bi-g', 'Google')}
 

@@ -45,7 +45,7 @@
       var force = /[?&]intro=1/.test(location.search);
       var seen = localStorage.getItem('resves-intro');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce && (force || !seen)) {
+      if (!reduce && force) {   /* 2026-12-18: off by default (client: no waiting before the content) — ?intro=1 still plays it */
         document.documentElement.classList.add('is-preloading');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }

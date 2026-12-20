@@ -105,10 +105,10 @@
     };
     /* v115: hit-testing is costly — at most every 120 ms while scrolling (and once when it stops), not every frame */
     let last = 0, tail = 0;
-    const queue = () => {
+    const queue = () => {   /* 2026-12-18: at most every 250 ms, never during a step glide (it showed in the scroll profile) */
       const now = performance.now();
-      clearTimeout(tail); tail = setTimeout(() => requestAnimationFrame(veil), 140);
-      if (now - last < 120 || raf) return;
+      clearTimeout(tail); tail = setTimeout(() => { if (!raf) raf = requestAnimationFrame(veil); }, 160);
+      if (window.__rvGlide || now - last < 250 || raf) return;
       last = now; raf = requestAnimationFrame(veil);
     };
     addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
@@ -185,8 +185,8 @@
   /* the three header links all point into the What's included stage: renderWi marks them */
 
   /* "Request a quote" on an office card: carry the office into the form */
-  const field = document.querySelector('[data-office-field]');
-  document.querySelectorAll('[data-office]').forEach((a) => a.addEventListener('click', () => { if (field) field.value = a.dataset.office; }));
+  const fields = [...document.querySelectorAll('[data-office-field]')];   /* the page form and the quote pop-up */
+  document.querySelectorAll('[data-office]').forEach((a) => a.addEventListener('click', () => { fields.forEach((f) => { f.value = a.dataset.office; }); }));
 
   /* Siblings that reveal together, 70ms apart */
   document.querySelectorAll('.reveal').forEach((el) => {
@@ -255,7 +255,7 @@
     hMedia.style.width = `${lerp(hTarget.W, hTarget.w, m)}px`;
     hMedia.style.height = `${lerp(hTarget.H, hTarget.h, m)}px`;
     const phone = narrow.matches && innerWidth < 768;   /* v170: on phones every picture has 25px corners — the film lands as a rounded rectangle */
-    st.setProperty('--mr', `${lerp(0, phone ? 25 : 20, ease(clamp(m * 3)))}px`);
+    st.setProperty('--mr', `${lerp(0, 28, ease(clamp(m * 3)))}px`);
     st.setProperty('--mrt', `${lerp(0, phone ? 25 : hTarget.w / 2, ease(m)).toFixed(1)}px`);   /* top rounds into an arch, like the preloader */
     st.setProperty('--shade-o', (1 - clamp((m - 0.5) / 0.4)).toFixed(3));
     [0.4, 0.5, 0.56, 0.62].forEach((s0, i) => st.setProperty(`--s${i + 1}`, ease(clamp((p - s0) / 0.2)).toFixed(3)));
@@ -271,7 +271,7 @@
   /* Static mode: the introduction fades up as it arrives */
   const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   next.querySelectorAll('.sf-reveal').forEach((el) => revealIO.observe(el));
-  const unIO = new IntersectionObserver(([e]) => { if (e.isIntersecting && !hero.classList.contains('is-pinned')) { next.classList.add('is-on'); unIO.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+  const unIO = new IntersectionObserver(([e]) => { if (e.isIntersecting && !hero.classList.contains('is-pinned')) { next.classList.add('is-on'); unIO.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   const unTitle = next.querySelector('.un__title'); if (unTitle) unIO.observe(unTitle);
 
   /* ---------- Page tone (ref: samandnatt.com) ----------
@@ -290,8 +290,10 @@
   const TONE_TOKEN = { paper: '--color-bg', light: '--color-bg-light', soft: '--color-bg-soft', linen: '--color-bg-alt', sage: '--color-bg-sage', moss: '--color-bg-moss', dark: '--color-scrim', deep: '--color-surface-darkest' };   /* deep: the offices Community band (v104) */
   const rgbOf = (tok) => { const hex = tokenHex(tok); return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); };
   const OFFICES = [   /* the offices landing: grounds change inside its pinned stage, so they are listed by id */
-    ['.sf-hero', 'paper'], ['#included', 'paper'], ['#offices', 'soft'], ['#location', 'paper'],
-    ['#community', 'sage'], ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'deep'],
+    /* in page order (2026-12-16: offices first; the offices ground is the lightest cream so the sage Team Space
+       card stands out — it fades in and out with the scroll instead of a hard-edged band) */
+    ['.sf-hero', 'paper'], ['#offices', 'paper'], ['#included', 'linen'], ['#community', 'sage'], ['#location', 'paper'],
+    ['#faq', 'paper'], ['#quote', 'linen'], ['.fe', 'deep'],
   ];
   const TONES = wi
     ? OFFICES.map(([q, t]) => [document.querySelector(q), rgbOf(TONE_TOKEN[t])]).filter(([el]) => el)
@@ -320,7 +322,9 @@
       }
     }
     const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
-    if (v !== lastTone) { lastTone = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (hdBg) hdBg.style.backgroundColor = v; }   /* v115: never an inherited custom property on <body> (it made every element restyle on every scroll frame) */
+    /* 2026-12-18: the ground is rewritten only when it moved by 2+ levels (or lands on a section's tone) — each write
+       repaints the page and the frosted header */
+    if (v !== lastTone && (window.__rvToneStep || (window.__rvToneStep = (() => { let prev = null; return (col, tones) => { const exact = tones.some((r) => r[1][0] === col[0] && r[1][1] === col[1] && r[1][2] === col[2]); if (prev && !exact && Math.max(Math.abs(col[0] - prev[0]), Math.abs(col[1] - prev[1]), Math.abs(col[2] - prev[2])) < 2) return false; prev = col.slice(); return true; }; })()))(col, TONES)) { lastTone = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (hdBg) hdBg.style.backgroundColor = v; }   /* v115: never an inherited custom property on <body> (it made every element restyle on every scroll frame) */
     /* the header takes the tone of the section actually under it (so its text flips exactly when the
        dark footer reaches it, never over a light section) */
     const lineV = header.offsetHeight;   /* the same line the ground turns on: text and bar flip together */
@@ -379,7 +383,7 @@
   };
   if (wi) {
     /* the intro plays once its title is well on screen (not while the section is still arriving) */
-    const wIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wi.classList.add('is-in'); setTimeout(() => wi.classList.add('is-settled'), M.image + M.stagger * 14); wIO.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    const wIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wi.classList.add('is-in'); setTimeout(() => wi.classList.add('is-settled'), M.image + M.stagger * 14); wIO.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
     wIO.observe(wi.querySelector('.wi__title'));
     const sIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); sIO.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     wiSlides.forEach((el) => sIO.observe(el));
@@ -745,6 +749,7 @@
     /* v164: on phones / tablets the hero pins too, so its film still folds into the intro's arch; the later scenes stay stacked */
     const pinHero = !reduce && !hero.hasAttribute('data-hero-static') && (tall.matches || narrow.matches);
     hero.classList.toggle('is-pinned', pinHero);
+    hero.classList.add('is-set');   /* 2026-12-20: the layout is decided — the intro may show (it hid until now, see landing.css) */
     if (!pinHero) { clearMedia(); hStage.removeAttribute('style'); next.classList.add('is-on'); }
     const pinWi = pin;     /* v712: What's included pins again; offices + Location sit after it as plain sections (tools/po_flow.py) */
     if (!pinWi) {
@@ -1030,7 +1035,8 @@
      hitches near the end of the page) */
   let inFoot = false;
   if (own && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { inFoot = e.isIntersecting || e.boundingClientRect.top < 0; check(); }).observe(own);
-  const check = () => { raf = 0; fab.classList.toggle('is-shown', scrollY > innerHeight * 0.7 && !inFoot); };
+  let shown = null;
+  const check = () => { raf = 0; const v = scrollY > innerHeight * 0.7 && !inFoot; if (v !== shown) { shown = v; fab.classList.toggle('is-shown', v); } };   /* 2026-12-18: writes only on a change */
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   addEventListener('resize', check); check();
 })();
@@ -1069,7 +1075,7 @@
     const el = e.target, r = el.getBoundingClientRect();
     if (r.width === 0 || getComputedStyle(el.closest('[class]')).visibility === 'hidden') return;
     el.classList.add('is-lit'); io.unobserve(el);
-  }), { rootMargin: '0px 0px -15% 0px' });
+  }), { rootMargin: '0px 0px -12% 0px' });
   marks.forEach((m) => io.observe(m));
 })();
 
@@ -1254,14 +1260,21 @@
    that scrolls on its own (textareas, the nav row on phones). */
 (() => {
   const root = document.documentElement;
+  if (root.classList.contains('no-motion')) return;   /* client review copy: native scrolling (2026-12-16) */
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return;   /* touch screens keep native momentum */
   root.classList.add('has-smooth');
   const LERP = 0.07, WHEEL = 0.85;                          /* v635: the same glide as hunterpark's Lenis (lerp .07, wheel ×.85) */
   let target = scrollY, current = scrollY, running = false, ours = false;
-  const max = () => document.documentElement.scrollHeight - innerHeight;
+  /* 2026-12-18: the page height is cached (reading scrollHeight right after scrollTo forced a layout every frame) */
+  let maxY = document.documentElement.scrollHeight - innerHeight;
+  const remax = () => { maxY = document.documentElement.scrollHeight - innerHeight; };
+  addEventListener('load', remax); addEventListener('resize', remax);
+  if ('ResizeObserver' in window) new ResizeObserver(remax).observe(document.body);
+  const max = () => maxY;
   const clamp = (v) => Math.max(0, Math.min(max(), v));
   let lastT = 0;
   const step = (now) => {
+    if (window.__rvGlide) { running = false; lastT = 0; target = current = scrollY; return; }   /* 2026-12-17: a step glide owns the page */
     target = clamp(target);                                                /* the page may have changed height */
     /* v115: time-based easing — the glide keeps its pace when a frame is slow (frame-based easing crawled, it felt stuck) */
     const dt = lastT ? Math.min(64, now - lastT) : 16.7; lastT = now;
@@ -1291,6 +1304,9 @@
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     if (!running) target = current = scrollY;                              /* never resume from a stale target */
     target = clamp(target + e.deltaY * unit * WHEEL);
+    /* 2026-12-17: never glide across the edge of a held scene — stop on it, the next scroll plays its first step */
+    const B = window.__rvBounds && window.__rvBounds();
+    if (B) for (const [f, l] of B) { if (current < f - 1 && target > f) target = f; else if (current > l + 1 && target < l) target = l; }
     run();
   }, { passive: false });
   /* keyboard, scrollbar drag, find-in-page: follow the native position */
@@ -1328,13 +1344,13 @@
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  }), { rootMargin: '0px 0px -3% 0px', threshold: 0 });   /* starts a touch earlier (user, 2026-12-17: quicker entrances) */
   els.forEach((el) => io.observe(el));
   /* highlights (v92): a key phrase is marked a beat after its line has arrived, once */
   const marks = [...document.querySelectorAll('.mk')];
   const mio = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-lit'); mio.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -18% 0px', threshold: 1 });
+  }), { rootMargin: '0px 0px -12% 0px', threshold: 1 });
   marks.forEach((m) => mio.observe(m));
   /* back/forward cache: the page comes back as it was left, already revealed — nothing to redo */
   addEventListener('pageshow', (e) => { if (e.persisted) { els.forEach(show); marks.forEach((m) => m.classList.add('is-lit')); } });
@@ -1606,7 +1622,8 @@
   let raf = 0, live = false, last = -1, on = false, swapT = 0, swapE = 0;
   const set = (i) => {
     if (i === last) return; last = i;
-    now.textContent = String(i + 1).padStart(2, '0');
+    now.textContent = String(Math.max(1, i)).padStart(2, '0');   /* 2026-12-18: the three stories count 01 / 03 (no intro step) */
+    { const c = now.parentElement; if (c && /\/\s*0\d\s*$/.test(c.lastChild.nodeValue || '')) c.lastChild.nodeValue = ' / ' + String(n - 1).padStart(2, '0'); }
     const was0 = sec.classList.contains('is-s0');
     if (live && was0 !== (i === 0) && sec.classList.contains('is-seen') && words.length) {
       /* v543: FLIP, word by word — every word travels from its place in the centred block to its place in the left
@@ -1638,7 +1655,9 @@
     if (r.top < innerHeight * 0.55) sec.classList.add('is-seen');
     /* v720: the centred title only holds briefly (it took a whole screen of scroll — a quarter of the run); the three
        stories share the rest */
-    const T0 = 0.07; set(p < T0 ? 0 : Math.min(n - 1, 1 + Math.floor((p - T0) / (1 - T0) * (n - 1) * 0.999)));
+    /* 2026-12-18 (user): no centred-title step — arriving from section 02 the scene is already in three columns
+       (title left, photo, story 01): one scroll less */
+    const T0 = 0.07; set(Math.max(1, p < T0 ? 1 : Math.min(n - 1, 1 + Math.floor((p - T0) / (1 - T0) * (n - 1) * 0.999))));
     bar.style.setProperty('--p', p.toFixed(4));
   };
   const measure = () => {
@@ -1669,7 +1688,7 @@
   const hd = document.querySelector('[data-hd]'), mark = hd && hd.querySelector('.hd__mark');
   if (!mark) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { hd.classList.add('is-framed'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hd.classList.add('is-framed'); io.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hd.classList.add('is-framed'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   io.observe(mark);
 })();
 
@@ -1719,7 +1738,7 @@
   const inner = document.querySelector('.fe--clean .fe__photo') && document.querySelector('.fe--clean .fe__invite-inner');
   if (!inner) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { inner.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { inner.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { inner.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   io.observe(inner);
 })();
 
@@ -1810,7 +1829,8 @@
     const barRoom = orbRow ? orbRow + 24 : bar;   /* v313: phones — the drawing is the block's last row; the block (title → drawing) sits centred between header and screen bottom */
     const hdr = document.querySelector('[data-lp-header]').offsetHeight + 8;
     const air = orbRow ? 16 : 0;   /* v313: the same air above the title as below the drawing */
-    const th = title.offsetHeight, sh = side.offsetHeight, room = H - hdr - air - barRoom - th - sh;
+    const eb = un.querySelector('.un__eyebrow');   /* 2026-12-20: the "Who we are" label sits above the title (26px, landing.css) */
+    const th = title.offsetHeight + (eb && eb.offsetParent ? 26 : 0), sh = side.offsetHeight, room = H - hdr - air - barRoom - th - sh;
     const gap = Math.round(Math.min(40, Math.max(18, room * 0.1)));
     const fh = Math.round(Math.max(150, Math.min(H * (innerWidth < 900 ? 0.46 : 0.4), room - 2 * gap)));   /* v308: phones: a taller picture */
     const spare = Math.max(0, room - fh);
@@ -1866,7 +1886,8 @@
   let stages = base, split = [];   /* a stage with a second list (.ox__h2) becomes two steps on phones, so each fits one screen */
   const mq = matchMedia('(max-width: 899px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   let pin = null, cur = -1, raf = 0;
-  if (!rm.matches && document.querySelector('[data-un-orb]') && document.querySelector('.wi .ox__intro')) return;   /* v288: the offices page plays the travelling-circle scene on phones instead (v262) */
+  if (!rm.matches && document.querySelector('[data-un-orb]') && document.querySelector('.wi .ox__intro')) return;
+  if (document.querySelector('.sf-hero--merged')) return;   /* Dec 2026: the offices landing (merged hero) keeps the three boxes stacked — no pinned stepper (client: less scroll motion) */   /* v288: the offices page plays the travelling-circle scene on phones instead (v262) */
   const frame = () => {
     raf = 0;
     if (!pin) return;
@@ -2003,7 +2024,7 @@
     'main p.label', 'main .eyebrow', 'footer .fe__label',   /* v318: the small top titles rise too — first in their block */
   ].join(',');
   const SKIP = 'svg, img, picture, button, .visually-hidden, [aria-hidden="true"], .lw, .tbc';
-  const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader, .aw__title') && el.textContent.trim());
+  const els = [...new Set(document.querySelectorAll(SEL))].filter((el) => !el.closest('.uh, .un, .modal, .preloader, .aw__title, [data-hr]') && el.textContent.trim());
   if (!els.length) return;
   const split = (el) => {
     /* build-time word masks (v228 .mw / .mw__i) are reused as they are */
@@ -2043,7 +2064,10 @@
   const seen = (el) => {
     const r = el.getBoundingClientRect();
     if (!r.width || r.bottom < 0 || r.top > innerHeight * 0.9) return false;
-    return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+    /* 2026-12-18: outside the held scenes a line rises with its block's own fade (it used to wait for the block to be
+       visible first — a second wait); inside them a hidden step still keeps its lines until it is shown */
+    const scene = el.closest('.abs, .fz, .wi, .pk, .apn, [data-apx], .ax, .og, .ox, .mj, .fv, .sf-hero, .ahs, .osx, .osl, [data-lr-gate]');
+    return el.checkVisibility ? el.checkVisibility({ opacityProperty: !!scene, visibilityProperty: true }) : true;
   };
   /* v277: like warszawskiul, text also LEAVES in place — its lines drop back below their baseline (skewY +10deg,
      0.55s ease-in, last line first, 70ms apart) and fade; coming back, they rise again. Leaves when it is almost out
@@ -2076,7 +2100,7 @@
     });
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
-  const tick = setInterval(() => { if (!document.hidden) check(); }, 500);
+  const tick = setInterval(() => { if (!document.hidden && !window.__rvGlide) check(); }, 200);   /* 2026-12-18: 500 → 200 ms — a line inside a block that fades in no longer waits up to half a second (skipped during glides) */
   addEventListener('scroll', onScroll, { passive: true });
   let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => els.forEach(lines), 150); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { relayout(); check(); });
@@ -2094,7 +2118,7 @@
    per scroll step. → pricing: the cover lifts and the circle draws back into the centre. The right-hand list box of
    What's included is not shown on desktop any more (its lists feed the view). transform + opacity only. */
 (() => {
-  const wi = document.querySelector('.wi'), hero = document.querySelector('.sf-hero'), orb = document.querySelector('[data-un-orb]');
+  const wi = document.querySelector('[data-wi]') || document.querySelector('.wi'), hero = document.querySelector('.sf-hero'), orb = document.querySelector('[data-un-orb]');
   const intro = wi && wi.querySelector('.ox__intro'), stages = wi ? [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')] : [];
   if (!wi || !hero || !orb || !intro || stages.length !== 3) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2391,7 +2415,7 @@
       if (drawn < len) requestAnimationFrame(loop);
     };
     const go = () => { if (started) return; started = true; lastY = scrollY; drawn = Math.max(drawn, (marks[0] ?? 0) - 4); requestAnimationFrame(loop); };   /* the first stop shows at once */
-    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(); io.disconnect(); } }), { rootMargin: '0px 0px -25% 0px' }); io.observe(track); }
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(); io.disconnect(); } }), { rootMargin: '0px 0px -12% 0px' }); io.observe(track); }
     else go();
   }
   tick();
@@ -2453,7 +2477,7 @@
       }
     }
     const v = `rgb(${col[0]} ${col[1]} ${col[2]})`;   // check-tokens: allow — a blend of two token colours
-    if (v !== last) { last = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (fpEl) fpEl.style.setProperty('--fp-ground', v); }   /* the icons' masks follow the ground */
+    if (v !== last && (window.__rvToneStep || (window.__rvToneStep = (() => { let prev = null; return (col, tones) => { const exact = tones.some((r) => r[1][0] === col[0] && r[1][1] === col[1] && r[1][2] === col[2]); if (prev && !exact && Math.max(Math.abs(col[0] - prev[0]), Math.abs(col[1] - prev[1]), Math.abs(col[2] - prev[2])) < 2) return false; prev = col.slice(); return true; }; })()))(col, TONES)) { last = v; document.body.style.backgroundColor = v; header.style.setProperty('--tone', v); if (fpEl) fpEl.style.setProperty('--fp-ground', v); }   /* the icons' masks follow the ground */
     const lineV = header.offsetHeight;
     let tone = 'paper';
     for (const el of toned) {
@@ -2506,7 +2530,7 @@
     apn.querySelectorAll('.apn__list').forEach((ul) => [...ul.children].forEach((li, n) => li.style.setProperty('--n', n)));
     /* v498: on wider screens the panels are held in one screen and switched by the scroll (below); here only phones */
     if (!matchMedia('(min-width: 768px)').matches) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' });
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { rootMargin: '0px 0px -12% 0px' });
       apn.querySelectorAll('.apn__card').forEach((c) => io.observe(c));
     }
   }
@@ -2792,7 +2816,7 @@
 (() => {
   const os = document.querySelector('.os'); if (!os || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   os.classList.add('is-armed');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   os.querySelectorAll('.os__item').forEach((it) => io.observe(it));
 })();
 
@@ -2800,7 +2824,7 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const els = [...document.querySelectorAll('main .label, footer .label, main .eyebrow')]
-    .filter((el) => !el.closest('.sf-hero, .preloader, dialog, .lp-header, [hidden]') && !el.matches('.visually-hidden'));
+    .filter((el) => !el.closest('.sf-hero, .preloader, dialog, .lp-header, [hidden], [data-hr]') && !el.matches('.visually-hidden'));
   if (!els.length) return;
   document.documentElement.classList.add('ey-js');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ey-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2948,7 +2972,11 @@
     try { const v = ref.getExtentOfChar(3); zoom.style.transformOrigin = `${(v.x + v.width / 2).toFixed(1)}px ${(v.y + v.height * 0.74).toFixed(1)}px`; } catch (e) { /* ignore */ }
     sec.classList.add('fv--phone');
   };
-  phoneWord(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(phoneWord);
+  /* 2026-12-18 user: PHONES skip the wordmark motion — the section is the film in the page's box with the line over it
+     (no hold, no letters); the line rises in when the box comes into view */
+  const still = matchMedia('(max-width: 767px)').matches;
+  if (still) sec.classList.add('fv--still');
+  else { phoneWord(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(phoneWord); }
   /* v436: the line split into masked words (the accent <em>s kept) so it can rise in word by word */
   const line = sec.querySelector('.fv__text'); let wi = 0, lastW = null;
   if (line && !line.dataset.split) { line.dataset.split = '1'; line.setAttribute('aria-label', line.textContent.replace(/\s+/g, ' ').trim());
@@ -2966,7 +2994,7 @@
      (zoom through the letters → the film opens → the line rises over it) plays on its own clock, slow and smooth.
      Going back above the section resets it. */
   const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const DUR = 3400;
+  const DUR = 2200;   /* 2026-12-17: quicker (was 3.4 s) */
   let z = 0, raf = 0, t0 = 0, played = false;
   const setZ = (v) => {
     z = v;
@@ -2983,8 +3011,13 @@
       played = false; cancelAnimationFrame(raf); raf = 0; setZ(0); copy.classList.remove('is-on'); shade.classList.remove('is-on');
     }
   };
-  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
-  addEventListener('resize', tick); setZ(0); tick();
+  if (still) {
+    const on = () => { copy.classList.add('is-on'); shade.classList.add('is-on'); };
+    if ('IntersectionObserver' in window) { const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { on(); sio.disconnect(); } }), { threshold: 0.35 }); sio.observe(sec); } else on();
+  } else {
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(tick); } }, { passive: true });
+    addEventListener('resize', tick); setZ(0); tick();
+  }
   /* v631: the letters open one by one by writing an SVG attribute (letters stay black, their fill-opacity rises 0 → 1) frame by frame and re-pointing the
      mask each frame — Safari and Firefox cache a <mask> and never repaint it when its contents change through CSS */
   const mLetters = [...sec.querySelectorAll('.fv__l')], paper = sec.querySelector('.fv__paper'), mref = paper && paper.getAttribute('mask');
@@ -3007,13 +3040,13 @@
     const srcEl = vid.querySelector('source'), full = (srcEl || vid).getAttribute('src');
     const src = innerWidth < 900 ? full.replace(/\.mp4$/, '-640.mp4') : full;
     if (srcEl) srcEl.remove();
-    vid.src = src; vid.loop = true; vid.preload = 'auto'; vid.load(); vid.classList.add('is-front');
-    vid.play().catch(() => {});
+    vid.loop = true; vid.preload = 'auto'; vid.classList.add('is-front');   /* 2026-12-17: one download — the in-memory copy below feeds both players (it used to stream AND fetch the clip) */
     sec.fvFront = () => vid;
     const kick = () => { const f = sec.fvFront(); if (f.paused && sec.getBoundingClientRect().bottom > 0 && sec.getBoundingClientRect().top < innerHeight) f.play().catch(() => {}); };
     addEventListener('touchstart', kick, { passive: true, once: true }); addEventListener('click', kick, { once: true });
     fetch(src).then((r) => r.blob()).then((b) => {
       const url = URL.createObjectURL(b);
+      vid.src = url; vid.load(); vid.play().catch(() => {});
       /* two copies, cross-faded just before the end: the loop never shows the decoder rewinding */
       const twin = vid.cloneNode(false); twin.removeAttribute('autoplay'); twin.classList.remove('is-front'); twin.classList.add('fv__vid--twin'); twin.muted = true; twin.loop = false;
       vid.after(twin); twin.src = url; twin.load(); vid.loop = false;
@@ -3028,7 +3061,7 @@
       [vid, twin].forEach((v) => v.addEventListener('timeupdate', () => { if (v === front && v.duration && v.currentTime > v.duration - 0.45) swap(); }));
       vid.addEventListener('ended', () => { if (front === vid) swap(); });
       sec.fvFront = () => front;
-    }).catch(() => {});
+    }).catch(() => { vid.src = src; vid.loop = true; vid.load(); vid.play().catch(() => {}); });
   };
   if (vid) vid.addEventListener('playing', () => { vid.playbackRate = 0.8; });
   if (vid && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fvLoad(); const f = sec.fvFront ? sec.fvFront() : vid; if (f.src) f.play().catch(() => {}); } else sec.querySelectorAll('.fv__vid').forEach((v) => v.pause()); }), { rootMargin: '400px 0px' }).observe(sec);   /* v455: loads only near the view */
@@ -3173,12 +3206,12 @@
   go(); addEventListener('resize', go);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('is-armed');
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.05 });   /* 2026-12-17: starts as soon as it arrives (was 30% in) */
   io.observe(sec);
   /* v724: one reading order, top to bottom, once the title is well on screen — label, the line word by word,
      COMMUNITY letter by letter, the line under it, then the numbers */
   const t = sec.querySelector('.ax__title');
-  const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('ax-go'); io2.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+  const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('ax-go'); io2.disconnect(); } }, { rootMargin: '0px 0px -6% 0px' });   /* 2026-12-17: as the title arrives (was 30% up the screen) */
   io2.observe(t);
 })();
 
@@ -3327,7 +3360,7 @@
   const cards = [...sec.querySelectorAll('[data-pk-card]')], now = sec.querySelector('.pk__now');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sec.classList.add('is-armed');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     cards.forEach((c) => io.observe(c));
   }
   /* (v513: the held column's plan is picked by the stack script below) */
@@ -3409,6 +3442,8 @@
   const live = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
   const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  const radB = (el) => parseFloat(getComputedStyle(el).borderBottomLeftRadius) || 0;   /* the arch: 999 on top, 28 at the bottom */
+  const awSec = pic.closest('.aw');
   let flyer = null, q = false, shown = -1;
   const swapPic = () => {   /* the arch shows the photo that flew in */
     const si = slides[cur].querySelector('img');
@@ -3418,11 +3453,21 @@
   };
   const rest = () => { flying = false; if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; slidesEl.style.visibility = ''; shade.style.visibility = ''; box.style.background = '';
     copy.style.removeProperty('--ahs-o'); copy.style.opacity = ''; nav.style.opacity = ''; sec.classList.remove('is-away'); };
+  /* 2026-12-18: the flight's length is measured on resize only, and once the flight is settled at either end the
+     frame does nothing (it read two rects and rewrote styles on every scroll frame — the About page's scroll hitches) */
+  let Dc = 0, settled = '';
+  const measureD = () => { const P = pic.getBoundingClientRect(); Dc = Math.max(1, P.top + scrollY - (innerHeight - P.height) / 2); settled = ''; };
+  addEventListener('resize', measureD); addEventListener('load', measureD);
   const render = () => {
     q = false;
-    if (!live.matches) { rest(); return; }
+    if (!live.matches) { if (awSec) awSec.classList.remove('is-fly'); rest(); return; }
+    if (!Dc) measureD();
+    const t0 = clamp(scrollY / Dc), end = t0 <= 0 ? 'top' : t0 >= 1 ? 'end' : '';
+    if (awSec) { awSec.classList.add('is-fly'); awSec.style.setProperty('--awt', t0.toFixed(3)); }   /* 2026-12-20: Who we are comes in with the flight (homepage --s1/--s3) */
+    if (end && end === settled) return;
+    settled = end;
     const P = pic.getBoundingClientRect(), A = box.getBoundingClientRect();
-    const D = Math.max(1, P.top + scrollY - (innerHeight - P.height) / 2);
+    const D = Dc;
     const t = clamp(scrollY / D);
     if (t <= 0) { rest(); return; }
     if (t <= 0.06) sec.classList.remove('is-away');
@@ -3431,7 +3476,7 @@
     slidesEl.style.visibility = 'hidden'; shade.style.visibility = 'hidden'; box.style.background = 'transparent';
     if (t >= 1) { if (flyer) flyer.style.display = 'none'; pic.style.visibility = ''; return; }
     if (!flyer) { flyer = document.createElement('div'); flyer.className = 'ahs-flyer'; flyer.setAttribute('aria-hidden', 'true'); flyer.append(Object.assign(document.createElement('img'), { alt: '' })); document.body.append(flyer); shown = -1; swapPic(); }
-    const e = ease(t), r0 = rad(box), tr = lerp(r0, P.width / 2, e), br = lerp(r0, Math.min(rad(pic) || r0, 40), e);
+    const e = ease(t), r0 = rad(box), tr = lerp(r0, P.width / 2, e), br = lerp(r0, radB(pic) || r0, e);
     const A0top = A.top + scrollY;   /* v583: start from where the box sat on screen (as if held), not from the box scrolling away under the header */
     Object.assign(flyer.style, { display: 'block', left: `${lerp(A.left, P.left, e)}px`, top: `${lerp(A0top, P.top, e)}px`, width: `${lerp(A.width, P.width, e)}px`, height: `${lerp(A.height, P.height, e)}px`,
       borderRadius: `${tr}px ${tr}px ${br}px ${br}px / ${tr}px ${tr}px ${br}px ${br}px` });
@@ -3447,7 +3492,7 @@
 (() => {
   const row = document.querySelector('[data-fr]'); if (!row) return;
   if (!('IntersectionObserver' in window)) { row.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   io.observe(row);
   /* v722: each card plays in when it itself comes into view (the second row had played before it was seen), the cards of
      one line one after another */
@@ -3465,7 +3510,7 @@
 (() => {
   const s = document.querySelector('[data-os]'); if (!s) return;
   if (!('IntersectionObserver' in window)) { s.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   io.observe(s.querySelector('.os__desk'));
   const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.querySelectorAll('.ey').forEach((l) => l.classList.add('ey-in')); io2.disconnect(); } }, { threshold: 0.05 });
   io2.observe(s.querySelector('.os__head'));
@@ -3488,7 +3533,7 @@
   if (!slot) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reduce.matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { os.classList.add('is-slot'); setTimeout(() => { os.classList.add('is-slot2'); setTimeout(() => { os.classList.add('is-slot3'); dispatchEvent(new Event('scroll')); }, 950); }, 650); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { os.classList.add('is-slot'); setTimeout(() => { os.classList.add('is-slot2'); setTimeout(() => { os.classList.add('is-slot3'); dispatchEvent(new Event('scroll')); }, 950); }, 650); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
     io.observe(slot);
   } else os.classList.add('is-slot', 'is-slot2', 'is-slot3');
   const media = cx && cx.querySelector('[data-cx-media]'); if (!media) return;
@@ -3562,7 +3607,7 @@
   const main = document.querySelector('main'); if (!main) return;
   const wide = matchMedia('(min-width: 900px)');
   const small = () => (matchMedia('(max-width: 767px)').matches ? 1 : 0.55);   /* v780 the logos band's gap, as a share of --sec-gap · v788 phones: the full standard gap (it read cramped) */
-  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,button,[class*="__nav"],.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__card"],[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"],.osx__panel';   /* v613: a held panel's own ground counts (Other solutions) */
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,svg,button,[class*="__nav"],.osl__row,.pk__card,.mb__card,.tm__card,.fr,[class*="__card"],[class*="__media"],[class*="__pic"],[class*="__art"],[class*="__box"],.osx__panel,.qm__form';   /* v613: a held panel's own ground counts (Other solutions) */
   const top = (el, root) => { let y = 0, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; if (e && !root.contains(e)) return null; } return e === root ? y : null; };
   const stageOf = (s) => [s, ...s.querySelectorAll(':scope > *, :scope > * > *')].find((e) => getComputedStyle(e).position === 'sticky' && !e.matches('.pk__side')) || null;   /* v613: Pick your plan's sticky side column is not a held scene (the cards set its end) */
   const span = (stage) => {
@@ -3592,7 +3637,7 @@
     });
     for (let i = 1; i < kids.length; i++) {
       const trail = (info[i - 1] && info[i - 1].trail) || 0, lead = (info[i] && info[i].lead) || 0;
-      const near = kids[i].matches('.lgs') || kids[i - 1].matches('.lgs');   /* v780 the logos band (Home, About): a smaller gap above and below it, on request */
+      const near = kids[i].matches('.lgs, [data-gap="small"]') || kids[i - 1].matches('.lgs');   /* v900: a section can ask for the small gap above it */   /* v780 the logos band (Home, About): a smaller gap above and below it, on request */
       if (!trail && !lead && !near) continue;
       const g = near ? Math.round(gap * small()) : Math.max(parseFloat(getComputedStyle(kids[i]).marginTop) || 0, gap);
       const gx = g + (!wide.matches && kids[i - 1].matches('.tm') ? 40 : 0);   /* v850 phones: the testimonials' slider row (cards stacked, arrows) reads tighter than it is — a little more air after it */   /* v734: an old fixed CSS margin never shrinks the standard gap */
@@ -3614,7 +3659,7 @@
 /* v578 the visit pop-up: a "Book a visit" that names a plan (data-plan) preselects it in "What are you looking for?" */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-open-dialog="visit"][data-plan]'); if (!t) return;
-  const sel = document.querySelector('#visit select[name="need"]'); if (!sel) return;   /* v650: a dropdown now */
+  const sel = document.querySelector('#visit select[name="need"], #visit select[name="office"]'); if (!sel) return;   /* v650: a dropdown now; offices landing: which space */
   const v = ({ coworking: 'hot-desk', 'meeting-event': 'meeting-room' })[t.dataset.plan] || t.dataset.plan;
   if ([...sel.options].some((o) => o.value === v)) sel.value = v;
 }, true);
@@ -3623,7 +3668,7 @@ document.addEventListener('click', (e) => {
 (() => {
   const s = document.querySelector('.aw'); if (!s) return;
   if (!('IntersectionObserver' in window)) { s.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { s.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' });
   io.observe(s);
 })();
 
@@ -3631,8 +3676,8 @@ document.addEventListener('click', (e) => {
    choreographed scenes) rises in when it reaches the screen; About · Who we are plays as one wave. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const SCENES = '.sf-hero,.wi,.cx,.qm,.ahs,.abs,.apn,.ax,.fz,.mj,.fh,.pk,.os,.ftr--row,.ah2,.fu,.hx,.oc,.wr,.ox,#floors,dialog,[aria-hidden="true"]';
-  const has = (el) => { for (let e = el; e && e.tagName !== 'MAIN'; e = e.parentElement) { if (e.hasAttribute('data-m') || e.hasAttribute('data-lr') || e.classList.contains('is-lr') || e.classList.contains('m-auto') || /__in\b|sf-in|reveal/.test(e.className)) return true; } return false; };
+  const SCENES = '.sf-hero,.rv,.wi,.cx,.qm,.ahs,.abs,.apn,.ax,.fz,.mj,.fh,.pk,.os,.ftr--row,.ah2,.fu,.hx,.oc,.wr,.ox,#floors,#offices-home,dialog,[aria-hidden="true"]';
+  const has = (el) => { for (let e = el; e && e.tagName !== 'MAIN'; e = e.parentElement) { if (e.hasAttribute('data-hr') || e.hasAttribute('data-m') || e.hasAttribute('data-lr') || e.classList.contains('is-lr') || e.classList.contains('m-auto') || /__in\b|sf-in|reveal/.test(e.className)) return true; } return false; };
   const els = [...document.querySelectorAll('main h2, main h3, main p, main li, main .btn, main a.link')]
     .filter((el) => el.offsetParent && el.textContent.trim() && !el.closest(SCENES) && !has(el));
   const aw = document.querySelector('.aw');
@@ -3659,7 +3704,7 @@ document.addEventListener('click', (e) => {
     const phone = matchMedia('(max-width: 899px)').matches;
     const sel = (phone ? ['.abs', '.fz', '.osx', '.fu', '.fu__row > *'] : ['.fu__more', '.fu__row > *']).map((s) => s.includes('__') ? s : `${s} h2, ${s} h3, ${s} p, ${s} li, ${s} .btn, ${s} a.link`).join(',');
     const shown = (el) => { for (let e = el; e && e.tagName !== 'MAIN'; e = e.parentElement) { const c = getComputedStyle(e); if (parseFloat(c.opacity) < 0.95 || (c.transform !== 'none' && c.transform !== 'matrix(1, 0, 0, 1, 0, 0)')) return false; } return true; };
-    const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent && el.textContent.trim() && !el.closest('[aria-hidden="true"],dialog')
+    const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent && el.textContent.trim() && !el.closest('[aria-hidden="true"],dialog,[data-hr]')
       && !el.classList.contains('m-auto') && !el.parentElement.closest('.m-auto') && el.getBoundingClientRect().top > innerHeight * 0.9 && shown(el))
       .filter((el, i, a) => !a.some((o) => o !== el && o.contains(el)));
     if (!els.length) return;
@@ -3688,6 +3733,8 @@ document.addEventListener('click', (e) => {
     const raw = b.textContent.trim(), m = raw.match(/^(\d+)([.,]\d+)?(.*)$/); if (!m) return;
     const dec = m[2] ? m[2].length - 1 : 0, sep = m[2] ? m[2][0] : '', end = parseFloat(m[1] + (m[2] ? '.' + m[2].slice(1) : ''));
     const from = end > 1000 ? end - 9 : 0, fmt = (v) => (dec ? v.toFixed(dec).replace('.', sep) : String(Math.round(v))) + m[3];
+    const delayMs = (parseFloat(getComputedStyle(li).animationDelay) || 0) * 1000;
+    if (window.__heroReadyAt && performance.now() - window.__heroReadyAt > delayMs - 60) return;   /* 2026-12-20: the stat already rose (the first paint started the hero): it keeps its number */
     b.style.minWidth = b.getBoundingClientRect().width + 'px'; b.style.justifyContent = 'center';
     b.textContent = fmt(from);
     const go = () => setTimeout(() => {
@@ -3695,7 +3742,7 @@ document.addEventListener('click', (e) => {
       const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
         b.textContent = fmt(from + (end - from) * e); if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
-    }, (parseFloat(getComputedStyle(li).animationDelay) || 0) * 1000 + 150);
+    }, Math.max(0, delayMs + 150 - (window.__heroReadyAt ? performance.now() - window.__heroReadyAt : 0)));
     const hero = li.closest('.sf-hero');
     if (!hero || hero.classList.contains('is-ready')) { go(); return; }
     const mo = new MutationObserver(() => { if (hero.classList.contains('is-ready')) { mo.disconnect(); requestAnimationFrame(go); } });
@@ -3787,7 +3834,7 @@ document.addEventListener('click', (e) => {
    under the header, and three boxes rise in under it one after another — each group's five items, icon + text, small
    and stacked. Before the pricing both fade out (where the old view faded). Driven by the scene's own scroll map. */
 (() => {
-  const wi = document.querySelector('.wi'), intro = wi && wi.querySelector('.ox__intro'), stage = wi && wi.querySelector('.wi__stage');
+  const wi = document.querySelector('[data-wi]') || document.querySelector('.wi'), intro = wi && wi.querySelector('.ox__intro'), stage = wi && wi.querySelector('.wi__stage');
   const groups = wi ? [...wi.querySelectorAll('.ox > .ox__stage:not(.ox__intro)')] : [];
   const header = document.querySelector('[data-lp-header]');
   if (!wi || !intro || !stage || groups.length !== 3) return;
@@ -3968,12 +4015,12 @@ document.addEventListener('click', (e) => {
       if (getComputedStyle(k).display === 'contents') { walk(k); continue; }
       if (!shown(k) || loose(k)) continue;
       if (k.tagName === 'LI' && !cardish(k)) { if (k.textContent.trim() || k.querySelector('img, svg')) out.push(k); continue; }   /* a list line is one block (its icon and text together) */
-      if (MEDIA.test(k.tagName.toUpperCase()) || /^(H[1-6]|P|BLOCKQUOTE|DL)$/.test(k.tagName) || k.matches('.btn, .actions, a.link, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      if (MEDIA.test(k.tagName.toUpperCase()) || /^(H[1-6]|P|BLOCKQUOTE|DL)$/.test(k.tagName) || k.matches('.btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
       walk(k);
     } };
     walk(sec); return out;
   };
-  const skipSec = (sec, i) => i === 0 || sec.matches('.sf-hero, .ahs, .mj, .fh, .bl__hero, .bp__hero, .lg__hero, .cv, .fv, .apn, [data-sf-hero]') ||
+  const skipSec = (sec, i) => i === 0 || sec.matches('.sf-hero, .ahs, .mj, .fh, .bl__hero, .bp__hero, .lg__hero, .cv, .fv, .apn, [data-sf-hero], .cs, .ho') ||
     [sec, ...sec.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky');
   const done = new Set();
   const run = () => {
@@ -3999,7 +4046,11 @@ document.addEventListener('click', (e) => {
             const d = Math.round(want - (t - prevB));
             let mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + d;
             if (mover.matches('.ox__h')) mt = Math.max(mt, 24);
+            if (mover.matches('#quote .qm__text') && document.body.hasAttribute('data-cta-v2')) mt = 0;
+            if (b.matches('#included article.ox__stage') && prev && prev.matches('.wi__lead') && document.body.hasAttribute('data-cta-v2')) mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + (40 - (t - prevB));   /* phones: 40px from the description to the first box (user, 2026-12-16) */
+            if (mover.matches('.ofx__div-t') && document.body.hasAttribute('data-cta-v2')) mt = (parseFloat(getComputedStyle(mover).marginTop) || 0) + (56 - (t - prevB));   /* phones: the Team Space heading keeps 56px from the last office card (user, 2026-12-16) */   /* offices landings: the two quote lines are two lines, 12px apart (user, 2026-12-16) */
             if (mover.matches('#about .abs__panel--story:nth-child(n+3) .abs__h')) mt = 0;   /* v860: each concept story after the first opens 40px below the one before (its panel's own padding) */   /* v851: a group title never slides up under the cream box above it */
+            if (mover.closest && mover.closest('#community .rv2--solo')) { prev = b; prevB = top(b) + b.offsetHeight; return; }   /* reviews on phones are re-ordered with CSS order (Google button after the cards): the DOM-order rhythm must not move them (2026-12-16) */
             if (Math.abs(d) > 1 || mover.matches('.ox__h')) { mover.style.setProperty('margin-top', `${mt}px`, 'important'); done.add(mover); }
           }
         }
@@ -4032,10 +4083,12 @@ document.addEventListener('click', (e) => {
       if (k.matches('[hidden], .visually-hidden, dialog, [aria-hidden="true"], script, style, template')) continue;
       if (getComputedStyle(k).display === 'contents') { walk(k); continue; }
       if (!shown(k) || loose(k)) continue;
+      if (k.hasAttribute('data-hr')) continue;                    /* v900: section heads have their own wave */
+      if (k.querySelector('[data-hr]')) { walk(k); continue; }
       /* a sideways row (scroller, marquee) enters as one piece — its items slide in from the side otherwise */
       const kc = getComputedStyle(k);
       if (k.children.length >= 1 && (/auto|scroll|hidden|clip/.test(kc.overflowX) && k.scrollWidth > k.clientWidth + 4)) { out.push(k); continue; }
-      if (k.tagName === 'LI' || BLOCK.test(k.tagName.toUpperCase()) || k.matches('.btn, .actions, a.link, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      if (k.tagName === 'LI' || BLOCK.test(k.tagName.toUpperCase()) || k.matches('.btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
       walk(k);
     } };
     walk(sec); return out;
@@ -4172,7 +4225,7 @@ document.addEventListener('click', (e) => {
     geo.forEach((g, i) => {
       const d = Math.max(-1, Math.min(1, (tl + g.c + x - mid) / mid)), ad = Math.abs(d);
       cards[i].style.setProperty('opacity', (1 - ad * 0.28).toFixed(3), 'important');
-      if (imgs[i]) imgs[i].style.transform = `translate3d(${(-d * 28).toFixed(1)}px,0,0) scale(1.12)`;
+      if (imgs[i]) imgs[i].style.transform = `translate3d(${(-d * 10).toFixed(1)}px,0,0) scale(1.045)`;
       if (ad < bd) { bd = ad; best = i; }
     });
     line.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -4261,4 +4314,630 @@ document.addEventListener('click', (e) => {
     svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${(b.y + b.height * 0.075).toFixed(1)} ${b.width.toFixed(1)} ${(b.height * 0.8).toFixed(1)}`);
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+
+/* Dec 2026 · entrance motion for the offices landing's new parts (merged hero, offices cards, team panel, What's
+   included box headers, Location copy). One short fade + rise per element, a small stagger inside a group, once.
+   The hero plays on load; the rest starts a little before it reaches the screen, so nothing is waited for. */
+(() => {
+  if (!document.querySelector('.sf-hero--merged') || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = [
+    ['.hx__pill, .hx__h1, .hx__text, .hx__status, .hx__band', 90, true],
+    ['.ofx__head > *', 70], ['.ofx__card', 80], ['.ofx__divider, .ofx__team', 90],
+    ['.wi .ixh', 0], ['.og__left > *, .og__right > *', 60],
+  ];
+  const watch = [];
+  groups.forEach(([sel, step, now]) => {
+    [...document.querySelectorAll(sel)].filter((el) => !el.hasAttribute('data-hr')).forEach((el, i) => {   /* v900: section heads have their own wave */
+      el.setAttribute('data-rv', ''); el.style.setProperty('--rv-d', `${Math.min(i, 5) * step}ms`);
+      if (now) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-rv'))); else watch.push(el);
+    });
+  });
+  document.documentElement.classList.add('rv-on');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-rv'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  watch.forEach((el) => io.observe(el));
+  /* a jump past a group (anchor link, fast fling) never crosses it: on scroll, whatever is above the fold is shown */
+  let rq = 0;
+  addEventListener('scroll', () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; watch.forEach((el) => { if (!el.classList.contains('is-rv') && el.getBoundingClientRect().top < innerHeight * 0.92) { el.classList.add('is-rv'); io.unobserve(el); } }); }); }, { passive: true });
+  /* safety: anything still hidden after 2.5 s (e.g. scrolled past by an anchor jump) is shown */
+  setTimeout(() => watch.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-rv'); }), 2500);
+})();
+
+/* Premium Team Space slider (2026-12-15): prev/next + counter over a native scroll-snap track */
+(() => {
+  document.querySelectorAll('[data-ofx-slider]').forEach((root) => {
+    const track = root.querySelector('[data-ofx-track]'), prev = root.querySelector('[data-ofx-prev]'), next = root.querySelector('[data-ofx-next]'), now = root.querySelector('[data-ofx-now]');
+    const n = track.children.length;
+    const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const go = (i) => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const thumbs = [...(root.closest('.ofx__team-media') || root).querySelectorAll('[data-ofx-go]')];   /* v2: the gallery strip under the photo */
+    thumbs.forEach((b) => b.addEventListener('click', () => { go(+b.dataset.ofxGo); if (typeof auto === 'function') auto(); }));
+    const sync = () => { const i = idx(); now.textContent = i + 1; prev.disabled = i <= 0; next.disabled = i >= n - 1;
+      thumbs.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
+    prev.addEventListener('click', () => go(idx() - 1));
+    next.addEventListener('click', () => go(idx() + 1));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
+    addEventListener('resize', () => go(idx()), { passive: true });
+    sync();
+    /* autoplay (user, 2026-12-15): one photo every 4.5 s, back to the first after the last; pauses on hover, focus,
+       off screen and in a hidden tab; a click / swipe restarts the clock; none with reduced motion */
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hold = false, seen = false, timer = 0;
+    var auto = () => { clearInterval(timer); if (reduce || n < 2) return;
+      timer = setInterval(() => { if (hold || !seen || document.hidden) return; const i = idx();
+        if (i >= n - 1) track.scrollTo({ left: 0, behavior: 'smooth' }); else go(i + 1); }, 4500); };
+    [prev, next].forEach((b) => b.addEventListener('click', auto));
+    root.addEventListener('pointerenter', () => { hold = true; }); root.addEventListener('pointerleave', () => { hold = false; });
+    root.addEventListener('focusin', () => { hold = true; }); root.addEventListener('focusout', () => { hold = false; });
+    track.addEventListener('touchstart', auto, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(root); else seen = true;
+    auto();
+  });
+})();
+
+/* v900 head reveal (2026-12-15, user): in every section the top title, the main title and the description enter in
+   that order, a short beat apart: one wave per section head. Marks come from the build (tools/head_reveal.py);
+   the title is the lead (travels furthest), the eyebrow and the description support it. Above-the-fold heads wait
+   for the preloader. No script / reduced motion: nothing is hidden. */
+(() => {
+  const root = document.documentElement;
+  const els = [...document.querySelectorAll('[data-hr]')];
+  if (!els.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('hr-in', 'hr-now')); return; }
+  const groups = []; let prev = 99;
+  els.forEach((el) => { const k = +el.dataset.hr; if (k <= prev) groups.push([]); groups[groups.length - 1].push(el); prev = k; });
+  const D = [[0], [0, 60], [0, 60, 120]];   /* 2026-12-20: quicker beat (was 90 / 180) */                               /* 2026-12-18: one even beat everywhere (eyebrow → title → description) */
+  groups.forEach((g) => g.forEach((el, i) => el.style.setProperty('--hr-d', `${D[g.length - 1][i]}ms`)));
+  const hidden = root.classList.contains('m-js');                       /* pages that hide from first paint */
+  const play = (g) => g.forEach((el) => el.classList.add('hr-in'));
+  const lead = (g) => g.find((el) => /^H[12]$/.test(el.tagName)) || g[0];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); play(e.target._hr); }), { rootMargin: '0px 0px -10% 0px' });
+  const start = () => groups.forEach((g) => {
+    const l = lead(g); l._hr = g;
+    const r = l.getBoundingClientRect();
+    if (!hidden && r.top < innerHeight) { g.forEach((el) => el.classList.add('hr-in', 'hr-now')); return; }   /* already on screen and visible: no flash */
+    if (!hidden) g.forEach((el) => el.classList.add('hr-wait'));
+    io.observe(l);
+  });
+  if (root.classList.contains('is-preloading')) addEventListener('preloader:done', () => requestAnimationFrame(start), { once: true });
+  else start();
+})();
+
+/* Reviews slider (2026-12-15, user): one row of member + team reviews that moves on by itself — one card every 5 s,
+   back to the start after the last; pauses on hover, on focus, off screen and in a hidden tab; prev/next, swipe and
+   the arrow keys; no autoplay with reduced motion. */
+(() => {
+  document.querySelectorAll('[data-rvs]').forEach((root) => {
+    const track = root.querySelector('[data-rvs-track]'); if (!track) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reduce ? 'auto' : 'smooth';
+    const step = () => { const c = track.children[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth; };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const go = (d) => {
+      if (d > 0 && atEnd()) track.scrollTo({ left: 0, behavior });
+      else if (d < 0 && track.scrollLeft < 4) track.scrollTo({ left: track.scrollWidth, behavior });
+      else track.scrollBy({ left: d * step(), behavior });
+    };
+    let hold = false, seen = false, timer = 0;
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!hold && seen && !document.hidden) go(1); }, 5000); };
+    root.querySelector('[data-rvs-prev]').addEventListener('click', () => { go(-1); restart(); });
+    root.querySelector('[data-rvs-next]').addEventListener('click', () => { go(1); restart(); });
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); restart(); } });
+    root.addEventListener('pointerenter', () => { hold = true; }); root.addEventListener('pointerleave', () => { hold = false; });
+    root.addEventListener('focusin', () => { hold = true; }); root.addEventListener('focusout', () => { hold = false; });
+    track.addEventListener('touchstart', () => { restart(); }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 }).observe(root); else seen = true;
+    restart();
+  });
+})();
+
+/* §9 (2026-12-15) phones: the header slides away while you scroll down and comes back as soon as you scroll up, so
+   the top bar + the bottom bar never take more than one of them at a time while reading. Never with the menu open. */
+(() => {
+  if (!document.body.hasAttribute('data-cta-v2')) return;
+  const mq = matchMedia('(max-width: 767px)'), root = document.documentElement, header = document.querySelector('.lp-header');
+  if (!header) return;
+  let last = scrollY, rq = 0;
+  const menuOpen = () => !!document.querySelector('.lp-header [aria-expanded="true"], dialog[open]');
+  addEventListener('scroll', () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0;
+    const y = scrollY, d = y - last;
+    if (!mq.matches || menuOpen() || y < 160) root.classList.remove('hdr-up');
+    else if (d > 8) root.classList.add('hdr-up');
+    else if (d < -8) root.classList.remove('hdr-up');
+    if (Math.abs(d) > 8 || y < 160) last = y;
+  }); }, { passive: true });
+  header.addEventListener('focusin', () => root.classList.remove('hdr-up'));
+})();
+
+/* Community photos (user, 2026-12-16): the four photos come in one after another as the row reaches the screen —
+   each rises, unmasks from below and settles from a slight zoom; once; nothing hidden without JS or with reduced motion */
+(() => {
+  const ul = document.querySelector('#life .rv__photos');
+  if (!ul || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  ul.classList.add('is-armed');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ul.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  io.observe(ul);
+  setTimeout(() => { if (ul.getBoundingClientRect().top < innerHeight) ul.classList.add('is-in'); }, 4000);
+})();
+
+/* Client logos (#life .tl, user 2026-12-16): still runs on its own, but can now be dragged with the mouse (and
+   swiped on touch). JS takes over the CSS loop: x moves at the same pace (half the run per 42 s / 30 s on phones),
+   hover pauses, a drag moves it by hand and it carries on from there; wraps on the two copies. Reduced motion:
+   untouched (the still, wrapped row). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#life .tl').forEach((tl) => {
+    const run = tl.querySelector('.tl__run');
+    if (!run) return;
+    run.style.animation = 'none';
+    tl.classList.add('is-drag');
+    tl.querySelectorAll('img').forEach((i) => { i.draggable = false; });
+    let x = 0, half = 0, last = 0, hover = false, drag = null, vis = true;
+    const measure = () => { half = run.scrollWidth / 2; };
+    const speed = () => half / (matchMedia('(max-width: 699px)').matches ? 30000 : 42000);
+    const wrap = () => { if (!half) return; x = ((x % half) - half) % half; };
+    const step = (t) => {
+      const dt = last ? Math.min(64, t - last) : 0; last = t;
+      if (!drag && !hover && vis && !document.hidden) x -= speed() * dt;
+      wrap(); run.style.transform = `translate3d(${x}px, 0, 0)`;
+      requestAnimationFrame(step);
+    };
+    tl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    tl.addEventListener('pointerleave', () => { hover = false; });
+    tl.addEventListener('pointerdown', (e) => { drag = { x0: e.clientX, start: x, moved: false }; tl.setPointerCapture(e.pointerId); tl.classList.add('is-dragging'); });
+    tl.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.clientX - drag.x0; if (Math.abs(d) > 3) drag.moved = true; x = drag.start + d; });
+    const end = () => { if (!drag) return; drag = null; tl.classList.remove('is-dragging'); };
+    tl.addEventListener('pointerup', end); tl.addEventListener('pointercancel', end);
+    tl.addEventListener('click', (e) => { e.preventDefault(); }, true);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((en) => { vis = en.isIntersecting; })).observe(tl);
+    measure(); addEventListener('resize', measure); addEventListener('load', measure);
+    requestAnimationFrame(step);
+  });
+})();
+
+/* Offices landings: ONE visible gap between every section (user, 2026-12-16). Runs after the page-wide equaliser and
+   corrects what it misreads: it measures each section's real content (layout boxes, transforms ignored: entrance
+   animations don't skew it) and sets every margin so the white space you SEE between two sections, and before the
+   footer, is exactly --sec-gap. */
+(() => {
+  if (!document.body.hasAttribute('data-cta-v2')) return;
+  const main = document.querySelector('main'); if (!main) return;
+  const SEL = 'h1,h2,h3,p,li,figure,img,video,picture,a.btn,.btn,button,blockquote,[class*="__card"],[class*="__pic"],[class*="__box"],[class*="__panel"],.qm__form,.ox__stage,.tl,.rv2__score';   /* + the Google score: it sits above the review cards (user, 2026-12-16) */
+  const docTop = (el) => { let y = 0, e = el; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+  const span = (root) => {
+    let lo = Infinity, hi = -Infinity;
+    root.querySelectorAll(SEL).forEach((el) => {
+      if (!el.offsetParent || el.offsetHeight < 4) return;
+      if (el.closest('.visually-hidden, [hidden], .wi__zoom, .sf-hero__media, dialog') || (el.closest('details:not([open])') && !el.closest('summary'))) return;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.position === 'fixed') return;
+      /* the box where it rests: its rectangle when nothing moves it (exact, also for flex-reordered items), the
+         layout offsets when an entrance transform is still pending */
+      const moved = !document.documentElement.classList.contains('no-motion') && (cs.transform !== 'none' || (cs.translate && cs.translate !== 'none') || el.closest('[data-hr]:not(.hr-in), .is-rv:not(.is-in)'));
+      let y, h = el.offsetHeight;
+      if (moved) y = docTop(el); else { const r = el.getBoundingClientRect(); y = r.top + scrollY; h = r.height; }
+      lo = Math.min(lo, y); hi = Math.max(hi, y + h);
+    });
+    return lo === Infinity ? null : { lo, hi };
+  };
+
+  const gapPx = () => { const p = document.createElement('div'); p.style.cssText = 'position:absolute;visibility:hidden;height:var(--sec-gap)'; main.appendChild(p); const g = p.offsetHeight; p.remove(); return g; };
+  const fix = () => {
+    const G = gapPx(); if (!G) return;
+    const kids = [...main.children].filter((e) => e.offsetHeight > 0);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < kids.length; i++) {
+        /* after the hero: measure from its edge (its dark ground is part of what you see), not from its content */
+        const a = kids[i - 1].matches('.sf-hero') ? { hi: Math.max(...[kids[i - 1], kids[i - 1].querySelector('.hx__deck')].filter(Boolean).map((e) => e.getBoundingClientRect().bottom)) + scrollY } : span(kids[i - 1])   /* + the facts box when it hangs below the hero (phones) */, b = span(kids[i]); if (!a || !b) continue;
+        const want = kids[i].id === 'life' ? Math.round(G * (document.documentElement.classList.contains('life-logos-only') ? 0.15 : (innerWidth >= 768 ? 0.5 : 1))) : (kids[i].id === 'quote' && innerWidth >= 768) || kids[i].id === 'community' || kids[i].id === 'included' || ((kids[i].id === 'location' || kids[i].id === 'faq') && innerWidth >= 1024) ? Math.round(G * 1.25) : G;   /* Location: a little more air above and below on desktop (user, 2026-12-17) */   /* offices → included: a little more air too (user, 2026-12-16) */   /* reviews: a little more air above (user, 2026-12-16) */   /* the quote section gets a little more air (user, 2026-12-16) */   /* reviews + community read as one on desktop (small gap); on phones they are two sections, the full gap (user, 2026-12-16) */
+        const d = want - (b.lo - a.hi); if (Math.abs(d) < 1) continue;
+        const m = (parseFloat(getComputedStyle(kids[i]).marginTop) || 0) + d;
+        kids[i].style.setProperty('margin-top', `${Math.round(m)}px`, 'important');
+      }
+      const foot = document.querySelector('footer'), last = kids[kids.length - 1];
+      const a = last && span(last), f = foot && span(foot);
+      if (a && f) { const d = (last.id === 'quote' && innerWidth >= 768 ? Math.round(G * 1.25) : G) - (f.lo - a.hi); if (Math.abs(d) >= 1) last.style.setProperty('margin-bottom', `${Math.round((parseFloat(getComputedStyle(last).marginBottom) || 0) + d)}px`, 'important'); }
+    }
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fix, 450); };
+  addEventListener('load', q); addEventListener('resize', q); if (document.fonts) document.fonts.ready.then(q); q();
+})();
+
+/* Quote photo enters like the Location photo (user, 2026-12-16): armed until it reaches the screen, then the arch
+   wipes up from the bottom while the picture settles from 1.12. Reduced motion: shown at once. */
+(() => {
+  const pic = document.querySelector('#quote .qm__pic'); if (!pic) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || document.documentElement.classList.contains('no-motion')) return;
+  pic.classList.add('is-armed');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; pic.classList.add('is-in'); io.disconnect(); }), { rootMargin: '0px 0px -12% 0px' });
+  io.observe(pic);
+})();
+
+/* The floating WhatsApp button steps aside once the footer is on screen: the footer has its own (user, 2026-12-16) */
+(() => {
+  const fab = document.querySelector('.fab-wa'), foot = document.querySelector('footer');
+  if (!fab || !foot || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver((es) => es.forEach((e) => document.documentElement.classList.toggle('is-at-footer', e.isIntersecting)), { rootMargin: '0px 0px -80px 0px' }).observe(foot);
+})();
+
+/* Community strip parked (user, 2026-12-16): only its client logos stay, directly under the review cards and
+   starting where the cards start. The tagline lives on in the footer. */
+(() => {
+  const life = document.getElementById('life'), rv = document.querySelector('#community .rv2__reviews');
+  if (!life || !rv) return;
+  document.documentElement.classList.add('life-logos-only');
+  const place = () => {
+    const box = life.querySelector('.rv__life') || life;
+    const x = innerWidth >= 1200 ? Math.max(0, Math.round(rv.getBoundingClientRect().left - box.getBoundingClientRect().left)) : 0;
+    life.style.setProperty('--rv-x', `${x}px`);
+  };
+  place(); addEventListener('resize', place); addEventListener('load', place); if (document.fonts) document.fonts.ready.then(place);
+})();
+
+/* deck-in trial: measure the box so the title block centres in the film above it */
+(() => {
+  const hero = document.querySelector('.sf-hero--deck-in'), deck = hero && hero.querySelector('.hx__deck');
+  if (!deck) return;
+  const set = () => hero.style.setProperty('--deck-h', `${Math.round(deck.getBoundingClientRect().height)}px`);
+  set(); addEventListener('resize', set); addEventListener('load', set);
+})();
+
+/* Offices landings: one spacing inside every section head (user, 2026-12-16): eyebrow → title → description are
+   always 14px apart (visible gap), whatever each block's own margins or its container's gap were; the Location
+   sub-head ("Campo de Ourique" → its paragraph) and the Team Space head too. Runs before the section-gap pass. */
+(() => {
+  if (!document.body.hasAttribute('data-cta-v2')) return;
+  const GAP = 14;
+  const HEADS = [
+    ['#offices .ofx__head', '.ofx__label', '.ofx__title', '.ofx__lead'],
+    ['#included', '.label.eyebrow', '#included-title', '.wi__lead'],
+    ['#community', '.label.eyebrow', '#community-title', '.rv__lead'],
+    ['#location', '.og__label:not(.ey)', '#location-title', '.og__lead'],
+    ['#location', '.og__label.ey', null, '.og__big'],
+    ['#faq', '.label.eyebrow', '#faq-title', '.fq__intro'],
+    ['#quote', '.label.eyebrow', '#quote-title', '.qm__lead', '.qm__text'],
+    ['#team-space', '.ofx__team-eyebrow', 'h3', '.ofx__team-text, .ofx__team-body > p:not([class*="eyebrow"])'],
+  ];
+  const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 2;
+  const pull = (a, b) => {   /* set b's margin so the white space between a and b is GAP */
+    if (!vis(a) || !vis(b)) return;
+    const d = GAP - (b.getBoundingClientRect().top - a.getBoundingClientRect().bottom);
+    if (Math.abs(d) < 1) return;
+    b.style.setProperty('margin-top', `${Math.round((parseFloat(getComputedStyle(b).marginTop) || 0) + d)}px`, 'important');
+  };
+  const run = () => HEADS.forEach(([root, e, t, l, ...rest]) => {
+    const r = document.querySelector(root); if (!r) return;
+    const E = [...r.querySelectorAll(e)].find(vis), T = t ? [...r.querySelectorAll(t)].find(vis) : null, L = [...r.querySelectorAll(l)].find(vis);
+    if (T) { pull(E, T); pull(T, L); } else pull(E, L);
+    rest.forEach((x) => { const X = [...r.querySelectorAll(x)].find(vis); pull(L, X); });   /* a second description line (quote) */
+  });
+  let q = 0; const go = () => { clearTimeout(q); q = setTimeout(run, 250); };
+  addEventListener('load', go); addEventListener('resize', go); if (document.fonts) document.fonts.ready.then(go); go();
+})();
+
+/* Phones, hero facts box (user, 2026-12-16): the box sits at the fold — only its price shows on the first screen, the
+   rest (location, availability, facts) on scroll. If the hero copy is already taller, the box just follows it. */
+(() => {
+  const hero = document.querySelector('.sf-hero--deck-in'), deck = hero && hero.querySelector('.hx__deck');
+  const tk = deck && deck.querySelector('.hx__ticket'); if (!tk) return;
+  const fit = () => {
+    deck.style.removeProperty('margin-top');
+    return;   /* v3 (user, 2026-12-16): on phones the box now hangs from the hero's foot in CSS; no push needed */
+    const top = deck.getBoundingClientRect().top + scrollY, price = tk.getBoundingClientRect().bottom + scrollY - top;
+    const push = Math.round(innerHeight - 84 - price - top);   /* clear of the WhatsApp button */
+    if (push > 0) deck.style.setProperty('margin-top', `${push}px`, 'important');
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  fit(); addEventListener('load', fit); addEventListener('resize', q); if (document.fonts) document.fonts.ready.then(fit);
+})();
+
+/* Location map: the address card sits above-left of the Resvés pin with its tail on the pin, kept inside the visible
+   map (clip-path inset respected) at every width (user, 2026-12-17). */
+(() => {
+  const map = document.querySelector('#location .og__map'); if (!map) return;
+  const card = map.querySelector('.og__card'), pin = map.querySelector('.og__mk--home'); if (!card || !pin) return;
+  const place = () => {
+    const m = map.getBoundingClientRect(); if (!m.width) return;
+    const p = pin.getBoundingClientRect(), W = card.offsetWidth, H = card.offsetHeight;
+    const px = p.left + p.width / 2 - m.left, py = p.top - m.top;   /* pin centre x, pin top y, in map coords */
+    const ins = (getComputedStyle(map).clipPath.match(/inset\(([\d.]+)(%|px)/) || []);
+    const clipTop = ins[1] ? (ins[2] === '%' ? m.height * ins[1] / 100 : +ins[1]) : 0;
+    const left = Math.round(Math.min(Math.max(8, px - W + 30), m.width - W - 8));
+    const top = Math.round(Math.max(clipTop + 8, py - 14 - H));
+    card.style.setProperty('left', `${left}px`, 'important');
+    card.style.setProperty('top', `${top}px`, 'important');
+    card.style.setProperty('--tail-x', `${Math.round(Math.min(Math.max(14, px - left - 7), W - 28))}px`);
+    card.classList.add('is-placed');
+  };
+  let t = 0; const q = () => { clearTimeout(t); t = setTimeout(place, 150); };
+  place(); addEventListener('load', place); addEventListener('resize', q); if (document.fonts) document.fonts.ready.then(place);
+  if ('ResizeObserver' in window) new ResizeObserver(q).observe(map);
+})();
+
+/* Held scenes in steps (user, 2026-12-17 — the client asked for less scrolling): inside a held scene each scroll gesture
+   glides to the next stop and the motion there plays complete, instead of following the wheel. Groups of stops:
+   · homepage: hero top → end of the 01 → 02 scene → About intro centred → each About story;
+   · The Space, features: the room as it arrives → the first features in the ring → set 2 → set 3.
+   A group takes over only once its scene is (nearly) on screen; past its last stop the page scrolls normally again,
+   and the same in reverse. Input is held while a glide plays (trackpad momentum too). Only where the scenes are live
+   (wide screens, motion on); phones keep native scrolling. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const docTop = (el) => el.getBoundingClientRect().top + scrollY;
+  const hero = document.querySelector('[data-sf-hero]:not(.sf-hero--merged):not([data-hero-static])');
+  const abs = document.querySelector('[data-abs]'), absRun = abs && abs.querySelector('[data-abs-run]');
+  const fz = document.querySelector('[data-fz]');
+  const ahs = document.querySelector('[data-ahs]'), awPic = ahs && document.querySelector('.aw__pic');
+  const wide = matchMedia('(min-width: 900px)');
+  const mj = document.querySelector('.mj .mj__pin') && document.querySelector('.mj');
+  const fv = document.querySelector('[data-fv]'), pk = document.querySelector('#plans[data-pk-sec]'), apx = document.querySelector('[data-apx]');
+  const fe = document.querySelector('.fe--clean'), feInv = fe && fe.querySelector('.fe__invite .fe__photo') && fe.querySelector('.fe__invite'), feFoot = fe && fe.querySelector('.fe__foot');
+  if (!hero && !abs && !fz && !awPic && !mj && !fv && !pk && !apx && !feInv) return;
+  const groups = () => {
+    const G = [];
+    const home = [];
+    if (hero && hero.classList.contains('is-pinned')) {
+      const e = hero.offsetTop + hero.offsetHeight - innerHeight;
+      if (e > 40) home.push({ y: 0, d: 1150 }, { y: e, d: 1150 });
+    }
+    if (absRun && abs.classList.contains('is-steps')) {
+      const top = docTop(absRun), len = absRun.offsetHeight - innerHeight;
+      const n = abs.querySelector('[data-abs-track]').children.length, T0 = 0.07, band = (1 - T0) / (n - 1);
+      /* 2026-12-18 user: section 2 → 3 is plain scrolling (no long glide from the hero's end); the page locks once the
+         concept reaches the top (story 01), then one scroll per story (01 → 02 → 03) and plain scrolling again */
+      if (len > 40) {
+        const st = [{ y: top, d: 850 }];
+        for (let k = 2; k < n - 1; k++) st.push({ y: top + len * (T0 + (k - 0.5) * band), d: 850 });
+        st.push({ y: top + len, d: 850 });                                               /* last story, end of the hold */
+        G.push({ stops: st, lead: Math.round(innerHeight * 0.12) });
+      }
+    }
+    if (home.length > 1) G.push({ stops: home, lead: 0 });
+    /* About hero: the photo in the box flies into the arch of "Who we are" — complete when that photo sits mid-screen */
+    if (awPic && wide.matches) {
+      const D = Math.ceil(docTop(awPic) - (innerHeight - awPic.offsetHeight) / 2) + 1;   /* +1: past the last frame of the flight */
+      if (D > 40) G.push({ lead: 0, stops: [{ y: 0, d: 1150 }, { y: D, d: 1150 }] });
+    }
+    if (fz && fz.classList.contains('is-live')) {
+      const top = docTop(fz), len = fz.offsetHeight - innerHeight;
+      /* tick(): the room comes apart over p .03 → .27 (first set complete at s ≥ .97), set 2 from p .52, set 3 from .77 */
+      if (len > 40) G.push({ lead: innerHeight * 0.6, stops: [{ y: top, d: 850 }, { y: top + len * 0.30, d: 1200 }, { y: top + len * 0.645, d: 850 }, { y: top + len, d: 850 }] });
+    }
+    const hold = (el, d) => { const top = docTop(el), len = el.offsetHeight - innerHeight; if (len > 40) G.push({ lead: top < 2 ? 0 : innerHeight * 0.6, stops: [{ y: top, d }, { y: top + len, d }] }); };
+    /* Memberships hero (the film opens on its own clock) and The Space statement (zoom through the letters): one scroll
+       carries the page to the end of the hold while the motion plays */
+    if (mj && getComputedStyle(mj.querySelector('.mj__pin')).position === 'sticky') hold(mj, 1100);
+    if (fv && [...fv.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky')) hold(fv, 1000);
+    /* Memberships, plan cards side by side (≥1024): one stop per card, centred */
+    if (pk && document.documentElement.classList.contains('pk-hx')) {
+      const top = docTop(pk), run = pk.offsetHeight - innerHeight, hd = Math.round(innerHeight * 0.18), dist = run - 2 * hd;
+      const n = pk.querySelectorAll('[data-pk-card]').length, inv = (v) => (v <= 0.5 ? Math.sqrt(v / 2) : 1 - Math.sqrt((1 - v) / 2));
+      if (run > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + hd + dist * inv(k / (n - 1)), d: 800 }); st.push({ y: top + run, d: 800 }); G.push({ lead: innerHeight * 0.6, stops: st }); }
+    }
+    /* About panels (Light · Work · People, ≥768): one stop per panel */
+    if (apx && matchMedia('(min-width: 768px)').matches) {
+      const top = docTop(apx), span = apx.offsetHeight - innerHeight, n = apx.querySelectorAll('.apn__card').length;
+      if (span > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + span * (k + 0.5) / n, d: 800 }); st.push({ y: top + span, d: 800 }); G.push({ lead: innerHeight * 0.6, stops: st }); }
+    }
+    /* Footer, every page (≥768): the final call in full → one scroll: the green panel rises and the photo settles */
+    /* (2026-12-18: the footer is no longer a step — stopping on its edge on every page read as the scroll catching) */
+    G.forEach((g) => { g.stops = g.stops.map((o) => ({ ...o, y: Math.round(o.y) })).sort((a, b) => a.y - b.y); });
+    G.sort((a, b) => a.stops[0].y - b.stops[0].y);
+    return G;
+  };
+  let playing = false, holdUntil = 0, holdCap = 0, touchY = null;
+  const play = (to, dur) => {
+    const from = scrollY; if (Math.abs(to - from) < 2) return;
+    playing = true; window.__rvGlide = true; const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + (to - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else { playing = false; window.__rvGlide = false; holdUntil = performance.now() + 250; tailEnd = performance.now() + 600; }   /* touch / keys: a short beat after a step */
+    };
+    requestAnimationFrame(step);
+  };
+  let bq = null, bt = 0;
+  window.__rvBounds = () => { const n = performance.now(); if (!bq || n - bt > 500) { bq = groups().map((g) => [g.stops[0].y, g.stops[g.stops.length - 1].y]); bt = n; } return bq; };
+  /* +1 down, -1 up: true when the gesture was taken over */
+  const take = (dir) => {
+    if (playing || performance.now() < holdUntil) return true;
+    if (document.querySelector('dialog[open]') || document.documentElement.classList.contains('lp-menu-open')) return false;
+    const y = scrollY;
+    for (const g of groups()) {
+      const S = g.stops, first = S[0].y, last = S[S.length - 1].y;
+      if (dir > 0 && y >= first - g.lead && y < last - 2) {
+        const nx = S.find((o) => o.y > y + 2); if (nx) { play(nx.y, nx.d); return true; }
+      }
+      if (dir < 0 && y > first + 2 && y <= last + 2) {
+        const pv = [...S].reverse().find((o) => o.y < y - 2);
+        const from = S.find((o) => o.y >= y - 2) || S[S.length - 1];
+        if (pv) { play(pv.y, from.d); return true; }
+      }
+    }
+    return false;
+  };
+  /* 2026-12-17: one GESTURE = one step. A trackpad sends a long stream of small deltas (and its momentum tail); once a
+     step has started, the rest of that stream is swallowed until the hand lifts (a gap of 220 ms) or pushes again (a
+     clear surge in delta). A fixed hold could not tell a long swipe from a new one: steps ran on by themselves. */
+  let lastW = 0, lastA = 0, tail = false, tailEnd = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    const now = performance.now(), a = Math.abs(e.deltaY), gap = now - lastW, surge = a > lastA * 1.6 + 6;
+    lastW = now; lastA = a;
+    if (tail && (playing || (gap < 220 && !surge && (a < 50 || now < tailEnd)))) { e.preventDefault(); e.stopImmediatePropagation(); return; }   /* trackpad (small deltas): its stream and momentum are swallowed until the hand lifts; mouse wheel (notches ≥ 50): .6 s after a step at most, so turning the wheel on keeps scrolling */
+    tail = false;
+    if (take(e.deltaY > 0 ? 1 : -1)) { e.preventDefault(); e.stopImmediatePropagation(); tail = true; }
+  }, { passive: false, capture: true });
+  /* touch (2026-12-18): once a swipe has started a step, the whole swipe is ours until the finger lifts — the rest of
+     it used to fall back to native scrolling and fight the glide (the page "stuck" on phones) */
+  let touchTaken = false;
+  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; touchTaken = playing; }, { passive: true });
+  addEventListener('touchend', () => { touchY = null; touchTaken = false; }, { passive: true });
+  addEventListener('touchcancel', () => { touchY = null; touchTaken = false; }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (touchTaken) { if (e.cancelable) e.preventDefault(); return; }
+    if (touchY === null) return;
+    const dy = touchY - e.touches[0].clientY;
+    if (Math.abs(dy) < 12 && !playing) return;
+    if (take(dy > 0 ? 1 : -1)) { if (e.cancelable) e.preventDefault(); touchTaken = true; }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+    if (dir && take(dir)) e.preventDefault();
+  });
+})();
+
+/* PT date fields say "tu" (user, 2026-12-17): components.js stays as it is (older page copies load it), the
+   placeholder it sets is reworded here once the pickers exist. */
+(() => {
+  if (!/^pt/i.test(document.documentElement.lang)) return;
+  const fix = () => document.querySelectorAll('input.dp__field[placeholder="Escolha uma data"]').forEach((i) => { i.placeholder = 'Escolhe uma data'; });
+  fix(); addEventListener('load', fix); setTimeout(fix, 1500);
+})();
+
+/* Entrance speed, whole site (user + client, 2026-12-18): nobody waits for a section to finish loading in. Every
+   entrance (CSS transition or animation of opacity / transform / clip / filter) completes within one budget —
+   0.9 s from the moment it was created, start delay included. Longer ones are sped up as a whole (what is left of the
+   delay and the duration together), so order, stagger and easing stay as designed; only the tempo is shared. When one
+   entrance starts, the waiting ones of the same section (word-by-word lines, staggered cards) are fitted at once.
+   Untouched: hover-length motion (already under budget), loops, ambient motion (> 4 s), and the heroes whose motion
+   is timed to a glide. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.getAnimations) return;
+  const BUDGET = 900, AMBIENT = 4000;
+  const SKIP = '[data-sf-hero], [data-ahs], .mj__pin, [data-fv]:not(.fv--still), [data-lp-header], dialog, [hidden]';   /* The Space statement on phones is a plain box (fv--still): it follows the budget */
+  const PROPS = /^(opacity|transform|translate|scale|rotate|clip-path|-webkit-clip-path|filter|stroke-dashoffset)$/;
+  const done = new WeakSet();
+  const fit = (a) => {
+    if (done.has(a) || a.playState === 'finished') return; done.add(a);
+    const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (!t || t.iterations === Infinity) return;
+    if (a.transitionProperty && !PROPS.test(a.transitionProperty)) return;
+    const total = Math.max(0, t.delay || 0) + (+t.duration || 0) * (t.iterations || 1);
+    if (total <= BUDGET || total > AMBIENT) return;
+    const ct = Math.max(0, +a.currentTime || 0);                       /* time since it was created, delay included */
+    a.playbackRate = Math.max(1, (total - ct) / Math.max(240, BUDGET - ct));
+  };
+  const scopes = new Set(); let q = 0;
+  const flush = () => { q = 0; scopes.forEach((sc) => sc.getAnimations({ subtree: true }).forEach((a) => { const el = a.effect && a.effect.target; if (el && !el.closest(SKIP)) fit(a); })); scopes.clear(); };
+  const on = (e) => {
+    const el = e.target; if (!(el instanceof Element) || el.closest(SKIP)) return;
+    if (e.type === 'transitionrun') { if (!PROPS.test(e.propertyName)) return; el.getAnimations().forEach((a) => { if (a.transitionProperty === e.propertyName) fit(a); }); }
+    scopes.add(el.closest('main > *, footer, .fe') || el);
+    if (!q) q = requestAnimationFrame(flush);
+  };
+  document.addEventListener('transitionrun', on, true);
+  document.addEventListener('animationstart', on, true);
+})();
+
+
+/* 2026-12-20 · homepage offices slider (#offices-home, tools/concept_v2.py): a native scroll-snap track (touch, trackpad,
+   keyboard); the team-size buttons, the arrows, the counter and the bar follow the slide in view. No autoplay. */
+(() => {
+  const root = document.querySelector('#offices-home');
+  const track = root && root.querySelector('[data-ho-track]');
+  if (!track) return;
+  const slides = [...track.querySelectorAll('[data-ho-slide]')], n = slides.length;
+  const sizes = [...root.querySelectorAll('[data-ho-go]')], prev = root.querySelector('[data-ho-prev]'), next = root.querySelector('[data-ho-next]');
+  const now = root.querySelector('[data-ho-now]'), bar = root.querySelector('[data-ho-bar]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -1;
+  const mark = (i) => {
+    if (i === cur) return; cur = i;
+    sizes.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    if (now) now.textContent = String(i + 1).padStart(2, '0');
+    if (bar) bar.style.setProperty('--p', ((i + 1) / n).toFixed(3));
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === n - 1;
+  };
+  const go = (i) => {
+    i = Math.max(0, Math.min(n - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+    mark(i);
+  };
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const x = track.scrollLeft, base = slides[0].offsetLeft;
+      let best = 0, bd = Infinity;
+      slides.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
+      if (x + track.clientWidth >= track.scrollWidth - 4) best = n - 1;   /* the end: the last slide may not reach the start edge */
+      mark(best);
+    });
+  }, { passive: true });
+  sizes.forEach((b) => b.addEventListener('click', () => go(+b.dataset.hoGo)));
+  if (prev) prev.addEventListener('click', () => go(cur - 1));
+  if (next) next.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  mark(0);
+})();
+
+/* 2026-12-20 · homepage plans rail (#memberships, tools/concept_v2.plans_rail): on desktop the section holds while the six
+   cards slide sideways — the whole slide takes at most ~1.1 screens of scroll (two or three scrolls), then the page goes
+   on; on phones / short screens the rail is a native swipe. The counter and the bar follow either way. */
+(() => {
+  const pin = document.querySelector('[data-mb-pin]');
+  if (!pin) return;
+  const stick = pin.querySelector('.mb__stick'), vp = pin.querySelector('.mb__vp'), rail = pin.querySelector('[data-mb-rail]');
+  const slots = [...rail.querySelectorAll('[data-mb-slot]')], now = pin.querySelector('[data-mb-now]'), fill = pin.querySelector('[data-mb-fill]');
+  const mq = matchMedia('not all');   /* 2026-12-20 (user): four plans fit — no held slide on desktop any more (phones/tablets still swipe) */
+  let travel = 0, dist = 0, top = 0, on = false, raf = 0;
+  const mark = (p, x) => {
+    if (fill) fill.style.transform = `scaleX(${Math.max(0.04, p).toFixed(3)})`;
+    const k = Math.min(slots.length - 1, Math.max(0, Math.round(p * (slots.length - 1))));   /* by progress: with a short slide the left-edge card barely changes */
+    if (now) now.textContent = String(k + 1).padStart(2, '0');
+  };
+  const layout = () => {
+    const offset = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72) + 12;
+    on = mq.matches && stick.offsetHeight + offset <= innerHeight - 4;   /* hold only when the whole section fits the screen */
+    pin.classList.toggle('is-pinned', on);
+    if (!on) { pin.style.height = ''; rail.style.transform = ''; mark(0, rail.scrollLeft); return; }
+    rail.style.transform = '';
+    travel = Math.max(0, rail.scrollWidth - vp.clientWidth);
+    dist = Math.round(Math.min(travel, innerHeight * 1.1));
+    pin.style.height = `${stick.offsetHeight + dist}px`;
+    top = pin.getBoundingClientRect().top + scrollY;
+    frame();
+  };
+  const frame = () => {
+    raf = 0;
+    if (!on || !dist) return;
+    const offset = parseFloat(getComputedStyle(stick).top) || 0;
+    const p = Math.min(1, Math.max(0, (scrollY + offset - top) / dist));
+    const x = p * travel;
+    rail.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
+    mark(p, x);
+  };
+  addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  rail.addEventListener('scroll', () => { if (!on) mark(rail.scrollLeft / Math.max(1, rail.scrollWidth - rail.clientWidth), rail.scrollLeft); }, { passive: true });
+  addEventListener('resize', layout); addEventListener('load', layout);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (!raf) requestAnimationFrame(layout); }).observe(stick);
+  layout();
+})();
+
+/* 2026-12-20 (user) · Home "The space": the round photo rises from the bottom once a third of it is on screen */
+(() => {
+  const f = document.querySelector('[data-cs-rise]'); if (!f) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { f.classList.add('is-in'); return; }
+  f.classList.add('is-armed');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { f.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.33 });
+  io.observe(f);
+})();
+
+/* 2026-12-20 fix · arches: a 999px top radius makes the browser scale every corner down (the radii overflow the box), so
+   the 28px bottom corners rendered ~7px. Each arch gets its exact top radius (half its width) in --arch-r instead. */
+(() => {
+  const els = document.querySelectorAll('.cs__arch, .apn__pic, .nf__arch, .og__pic, .qm__pic, .aw__pic, .un__frame');
+  if (!els.length) return;
+  const set = (el) => el.style.setProperty('--arch-r', `${(el.offsetWidth / 2).toFixed(1)}px`);
+  els.forEach(set);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver((es) => es.forEach((e) => set(e.target))); els.forEach((el) => ro.observe(el)); }
 })();

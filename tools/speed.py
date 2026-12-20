@@ -37,6 +37,10 @@ def apply(html):
     icons = dict(re.findall(r'<symbol id="(wi-[a-z-]+)" viewBox="0 0 192 192"><image (?:data-)?href="([^"]+)"', html))
     html = re.sub(r'<svg class="mb__ic" aria-hidden="true"><use href="#(wi-[a-z-]+)"/></svg>',
                   lambda m: f'<img class="mb__ic" src="{icons[m.group(1)]}" width="32" height="32" alt="" aria-hidden="true" loading="lazy" decoding="async">' if m.group(1) in icons else m.group(0), html)
+    # 2026-12-18: the same for every other use of a raster sprite icon (What's included and the rest) — iOS Safari often
+    # drew nothing for an <image> inside a <symbol> through <use> (the client saw the features' icons missing on a phone)
+    html = re.sub(r'<svg class="([^"]+)" aria-hidden="true"(?: focusable="false")?><use href="#(wi-[a-z-]+)"/></svg>',
+                  lambda m: f'<img class="{m.group(1)} is-raster" src="{icons[m.group(2)]}" width="46" height="46" alt="" aria-hidden="true" loading="lazy" decoding="async">' if m.group(2) in icons else m.group(0), html)
     # the old sprite's raster icons wait (the page shows the line icons)
     html = re.sub(r'(<symbol id="wi-[a-z]+" viewBox="0 0 192 192"><image) href="', r'\1 data-href="', html)
     # the intro's engine first

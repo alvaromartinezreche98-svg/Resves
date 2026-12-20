@@ -251,7 +251,7 @@ def late(html, dest):
     # v578: the visit pop-up asks exactly what the Contact page form asks (BOOKING_ARCHITECTURE), every page
     import make_site
     html = re.sub(r'(<dialog class="modal" id="visit".*?<form class="form"[^>]*>).*?(</form>)',
-                  lambda m: m.group(1) + make_site.visit_fields(_lang(dest)) + m.group(2), html, count=1, flags=re.S)
+                  lambda m: m.group(1) + make_site.visit_fields(_lang(dest), campaign=str(dest) in ('private-offices/index.html', 'pt/escritorios-privados/index.html')) + m.group(2), html, count=1, flags=re.S)
     if not page:
         return html
     lang = _lang(dest)

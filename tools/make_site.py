@@ -419,7 +419,7 @@ def memberships(lang, c):
              ('Escritório virtual', '—', 'Morada da empresa, correio e encomendas', '540€ / ano')])
     trs = ''.join(f'\n            <tr><th scope="row">{a}</th><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for a, b, d, e in rows)
     cmp_title = 'Compare <small class="heading-aside">the</small> <span class="tw-hl">plans</span>' if en else 'Compara <small class="heading-aside">os</small> <span class="tw-hl">planos</span>'
-    vat = 'Prices are shown without VAT.' if en else 'Os preços não incluem IVA.'
+    vat = 'Prices shown without VAT' if en else 'Preços sem IVA'
     os_html = other_solutions(lang, c, oid)
     # v376 compare: one ink-edged board, a column per plan (icon, name, price, then access and desk) — the page's card language
     from features import ICONS
@@ -499,7 +499,7 @@ FS = {   # v327 Features page, after two26.studio's homepage: statement fill, ri
   ribbon='Trabalho independente, não sozinho',
   fl_label='Divisão a divisão', fl_lead='Trabalho e pausa no piso térreo,<br class="br-d"> os escritórios privados um piso abaixo.', fl_title='Dois <span class="tw-hl">pisos</span>',
   fl_tags=['Secretárias · lounge · cozinha · esplanada', '4 escritórios privados'],
-  ft_label='Características', ft_lead='O que vai encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
+  ft_label='Características', ft_lead='O que vais encontrar nos dois pisos.', ft_title='Todas <small class="heading-aside">as</small> <span class="tw-hl">características</span>',
   qa_label='Bom saber', qa_lead='Respostas rápidas antes da sua visita.', qa_title='Coisas <small class="heading-aside">que pode</small> <span class="tw-hl">perguntar</span>',
   qa_more='Outra dúvida? Pergunte-nos por WhatsApp',
   qa=[('Posso trazer o meu cão?', 'Sim. O Resvés é pet-friendly.'),
@@ -1472,7 +1472,34 @@ if __name__ == '__main__':
         print('wrote', home_find_us(l).relative_to(ROOT))
 
 
-def visit_fields(lang, x='v'):
+# Client feedback (Dec 2026, §9): on the offices campaign landing the visit form asks only about the offices —
+# which space, team size, move-in date and contact details (no day pass / virtual office / desk options).
+CAMPAIGN = {
+    'en': dict(space='Which space are you interested in?', space_e='Please choose a space.', choose='Choose one',
+               size='How many people?', size_e='Please add your team size.', move='When would you like to move in?', move_e='Please pick a date.',
+               spaces=[('Office 1', 'Office 1 · 17 m² · 6 people'), ('Office 3', 'Office 3 · 30 m² · 8 people'), ('Office 4', 'Office 4 · 40 m² · 12 people'),
+                       ('Offices 3 + 4', 'Offices 3 + 4 · 70 m² · 20 people'), ('Premium Team Space', 'Premium Team Space · 90 m² · 24 people'), ('not-sure', 'Not sure yet')]),
+    'pt': dict(space='Que espaço lhe interessa?', space_e='Escolha um espaço.', choose='Escolha uma opção',
+               size='Quantas pessoas?', size_e='Indique o número de pessoas da sua equipa.', move='Quando gostaria de iniciar a utilização do escritório?', move_e='Escolha uma data.',
+               spaces=[('Escritório 1', 'Escritório 1 · 17 m² · 6 pessoas'), ('Escritório 3', 'Escritório 3 · 30 m² · 8 pessoas'), ('Escritório 4', 'Escritório 4 · 40 m² · 12 pessoas'),
+                       ('Escritórios 3 + 4', 'Escritórios 3 + 4 · 70 m² · 20 pessoas'), ('Premium Team Space', 'Premium Team Space · 90 m² · 24 pessoas'), ('not-sure', 'Ainda não sei')]),
+}
+
+
+def campaign_selects(lang, x):
+    c = CAMPAIGN[lang]
+    opts = ''.join(f'<option value="{v}">{l}</option>' for v, l in c['spaces'])
+    sz = ''.join(f'<option value="{v}">{v}</option>' for v in ['1–2', '3–5', '6–10', '11–20', '20+'])
+    return (f'<div class="field field--select"><label class="field__label" for="{x}-need">{c["space"]}</label>'
+            f'<span class="sel"><select class="field__input" id="{x}-need" name="office" required aria-describedby="{x}-need-e"><option value="" disabled selected>{c["choose"]}</option>{opts}</select></span>'
+            f'<span class="field__error" id="{x}-need-e">{c["space_e"]}</span></div>\n'
+            f'        <div class="field field--select"><label class="field__label" for="{x}-size">{c["size"]}</label>'
+            f'<span class="sel"><select class="field__input" id="{x}-size" name="team_size" required aria-describedby="{x}-size-e"><option value="" disabled selected>{c["choose"]}</option>{sz}</select></span>'
+            f'<span class="field__error" id="{x}-size-e">{c["size_e"]}</span></div>\n'
+            f'        <div class="field span-2"><label class="field__label" for="{x}-move">{c["move"]}</label><input class="field__input" id="{x}-move" name="move_in" type="date" data-min-today required aria-describedby="{x}-move-e"><span class="field__error" id="{x}-move-e">{c["move_e"]}</span></div>')
+
+
+def visit_fields(lang, x='v', campaign=False):
     """v578: the visit pop-up's form = the Contact page form (BOOKING_ARCHITECTURE: same fields): name, email, what you
     are looking for, team size, a weekday, morning / afternoon, a message, privacy; same labels and messages."""
     t = CT[lang]; f = t['f']
@@ -1485,7 +1512,7 @@ def visit_fields(lang, x='v'):
       <div class="form-grid">
         <div class="field"><label class="field__label" for="{x}-name">{f["name"]}</label><input class="field__input" id="{x}-name" name="name" autocomplete="name" required aria-describedby="{x}-name-e"><span class="field__error" id="{x}-name-e">{f["name_e"]}</span></div>
         <div class="field"><label class="field__label" for="{x}-email">{f["email"]}</label><input class="field__input" id="{x}-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="{f["ph_email"]}" required aria-describedby="{x}-email-e"><span class="field__error" id="{x}-email-e">{f["email_e"]}</span></div>
-        {need_size_selects(t, f, x)}
+        {campaign_selects(lang, x) if campaign else need_size_selects(t, f, x)}
         <div class="field"><label class="field__label" for="{x}-date">{f["day"]}</label><input class="field__input" id="{x}-date" name="date" type="date" data-min-today data-weekdays required aria-describedby="{x}-date-e {x}-date-h"><span class="field__hint" id="{x}-date-h">{f["weekday"]}</span><span class="field__error" id="{x}-date-e">{f["day_e"]}</span></div>
         <fieldset class="field field--pills"><legend class="field__label">{f["time"]}</legend><div class="pills" role="presentation">{times}</div><span class="field__error" id="{x}-time-e">{f["time_e"]}</span></fieldset>
         <div class="field span-2"><label class="field__label" for="{x}-msg">{f["msg"]} <span class="opt">{f["opt"]}</span></label><textarea class="field__input" id="{x}-msg" name="message" rows="2" placeholder="{f["ph_msg"]}"></textarea></div>
