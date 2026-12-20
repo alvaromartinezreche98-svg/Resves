@@ -19082,8 +19082,8 @@ html.m-js body.lp .sf-hero[data-sf-hero]:not(.is-set) .sf-next { visibility: hid
 html.m-js:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp.hp .sf-hero:not(.is-ready) .uh__facts li { opacity: 0; }
 
 /* 2026-12-20 (user) · Other solutions: a lighter ground than the other sections (not pure white), so its two boxes read */
-:root:root:root body.lp main > #other-solutions.section[data-tone] { --own: var(--cream-50); }
-html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp main > #other-solutions.section { background: linear-gradient(to bottom, transparent, var(--cream-50) clamp(var(--space-7), 9vh, var(--space-9)), var(--cream-50) calc(100% - clamp(var(--space-7), 9vh, var(--space-9))), transparent) !important; }
+:root:root:root body.lp.hp:not(.ip) main > #other-solutions.section[data-tone] { --own: var(--cream-50); }   /* homepage only (2026-12-20: it also lit the Memberships page's section of the same id) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp.hp:not(.ip) main > #other-solutions.section { background: linear-gradient(to bottom, transparent, var(--cream-50) clamp(var(--space-7), 9vh, var(--space-9)), var(--cream-50) calc(100% - clamp(var(--space-7), 9vh, var(--space-9))), transparent) !important; }
 
 /* 2026-12-20 (user) · offices slider: room inside the scroll track for the hover lift + shadow (the track clips, so the
    shadow was cut at the bottom); the same amount taken back with negative margins — nothing moves */
@@ -19308,3 +19308,10 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) 
 }
 @media (max-width: 1023px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #memberships .mb__pills > .mb__pill { margin: 0 !important; } }   /* an older [aria-current] rule pulled the active one up */
 @media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html) body.lp #community .tm__stage { display: block !important; } }   /* an older phone rule made it display: contents — its cards jumped above the head */
+/* 2026-12-20 (user, correction): the film is behind the letters from the start again (the letters open over it); the line
+   over the film rises quicker (≈1.2 s for the whole line, was ≈2.7 s) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp [data-fv]:not(.fv--still) .fv__vid { opacity: 1 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .fv__copy.is-on .fv__text .mo-w__i { transition: transform 0.6s var(--ease-out) calc(0.1s + var(--i) * 35ms) !important; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html) body.lp .fv__copy.is-on #fv-label { transition: opacity 0.5s ease 0s, letter-spacing 0.7s var(--ease-out) 0s !important; }
+}

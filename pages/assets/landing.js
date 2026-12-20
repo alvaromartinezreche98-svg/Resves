@@ -2990,26 +2990,39 @@
     walk(line); }
   const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (t) => t * t * (3 - 2 * t);
   let q = false;
+  /* 2026-12-20 (user): the wordmark sits exactly in the middle of what is visible under the header (desktop): its box is
+     measured and the letters + the zoom point moved by the difference */
+  let wordDy = 0;
+  const centreWord = () => {
+    if (still || !svg || innerWidth <= 767) return;
+    const texts = [...svg.querySelectorAll('.fv__word, .fv__edge')]; if (!texts.length) return;
+    try {
+      const vb = svg.viewBox.baseVal, b = svg.getBoundingClientRect(); if (!b.height) return;
+      const k = Math.min(b.width / vb.width, b.height / vb.height), offY = (b.height - vb.height * k) / 2;
+      const hh = (document.querySelector('[data-lp-header]') || {}).offsetHeight || 72;
+      const want = (b.height / 2 + hh / 2 - offY) / k + vb.y;   /* the centre of the visible area, in view-box units */
+      const bb = texts[0].getBBox(), dy = want - (bb.y + bb.height / 2);
+      if (Math.abs(dy) < 0.5) return;
+      wordDy += dy;
+      texts.forEach((t) => t.setAttribute('y', (parseFloat(t.getAttribute('y')) + dy).toFixed(1)));
+      zoom.style.transformOrigin = `893px ${(430 + wordDy).toFixed(1)}px`;
+      if (typeof refresh === 'function') refresh();
+    } catch (e) { /* ignore */ }
+  };
   /* v674: only the first scroll is the user's — once the section has pinned and the wordmark starts to grow, the rest
      (zoom through the letters → the film opens → the line rises over it) plays on its own clock, slow and smooth.
      Going back above the section resets it. */
   const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  /* 2026-12-20 (user: slow, felt buggy): the zoom moves the whole wordmark layer as ONE composited layer (scale +
-     fade on the <svg>), instead of re-rendering the huge masked rect at up to 60× every frame; 1.1 s instead of 2.2 s */
-  const DUR = 1100;
+  /* 2026-12-20 (user): the original motion again — the first scroll zooms through the letters — but quicker (1.3 s, was
+     2.2 s); the line over the film comes in earlier (from 70 % of the zoom, was 86 %) */
+  const DUR = 1300;
   let z = 0, raf = 0, t0 = 0, played = false;
-  const placeOrigin = () => {   /* the zoom point (893, 430 in the 1600×900 view box) in the svg's own pixels (meet) */
-    if (!svg) return; const b = svg.getBoundingClientRect(); if (!b.width) return;
-    const vb = svg.viewBox.baseVal, k = Math.min(b.width / vb.width, b.height / vb.height);
-    const ox = (b.width - vb.width * k) / 2 + (893 - vb.x) * k, oy = (b.height - vb.height * k) / 2 + (430 - vb.y) * k;
-    svg.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
-  };
   const setZ = (v) => {
     z = v;
-    if (svg) { svg.style.transform = z > 0 ? `scale(${(1 + Math.pow(z, 1.6) * 2.4).toFixed(3)})` : ''; svg.style.opacity = (1 - clamp((z - 0.22) / 0.62)).toFixed(3); }
-    if (z > 0.55 && !copy.classList.contains('is-on')) { copy.classList.add('is-on'); shade.classList.add('is-on'); }
+    zoom.style.setProperty('--fv-s', (1 + Math.pow(z, 2.6) * 60).toFixed(3));
+    zoom.style.setProperty('--fv-o', (1 - clamp((z - 0.72) / 0.2)).toFixed(3));
+    if (z > 0.7 && !copy.classList.contains('is-on')) { copy.classList.add('is-on'); shade.classList.add('is-on'); }
   };
-  if (svg) { svg.style.willChange = 'transform, opacity'; placeOrigin(); addEventListener('resize', placeOrigin); }
   const run = (now) => { const k = clamp((now - t0) / DUR); setZ((1 - Math.cos(Math.PI * k)) / 2); raf = k < 1 ? requestAnimationFrame(run) : 0; };
   const tick = () => {
     q = false;
@@ -3030,12 +3043,13 @@
      mask each frame — Safari and Firefox cache a <mask> and never repaint it when its contents change through CSS */
   const mLetters = [...sec.querySelectorAll('.fv__l')], paper = sec.querySelector('.fv__paper'), mref = paper && paper.getAttribute('mask');
   const refresh = () => { if (!paper) return; paper.removeAttribute('mask'); void paper.getBBox(); paper.setAttribute('mask', mref); };
-  const paint = (k) => mLetters.forEach((l, i) => { const t = Math.max(0, Math.min(1, (k - i * 140) / 600)); l.setAttribute('fill-opacity', (t * (2 - t)).toFixed(3)); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);            /* the cut-out redrawn in the display face */
-  /* 2026-12-20: the letters are open from the start (one mask paint); the film fades in behind them when the section
-     arrives (CSS on .fv-in) — no 1.3 s letter-by-letter mask rewrite */
-  paint(1e4); refresh();
-  const openLetters = () => sec.classList.add('fv-in');
+  const paint = (k) => mLetters.forEach((l, i) => { const t = Math.max(0, Math.min(1, (k - i * 70) / 380)); l.setAttribute('fill-opacity', (t * (2 - t)).toFixed(3)); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { centreWord(); refresh(); });            /* the cut-out redrawn in the display face */
+  centreWord(); addEventListener('resize', () => { centreWord(); refresh(); });
+  /* the letters open one by one when the section arrives (2026-12-20: quicker — 70 ms apart, 380 ms each; was 140 / 600) */
+  paint(0); refresh();
+  const openLetters = () => { sec.classList.add('fv-in'); const t0 = performance.now(), end = (mLetters.length - 1) * 70 + 380;
+    const step = (now) => { const k = now - t0; paint(k); refresh(); if (k < end) requestAnimationFrame(step); }; requestAnimationFrame(step); };
   if ('IntersectionObserver' in window) { const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { openLetters(); lio.disconnect(); } }), { threshold: 0.12 }); lio.observe(sec); }
   else { paint(1e4); refresh(); }
   /* v476: the clip is short (3.6 s) — it is loaded once into memory (blob) so the loop never re-fetches or stalls,
@@ -4696,9 +4710,9 @@ document.addEventListener('click', (e) => {
     if (fz && fz.classList.contains('is-live')) {
       const top = docTop(fz), len = fz.offsetHeight - innerHeight;
       /* tick(): the room comes apart over p .03 → .27 (first set complete at s ≥ .97), set 2 from p .52, set 3 from .77 */
-      if (len > 40) G.push({ lead: innerHeight * 0.6, stops: [{ y: top, d: 850 }, { y: top + len * 0.30, d: 1200 }, { y: top + len * 0.645, d: 850 }, { y: top + len, d: 850 }] });
+      if (len > 40) G.push({ lead: 0, stops: [{ y: top, d: 850 }, { y: top + len * 0.30, d: 1200 }, { y: top + len * 0.645, d: 850 }, { y: top + len, d: 850 }] });
     }
-    const hold = (el, d) => { const top = docTop(el), len = el.offsetHeight - innerHeight; if (len > 40) G.push({ lead: top < 2 ? 0 : innerHeight * 0.6, stops: [{ y: top, d }, { y: top + len, d }] }); };
+    const hold = (el, d) => { const top = docTop(el), len = el.offsetHeight - innerHeight; if (len > 40) G.push({ lead: 0, stops: [{ y: top, d }, { y: top + len, d }] }); };
     /* Memberships hero (the film opens on its own clock) and The Space statement (zoom through the letters): one scroll
        carries the page to the end of the hold while the motion plays */
     if (mj && getComputedStyle(mj.querySelector('.mj__pin')).position === 'sticky') hold(mj, 1100);
@@ -4707,12 +4721,12 @@ document.addEventListener('click', (e) => {
     if (pk && document.documentElement.classList.contains('pk-hx')) {
       const top = docTop(pk), run = pk.offsetHeight - innerHeight, hd = Math.round(innerHeight * 0.18), dist = run - 2 * hd;
       const n = pk.querySelectorAll('[data-pk-card]').length, inv = (v) => (v <= 0.5 ? Math.sqrt(v / 2) : 1 - Math.sqrt((1 - v) / 2));
-      if (run > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + hd + dist * inv(k / (n - 1)), d: 800 }); st.push({ y: top + run, d: 800 }); G.push({ lead: innerHeight * 0.6, stops: st }); }
+      if (run > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + hd + dist * inv(k / (n - 1)), d: 800 }); st.push({ y: top + run, d: 800 }); G.push({ lead: 0, stops: st }); }
     }
     /* About panels (Light · Work · People, ≥768): one stop per panel */
     if (apx && matchMedia('(min-width: 768px)').matches) {
       const top = docTop(apx), span = apx.offsetHeight - innerHeight, n = apx.querySelectorAll('.apn__card').length;
-      if (span > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + span * (k + 0.5) / n, d: 800 }); st.push({ y: top + span, d: 800 }); G.push({ lead: innerHeight * 0.6, stops: st }); }
+      if (span > 40 && n > 1) { const st = [{ y: top, d: 800 }]; for (let k = 1; k < n - 1; k++) st.push({ y: top + span * (k + 0.5) / n, d: 800 }); st.push({ y: top + span, d: 800 }); G.push({ lead: 0, stops: st }); }
     }
     /* Footer, every page (≥768): the final call in full → one scroll: the green panel rises and the photo settles */
     /* (2026-12-18: the footer is no longer a step — stopping on its edge on every page read as the scroll catching) */
@@ -4734,6 +4748,9 @@ document.addEventListener('click', (e) => {
   };
   let bq = null, bt = 0;
   window.__rvBounds = () => { const n = performance.now(); if (!bq || n - bt > 500) { bq = groups().map((g) => [g.stops[0].y, g.stops[g.stops.length - 1].y]); bt = n; } return bq; };
+  /* 2026-12-20 (user: "the page jumps down half-way"): the inner pages' held scenes (The space statement + features,
+     Memberships film + cards, About panels) take the wheel only once the scene's top has reached the top of the screen
+     (lead 0; it used to be 0.6 of a screen early — one wheel then glided a long way down by itself) */
   /* +1 down, -1 up: true when the gesture was taken over */
   const take = (dir) => {
     if (playing || performance.now() < holdUntil) return true;
