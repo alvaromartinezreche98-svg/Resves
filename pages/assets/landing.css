@@ -19143,3 +19143,46 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #features .ftr__row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #features .ftr__row .fr { align-content: center !important; }
+
+/* ==========================================================================
+   2026-12-20 (user) · Home offices slider: no team-size numbers; autoplay; the nav is the offices themselves — a full-width
+   timeline under the cards, one segment per office: its name over a thin line that fills while that slide is on (full →
+   the next office). Under it: prev · pause · next, the price and the calls. Phones: the lines only, the name by the arrows.
+   ========================================================================== */
+@keyframes ho-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__ask { display: none !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tabs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 18px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tabs > li { margin: 0; min-width: 0; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 10px; width: 100%; padding: 6px 0 8px; text-align: left; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-n { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: 1rem; line-height: 1.2; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 300ms var(--ease-out); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab:hover .ho__tab-n, html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab[aria-current] .ho__tab-n { color: var(--color-text); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 6px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-t { position: relative; display: block; height: 2px; border-radius: 2px; background: var(--color-border); overflow: hidden; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-t i { position: absolute; inset: 0; background: var(--color-text); transform: scaleX(0); transform-origin: left center; border-radius: inherit; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab.is-done .ho__tab-t i { transform: scaleX(1); background: var(--color-line-strong); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab[aria-current] .ho__tab-t i { transform: scaleX(1); }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home.is-auto .ho__tab[aria-current] .ho__tab-t i { animation: ho-fill 6s linear both; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home.is-auto.is-held .ho__tab[aria-current] .ho__tab-t i { animation-play-state: paused; }
+/* the bar under it: prev · pause · next, then the price and calls */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__bar { margin-top: 18px !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__nav { display: flex; align-items: center; gap: 8px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home :is(.ho__count, .ho__prog) { display: none !important; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__play svg { width: 18px; height: 18px; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__play .ho__ic-play, html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__play.is-paused .ho__ic-pause { display: none; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__play.is-paused .ho__ic-play { display: inline; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home:not(.is-auto) .ho__play { display: none; }
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__now { display: none; margin: 0 0 0 8px; font-family: var(--font-display); font-weight: var(--weight-heading); font-size: 1rem; color: var(--color-text); }
+/* the office that is on: a quiet ring on its card (two cards show at once on desktop) */
+@media (min-width: 1200px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #offices-home .ho__slide { transition: box-shadow 400ms var(--ease-out), transform 300ms var(--ease-out); }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html) body.lp #offices-home .ho__slide.is-on { box-shadow: inset 0 0 0 1.5px var(--color-line-strong), var(--shadow-rest); }
+}
+@media (max-width: 767px) {
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tabs { gap: 0 6px; margin-top: 16px; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab { padding: 11px 0; gap: 0; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__now { display: block; }
+  html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__bar { margin-top: 6px !important; }
+}
+@media (prefers-reduced-motion: reduce) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html) body.lp #offices-home .ho__tab-t i { animation: none !important; } }
+@media (min-width: 1200px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html) body.lp #offices-home .ho__slide.is-on { box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-rest); } }   /* no dark ring: the timeline says which office is on */

@@ -43,11 +43,11 @@ def _one(pat, s, what):
 
 FACTS = {'en': {'lead': 'Four furnished offices for teams of 6 to 20, and a whole area for larger teams. 24/7 access and everything the coworking includes.',
                 'people': 'people', 'from': 'from', 'month': '/ month + VAT', 'whole': 'Whole area · monthly',
-                'ask': 'How big is your team?', 'more': 'See the details', 'prev': 'Previous office', 'next': 'Next office',
+                'ask': 'How big is your team?', 'more': 'See the details', 'prev': 'Previous office', 'next': 'Next office', 'pause': 'Pause the slides', 'play': 'Play the slides', 'tabs': 'The offices',
                 'go': 'Explore the offices', 'slides': 'Private offices'},
          'pt': {'lead': 'Quatro escritórios mobilados para equipas de 6 a 20 pessoas e uma área inteira para equipas maiores. Acesso 24/7 e tudo o que o cowork inclui.',
                 'people': 'pessoas', 'from': 'desde', 'month': '/ mês + IVA', 'whole': 'Área inteira · mensal',
-                'ask': 'Qual é o tamanho da tua equipa?', 'more': 'Ver os detalhes', 'prev': 'Escritório anterior', 'next': 'Escritório seguinte',
+                'ask': 'Qual é o tamanho da tua equipa?', 'more': 'Ver os detalhes', 'prev': 'Escritório anterior', 'next': 'Escritório seguinte', 'pause': 'Pausar os slides', 'play': 'Retomar os slides', 'tabs': 'Os escritórios',
                 'go': 'Ver os escritórios', 'slides': 'Escritórios privados'}}
 
 
@@ -81,8 +81,10 @@ def offices(src, lang):
     label = re.sub(r'(\d+)(\s+(?:to|a)\s+)\d+', lambda m: f'{m.group(1)}{m.group(2)}{max(int(d["ppl"]) for d in slides)}', label, count=1)   # the range covers the Team Space too (24)
     title = _one(r'<h2 id="offices-title"[^>]*>(.*?)</h2>', src, 'offices title').group(1)
     quote = _plain(_one(r'<a class="btn btn--outline ofx__quote"[^>]*>(.*?)</a>', src, 'quote label').group(1))
-    sizes = ''.join(f'<li><button type="button" class="ho__size" data-ho-go="{k}" aria-controls="ho-s{k}"{" aria-current=\"true\"" if k == 0 else ""}>'
-                    f'<b>{d["ppl"]}</b><span class="visually-hidden"> {f["people"]} · {d["plain"]}</span></button></li>' for k, d in enumerate(slides))
+    # 2026-12-20 (user): no team-size numbers; the nav is the offices themselves — one segment per office, its name over a
+    # thin line that fills while the slide is on (autoplay), a click goes straight to it
+    tabs = ''.join(f'<li><button type="button" class="ho__tab" data-ho-go="{k}" aria-controls="ho-s{k}"{" aria-current=\"true\"" if k == 0 else ""}>'
+                   f'<span class="ho__tab-n">{d["plain"]}</span><span class="ho__tab-t" aria-hidden="true"><i></i></span></button></li>' for k, d in enumerate(slides))
     lis = ''
     for k, d in enumerate(slides):
         lis += (f'<li class="ho__slide" id="ho-s{k}" role="group" aria-roledescription="slide" aria-label="{k + 1} / {n}: {d["plain"]}" data-ho-slide>'
@@ -100,16 +102,16 @@ def offices(src, lang):
         <h2 id="ho-title" class="ho__title hm" data-hm data-hr="1">{title}</h2>
         <p class="ho__lead" data-hr="2">{f["lead"]}</p>
       </header>
-      <div class="ho__ask"><p class="ho__ask-t" id="ho-ask">{f["ask"]}</p><ul class="ho__sizes" aria-labelledby="ho-ask">{sizes}</ul><p class="ho__ask-u" aria-hidden="true">{f["people"]}</p></div>
       <div class="ho__slider" data-ho role="region" aria-roledescription="carousel" aria-label="{f["slides"]}">
         <ul class="ho__track" data-ho-track tabindex="0">{lis}</ul>
       </div>
+      <ul class="ho__tabs" aria-label="{f["tabs"]}">{tabs}</ul>
       <div class="ho__bar">
         <div class="ho__nav">
           <button type="button" class="ho__arrow" data-ho-prev aria-label="{f["prev"]}">{chev(-1)}</button>
-          <p class="ho__count" aria-hidden="true"><b data-ho-now>01</b> / {n:02d}</p>
-          <span class="ho__prog" aria-hidden="true"><i data-ho-bar style="--p:{1 / n:.3f}"></i></span>
+          <button type="button" class="ho__arrow ho__play" data-ho-pause aria-label="{f["pause"]}" data-l-pause="{f["pause"]}" data-l-play="{f["play"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ho__ic-pause" d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ho__ic-play" d="M9 6.8v10.4L17.2 12z" fill="currentColor"/></svg></button>
           <button type="button" class="ho__arrow" data-ho-next aria-label="{f["next"]}">{chev(1)}</button>
+          <p class="ho__now" aria-hidden="true" data-ho-name>{slides[0]["plain"]}</p>
         </div>
         <p class="ho__price"><small>{f["from"]}</small> <b>{cheapest}</b> <span>{f["month"]}</span></p>
         <div class="ho__acts">

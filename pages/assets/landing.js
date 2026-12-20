@@ -4834,50 +4834,72 @@ document.addEventListener('click', (e) => {
 
 
 /* 2026-12-20 · homepage offices slider (#offices-home, tools/concept_v2.py): a native scroll-snap track (touch, trackpad,
-   keyboard); the team-size buttons, the arrows, the counter and the bar follow the slide in view. No autoplay. */
+   keyboard). The nav is the offices themselves (.ho__tabs): the active office's line fills while its slide is on, and when
+   it is full the next office comes (autoplay, back to the first after the last). It waits on hover, on focus, off screen,
+   in a hidden tab, with the pause button and with reduced motion (then no autoplay at all). A click on a name goes there. */
 (() => {
   const root = document.querySelector('#offices-home');
   const track = root && root.querySelector('[data-ho-track]');
   if (!track) return;
   const slides = [...track.querySelectorAll('[data-ho-slide]')], n = slides.length;
-  const sizes = [...root.querySelectorAll('[data-ho-go]')], prev = root.querySelector('[data-ho-prev]'), next = root.querySelector('[data-ho-next]');
-  const now = root.querySelector('[data-ho-now]'), bar = root.querySelector('[data-ho-bar]');
+  const tabs = [...root.querySelectorAll('[data-ho-go]')], prev = root.querySelector('[data-ho-prev]'), next = root.querySelector('[data-ho-next]');
+  const playBtn = root.querySelector('[data-ho-pause]'), nameEl = root.querySelector('[data-ho-name]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let cur = -1;
-  const mark = (i) => {
-    if (i === cur) return; cur = i;
-    sizes.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+  let cur = -1, lockUntil = 0, userPaused = false, hover = false, focus = false, seen = false;
+  const fillOf = (i) => tabs[i] && tabs[i].querySelector('.ho__tab-t i');
+  const restartFill = (i) => { const f = fillOf(i); if (!f) return; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; };
+  const mark = (i, force) => {
+    if (i === cur && !force) return; cur = i;
+    tabs.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-done', k < i); });
     slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    if (now) now.textContent = String(i + 1).padStart(2, '0');
-    if (bar) bar.style.setProperty('--p', ((i + 1) / n).toFixed(3));
-    if (prev) prev.disabled = i === 0;
-    if (next) next.disabled = i === n - 1;
+    if (nameEl) nameEl.textContent = tabs[i] ? tabs[i].querySelector('.ho__tab-n').textContent : '';
+    restartFill(i);
   };
   const go = (i) => {
-    i = Math.max(0, Math.min(n - 1, i));
+    i = ((i % n) + n) % n;
+    lockUntil = performance.now() + 900;   /* the smooth scroll must not re-mark (two cards per screen: the end shows two) */
     track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
-    mark(i);
+    mark(i, true);
   };
+  const sync = () => {   /* paused = the fill waits */
+    const run = !still.matches && !userPaused && !hover && !focus && seen && !document.hidden;
+    root.classList.toggle('is-auto', !still.matches);
+    root.classList.toggle('is-held', !run);
+    if (playBtn) { const p = userPaused; playBtn.setAttribute('aria-pressed', String(p)); playBtn.setAttribute('aria-label', p ? playBtn.dataset.lPlay : playBtn.dataset.lPause); playBtn.classList.toggle('is-paused', p); }
+  };
+  tabs.forEach((b, k) => { const f = fillOf(k); if (f) f.addEventListener('animationend', () => { if (k === cur && !still.matches) go(cur + 1); }); });
   let raf = 0;
   track.addEventListener('scroll', () => {
-    if (raf) return;
+    if (raf || performance.now() < lockUntil) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
       const x = track.scrollLeft, base = slides[0].offsetLeft;
       let best = 0, bd = Infinity;
       slides.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
-      if (x + track.clientWidth >= track.scrollWidth - 4) best = n - 1;   /* the end: the last slide may not reach the start edge */
+      if (x + track.clientWidth >= track.scrollWidth - 4 && cur > best) best = cur;   /* at the end two cards show: keep the later one marked */
       mark(best);
     });
   }, { passive: true });
-  sizes.forEach((b) => b.addEventListener('click', () => go(+b.dataset.hoGo)));
+  tabs.forEach((b) => b.addEventListener('click', () => go(+b.dataset.hoGo)));
   if (prev) prev.addEventListener('click', () => go(cur - 1));
   if (next) next.addEventListener('click', () => go(cur + 1));
+  if (playBtn) playBtn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  mark(0);
+  const zone = root.querySelector('.ho__slider');
+  [zone, root.querySelector('.ho__tabs')].forEach((z) => { if (!z) return;
+    z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+    z.addEventListener('pointerleave', () => { hover = false; sync(); }); });
+  root.addEventListener('focusin', (e) => { focus = e.target.matches(':focus-visible'); sync(); });   /* keyboard focus waits; a mouse click does not stop it */
+  root.addEventListener('focusout', (e) => { focus = !!(e.relatedTarget && root.contains(e.relatedTarget) && e.relatedTarget.matches(':focus-visible')); sync(); });
+  track.addEventListener('pointerdown', () => restartFill(cur), { passive: true });   /* a swipe: this office gets its full time again */
+  document.addEventListener('visibilitychange', sync);
+  still.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(track);
+  else seen = true;
+  mark(0, true); sync();
 })();
 
 /* 2026-12-20 · homepage plans rail (#memberships, tools/concept_v2.plans_rail): on desktop the section holds while the six
