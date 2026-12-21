@@ -1,0 +1,11 @@
+/*
+Theme Name: Resvés Cowork
+Theme URI: https://resvescowork.pt/
+Author: Levion
+Description: Resvés Cowork (Campo de Ourique, Lisbon). Every page is a template with ACF fields; EN + PT with Polylang. Built from the static design by tools/wp/build.py. Needs ACF Pro (or Secure Custom Fields).
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+Text Domain: resves
+*/
+/* The site's styles are in static/assets/app.css (enqueued in inc/assets.php). */

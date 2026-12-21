@@ -1,0 +1,536 @@
+{
+ "key": "group_resves_options",
+ "title": "Site settings",
+ "fields": [
+  {
+   "key": "field_9e2a9e5260c90",
+   "label": "Contact",
+   "name": "tab_contact",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_d0904d24efa74",
+   "label": "WhatsApp number (digits only, with country code)",
+   "name": "whatsapp",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_e422d12762887",
+   "label": "Visits · days (form hint)",
+   "name": "visit_days",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_f658663aa8ed8",
+   "label": "Visits · morning slot",
+   "name": "visit_morning",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_5b2a2de1d973c",
+   "label": "Visits · afternoon slot",
+   "name": "visit_afternoon",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_dd601afe4d7ab",
+   "label": "Footer",
+   "name": "tab_footer",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ea02902209098",
+   "label": "Footer · photo",
+   "name": "footer_image",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "array",
+   "preview_size": "medium",
+   "library": "all",
+   "mime_types": "webp,jpg,jpeg,png,svg"
+  },
+  {
+   "key": "field_cfee38957860d",
+   "label": "Footer · label",
+   "name": "footer_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_9a4cbcdd69f33",
+   "label": "Footer · title",
+   "name": "footer_title",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_98d3e3d4b0609",
+   "label": "Footer · text",
+   "name": "footer_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_496006e6e530b",
+   "label": "Footer · tagline",
+   "name": "footer_tagline",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_b36261126b439",
+   "label": "Google Maps link",
+   "name": "maps_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_87d3f93489120",
+   "label": "Address · street",
+   "name": "address_line_1",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_1d67541fb0490",
+   "label": "Address · postcode and city",
+   "name": "address_line_2",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_c4034015da805",
+   "label": "Team on site · label",
+   "name": "team_hours_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_95da294538933",
+   "label": "Team on site · hours",
+   "name": "team_hours",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_d449d6fa69ba3",
+   "label": "Team on site · now",
+   "name": "team_now",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_b99b9c52583c8",
+   "label": "Email",
+   "name": "email",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_f671090558595",
+   "label": "Phone (as shown)",
+   "name": "phone",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ee993f18675fd",
+   "label": "Instagram link",
+   "name": "instagram_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_00dd86a744191",
+   "label": "Legal company name",
+   "name": "company_name",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_8d8a77fda3a80",
+   "label": "NIF",
+   "name": "nif",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_cb9b4f49ccb24",
+   "label": "Map credit (OpenStreetMap)",
+   "name": "map_credit",
+   "type": "textarea",
+   "instructions": "Inline HTML allowed: <b>, <em>, <br>, <a>.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_00661ec9799cd",
+   "label": "Livro de Reclamações link",
+   "name": "complaints_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_2414d50a9f5bb",
+   "label": "Forms",
+   "name": "tab_forms",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_03aa4f7433cb2",
+   "label": "Form pop-ups · address line",
+   "name": "dialog_address",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_3f48a8c28a7c0",
+   "label": "Home",
+   "name": "tab_home",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_9447b2f0af8ef",
+   "label": "Google rating",
+   "name": "rating",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_f1724b2b603f9",
+   "label": "Google reviews",
+   "name": "reviews",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_302ec747a14e8",
+     "label": "Review",
+     "name": "text",
+     "type": "textarea",
+     "instructions": "",
+     "required": 0,
+     "rows": 4,
+     "new_lines": ""
+    },
+    {
+     "key": "field_682805b9e6da9",
+     "label": "Name",
+     "name": "name",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_1ef5e87f43251",
+   "label": "Partner logos · row 1",
+   "name": "partner_logos_1",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_96f054a4163f4",
+     "label": "Logo",
+     "name": "image",
+     "type": "image",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array",
+     "preview_size": "medium",
+     "library": "all",
+     "mime_types": "webp,jpg,jpeg,png,svg"
+    },
+    {
+     "key": "field_274047775fd5f",
+     "label": "Logo · alt text",
+     "name": "image_alt",
+     "type": "text",
+     "instructions": "Describes the photo for screen readers and Google. Empty = the media library alt text.",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_8946632aa32ce",
+   "label": "Partner logos · row 2",
+   "name": "partner_logos_2",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_753ae769c327a",
+     "label": "Logo",
+     "name": "image",
+     "type": "image",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array",
+     "preview_size": "medium",
+     "library": "all",
+     "mime_types": "webp,jpg,jpeg,png,svg"
+    },
+    {
+     "key": "field_ed7389dc4c5be",
+     "label": "Logo · alt text",
+     "name": "image_alt",
+     "type": "text",
+     "instructions": "Describes the photo for screen readers and Google. Empty = the media library alt text.",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_3556f350205a7",
+   "label": "Private offices",
+   "name": "tab_private-offices",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_317abc981ec81",
+   "label": "Google reviews link",
+   "name": "rating_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_aed7435bbb31c",
+   "label": "Company logos",
+   "name": "logos",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_2437cd743cfa3",
+     "label": "Logo",
+     "name": "image",
+     "type": "image",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array",
+     "preview_size": "medium",
+     "library": "all",
+     "mime_types": "webp,jpg,jpeg,png,svg"
+    },
+    {
+     "key": "field_36aa18d2f76a1",
+     "label": "Logo · alt text",
+     "name": "image_alt",
+     "type": "text",
+     "instructions": "Describes the photo for screen readers and Google. Empty = the media library alt text.",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_6f61988545e79",
+   "label": "Address (two lines, <br> between)",
+   "name": "address_html",
+   "type": "textarea",
+   "instructions": "Inline HTML allowed: <b>, <em>, <br>, <a>.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_9c0985c870477",
+   "label": "Integrations",
+   "name": "tab_integrations",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_8c95be218b1c8",
+   "label": "Google Tag Manager ID",
+   "name": "gtm_id",
+   "type": "text",
+   "instructions": "GTM-XXXXXXX. Empty = no tracking scripts (Consent Mode v2 defaults load with it).",
+   "required": 0
+  },
+  {
+   "key": "field_fcd4f5c906c29",
+   "label": "Cookiebot ID",
+   "name": "cookiebot_cbid",
+   "type": "text",
+   "instructions": "Loads the consent banner before GTM.",
+   "required": 0
+  },
+  {
+   "key": "field_324a8a433ce3d",
+   "label": "Booking calendar link (Calendly)",
+   "name": "booking_url",
+   "type": "text",
+   "instructions": "Adds “pick a time yourself” under the visit forms.",
+   "required": 0
+  },
+  {
+   "key": "field_6c9bd3a5d7577",
+   "label": "Form entries are emailed to",
+   "name": "form_recipient",
+   "type": "text",
+   "instructions": "Empty = the WordPress admin email.",
+   "required": 0
+  },
+  {
+   "key": "field_3534147733487",
+   "label": "Keep form entries for (months)",
+   "name": "leads_retention_months",
+   "type": "text",
+   "instructions": "Default 24.",
+   "required": 0
+  },
+  {
+   "key": "field_2c26ec9ec0d42",
+   "label": "Nexudus · Hot Desk link",
+   "name": "nexudus_hot_desk",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_e13932df4e47e",
+   "label": "Nexudus · Virtual Office link",
+   "name": "nexudus_virtual_office",
+   "type": "text",
+   "instructions": "When set, the Virtual Office card sells online.",
+   "required": 0
+  },
+  {
+   "key": "field_1e853cab1addc",
+   "label": "LinkedIn",
+   "name": "social_linkedin",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_1223430409228",
+   "label": "Facebook",
+   "name": "social_facebook",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_5e3204196287c",
+   "label": "Google Business profile",
+   "name": "social_google",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "options_page",
+    "operator": "==",
+    "value": "resves-site-en"
+   }
+  ],
+  [
+   {
+    "param": "options_page",
+    "operator": "==",
+    "value": "resves-site-pt"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "top",
+ "instruction_placement": "label",
+ "hide_on_screen": [
+  "the_content",
+  "excerpt",
+  "discussion",
+  "comments",
+  "revisions",
+  "slug",
+  "author",
+  "format",
+  "categories",
+  "tags",
+  "send-trackbacks"
+ ],
+ "active": true,
+ "description": "Generated by tools/wp/build.py",
+ "show_in_rest": 0,
+ "modified": 1766300000
+}

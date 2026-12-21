@@ -1,0 +1,449 @@
+{
+ "key": "group_resves_contact",
+ "title": "Page · Contact",
+ "fields": [
+  {
+   "key": "field_ceb7cb88ea345",
+   "label": "Contact",
+   "name": "tab_contact",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_30050af97d29f",
+   "label": "Map image",
+   "name": "map_image",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "array",
+   "preview_size": "medium",
+   "library": "all",
+   "mime_types": "webp,jpg,jpeg,png,svg"
+  },
+  {
+   "key": "field_eec955205b5f5",
+   "label": "Map image · alt text",
+   "name": "map_image_alt",
+   "type": "text",
+   "instructions": "Describes the photo for screen readers and Google. Empty = the media library alt text.",
+   "required": 0
+  },
+  {
+   "key": "field_40284ab7ac46d",
+   "label": "Map card · title",
+   "name": "map_find",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_8e81e055ae6ff",
+   "label": "Label",
+   "name": "hero_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_0b27fc573ebf6",
+   "label": "Title · line 1",
+   "name": "hero_title_1",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_731bb461c68b9",
+   "label": "Title · line 2",
+   "name": "hero_title_2",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_ffb1cd88f859a",
+   "label": "Intro (visit days and hours)",
+   "name": "hero_lead",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_fa83f4024ce4a",
+   "label": "Status · team on site now",
+   "name": "status_now",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_69245dc710f7a",
+   "label": "Status · team hours",
+   "name": "status_hours",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_3184f0c141d78",
+   "label": "Street (as shown, <b> for the number)",
+   "name": "street",
+   "type": "textarea",
+   "instructions": "Inline HTML allowed: <b>, <em>, <br>, <a>.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_50e7243e2e404",
+   "label": "Button · label",
+   "name": "hero_cta",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_71fd1b34fe8ed",
+   "label": "Directions link · label",
+   "name": "directions",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_5aaa6b1576cd4",
+   "label": "Address copied by the “Copy address” button",
+   "name": "address_copy",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_b9a1158e8c1b1",
+   "label": "Getting here · on foot · title",
+   "name": "how_foot_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_2a1389e7d73c2",
+   "label": "Getting here · on foot · text",
+   "name": "how_foot_text",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_7130a278be7ff",
+   "label": "Walking times",
+   "name": "walks",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_bc90dcde9c879",
+     "label": "Route key on the map (rato / estrela / market)",
+     "name": "route",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_5f5d969abb1a4",
+     "label": "Icon",
+     "name": "icon",
+     "type": "select",
+     "instructions": "",
+     "required": 0,
+     "choices": {
+      "ic-03c896": "ic-03c896",
+      "ic-03cb26": "ic-03cb26",
+      "ic-04868f": "ic-04868f",
+      "ic-0ecd5d": "ic-0ecd5d",
+      "ic-0fe8b3": "ic-0fe8b3",
+      "ic-1ac4db": "ic-1ac4db",
+      "ic-1bd052": "ic-1bd052",
+      "ic-207f9e": "ic-207f9e",
+      "ic-24b940": "ic-24b940",
+      "ic-274cf0": "ic-274cf0",
+      "ic-297cfa": "ic-297cfa",
+      "ic-29b331": "ic-29b331",
+      "ic-2d0a27": "ic-2d0a27",
+      "ic-2f965f": "ic-2f965f",
+      "ic-31608b": "ic-31608b",
+      "ic-43bd50": "ic-43bd50",
+      "ic-48bb47": "ic-48bb47",
+      "ic-4bc432": "ic-4bc432",
+      "ic-5a24b5": "ic-5a24b5",
+      "ic-5acc59": "ic-5acc59",
+      "ic-5c850a": "ic-5c850a",
+      "ic-5f880e": "ic-5f880e",
+      "ic-6229b2": "ic-6229b2",
+      "ic-65c8cd": "ic-65c8cd",
+      "ic-6fcbcc": "ic-6fcbcc",
+      "ic-6ff509": "ic-6ff509",
+      "ic-7e9efb": "ic-7e9efb",
+      "ic-816a1d": "ic-816a1d",
+      "ic-92c61b": "ic-92c61b",
+      "ic-98282c": "ic-98282c",
+      "ic-a9e43b": "ic-a9e43b",
+      "ic-b1bc06": "ic-b1bc06",
+      "ic-b31480": "ic-b31480",
+      "ic-bd6c18": "ic-bd6c18",
+      "ic-bd9eb4": "ic-bd9eb4",
+      "ic-c50acb": "ic-c50acb",
+      "ic-d0e252": "ic-d0e252",
+      "ic-d31d3f": "ic-d31d3f",
+      "ic-d9b403": "ic-d9b403",
+      "ic-e34540": "ic-e34540",
+      "ic-e83da6": "ic-e83da6",
+      "ic-eab753": "ic-eab753",
+      "ic-eb8227": "ic-eb8227",
+      "ic-f1ab68": "ic-f1ab68",
+      "ic-f8ef2e": "ic-f8ef2e",
+      "ic-faf991": "ic-faf991",
+      "mb-13bcba": "mb-13bcba",
+      "mb-5a2ea1": "mb-5a2ea1",
+      "mb-fce1e5": "mb-fce1e5",
+      "wi-bolt": "wi-bolt",
+      "wi-calendar": "wi-calendar",
+      "wi-clean": "wi-clean",
+      "wi-clock": "wi-clock",
+      "wi-coffee": "wi-coffee",
+      "wi-desk": "wi-desk",
+      "wi-desk~2": "wi-desk~2",
+      "wi-globe": "wi-globe",
+      "wi-layout": "wi-layout",
+      "wi-leaf": "wi-leaf",
+      "wi-mail": "wi-mail",
+      "wi-metro": "wi-metro",
+      "wi-metro~2": "wi-metro~2",
+      "wi-parking": "wi-parking",
+      "wi-phone": "wi-phone",
+      "wi-pin": "wi-pin",
+      "wi-pin~2": "wi-pin~2",
+      "wi-print": "wi-print",
+      "wi-support": "wi-support",
+      "wi-tag": "wi-tag",
+      "wi-users": "wi-users",
+      "wi-users~2": "wi-users~2",
+      "wi-wifi": "wi-wifi",
+      "wi-window": "wi-window"
+     },
+     "return_format": "value",
+     "ui": 1
+    },
+    {
+     "key": "field_bb93fbb992759",
+     "label": "Place",
+     "name": "name",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_27039021e9985",
+     "label": "Time",
+     "name": "time",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_106c54a4f2d1f",
+   "label": "Getting here · metro · title",
+   "name": "how_metro_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_d053853c9391d",
+   "label": "Getting here · metro · text",
+   "name": "how_metro_text",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_0fa8f3c2f9b4b",
+   "label": "Getting here · car · title",
+   "name": "how_car_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_5122d8f99e47a",
+   "label": "Getting here · car · text",
+   "name": "how_car_text",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_986eaf3371372",
+   "label": "Visit form · label",
+   "name": "book_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_c412e3490a610",
+   "label": "Visit form · title",
+   "name": "book_title",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_692410b0fc6ab",
+   "label": "Visit form · intro",
+   "name": "book_lead",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_ab84d1e012288",
+   "label": "Line under the form",
+   "name": "contact_more",
+   "type": "textarea",
+   "instructions": "Inline HTML allowed: <b>, <em>, <br>, <a>.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_33f8fa4c846df",
+   "label": "SEO",
+   "name": "tab_seo",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_d42c377e9ab9e",
+   "label": "Title tag",
+   "name": "seo_title",
+   "type": "text",
+   "instructions": "Shown in Google and the browser tab. ~60 characters.",
+   "required": 0
+  },
+  {
+   "key": "field_def2eb3475d1d",
+   "label": "Meta description",
+   "name": "seo_description",
+   "type": "textarea",
+   "instructions": "~155 characters.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_1a940bfe25c79",
+   "label": "Share title (Facebook, LinkedIn, WhatsApp)",
+   "name": "og_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_31ca0e7568613",
+   "label": "Share description",
+   "name": "og_description",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_fcc7a84e17f84",
+   "label": "Share image (1200 × 630)",
+   "name": "og_image",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "array",
+   "preview_size": "medium",
+   "library": "all"
+  },
+  {
+   "key": "field_9c29cc81b8c93",
+   "label": "Share image · alt text",
+   "name": "og_image_alt",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_367afd45b36d2",
+   "label": "Robots",
+   "name": "robots",
+   "type": "text",
+   "instructions": "Default: index, follow, max-image-preview:large. Use “noindex, follow” to hide the page.",
+   "required": 0
+  },
+  {
+   "key": "field_9ec1d07782d3a",
+   "label": "Structured data (JSON-LD)",
+   "name": "schema",
+   "type": "textarea",
+   "instructions": "One or more JSON-LD objects, as a JSON array. Advanced.",
+   "required": 0,
+   "rows": 8,
+   "new_lines": ""
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "page_template",
+    "operator": "==",
+    "value": "templates/contact.php"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "top",
+ "instruction_placement": "label",
+ "hide_on_screen": [
+  "the_content",
+  "excerpt",
+  "discussion",
+  "comments",
+  "revisions",
+  "slug",
+  "author",
+  "format",
+  "categories",
+  "tags",
+  "send-trackbacks"
+ ],
+ "active": true,
+ "description": "Generated by tools/wp/build.py",
+ "show_in_rest": 0,
+ "modified": 1766300000
+}

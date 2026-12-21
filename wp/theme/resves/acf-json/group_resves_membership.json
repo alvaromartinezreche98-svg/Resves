@@ -1,0 +1,702 @@
+{
+ "key": "group_resves_membership",
+ "title": "Page · Memberships",
+ "fields": [
+  {
+   "key": "field_983dc1b660d9d",
+   "label": "Hero",
+   "name": "tab_hero",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_6b4e69b097c98",
+   "label": "Title",
+   "name": "hero_title",
+   "type": "group",
+   "instructions": "Big title with rotating words. The full sentence is read by screen readers.",
+   "required": 0,
+   "layout": "block",
+   "sub_fields": [
+    {
+     "key": "field_aae2382796458",
+     "label": "Full sentence (screen readers)",
+     "name": "sentence",
+     "type": "text",
+     "instructions": "",
+     "required": 1
+    },
+    {
+     "key": "field_7a35a6b702eaf",
+     "label": "Line 1 · first word",
+     "name": "first",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_2fbfba259260c",
+     "label": "Line 1 · small words",
+     "name": "aside",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_20e86e7399a91",
+     "label": "Line 2 · coloured word",
+     "name": "accent",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_709cc23806978",
+     "label": "Line 3",
+     "name": "from",
+     "type": "text",
+     "instructions": "e.g. from a day",
+     "required": 0
+    },
+    {
+     "key": "field_65e49a7174416",
+     "label": "Rotating words",
+     "name": "words",
+     "type": "repeater",
+     "instructions": "",
+     "required": 0,
+     "layout": "table",
+     "button_label": "Add word",
+     "sub_fields": [
+      {
+       "key": "field_21a40386332c6",
+       "label": "Word",
+       "name": "word",
+       "type": "text",
+       "instructions": "",
+       "required": 1
+      }
+     ]
+    },
+    {
+     "key": "field_cfcfb43c2fa8b",
+     "label": "Last line",
+     "name": "to",
+     "type": "text",
+     "instructions": "e.g. to a year.",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_a78217e7f78d6",
+   "label": "Text under the title",
+   "name": "hero_subtitle",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_9a3f6da78d812",
+   "label": "Button (opens the visit form)",
+   "name": "hero_cta",
+   "type": "link",
+   "instructions": "",
+   "required": 0,
+   "return_format": "array"
+  },
+  {
+   "key": "field_42b80c00bd41b",
+   "label": "Film (MP4, 640 px)",
+   "name": "hero_video",
+   "type": "file",
+   "instructions": "",
+   "required": 0,
+   "return_format": "url",
+   "library": "all"
+  },
+  {
+   "key": "field_c4b4d0a02d569",
+   "label": "Film poster",
+   "name": "hero_poster",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "url",
+   "library": "all"
+  },
+  {
+   "key": "field_7c3b2b08caf2f",
+   "label": "Film caption · title",
+   "name": "intro_title",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_76a48c1cf1f1b",
+   "label": "Film caption · text",
+   "name": "intro_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_d3702a455efba",
+   "label": "Price summary (screen readers only)",
+   "name": "hero_prices_sr",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add",
+   "min": 0,
+   "max": 0,
+   "sub_fields": [
+    {
+     "key": "field_9ab237377bbf3",
+     "label": "Line",
+     "name": "text",
+     "type": "textarea",
+     "instructions": "Inline HTML allowed: <b>, <em>, <br>, <a>.",
+     "required": 0,
+     "rows": 3,
+     "new_lines": ""
+    }
+   ]
+  },
+  {
+   "key": "field_6346a5da7f1f3",
+   "label": "Plans",
+   "name": "tab_plans",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_21fe7142c6962",
+   "label": "Label",
+   "name": "plans_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_132c2fa0dc771",
+   "label": "Title",
+   "name": "plans_title",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_25e15424efddc",
+   "label": "Intro",
+   "name": "plans_lead",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_867506989b6f9",
+   "label": "VAT note",
+   "name": "plans_vat",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_83d2a1b5e4ca8",
+   "label": "Plans (Memberships + Home, same order)",
+   "name": "plans",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add plan",
+   "sub_fields": [
+    {
+     "key": "field_19df4f870bfb8",
+     "label": "Anchor (#link name)",
+     "name": "anchor",
+     "type": "text",
+     "instructions": "Keep the current anchors (hot-desk, dedicated-desks, team-spaces, private-offices; PT in Portuguese).",
+     "required": 1
+    },
+    {
+     "key": "field_88d3b4a494bd9",
+     "label": "Extra anchor",
+     "name": "extra_anchor",
+     "type": "text",
+     "instructions": "Optional second anchor at the card top (e.g. passes).",
+     "required": 0
+    },
+    {
+     "key": "field_948913a1b43b3",
+     "label": "Highlight this card",
+     "name": "featured",
+     "type": "true_false",
+     "instructions": "",
+     "required": 0,
+     "ui": 1
+    },
+    {
+     "key": "field_4fce5b684796e",
+     "label": "Name",
+     "name": "name",
+     "type": "text",
+     "instructions": "",
+     "required": 1
+    },
+    {
+     "key": "field_933a1acf05d62",
+     "label": "Tags",
+     "name": "chips",
+     "type": "repeater",
+     "instructions": "",
+     "required": 0,
+     "layout": "table",
+     "button_label": "Add tag",
+     "sub_fields": [
+      {
+       "key": "field_9c87c9df27c5a",
+       "label": "Tag (HTML allowed)",
+       "name": "tag",
+       "type": "text",
+       "instructions": "",
+       "required": 1
+      }
+     ]
+    },
+    {
+     "key": "field_dc3a325921b66",
+     "label": "Who it is for",
+     "name": "line",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_2bf2732b8a941",
+     "label": "Text",
+     "name": "text",
+     "type": "textarea",
+     "instructions": "",
+     "required": 0,
+     "rows": 2,
+     "new_lines": ""
+    },
+    {
+     "key": "field_4903ed6f0fba0",
+     "label": "Photo",
+     "name": "image",
+     "type": "image",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array",
+     "preview_size": "medium"
+    },
+    {
+     "key": "field_718f822c37e3c",
+     "label": "Price · label (e.g. From, Day Pass)",
+     "name": "price_label",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_d267487050cfb",
+     "label": "Price (or e.g. Upon request)",
+     "name": "price",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_5c59197d6c3bc",
+     "label": "Price · unit (e.g. / month)",
+     "name": "unit",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_d6907e4803aa4",
+     "label": "Button",
+     "name": "cta",
+     "type": "link",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array"
+    },
+    {
+     "key": "field_03f847567e4f8",
+     "label": "Button opens the visit form for (plan code)",
+     "name": "cta_dialog_plan",
+     "type": "text",
+     "instructions": "Empty = normal link.",
+     "required": 0
+    },
+    {
+     "key": "field_aada0fcc2999e",
+     "label": "Booking portal product",
+     "name": "cta_product",
+     "type": "text",
+     "instructions": "Set for links to the booking portal (e.g. hot-desk).",
+     "required": 0
+    },
+    {
+     "key": "field_4f8cb14927e2c",
+     "label": "Price list",
+     "name": "rows",
+     "type": "repeater",
+     "instructions": "",
+     "required": 0,
+     "layout": "table",
+     "button_label": "Add price",
+     "sub_fields": [
+      {
+       "key": "field_b7b39b9f28af2",
+       "label": "Item",
+       "name": "label",
+       "type": "text",
+       "instructions": "",
+       "required": 1
+      },
+      {
+       "key": "field_a0ccf051f153d",
+       "label": "Price",
+       "name": "price",
+       "type": "text",
+       "instructions": "",
+       "required": 1
+      }
+     ]
+    },
+    {
+     "key": "field_8892073302c78",
+     "label": "Footnote",
+     "name": "note",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    }
+   ]
+  },
+  {
+   "key": "field_96ff4e36901e8",
+   "label": "Other",
+   "name": "tab_other",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_b56e8a85040d2",
+   "label": "Label",
+   "name": "other_label",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_4336638f307f0",
+   "label": "Title",
+   "name": "other_title",
+   "type": "text",
+   "instructions": "Markup: *highlighted words*, _smaller words_.",
+   "required": 0
+  },
+  {
+   "key": "field_3a174e1790b82",
+   "label": "Intro",
+   "name": "other_lead",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_39941a34f9969",
+   "label": "Other solutions",
+   "name": "other_solutions",
+   "type": "repeater",
+   "instructions": "",
+   "required": 0,
+   "layout": "block",
+   "button_label": "Add solution",
+   "sub_fields": [
+    {
+     "key": "field_b57b1f62b1c6f",
+     "label": "Anchor (#link name)",
+     "name": "anchor",
+     "type": "text",
+     "instructions": "",
+     "required": 1
+    },
+    {
+     "key": "field_90f71ebe9e61b",
+     "label": "Icon",
+     "name": "icon",
+     "type": "select",
+     "instructions": "",
+     "required": 0,
+     "choices": {
+      "ic-03c896": "ic-03c896",
+      "ic-03cb26": "ic-03cb26",
+      "ic-04868f": "ic-04868f",
+      "ic-0ecd5d": "ic-0ecd5d",
+      "ic-0fe8b3": "ic-0fe8b3",
+      "ic-1ac4db": "ic-1ac4db",
+      "ic-1bd052": "ic-1bd052",
+      "ic-207f9e": "ic-207f9e",
+      "ic-24b940": "ic-24b940",
+      "ic-274cf0": "ic-274cf0",
+      "ic-297cfa": "ic-297cfa",
+      "ic-29b331": "ic-29b331",
+      "ic-2d0a27": "ic-2d0a27",
+      "ic-2f965f": "ic-2f965f",
+      "ic-31608b": "ic-31608b",
+      "ic-43bd50": "ic-43bd50",
+      "ic-48bb47": "ic-48bb47",
+      "ic-4bc432": "ic-4bc432",
+      "ic-5a24b5": "ic-5a24b5",
+      "ic-5acc59": "ic-5acc59",
+      "ic-5c850a": "ic-5c850a",
+      "ic-5f880e": "ic-5f880e",
+      "ic-6229b2": "ic-6229b2",
+      "ic-65c8cd": "ic-65c8cd",
+      "ic-6fcbcc": "ic-6fcbcc",
+      "ic-6ff509": "ic-6ff509",
+      "ic-7e9efb": "ic-7e9efb",
+      "ic-816a1d": "ic-816a1d",
+      "ic-92c61b": "ic-92c61b",
+      "ic-98282c": "ic-98282c",
+      "ic-a9e43b": "ic-a9e43b",
+      "ic-b1bc06": "ic-b1bc06",
+      "ic-b31480": "ic-b31480",
+      "ic-bd6c18": "ic-bd6c18",
+      "ic-bd9eb4": "ic-bd9eb4",
+      "ic-c50acb": "ic-c50acb",
+      "ic-d0e252": "ic-d0e252",
+      "ic-d31d3f": "ic-d31d3f",
+      "ic-d9b403": "ic-d9b403",
+      "ic-e34540": "ic-e34540",
+      "ic-e83da6": "ic-e83da6",
+      "ic-eab753": "ic-eab753",
+      "ic-eb8227": "ic-eb8227",
+      "ic-f1ab68": "ic-f1ab68",
+      "ic-f8ef2e": "ic-f8ef2e",
+      "ic-faf991": "ic-faf991",
+      "mb-13bcba": "mb-13bcba",
+      "mb-5a2ea1": "mb-5a2ea1",
+      "mb-fce1e5": "mb-fce1e5",
+      "wi-bolt": "wi-bolt",
+      "wi-calendar": "wi-calendar",
+      "wi-clean": "wi-clean",
+      "wi-clock": "wi-clock",
+      "wi-coffee": "wi-coffee",
+      "wi-desk": "wi-desk",
+      "wi-desk~2": "wi-desk~2",
+      "wi-globe": "wi-globe",
+      "wi-layout": "wi-layout",
+      "wi-leaf": "wi-leaf",
+      "wi-mail": "wi-mail",
+      "wi-metro": "wi-metro",
+      "wi-metro~2": "wi-metro~2",
+      "wi-parking": "wi-parking",
+      "wi-phone": "wi-phone",
+      "wi-pin": "wi-pin",
+      "wi-pin~2": "wi-pin~2",
+      "wi-print": "wi-print",
+      "wi-support": "wi-support",
+      "wi-tag": "wi-tag",
+      "wi-users": "wi-users",
+      "wi-users~2": "wi-users~2",
+      "wi-wifi": "wi-wifi",
+      "wi-window": "wi-window"
+     },
+     "return_format": "value",
+     "ui": 1
+    },
+    {
+     "key": "field_6123986afa876",
+     "label": "Name",
+     "name": "name",
+     "type": "text",
+     "instructions": "",
+     "required": 1
+    },
+    {
+     "key": "field_8c099e8129422",
+     "label": "Text",
+     "name": "text",
+     "type": "textarea",
+     "instructions": "",
+     "required": 0,
+     "rows": 2,
+     "new_lines": ""
+    },
+    {
+     "key": "field_4ad2404a82f3e",
+     "label": "Price (or e.g. Upon request)",
+     "name": "price",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_5e690e345e88b",
+     "label": "Price · unit (e.g. / year)",
+     "name": "unit",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_c2ca09c4dd246",
+     "label": "Note under the price",
+     "name": "note",
+     "type": "text",
+     "instructions": "",
+     "required": 0
+    },
+    {
+     "key": "field_6cddf0fdac6dd",
+     "label": "Button",
+     "name": "cta",
+     "type": "link",
+     "instructions": "",
+     "required": 0,
+     "return_format": "array"
+    }
+   ]
+  },
+  {
+   "key": "field_599bfab4bbf19",
+   "label": "SEO",
+   "name": "tab_seo",
+   "type": "tab",
+   "instructions": "",
+   "required": 0,
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_b6e2615dda345",
+   "label": "Title tag",
+   "name": "seo_title",
+   "type": "text",
+   "instructions": "Shown in Google and the browser tab. ~60 characters.",
+   "required": 0
+  },
+  {
+   "key": "field_83c3ace70baf4",
+   "label": "Meta description",
+   "name": "seo_description",
+   "type": "textarea",
+   "instructions": "~155 characters.",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_837c132ba8b4a",
+   "label": "Share title (Facebook, LinkedIn, WhatsApp)",
+   "name": "og_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_14c2c5c7ed504",
+   "label": "Share description",
+   "name": "og_description",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": ""
+  },
+  {
+   "key": "field_9b935adab2f9a",
+   "label": "Share image (1200 × 630)",
+   "name": "og_image",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "array",
+   "preview_size": "medium",
+   "library": "all"
+  },
+  {
+   "key": "field_79a29241d5ff3",
+   "label": "Share image · alt text",
+   "name": "og_image_alt",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_14fe99c54fe31",
+   "label": "Robots",
+   "name": "robots",
+   "type": "text",
+   "instructions": "Default: index, follow, max-image-preview:large. Use “noindex, follow” to hide the page.",
+   "required": 0
+  },
+  {
+   "key": "field_15b1dcd93339b",
+   "label": "Structured data (JSON-LD)",
+   "name": "schema",
+   "type": "textarea",
+   "instructions": "One or more JSON-LD objects, as a JSON array. Advanced.",
+   "required": 0,
+   "rows": 8,
+   "new_lines": ""
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "page_template",
+    "operator": "==",
+    "value": "templates/membership.php"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "top",
+ "instruction_placement": "label",
+ "hide_on_screen": [
+  "the_content",
+  "excerpt",
+  "discussion",
+  "comments",
+  "revisions",
+  "slug",
+  "author",
+  "format",
+  "categories",
+  "tags",
+  "send-trackbacks"
+ ],
+ "active": true,
+ "description": "Generated by tools/wp/build.py",
+ "show_in_rest": 0,
+ "modified": 1766300000
+}
