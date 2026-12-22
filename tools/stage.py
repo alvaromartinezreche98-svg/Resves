@@ -180,6 +180,7 @@ def main(out):
         used |= set(re.findall(r'"/((?:img|assets|design-system|fonts)/[^"?\s]+)', html)) | set(re.findall(r'/(img/[\w./-]+\.(?:webp|png|svg|jpg|mp4))', html))   # assets the late steps add
         (out / dest).write_text(html)
     import concept_v2; used |= concept_v2.finish(out)   # the homepages need the built offices pages (chrome.py needs the homepages first)
+    import content_audit; content_audit.apply(out, strict=not only)   # 2026-12-22: content audit vs client email + questionnaires (last word on copy)
     used |= {'assets/vendor/gsap.min.js', 'assets/vendor/MorphSVGPlugin.min.js'}   # loaded by the <head> intro script
     for rel in sorted(used):
         src = (PAGES / rel) if not rel.startswith('design-system/') else (ROOT / rel)

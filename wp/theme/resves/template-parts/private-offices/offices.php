@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 $f = resves_fields();
 ?>
-<section class="section wi wi--flow" id="offices" data-tone="paper" aria-label="Offices">
+<section class="section wi wi--flow" id="offices" data-tone="paper" aria-label="<?php echo esc_attr( resves_t( 'Offices' ) ); ?>">
     <div class="ofx" role="region" aria-labelledby="offices-title">
         <div class="container">
           <header class="ofx__head">

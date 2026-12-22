@@ -55,3 +55,22 @@ Everything the site still waits for from the client, in one list. Q-numbers refe
     - Member stories (Q27–30)
 30. The space: exact details per feature (internet speed, lockers, bikes, step-free access, cooling) (Q31) and house rules (Q33).
 31. Brand voice words allowed / not allowed (Q34–37). "Why Resvés, why now": real numbers and real urgency (Q43–48).
+
+## 2026-12-22 · Content audit: still waiting for the client
+
+Applied without client data: tools/content_audit.py (the last build step). Open, needs the client:
+
+1. Included services and their terms for the offices (email §6): electricity, water, heating, cleaning frequency. Electricity/heating were taken off the page (A and B differ).
+2. Notice period: 1 month (A) or 2 months (B). Taken off the FAQ.
+3. Client logos (22 on Home + About): which were real clients, which are press ("As seen on"), permission to show them. Agah Q29: "Those companies left long time ago."
+4. Basak Feyzioglu's Google review mentions meditation and Portuguese classes, which no longer run (Agah Q26). Keep, shorten, or swap?
+5. Virtual office (€540/yr): can a company be legally registered (sede) at the address, or is it a mailing address only? The site now says "a business address".
+6. Privacy policy: date, controller (Nomad Pyramid Unipessoal Lda, NIF 515137146), retention period, processors (Nexudus, Google, WhatsApp, form service), cookie consent; the text promises newsletters but no form has an opt-in.
+7. Hub 6/8/12/20/24 naming: yes or no (client called it "just an idea").
+8. Which photo shows which office; Hub 20 has no photo of its own. Office 3: one window or none?
+9. Testimonials from office teams (email §7).
+10. English terms (Q35: Agah "translate", Eliza "keep"): hot desk, phone booths (PT uses both "phone booths" and "cabines").
+11. "No supplier contracts" on the offices page: our wording of email §6. OK?
+12. Premium Team Space: is €6,000 final (priceRange in JSON-LD stops at €3,100 until then)? "Upper floor by the entrance" = ground floor?
+13. Facebook, LinkedIn (Eliza Q42), Google Business Profile URLs; the specific Livro de Reclamações link.
+14. Real blog posts (the three are samples; the footer link is hidden until there are three real ones).

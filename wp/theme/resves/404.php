@@ -55,7 +55,7 @@ get_header( null, $resves_page );
     </ul>
     <div data-m="text" data-m-k="4" class="nf__actions">
       <a class="btn btn--primary nf__home" href="<?php echo esc_url( resves_url( 'home', 'pt' ) ); ?>"><span class="btn__t">Voltar ao início</span><svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--outline" href="https://wa.me/<?php echo esc_attr( resves_opt( 'whatsapp' ) ); ?>" rel="noopener"><span class="btn__t">Fale connosco no WhatsApp</span><svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="btn btn--outline" href="https://wa.me/<?php echo esc_attr( resves_opt( 'whatsapp' ) ); ?>" rel="noopener"><span class="btn__t">Fala connosco no WhatsApp</span><svg class="btn__icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
     </div>
   </div>
 <?php endif; ?>

@@ -66,7 +66,7 @@
      ],
      "hero_label": "Independent & locally-owned",
      "hero_title": "Coworking | _in_ *Lisbon*",
-     "hero_subtitle": "Desks and private offices in Campo de Ourique. | Everything included, from coffee to the meeting room.",
+     "hero_subtitle": "Desks and private offices in Campo de Ourique. | Monthly plans include everything, from coffee to the meeting room.",
      "hero_cta": {
       "url": "page:contact",
       "title": "Book a visit",
@@ -149,7 +149,7 @@
        },
        "image_alt": "Kitchen corner with a coffee station, yellow chairs and a wall of postcards",
        "title": "Small details _in_ *every corner.*",
-       "text": "Phone booths, lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea and <span class=\"tbc\" title=\"To confirm with the client: answer B says coffee and tea only\">fresh fruit</span>."
+       "text": "Phone booths, lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea and fresh fruit."
       },
       {
        "icon": "ic-d31d3f",
@@ -266,11 +266,11 @@
        "line": "Fewer distractions, more collaboration.",
        "text": "Furnished, with the meeting room, phone booths, events and coffee & tea.",
        "note_icon": "mb-fce1e5",
-       "note": "24/7 access · Up to 20 people",
+       "note": "24/7 access · 6 to 24 people",
        "rows": [],
        "see": {
         "url": "#offices-home",
-        "title": "See the four offices",
+        "title": "See the offices",
         "target": ""
        },
        "price_label": "From",
@@ -294,7 +294,7 @@
        "image": {
         "media": "/img/office-card-1-1600.webp"
        },
-       "image_alt": "Bright private office with wooden desks, a whiteboard and high windows",
+       "image_alt": "Private office with wooden desks and a whiteboard",
        "kicker": "Private office",
        "name": "Hub 6",
        "chips": [
@@ -316,7 +316,7 @@
        "image": {
         "media": "/img/office-card-3-1600.webp"
        },
-       "image_alt": "Two people working at a wooden table in a bright private office",
+       "image_alt": "Two people working at a wooden table in a private office",
        "kicker": "Private office",
        "name": "Hub 8",
        "chips": [
@@ -360,7 +360,7 @@
        "image": {
         "media": "/img/office-card-34-1600.webp"
        },
-       "image_alt": "Team working in a glass-walled office with large windows",
+       "image_alt": "Team working in a glass-walled office",
        "kicker": "Hubs 8 + 12 joined",
        "name": "Hub 20",
        "chips": [
@@ -476,7 +476,7 @@
        "text": "Use our address for your company and get your mail and parcels here.",
        "points": [
         {
-         "point": "Your company registered at our address"
+         "point": "A business address for your company"
         },
         {
          "point": "Mail and parcels received for you"
@@ -617,7 +617,7 @@
      ],
      "hero_label": "Independente e local",
      "hero_title": "Coworking | _em_ *Lisboa*",
-     "hero_subtitle": "Secretárias e escritórios privados em Campo de Ourique. | Tudo incluído, do café à sala de reuniões.",
+     "hero_subtitle": "Secretárias e escritórios privados em Campo de Ourique. | Os planos mensais incluem tudo, do café à sala de reuniões.",
      "hero_cta": {
       "url": "page:contact",
       "title": "Marca uma visita",
@@ -700,7 +700,7 @@
        },
        "image_alt": "Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais",
        "title": "Pequenos detalhes _em_ *cada canto.*",
-       "text": "Phone booths, zonas de lounge, esplanada exterior e cozinha equipada com café, chá <span class=\"tbc\" title=\"To confirm with the client: answer B says coffee and tea only\">e fruta</span>."
+       "text": "Phone booths, zonas de lounge, esplanada exterior e cozinha equipada com café, chá e fruta grátis."
       },
       {
        "icon": "ic-d31d3f",
@@ -817,11 +817,11 @@
        "line": "Menos distrações, mais colaboração.",
        "text": "Escritórios mobilados, com sala de reuniões, phone booths, eventos e café & chá.",
        "note_icon": "mb-fce1e5",
-       "note": "Acesso 24/7 · Até 20 pessoas",
+       "note": "Acesso 24/7 · 6 a 24 pessoas",
        "rows": [],
        "see": {
         "url": "#offices-home",
-        "title": "Ver os quatro escritórios",
+        "title": "Ver os escritórios",
         "target": ""
        },
        "price_label": "Desde",
@@ -845,7 +845,7 @@
        "image": {
         "media": "/img/office-card-1-1600.webp"
        },
-       "image_alt": "Escritório privado luminoso com secretárias de madeira, quadro branco e janelas altas",
+       "image_alt": "Escritório privado com secretárias de madeira e quadro branco",
        "kicker": "Escritório privado",
        "name": "Hub 6",
        "chips": [
@@ -867,7 +867,7 @@
        "image": {
         "media": "/img/office-card-3-1600.webp"
        },
-       "image_alt": "Duas pessoas a trabalhar numa mesa de madeira num escritório privado luminoso",
+       "image_alt": "Duas pessoas a trabalhar numa mesa de madeira num escritório privado",
        "kicker": "Escritório privado",
        "name": "Hub 8",
        "chips": [
@@ -911,7 +911,7 @@
        "image": {
         "media": "/img/office-card-34-1600.webp"
        },
-       "image_alt": "Equipa a trabalhar num escritório com paredes de vidro e janelas grandes",
+       "image_alt": "Equipa a trabalhar num escritório com paredes de vidro",
        "kicker": "Hubs 8 + 12 juntos",
        "name": "Hub 20",
        "chips": [
@@ -1027,7 +1027,7 @@
        "text": "Usa a nossa morada para a tua empresa e recebe aqui o teu correio e encomendas.",
        "points": [
         {
-         "point": "A tua empresa registada na nossa morada"
+         "point": "Uma morada para a tua empresa"
         },
         {
          "point": "Receção de correio e encomendas"
@@ -1212,7 +1212,7 @@
        "image": {
         "media": "/img/office-card-1-1600.webp"
        },
-       "image_alt": "Bright private office with wooden desks, a whiteboard and high windows",
+       "image_alt": "Private office with wooden desks and a whiteboard",
        "kicker": "Private office",
        "number": "6",
        "area": "17",
@@ -1227,7 +1227,7 @@
        "image": {
         "media": "/img/office-card-3-1600.webp"
        },
-       "image_alt": "Two people working at a wooden table in a bright private office",
+       "image_alt": "Two people working at a wooden table in a private office",
        "kicker": "Private office",
        "number": "8",
        "area": "30",
@@ -1257,7 +1257,7 @@
        "image": {
         "media": "/img/office-card-34-1600.webp"
        },
-       "image_alt": "Team working in a glass-walled office with large windows",
+       "image_alt": "Team working in a glass-walled office",
        "kicker": "Hubs 8 + 12 joined",
        "number": "20",
        "area": "70",
@@ -1390,7 +1390,7 @@
         },
         {
          "icon": "wi-bolt",
-         "text": "<span class=\"tbc\" title=\"To confirm with the client: A and B differ\">Electricity and heating.</span>"
+         "text": "Ergonomic chairs."
         },
         {
          "icon": "wi-clean",
@@ -1541,11 +1541,11 @@
       },
       {
        "question": "What are the contract terms, minimum stay and deposit?",
-       "answer": "<p>You pay monthly, prices are + VAT, and there is no minimum stay. A deposit of two months’ rent is paid at the start. To leave, you give <span class=\"tbc\" title=\"To confirm with the client: notice period, 1 month (A) or 2 months (B)\">one month’s</span> notice.</p>"
+       "answer": "<p>You pay monthly, prices are + VAT, and there is no minimum stay. A deposit of two months’ rent is paid at the start.</p>"
       },
       {
        "question": "What’s included in the monthly price?",
-       "answer": "<p>Desks and ergonomic chairs, fibre internet, cleaning, <span class=\"tbc\" title=\"To confirm with the client: utilities, A and B differ\">electricity and heating</span>, coffee and tea, 24/7 access, the phone booths, printing, a company address with mail handling and our community events. You’re also free to decorate your office.</p>"
+       "answer": "<p>Desks and ergonomic chairs, fibre internet, cleaning, coffee and tea, 24/7 access, the phone booths, printing, a company address with mail handling and our community events. You’re also free to decorate your office.</p>"
       },
       {
        "question": "When can our team access the space?",
@@ -1553,7 +1553,7 @@
       },
       {
        "question": "Can we use the meeting room?",
-       "answer": "<p>Yes. Each office includes <span class=\"tbc\" title=\"To confirm with the client: meeting room hours on the page, Q8\">up to 3 hours a day</span> in the meeting room, subject to availability. For calls, the phone booths are always there.</p>"
+       "answer": "<p>Yes. Each office includes up to 3 hours a day in the meeting room, subject to availability. For calls, the phone booths are always there.</p>"
       },
       {
        "question": "Can we visit the offices before deciding?",
@@ -1685,7 +1685,7 @@
        "image": {
         "media": "/img/office-card-1-1600.webp"
        },
-       "image_alt": "Escritório privado luminoso com secretárias de madeira, quadro branco e janelas altas",
+       "image_alt": "Escritório privado com secretárias de madeira e quadro branco",
        "kicker": "Escritório privado",
        "number": "6",
        "area": "17",
@@ -1700,7 +1700,7 @@
        "image": {
         "media": "/img/office-card-3-1600.webp"
        },
-       "image_alt": "Duas pessoas a trabalhar numa mesa de madeira num escritório privado luminoso",
+       "image_alt": "Duas pessoas a trabalhar numa mesa de madeira num escritório privado",
        "kicker": "Escritório privado",
        "number": "8",
        "area": "30",
@@ -1730,7 +1730,7 @@
        "image": {
         "media": "/img/office-card-34-1600.webp"
        },
-       "image_alt": "Equipa a trabalhar num escritório com paredes de vidro e janelas grandes",
+       "image_alt": "Equipa a trabalhar num escritório com paredes de vidro",
        "kicker": "Hubs 8 + 12 juntos",
        "number": "20",
        "area": "70",
@@ -1863,7 +1863,7 @@
         },
         {
          "icon": "wi-bolt",
-         "text": "<span class=\"tbc\" title=\"To confirm with the client: A and B differ\">Eletricidade e aquecimento.</span>"
+         "text": "Cadeiras ergonómicas."
         },
         {
          "icon": "wi-clean",
@@ -2014,11 +2014,11 @@
       },
       {
        "question": "Como funciona o contrato: permanência mínima e caução?",
-       "answer": "<p>Pagas ao mês, aos preços acresce IVA e não há permanência mínima. No início pagas uma caução de dois meses de renda. Para saíres, basta avisares com <span class=\"tbc\" title=\"To confirm with the client: pré-aviso, 1 mês (A) ou 2 meses (B)\">um mês</span> de antecedência.</p>"
+       "answer": "<p>Pagas ao mês, aos preços acresce IVA e não há permanência mínima. No início pagas uma caução de dois meses de renda.</p>"
       },
       {
        "question": "O que está incluído no preço mensal?",
-       "answer": "<p>Secretárias e cadeiras ergonómicas, internet por fibra, limpeza, <span class=\"tbc\" title=\"To confirm with the client: despesas, A e B diferem\">eletricidade e aquecimento</span>, café e chá, acesso 24/7, phone booths, impressão, morada fiscal com receção de correio e os nossos eventos. E podes decorar o escritório à tua maneira.</p>"
+       "answer": "<p>Secretárias e cadeiras ergonómicas, internet por fibra, limpeza, café e chá, acesso 24/7, phone booths, impressão, morada fiscal com receção de correio e os nossos eventos. E podes decorar o escritório à tua maneira.</p>"
       },
       {
        "question": "Quando é que a equipa pode usar o espaço?",
@@ -2026,7 +2026,7 @@
       },
       {
        "question": "Podemos usar a sala de reuniões?",
-       "answer": "<p>Sim. Cada escritório inclui <span class=\"tbc\" title=\"To confirm with the client: horas de sala de reuniões na página, Q8\">até 3 horas por dia</span> na sala de reuniões, conforme a disponibilidade. Para chamadas, tens sempre as cabines.</p>"
+       "answer": "<p>Sim. Cada escritório inclui até 3 horas por dia na sala de reuniões, conforme a disponibilidade. Para chamadas, tens sempre as cabines.</p>"
       },
       {
        "question": "Podemos visitar os escritórios antes de decidir?",
@@ -2158,7 +2158,7 @@
         {
          "icon": "ic-98282c",
          "name": "*Locker*",
-         "text": "Keep your things safe, day to day.",
+         "text": "Included with Sunny desks, or €10 + VAT a month.",
          "position": "--x:20%;--y:82%",
          "scene": "lockers"
         },
@@ -2172,7 +2172,7 @@
         {
          "icon": "ic-0fe8b3",
          "name": "Printer & *scanner*",
-         "text": "Print and scan whenever you need.",
+         "text": "Included with monthly plans. Day passes pay per page.",
          "position": "--x:90.5%;--y:51%",
          "scene": "printer"
         },
@@ -2211,7 +2211,7 @@
         {
          "icon": "ic-816a1d",
          "name": "Wellbeing *programme*",
-         "text": "Ask us what’s on this month.",
+         "text": "A short stretching session every Wednesday at 11:00.",
          "position": "--x:80%;--y:20%",
          "scene": ""
         },
@@ -2392,7 +2392,7 @@
         {
          "icon": "ic-98282c",
          "name": "*Cacifos*",
-         "text": "Guarda as tuas coisas em segurança.",
+         "text": "Incluídos com a secretária Sunny, ou 10 € + IVA por mês.",
          "position": "--x:20%;--y:82%",
          "scene": "lockers"
         },
@@ -2406,7 +2406,7 @@
         {
          "icon": "ic-0fe8b3",
          "name": "Impressora e *scanner*",
-         "text": "Imprime e digitaliza quando precisares.",
+         "text": "Incluídas nos planos mensais. Com passe diário, pagas por página.",
          "position": "--x:90.5%;--y:51%",
          "scene": "printer"
         },
@@ -2445,7 +2445,7 @@
         {
          "icon": "ic-816a1d",
          "name": "Programa de *bem-estar*",
-         "text": "Pergunta-nos o que está previsto este mês.",
+         "text": "Uma sessão curta de alongamentos, às quartas, às 11h00.",
          "position": "--x:80%;--y:20%",
          "scene": ""
         },
@@ -2753,7 +2753,7 @@
        "note": "",
        "cta": {
         "url": "/private-offices/",
-        "title": "Request a proposal",
+        "title": "Request a quote",
         "target": ""
        },
        "cta_dialog_plan": "",
@@ -3661,7 +3661,7 @@
        "route": "market",
        "icon": "wi-pin~2",
        "name": "Campo de Ourique Market",
-       "time": "~12 min walk"
+       "time": "Close by"
       }
      ],
      "how_metro_title": "By metro",
@@ -3722,7 +3722,7 @@
        "route": "market",
        "icon": "wi-pin~2",
        "name": "Mercado de Campo de Ourique",
-       "time": "~12 min a pé"
+       "time": "Muito perto"
       }
      ],
      "how_metro_title": "De metro",
@@ -4046,7 +4046,7 @@
    },
    "footer_label": "Resvés Cowork · Campo de Ourique, Lisbon",
    "footer_title": "Your _next_ *chapter* _starts_ here.",
-   "footer_text": "A quiet street in Campo de Ourique, a 5-minute walk from Rato, Estrela Park and great restaurants.",
+   "footer_text": "A quiet street in Campo de Ourique, a 5-minute walk from Rato, close to Jardim da Estrela and great restaurants.",
    "footer_tagline": "Work _independently,_ *not alone.*",
    "maps_url": "https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa",
    "address_line_1": "Rua Saraiva de Carvalho 1C",
@@ -4288,7 +4288,7 @@
    },
    "footer_label": "Resvés Cowork · Campo de Ourique, Lisboa",
    "footer_title": "O teu _próximo_ *capítulo* _começa_ aqui.",
-   "footer_text": "Numa rua calma de Campo de Ourique, a 5 minutos do Largo do Rato, do Jardim da Estrela e de bons restaurantes.",
+   "footer_text": "Numa rua calma de Campo de Ourique, a 5 minutos do Largo do Rato, perto do Jardim da Estrela e de bons restaurantes.",
    "footer_tagline": "Trabalho _independente,_ *não sozinho.*",
    "maps_url": "https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa",
    "address_line_1": "Rua Saraiva de Carvalho 1C",
@@ -4562,19 +4562,20 @@
   "Please pick a date.": "Escolhe uma data.",
   "Which space are you interested in?": "Que espaço te interessa?",
   "Choose one": "Escolhe uma opção",
-  "Office 1": "Escritório 1",
-  "Office 1 · 17 m² · 6 people": "Escritório 1 · 17 m² · 6 pessoas",
-  "Office 3": "Escritório 3",
-  "Office 3 · 30 m² · 8 people": "Escritório 3 · 30 m² · 8 pessoas",
-  "Office 4": "Escritório 4",
-  "Office 4 · 40 m² · 12 people": "Escritório 4 · 40 m² · 12 pessoas",
-  "Offices 3 + 4": "Escritórios 3 + 4",
-  "Offices 3 + 4 · 70 m² · 20 people": "Escritórios 3 + 4 · 70 m² · 20 pessoas",
-  "Premium Team Space · 90 m² · 24 people": "Premium Team Space · 90 m² · 24 pessoas",
+  "Hub 6 · up to 6 people · 17 m²": "Hub 6 · até 6 pessoas · 17 m²",
+  "Hub 8 · up to 8 people · 30 m²": "Hub 8 · até 8 pessoas · 30 m²",
+  "Hub 12 · up to 12 people · 40 m²": "Hub 12 · até 12 pessoas · 40 m²",
+  "Hub 20 · up to 20 people · 70 m²": "Hub 20 · até 20 pessoas · 70 m²",
+  "Hub 24 · Premium Team Space · up to 24 people": "Hub 24 · Premium Team Space · até 24 pessoas",
   "Not sure yet": "Ainda não sei",
   "Please choose a space.": "Escolhe um espaço.",
   "How many people are on your team?": "Quantas pessoas fazem parte da tua equipa?",
-  "Choose": "Escolhe",
+  "1–6 people": "1–6 pessoas",
+  "7–8 people": "7–8 pessoas",
+  "9–12 people": "9–12 pessoas",
+  "13–20 people": "13–20 pessoas",
+  "21–24 people": "21–24 pessoas",
+  "More than 24": "Mais de 24",
   "Please add your team size.": "Indica o número de pessoas da tua equipa.",
   "Tell us more about what you're looking for": "Conta-nos um pouco mais sobre o que procuras",
   "Desks, budget, anything that matters to you…": "Secretárias, orçamento, tudo o que for importante para ti…",
@@ -4584,18 +4585,7 @@
   "Get my quote": "Pedir a minha proposta",
   "Cancel": "Cancelar",
   "Thank you. We'll get back to you with the best available options and a tailored quote.": "Obrigado. Vamos entrar em contacto contigo para te apresentar as melhores opções disponíveis e uma proposta à medida das tuas necessidades.",
-  "Hub 6 · up to 6 people · 17 m²": "Hub 6 · até 6 pessoas · 17 m²",
-  "Hub 8 · up to 8 people · 30 m²": "Hub 8 · até 8 pessoas · 30 m²",
-  "Hub 12 · up to 12 people · 40 m²": "Hub 12 · até 12 pessoas · 40 m²",
-  "Hub 20 · up to 20 people · 70 m²": "Hub 20 · até 20 pessoas · 70 m²",
-  "Hub 24 · Premium Team Space · up to 24 people": "Hub 24 · Premium Team Space · até 24 pessoas",
   "Team size": "Tamanho da equipa",
-  "1–6 people": "1–6 pessoas",
-  "7–8 people": "7–8 pessoas",
-  "9–12 people": "9–12 pessoas",
-  "13–20 people": "13–20 pessoas",
-  "21–24 people": "21–24 pessoas",
-  "More than 24": "Mais de 24",
   "private-offices/dialog-quote-offices\u0004Please add your team size.": "Indica quantas pessoas são.",
   "private-offices/dialog-quote-offices\u0004When would you like to move in?": "Quando queres mudar-te?",
   "As soon as possible": "O mais rápido possível",
@@ -4617,6 +4607,7 @@
   "Meeting room or event": "Sala de reuniões ou evento",
   "Please choose one.": "Escolhe uma opção.",
   "How many people?": "Quantas pessoas?",
+  "Choose": "Escolhe",
   "Preferred day": "Dia preferido",
   "Visits Monday to Friday.": "Visitas de segunda a sexta.",
   "Please pick a day.": "Escolhe um dia.",
@@ -4625,7 +4616,7 @@
   "Afternoon · 14:00–17:00": "Tarde · 14h00–17h00",
   "Please choose morning or afternoon.": "Escolhe manhã ou tarde.",
   "Anything we should know?": "Algo que devamos saber?",
-  "Questions, dates, what you have in mind…": "Perguntas, datas, o que tem em mente…",
+  "Questions, dates, what you have in mind…": "Perguntas, datas, o que tens em mente…",
   "Book my visit": "Marcar a minha visita",
   "Thank you. We will confirm your visit by email.": "Obrigado. Confirmamos a tua visita por email.",
   "private-offices/dialog-visit-offices\u0004Please add your team size.": "Indica quantas pessoas são.",
@@ -4645,6 +4636,7 @@
   "Next review": "Avaliação seguinte",
   "Clients & partners · As seen on": "Clientes e parceiros · Na imprensa",
   "people": "pessoas",
+  "Offices": "Escritórios",
   "Premium Team Space photos": "Fotografias do Premium Team Space",
   "Previous photo": "Fotografia anterior",
   "Next photo": "Fotografia seguinte",
@@ -4659,13 +4651,13 @@
   "private-offices/quote\u0004When would you like to move in?": "Quando queres mudar-te?",
   "Compare the plans": "Comparar os planos",
   "Photos of the space": "Fotografias do espaço",
-  "What we value": "O que valorizamos",
+  "For those who value": "Para quem valoriza",
   "Resvés in numbers": "O Resvés em números",
   "What we offer": "O que oferecemos",
   "Rato metro, 5 min walk": "Metro do Rato, 5 min a pé",
   "Rato metro": "Metro do Rato",
-  "Campo de Ourique Market, ~12 min walk": "Mercado de Campo de Ourique, ~12 min a pé",
-  "~12 min walk": "~12 min a pé",
+  "Campo de Ourique Market, close by": "Mercado de Campo de Ourique, muito perto",
+  "Close by": "Muito perto",
   "Jardim da Estrela, 5 min walk": "Jardim da Estrela, 5 min a pé",
   "Address copied": "Morada copiada",
   "Copy address": "Copiar morada",
@@ -5093,8 +5085,8 @@
    "en": {
     "title": "Inside Resvés: two floors, 84 seats",
     "slug": "inside-resves-two-floors",
-    "excerpt": "Shared desks and lounges on the ground floor, four private offices one floor down, and natural light throughout.",
-    "content": "<p>Resvés opened in February 2019 as a locally-owned coworking space for people who value collaboration, authenticity and creativity. Today it has 84 seats over two floors.</p>\n<h2>The ground floor</h2>\n<p>Shared desks, lounge areas and phone booths, with a fully-equipped kitchen where coffee and tea are free. The design is simple and lets the natural light and the artwork do the work.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"The kitchen corner with the coffee station\" loading=\"lazy\" decoding=\"async\"><figcaption>The kitchen corner with the coffee station</figcaption></figure>\n<h2>One floor down</h2>\n<p>Four private offices for teams, furnished and ready, from six to twenty people (offices 3 and 4 can be joined). Meeting room hours are included.</p>\n<blockquote class=\"bp__quote\"><p>Work independently, not alone.</p></blockquote>\n<ul class=\"bp__list\"><li>Meeting room and phone booths</li><li>Printer and mail services</li><li>Pet-friendly</li><li>24/7 access with a dedicated desk or office</li></ul>",
+    "excerpt": "Shared desks and lounges on the ground floor and four private offices one floor down.",
+    "content": "<p>Resvés opened in February 2019 as a locally-owned coworking space for people who value collaboration, authenticity and creativity. Today it has 84 seats over two floors.</p>\n<h2>The ground floor</h2>\n<p>Shared desks, lounge areas and phone booths, with a fully-equipped kitchen where coffee and tea are free. The design is simple and lets the natural light and the artwork do the work.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"The kitchen corner with the coffee station\" loading=\"lazy\" decoding=\"async\"><figcaption>The kitchen corner with the coffee station</figcaption></figure>\n<h2>One floor down</h2>\n<p>Four private offices for teams, furnished and ready, from six to twenty people (offices 3 and 4 can be joined). Each office includes up to 3 hours a day in the meeting room, subject to availability.</p>\n<blockquote class=\"bp__quote\"><p>Work independently, not alone.</p></blockquote>\n<ul class=\"bp__list\"><li>Meeting room and phone booths</li><li>Printer and mail services</li><li>Pet-friendly</li><li>24/7 access with a dedicated desk or office</li></ul>",
     "date": "2026-12-09 10:00:00",
     "category": "The space",
     "category_slug": "the-space",
@@ -5105,8 +5097,8 @@
    "pt": {
     "title": "Por dentro do Resvés: dois pisos, 84 lugares",
     "slug": "por-dentro-do-resves-dois-pisos",
-    "excerpt": "Secretárias partilhadas e lounges no piso térreo, quatro escritórios privados um piso abaixo e luz natural em todo o espaço.",
-    "content": "<p>O Resvés abriu em fevereiro de 2019, um espaço de coworking local para quem valoriza a colaboração, a autenticidade e a criatividade. Hoje tem 84 lugares em dois pisos.</p>\n<h2>O piso térreo</h2>\n<p>Secretárias partilhadas, zonas de lounge e phone booths, com uma cozinha totalmente equipada onde o café e o chá são gratuitos. O design é simples e deixa a luz natural e a arte falarem por si.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"O canto da cozinha com a estação de café\" loading=\"lazy\" decoding=\"async\"><figcaption>O canto da cozinha com a estação de café</figcaption></figure>\n<h2>Um piso abaixo</h2>\n<p>Quatro escritórios privados para equipas, mobilados e prontos, de seis a vinte pessoas (os escritórios 3 e 4 podem ser unidos). As horas de sala de reuniões estão incluídas.</p>\n<blockquote class=\"bp__quote\"><p>Trabalha de forma independente, mas não sozinho.</p></blockquote>\n<ul class=\"bp__list\"><li>Sala de reuniões e phone booths</li><li>Impressora e serviço de correio</li><li>Pet-friendly</li><li>Acesso 24/7 com secretária dedicada ou escritório</li></ul>",
+    "excerpt": "Secretárias partilhadas e lounges no piso térreo e quatro escritórios privados um piso abaixo.",
+    "content": "<p>O Resvés abriu em fevereiro de 2019, um espaço de coworking local para quem valoriza a colaboração, a autenticidade e a criatividade. Hoje tem 84 lugares em dois pisos.</p>\n<h2>O piso térreo</h2>\n<p>Secretárias partilhadas, zonas de lounge e phone booths, com uma cozinha totalmente equipada onde o café e o chá são gratuitos. O design é simples e deixa a luz natural e a arte falarem por si.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"O canto da cozinha com a estação de café\" loading=\"lazy\" decoding=\"async\"><figcaption>O canto da cozinha com a estação de café</figcaption></figure>\n<h2>Um piso abaixo</h2>\n<p>Quatro escritórios privados para equipas, mobilados e prontos, de seis a vinte pessoas (os escritórios 3 e 4 podem ser unidos). Cada escritório inclui até 3 horas por dia na sala de reuniões, conforme a disponibilidade.</p>\n<blockquote class=\"bp__quote\"><p>Trabalho independente, não sozinho.</p></blockquote>\n<ul class=\"bp__list\"><li>Sala de reuniões e phone booths</li><li>Impressora e serviço de correio</li><li>Pet-friendly</li><li>Acesso 24/7 com secretária dedicada ou escritório</li></ul>",
     "date": "2026-12-09 10:00:00",
     "category": "O espaço",
     "category_slug": "the-space",
