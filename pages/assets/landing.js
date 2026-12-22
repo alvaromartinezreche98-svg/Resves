@@ -1135,7 +1135,7 @@
   const ready = () => !v || (slide && slide.dataset.broken) || (v.readyState >= 3 && Math.abs(v.currentTime - startOf()) < 0.35);
   const FAST = innerWidth < 900;                                       /* v311: phones/tablets — the intro is quicker and never waits long */
   const whenReady = (fn) => {                                         /* the clip must be able to play (cap 5 s; phones 0.6 s — the poster covers) */
-    const t0 = performance.now(), cap = FAST ? 600 : 1500;   /* 2026-12-20: never more than 1.5 s waiting for the clip (was 5 s) */
+    const t0 = performance.now(), cap = FAST ? 300 : 600;   /* 2026-12-22: never more than 0.6 s waiting for the clip (was 1.5 s; user: go in as soon as it's loaded) */
     const wait = (now) => { if (ready() || now - t0 >= cap) fn(); else requestAnimationFrame(wait); };
     requestAnimationFrame(wait);
   };
@@ -1183,7 +1183,7 @@
     mark.classList.add('is-set');
 
     const tl = g.timeline({ defaults: { ease: 'expo.out' } });
-    tl.timeScale(FAST ? 1.45 : 1.35);   /* 2026-12-20 (user: the intro is back on the homepage): desktop ~25% shorter too */                                        /* v311: phones: the same intro, ~30% shorter */
+    tl.timeScale(FAST ? 2.1 : 2.0);   /* 2026-12-22: intro ~1.25 s (was ~1.85 s) */   /* 2026-12-20 (user: the intro is back on the homepage): desktop ~25% shorter too */                                        /* v311: phones: the same intro, ~30% shorter */
     /* lead: the two objects rise and turn once, the chair a beat behind the cup */
     objs.forEach((o, i) => tl.to(o, { y: 0, rotationY: 0, rotationX: 0, duration: 1.15 }, i * 0.14)
       .to(o, { x: 0, duration: 0.95, ease: 'power3.inOut' }, 0.3 + i * 0.14)          /* they meet at their letters as they land */
@@ -1214,14 +1214,14 @@
       const openClip = (k) => { const q = 1 - k, R = (a.R * q).toFixed(1);
         return `inset(${((a.vh - a.h) * q).toFixed(1)}px ${(a.r * q).toFixed(1)}px 0px ${(a.l * q).toFixed(1)}px round ${R}px ${R}px 0px 0px)`; };
       const out = g.timeline({ defaults: { ease: 'power4.inOut', duration: 1.0 }, onComplete: finish });
-      out.timeScale(FAST ? 1.35 : 1.3);
+      out.timeScale(FAST ? 1.9 : 1.8);
       out.to(mark, { y: -22, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 0)      /* the mark lifts away as the arch opens: one move */
         .to(ring, { opacity: 0, duration: 0.3, ease: 'power1.out' }, 0)
         .to(opened, { k: 1, onUpdate: () => { frame.style.clipPath = openClip(opened.k); } }, 0);
       if (still) {
         if (v) out.to(still, { opacity: 0, duration: 0.6, ease: 'none' }, 0);           /* the photo hands over to the clip */
       }
-    }), FAST ? 80 : 240));
+    }), 0));   /* 2026-12-22: no hold once the mark is finished */
   };
 
   /* ---- without GSAP (blocked or slow): the logo shows whole, the arch rises and opens (CSS-free WAAPI) ---- */
@@ -1239,14 +1239,14 @@
       ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
       if (still && v) still.animate([{ opacity: 1 }, { opacity: 0, offset: 0.6 }, { opacity: 0 }], { duration: 1000, easing: EASE, fill: 'forwards' });
       frame.animate([{ clipPath: clip(a, a.h) }, { clipPath: FULL }], { duration: 1000, easing: EASE, fill: 'forwards' }).onfinish = finish;
-    }), FAST ? 650 : 1000);
+    }), FAST ? 350 : 500);
   };
 
   /* GSAP arrives from the <head> loader; wait for it a little (cap 1.6 s), never longer */
   const t0 = performance.now();
   const start = () => {
     if (window.gsap && window.MorphSVGPlugin) runGsap(window.gsap);
-    else if (performance.now() - t0 > (FAST ? 700 : 1600)) runPlain();
+    else if (performance.now() - t0 > (FAST ? 500 : 900)) runPlain();
     else setTimeout(start, 40);
   };
   requestAnimationFrame(() => requestAnimationFrame(start));
