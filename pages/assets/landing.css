@@ -19460,3 +19460,8 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):
   html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .cn--light .cn__dot[aria-current]::before { background: var(--white); }
 }
 @media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .rv2__google > .cn { order: 3; } }   /* the reviews column is re-ordered: the nav follows its cards */
+
+/* 2026-12-23 (user: "the background change between these two sections casts a shadow", worse on phones) · Other
+   solutions keeps its lighter ground through the page tone (--own: cream-50, one even crossfade like every other
+   section); its own gradient band (transparent → cream over ~80px at both edges) read as a shadow and goes */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp.hp:not(.ip) main > #other-solutions.section { background: none !important; }
