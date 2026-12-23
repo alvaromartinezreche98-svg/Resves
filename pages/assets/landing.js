@@ -5097,9 +5097,9 @@ window.__railTo = (el, left, smooth) => {
   };
 
   /* a scroll-snap rail: index from the scroll position, arrows / dots scroll to a slot */
-  const rail = (sc, slots, names, label, what, place) => {
+  const rail = (sc, slots, names, label, what, place, opt = {}) => {
     if (!sc || slots.length < 2) return;
-    const nav = make(names, label, what); place(nav.el);
+    const nav = make(names, label, what, opt.cls); place(nav.el);
     let cur = 0;
     const go = (k) => window.__railTo(sc, slots[k].offsetLeft - slots[0].offsetLeft, !still.matches);
     const mark = () => {
@@ -5107,7 +5107,7 @@ window.__railTo = (el, left, smooth) => {
       const x = sc.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
       slots.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
       if (x + sc.clientWidth >= sc.scrollWidth - 4) best = slots.length - 1;
-      cur = best; nav.set(best, true); };
+      cur = best; nav.set(best, true); if (opt.front) slots.forEach((sl, k) => sl.classList.toggle('is-front', k === best)); };
     nav.prev.addEventListener('click', () => go(Math.max(0, cur - 1)));
     nav.next.addEventListener('click', () => go(Math.min(slots.length - 1, cur + 1)));
     nav.dots.forEach((b, k) => b.addEventListener('click', () => go(k)));
@@ -5124,12 +5124,12 @@ window.__railTo = (el, left, smooth) => {
   /* Premium Team Space photos (offices page) */
   const ofx = document.querySelector('[data-ofx-track]');
   if (ofx) { const sl = [...ofx.children];
-    rail(ofx, sl, sl.map((s, k) => `${k + 1} / ${sl.length}`), pt ? 'Fotografias do espaço de equipa' : 'Team space photos', pt ? 'fotografia' : 'photo', (n) => { n.classList.add('cn--ofx'); (ofx.closest('.ofx__team-pic') || ofx).after(n); }); }
+    rail(ofx, sl, sl.map((s, k) => `${k + 1} / ${sl.length}`), pt ? 'Fotografias do espaço de equipa' : 'Team space photos', pt ? 'fotografia' : 'photo', (n) => (ofx.closest('.ofx__team-pic') || ofx.parentElement).append(n), { cls: 'cn--dots' }); }   /* inside the card's photo: small dots on the image, no arrows (user) */
 
   /* Reviews as a rail (offices page) */
   const rv = document.querySelector('.rv2__reviews');
   if (rv) { const sl = [...rv.children];
-    rail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n)); }
+    rail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n), { front: true }); }   /* phones: the homepage's look — the card in front, the others peeking (CSS) */
 
   /* Blog: "More stories" */
   const more = document.querySelector('.bl__grid--more');
