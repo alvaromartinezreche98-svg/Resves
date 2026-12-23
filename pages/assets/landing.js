@@ -4994,7 +4994,7 @@ document.addEventListener('click', (e) => {
    (the active one dark, a tap goes to that plan); replaces "01 / 04" + line below 1024px */
 (() => {
   const sec = document.querySelector('#memberships'), rail = sec && sec.querySelector('[data-mb-rail]');
-  if (!rail || document.body.classList.contains('hp')) return;   /* 2026-12-23: the homepage uses the shared carousel nav (below) */
+  return;   /* 2026-12-23 (user): plan-name chips retired everywhere — the shared carousel nav (.cn, below) replaces them */
   const slots = [...rail.querySelectorAll('[data-mb-slot]')]; if (slots.length < 2) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const row = document.createElement('div'); row.className = 'mb__pills'; row.setAttribute('role', 'group');
@@ -5063,16 +5063,16 @@ document.addEventListener('click', (e) => {
 })();
 
 
-/* 2026-12-23 (user, phones) · one carousel nav on the homepage: arrows + dots, the offices slider's own pattern.
-   Memberships: replaces the plan-name chips. Reviews: replaces arrows + count + segments on phones.
-   Offices keep their markup (.ho__pager) and share the same look in CSS. Homepage only until the user approves. */
+/* 2026-12-23 (user, phones) · ONE carousel nav on every page: arrows + dots (the offices slider's pattern).
+   Scroll rails (memberships, team-space photos, offices-page reviews, blog "more stories") get it from their scroll
+   position; the reviews stack and the About hero drive their own controls through it. Shown on phones (CSS). */
 (() => {
-  if (!document.body.classList.contains('hp')) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const pt = document.documentElement.lang.startsWith('pt');
+  const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const make = (names, label, what) => {
-    const el = document.createElement('div'); el.className = 'cn';
+  const make = (names, label, what, extra) => {
+    const el = document.createElement('div'); el.className = 'cn' + (extra ? ' ' + extra : '');
     const btn = (cls, aria, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cn__arrow ' + cls; b.setAttribute('aria-label', aria); b.innerHTML = chev(d); return b; };
     const prev = btn('cn__prev', (pt ? 'Anterior: ' : 'Previous ') + what, 'M15 5l-7 7 7 7');
     const next = btn('cn__next', (pt ? 'Seguinte: ' : 'Next ') + what, 'M9 5l7 7-7 7');
@@ -5083,45 +5083,74 @@ document.addEventListener('click', (e) => {
       if (ends) { prev.disabled = k <= 0; next.disabled = k >= names.length - 1; } };
     return { el, prev, next, dots, set };
   };
-  const name = (el, sel, k) => { const n = el.querySelector(sel); return n ? n.textContent.replace(/\s+/g, ' ').trim() : String(k + 1); };
 
-  /* Memberships: a scroll-snap rail */
-  const mb = document.querySelector('#memberships'), rail = mb && mb.querySelector('[data-mb-rail]');
-  if (rail) {
-    const slots = [...rail.querySelectorAll('[data-mb-slot]')];
-    if (slots.length > 1) {
-      const h2 = mb.querySelector('h2');
-      const nav = make(slots.map((s, k) => name(s, '.mb__name', k)), h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : 'Plans', pt ? 'plano' : 'plan');
-      (mb.querySelector('.mb__vp') || rail).after(nav.el);
-      let cur = 0;
-      const go = (k) => rail.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
-      const mark = () => { const x = rail.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
-        slots.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
-        if (x + rail.clientWidth >= rail.scrollWidth - 4) best = slots.length - 1;
-        cur = best; nav.set(best, true); };
-      nav.prev.addEventListener('click', () => go(Math.max(0, cur - 1)));
-      nav.next.addEventListener('click', () => go(Math.min(slots.length - 1, cur + 1)));
-      nav.dots.forEach((b, k) => b.addEventListener('click', () => go(k)));
-      let q = 0; rail.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true });
-      addEventListener('resize', mark); mark();
-    }
-  }
+  /* a scroll-snap rail: index from the scroll position, arrows / dots scroll to a slot */
+  const rail = (sc, slots, names, label, what, place) => {
+    if (!sc || slots.length < 2) return;
+    const nav = make(names, label, what); place(nav.el);
+    let cur = 0;
+    const go = (k) => sc.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+    const mark = () => {
+      nav.el.hidden = sc.scrollWidth <= sc.clientWidth + 4;   /* nothing to swipe at this width: no nav */
+      const x = sc.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
+      slots.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
+      if (x + sc.clientWidth >= sc.scrollWidth - 4) best = slots.length - 1;
+      cur = best; nav.set(best, true); };
+    nav.prev.addEventListener('click', () => go(Math.max(0, cur - 1)));
+    nav.next.addEventListener('click', () => go(Math.min(slots.length - 1, cur + 1)));
+    nav.dots.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    let q = 0; sc.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true });
+    addEventListener('resize', mark); mark();
+  };
+  const heading = (sec, fb) => { const h = sec && sec.querySelector('h2'); return h ? clean(h.textContent) : fb; };
 
-  /* Reviews: a looping stack driven by its own prev / next (data-pos 0 = the card in front) */
+  /* Memberships (homepage) */
+  const mb = document.querySelector('#memberships'), mbr = mb && mb.querySelector('[data-mb-rail]');
+  if (mbr) { const sl = [...mbr.querySelectorAll('[data-mb-slot]')];
+    rail(mbr, sl, sl.map((s, k) => clean(s.querySelector('.mb__name') && s.querySelector('.mb__name').textContent) || String(k + 1)), heading(mb, 'Plans'), pt ? 'plano' : 'plan', (n) => (mb.querySelector('.mb__vp') || mbr).after(n)); }
+
+  /* Premium Team Space photos (offices page) */
+  const ofx = document.querySelector('[data-ofx-track]');
+  if (ofx) { const sl = [...ofx.children];
+    rail(ofx, sl, sl.map((s, k) => `${k + 1} / ${sl.length}`), pt ? 'Fotografias do espaço de equipa' : 'Team space photos', pt ? 'fotografia' : 'photo', (n) => { n.classList.add('cn--ofx'); (ofx.closest('.ofx__team-pic') || ofx).after(n); }); }
+
+  /* Reviews as a rail (offices page) */
+  const rv = document.querySelector('.rv2__reviews');
+  if (rv) { const sl = [...rv.children];
+    rail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n)); }
+
+  /* Blog: "More stories" */
+  const more = document.querySelector('.bl__grid--more');
+  if (more) { const sl = [...more.querySelectorAll('.bl__card')];
+    rail(more, sl, sl.map((s, k) => clean(s.querySelector('.bl__title') && s.querySelector('.bl__title').textContent) || String(k + 1)), heading(more, pt ? 'Mais histórias' : 'More stories'), pt ? 'história' : 'story', (n) => more.after(n)); }
+
+  /* Reviews stack (homepage, About): its own prev / next; data-pos 0 = the card in front */
   const tm = document.querySelector('#community [data-tm]');
   const tprev = tm && tm.querySelector('[data-tm-prev]'), tnext = tm && tm.querySelector('[data-tm-next]');
   const cards = tm ? [...tm.querySelectorAll('[data-tc]')] : [];
   if (tprev && tnext && cards.length > 1) {
-    const nav = make(cards.map((c, k) => name(c, '.tc__name, figcaption b, cite', k)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review');
-    nav.el.classList.add('cn--tm');
+    const nav = make(cards.map((c, k) => clean(c.querySelector('figcaption b') && c.querySelector('figcaption b').textContent) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', 'cn--tm');
     (tm.querySelector('.tm__nav') || tm.lastElementChild).after(nav.el);
     const front = () => Math.max(0, cards.findIndex((c) => c.dataset.pos === '0'));
-    const sync = () => nav.set(front(), false);
     nav.prev.addEventListener('click', () => tprev.click());
     nav.next.addEventListener('click', () => tnext.click());
     nav.dots.forEach((b, k) => b.addEventListener('click', () => { const n = cards.length, d = (k - front() + n) % n;
       if (!d) return; if (d <= n / 2) for (let i = 0; i < d; i++) tnext.click(); else for (let i = 0; i < n - d; i++) tprev.click(); }));
-    new MutationObserver(sync).observe(tm, { subtree: true, attributes: true, attributeFilter: ['data-pos'] });
-    sync();
+    new MutationObserver(() => nav.set(front(), false)).observe(tm, { subtree: true, attributes: true, attributeFilter: ['data-pos'] });
+    nav.set(front(), false);
+  }
+
+  /* About hero slideshow: its segment buttons stay the engine; the nav sits in their place on phones (light, over the photo) */
+  const ahs = document.querySelector('.ahs__nav');
+  const segs = ahs ? [...ahs.querySelectorAll('.ahs__seg')] : [];
+  if (segs.length > 1) {
+    const nav = make(segs.map((b, k) => clean((b.getAttribute('aria-label') || '').replace(/\s*\(\d+ \/ \d+\)$/, '')) || String(k + 1)), clean(ahs.querySelector('.ahs__segs').getAttribute('aria-label')) || 'Photos', pt ? 'fotografia' : 'photo', 'cn--light');
+    ahs.after(nav.el);
+    const now = () => Math.max(0, segs.findIndex((b) => b.hasAttribute('aria-current') || b.classList.contains('is-on')));
+    nav.prev.addEventListener('click', () => segs[(now() - 1 + segs.length) % segs.length].click());
+    nav.next.addEventListener('click', () => segs[(now() + 1) % segs.length].click());
+    nav.dots.forEach((b, k) => b.addEventListener('click', () => segs[k].click()));
+    new MutationObserver(() => nav.set(now(), false)).observe(ahs, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'] });
+    nav.set(now(), false);
   }
 })();
