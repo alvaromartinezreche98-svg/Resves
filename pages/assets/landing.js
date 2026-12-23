@@ -4033,7 +4033,7 @@ document.addEventListener('click', (e) => {
       if (getComputedStyle(k).display === 'contents') { walk(k); continue; }
       if (!shown(k) || loose(k)) continue;
       if (k.tagName === 'LI' && !cardish(k)) { if (k.textContent.trim() || k.querySelector('img, svg')) out.push(k); continue; }   /* a list line is one block (its icon and text together) */
-      if (MEDIA.test(k.tagName.toUpperCase()) || /^(H[1-6]|P|BLOCKQUOTE|DL)$/.test(k.tagName) || k.matches('.btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      if (MEDIA.test(k.tagName.toUpperCase()) || /^(H[1-6]|P|BLOCKQUOTE|DL)$/.test(k.tagName) || k.matches('.cn, .btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
       walk(k);
     } };
     walk(sec); return out;
@@ -4107,7 +4107,7 @@ document.addEventListener('click', (e) => {
       /* a sideways row (scroller, marquee) enters as one piece — its items slide in from the side otherwise */
       const kc = getComputedStyle(k);
       if (k.children.length >= 1 && (/auto|scroll|hidden|clip/.test(kc.overflowX) && k.scrollWidth > k.clientWidth + 4)) { out.push(k); continue; }
-      if (k.tagName === 'LI' || BLOCK.test(k.tagName.toUpperCase()) || k.matches('.btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
+      if (k.tagName === 'LI' || BLOCK.test(k.tagName.toUpperCase()) || k.matches('.cn, .btn, .actions, a.link, .ofx__teaser, button, [class*="__actions"], [class*="__obj"], [class*="__art"]') || cardish(k)) { out.push(k); continue; }
       walk(k);
     } };
     walk(sec); return out;
@@ -4994,7 +4994,7 @@ document.addEventListener('click', (e) => {
    (the active one dark, a tap goes to that plan); replaces "01 / 04" + line below 1024px */
 (() => {
   const sec = document.querySelector('#memberships'), rail = sec && sec.querySelector('[data-mb-rail]');
-  if (!rail) return;
+  if (!rail || document.body.classList.contains('hp')) return;   /* 2026-12-23: the homepage uses the shared carousel nav (below) */
   const slots = [...rail.querySelectorAll('[data-mb-slot]')]; if (slots.length < 2) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const row = document.createElement('div'); row.className = 'mb__pills'; row.setAttribute('role', 'group');
@@ -5060,4 +5060,68 @@ document.addEventListener('click', (e) => {
   const ro = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => paint(e.target, e.contentBoxSize && e.contentBoxSize[0] ? e.contentBoxSize[0].inlineSize : e.contentRect.width))) : null;
   const run = () => { if (ro) document.querySelectorAll(SEL).forEach((s) => ro.observe(s)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+
+/* 2026-12-23 (user, phones) · one carousel nav on the homepage: arrows + dots, the offices slider's own pattern.
+   Memberships: replaces the plan-name chips. Reviews: replaces arrows + count + segments on phones.
+   Offices keep their markup (.ho__pager) and share the same look in CSS. Homepage only until the user approves. */
+(() => {
+  if (!document.body.classList.contains('hp')) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pt = document.documentElement.lang.startsWith('pt');
+  const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const make = (names, label, what) => {
+    const el = document.createElement('div'); el.className = 'cn';
+    const btn = (cls, aria, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cn__arrow ' + cls; b.setAttribute('aria-label', aria); b.innerHTML = chev(d); return b; };
+    const prev = btn('cn__prev', (pt ? 'Anterior: ' : 'Previous ') + what, 'M15 5l-7 7 7 7');
+    const next = btn('cn__next', (pt ? 'Seguinte: ' : 'Next ') + what, 'M9 5l7 7-7 7');
+    const ul = document.createElement('ul'); ul.className = 'cn__dots'; ul.setAttribute('aria-label', label);
+    const dots = names.map((n) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.className = 'cn__dot'; b.setAttribute('aria-label', n); li.append(b); ul.append(li); return b; });
+    el.append(prev, ul, next);
+    const set = (k, ends) => { dots.forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      if (ends) { prev.disabled = k <= 0; next.disabled = k >= names.length - 1; } };
+    return { el, prev, next, dots, set };
+  };
+  const name = (el, sel, k) => { const n = el.querySelector(sel); return n ? n.textContent.replace(/\s+/g, ' ').trim() : String(k + 1); };
+
+  /* Memberships: a scroll-snap rail */
+  const mb = document.querySelector('#memberships'), rail = mb && mb.querySelector('[data-mb-rail]');
+  if (rail) {
+    const slots = [...rail.querySelectorAll('[data-mb-slot]')];
+    if (slots.length > 1) {
+      const h2 = mb.querySelector('h2');
+      const nav = make(slots.map((s, k) => name(s, '.mb__name', k)), h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : 'Plans', pt ? 'plano' : 'plan');
+      (mb.querySelector('.mb__vp') || rail).after(nav.el);
+      let cur = 0;
+      const go = (k) => rail.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+      const mark = () => { const x = rail.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
+        slots.forEach((s, k) => { const d = Math.abs(s.offsetLeft - base - x); if (d < bd) { bd = d; best = k; } });
+        if (x + rail.clientWidth >= rail.scrollWidth - 4) best = slots.length - 1;
+        cur = best; nav.set(best, true); };
+      nav.prev.addEventListener('click', () => go(Math.max(0, cur - 1)));
+      nav.next.addEventListener('click', () => go(Math.min(slots.length - 1, cur + 1)));
+      nav.dots.forEach((b, k) => b.addEventListener('click', () => go(k)));
+      let q = 0; rail.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true });
+      addEventListener('resize', mark); mark();
+    }
+  }
+
+  /* Reviews: a looping stack driven by its own prev / next (data-pos 0 = the card in front) */
+  const tm = document.querySelector('#community [data-tm]');
+  const tprev = tm && tm.querySelector('[data-tm-prev]'), tnext = tm && tm.querySelector('[data-tm-next]');
+  const cards = tm ? [...tm.querySelectorAll('[data-tc]')] : [];
+  if (tprev && tnext && cards.length > 1) {
+    const nav = make(cards.map((c, k) => name(c, '.tc__name, figcaption b, cite', k)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review');
+    nav.el.classList.add('cn--tm');
+    (tm.querySelector('.tm__nav') || tm.lastElementChild).after(nav.el);
+    const front = () => Math.max(0, cards.findIndex((c) => c.dataset.pos === '0'));
+    const sync = () => nav.set(front(), false);
+    nav.prev.addEventListener('click', () => tprev.click());
+    nav.next.addEventListener('click', () => tnext.click());
+    nav.dots.forEach((b, k) => b.addEventListener('click', () => { const n = cards.length, d = (k - front() + n) % n;
+      if (!d) return; if (d <= n / 2) for (let i = 0; i < d; i++) tnext.click(); else for (let i = 0; i < n - d; i++) tprev.click(); }));
+    new MutationObserver(sync).observe(tm, { subtree: true, attributes: true, attributeFilter: ['data-pos'] });
+    sync();
+  }
 })();
