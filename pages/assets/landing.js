@@ -5114,6 +5114,42 @@ window.__railTo = (el, left, smooth) => {
     let q = 0; sc.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true });
     addEventListener('resize', mark); mark();
   };
+  /* a looping rail (2026-12-23, user: "always a loop — never empty left or right"): on phones a full copy of the
+     cards sits on each side (aria-hidden, inert); when the rail comes to rest on a copy it jumps, unseen, to the real
+     card in the same place. Desktop keeps the plain cards (no copies). */
+  const loopRail = (sc, real, names, label, what, place) => {
+    if (!sc || real.length < 2) return;
+    const n = real.length, mq = matchMedia('(max-width: 899px)');
+    const nav = make(names, label, what); place(nav.el);
+    real.forEach((s, k) => { s.dataset.ri = k; });
+    let clones = [], curEl = real[0];
+    const all = () => [...sc.children];
+    const left = (el) => el.offsetLeft - all()[0].offsetLeft;
+    const jump = (el) => { const p = sc.style.scrollSnapType; sc.style.scrollSnapType = 'none'; sc.scrollLeft = left(el); requestAnimationFrame(() => { sc.style.scrollSnapType = p; }); };
+    const clone = (s) => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.classList.add('is-clone'); c.classList.remove('is-front'); return c; };
+    const build = () => {
+      clones.forEach((c) => c.remove()); clones = [];
+      if (mq.matches) { const a = real.map(clone), b = real.map(clone); sc.prepend(...a); sc.append(...b); clones = [...a, ...b]; }
+      jump(real[+(curEl.dataset.ri || 0)]); mark();
+    };
+    const nearest = () => { const x = sc.scrollLeft; let best = real[0], bd = Infinity; all().forEach((el) => { const d = Math.abs(left(el) - x); if (d < bd) { bd = d; best = el; } }); return best; };
+    const mark = () => {
+      nav.el.hidden = !mq.matches && sc.scrollWidth <= sc.clientWidth + 4;
+      curEl = nearest(); const ri = +curEl.dataset.ri;
+      nav.set(ri, false); all().forEach((el) => el.classList.toggle('is-front', el === curEl));
+    };
+    const settle = () => { mark(); if (curEl.classList.contains('is-clone')) { const real0 = real[+curEl.dataset.ri]; jump(real0); curEl = real0; mark(); } };
+    const go = (el) => window.__railTo(sc, left(el), !still.matches);
+    const step = (d) => { const list = all(), i = list.indexOf(curEl); const t = list[Math.max(0, Math.min(list.length - 1, i + d))]; go(t); };
+    nav.prev.addEventListener('click', () => step(-1));
+    nav.next.addEventListener('click', () => step(1));
+    nav.dots.forEach((b, k) => b.addEventListener('click', () => { const ri = +curEl.dataset.ri; let d = k - ri; if (d > n / 2) d -= n; if (d < -n / 2) d += n; step(d); }));
+    let q = 0, t = 0;
+    sc.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); clearTimeout(t); t = setTimeout(settle, 140); }, { passive: true });
+    if ('onscrollend' in window) sc.addEventListener('scrollend', settle);
+    mq.addEventListener('change', build); addEventListener('resize', () => jump(curEl));
+    build();
+  };
   const heading = (sec, fb) => { const h = sec && sec.querySelector('h2'); return h ? clean(h.textContent) : fb; };
 
   /* Memberships (homepage) */
@@ -5129,7 +5165,7 @@ window.__railTo = (el, left, smooth) => {
   /* Reviews as a rail (offices page) */
   const rv = document.querySelector('.rv2__reviews');
   if (rv) { const sl = [...rv.children];
-    rail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n), { front: true }); }   /* phones: the homepage's look — the card in front, the others peeking (CSS) */
+    loopRail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n)); }   /* phones: the homepage's look — the card in front, the others peeking (CSS), looping */
 
   /* Blog: "More stories" */
   const more = document.querySelector('.bl__grid--more');
