@@ -1,3 +1,13 @@
+/* Phones: scrolling shows / hides the browser bar, which fires "resize" with only the height changed. The page's
+   measuring passes (section gaps, rails, spacing) re-ran on each one and moved the sections up and down while you
+   scroll (user, 2026-12-23). On touch screens a height-only resize is swallowed here, before any other listener;
+   a width change (rotation, split view) still goes through. */
+(() => {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  let w = innerWidth;
+  addEventListener('resize', (e) => { if (Math.abs(innerWidth - w) < 2) { e.stopImmediatePropagation(); return; } w = innerWidth; }, true);
+})();
+
 /* ---------- v283 CSS variable router (speed) ----------
    The scroll scenes write their progress as CSS variables on big wrappers (the pinned stage, body…). In Chrome every
    such write re-styles the whole subtree with its ~400 inherited design tokens: 25–70ms per write, several per frame.
