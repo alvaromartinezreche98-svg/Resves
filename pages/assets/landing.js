@@ -4855,6 +4855,18 @@ document.addEventListener('click', (e) => {
 })();
 
 
+/* 2026-12-23 (user: the phone arrows did nothing on a real phone) · move a scroll-snap rail from code, reliably:
+   Safari (iOS) can ignore or undo a smooth scrollTo on a rail with scroll-snap-type: mandatory, so the snap is
+   switched off while the rail moves and put back when it stops; without smooth support it simply jumps there. */
+window.__railTo = (el, left, smooth) => {
+  const prevSnap = el.style.scrollSnapType;
+  el.style.scrollSnapType = 'none';
+  let done = false;
+  const end = () => { if (done) return; done = true; el.style.scrollSnapType = prevSnap; el.removeEventListener('scrollend', end); };
+  if (smooth && 'scrollBehavior' in document.documentElement.style) { el.scrollTo({ left, behavior: 'smooth' }); el.addEventListener('scrollend', end); setTimeout(end, 900); }
+  else { el.scrollLeft = left; requestAnimationFrame(end); }
+};
+
 /* 2026-12-20 · homepage offices slider (#offices-home, tools/concept_v2.py): a native scroll-snap track (touch, trackpad,
    keyboard). The nav is the offices themselves (.ho__tabs): the active office's line fills while its slide is on, and when
    it is full the next office comes (autoplay, back to the first after the last). It waits on hover, on focus, off screen,
@@ -4881,7 +4893,7 @@ document.addEventListener('click', (e) => {
   const go = (i) => {
     i = ((i % n) + n) % n;
     lockUntil = performance.now() + 900;   /* the smooth scroll must not re-mark (two cards per screen: the end shows two) */
-    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+    window.__railTo(track, slides[i].offsetLeft - slides[0].offsetLeft, !still.matches);
     mark(i, true);
   };
   const sync = () => {   /* paused = the fill waits */
@@ -5089,7 +5101,7 @@ document.addEventListener('click', (e) => {
     if (!sc || slots.length < 2) return;
     const nav = make(names, label, what); place(nav.el);
     let cur = 0;
-    const go = (k) => sc.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+    const go = (k) => window.__railTo(sc, slots[k].offsetLeft - slots[0].offsetLeft, !still.matches);
     const mark = () => {
       nav.el.hidden = sc.scrollWidth <= sc.clientWidth + 4;   /* nothing to swipe at this width: no nav */
       const x = sc.scrollLeft, base = slots[0].offsetLeft; let best = 0, bd = Infinity;
