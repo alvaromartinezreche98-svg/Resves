@@ -5188,17 +5188,5 @@ window.__railTo = (el, left, smooth) => {
     nav.set(front(), false);
   }
 
-  /* About hero slideshow: its segment buttons stay the engine; the nav sits in their place on phones (light, over the photo) */
-  const ahs = document.querySelector('.ahs__nav');
-  const segs = ahs ? [...ahs.querySelectorAll('.ahs__seg')] : [];
-  if (segs.length > 1) {
-    const nav = make(segs.map((b, k) => clean((b.getAttribute('aria-label') || '').replace(/\s*\(\d+ \/ \d+\)$/, '')) || String(k + 1)), clean(ahs.querySelector('.ahs__segs').getAttribute('aria-label')) || 'Photos', pt ? 'fotografia' : 'photo', 'cn--light');
-    ahs.after(nav.el);
-    const now = () => Math.max(0, segs.findIndex((b) => b.hasAttribute('aria-current') || b.classList.contains('is-on')));
-    nav.prev.addEventListener('click', () => segs[(now() - 1 + segs.length) % segs.length].click());
-    nav.next.addEventListener('click', () => segs[(now() + 1) % segs.length].click());
-    nav.dots.forEach((b, k) => b.addEventListener('click', () => segs[k].click()));
-    new MutationObserver(() => nav.set(now(), false)).observe(ahs, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'] });
-    nav.set(now(), false);
-  }
+  /* About hero: keeps its own segment nav on phones too (2026-12-23, user) — no .cn here */
 })();
