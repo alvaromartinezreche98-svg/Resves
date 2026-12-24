@@ -19784,3 +19784,7 @@ html.pk-deck:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5
 }
 /* blog: a filtered-out card really goes (the big-card rule re-showed it on desktop) */
 html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .bl__card[hidden] { display: none !important; }
+/* phones · offices hero card icons: finer lines (they read heavy at 20px) */
+@media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .sf-hero :is(.hx__ic, .hx__pin) svg * { stroke-width: 2 !important; } }
+/* article "More stories": air between its slider nav and the final call on phones */
+@media (max-width: 767px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp main:has(.bl__grid--more) { padding-bottom: 64px !important; } }
