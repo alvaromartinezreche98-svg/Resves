@@ -2488,9 +2488,12 @@
       if (!next) { col = TONES[i][1]; break; }
       const nTop = top(next[0]);
       const isFoot = next[0].matches('footer, .fe') && (!next[0].matches('.fe--clean') || !!next[0].querySelector('.fe__photo')) && innerWidth > 767;   /* v872 phones: the final call is a card — the ground turns green as it comes in */
-      const at = isFoot ? scrollY + header.offsetHeight : scrollY + innerHeight * 0.55;   /* v340: the offices' soft seam — the ground turns over half a screen, centred mid-view */
+      /* 2026-12-24 (review): on phones the green began while the section above (About's logos) was still the
+         content on screen; there it now turns only once the closing card is well into view */
+      const footPhone = !isFoot && innerWidth <= 767 && next[0].matches('footer, .fe');
+      const at = isFoot ? scrollY + header.offsetHeight : scrollY + innerHeight * (footPhone ? 0.3 : 0.55);   /* v340: the offices' soft seam — the ground turns over half a screen, centred mid-view */
       if (at < nTop) {
-        const bl = isFoot ? header.offsetHeight : innerHeight * 0.5;
+        const bl = isFoot ? header.offsetHeight : innerHeight * (footPhone ? 0.25 : 0.5);
         const t = smooth(clamp((at - (nTop - bl)) / bl));
         col = TONES[i][1].map((c, k) => Math.round(c + (next[1][k] - c) * t));
         break;
@@ -5218,4 +5221,23 @@ window.__railTo = (el, left, smooth) => {
   let raf = 0;
   const run = () => { raf = 0; const gone = sec.getBoundingClientRect().bottom < (hdr ? hdr.offsetHeight : 72) + 120; hx.style.opacity = gone ? '0' : ''; hx.style.visibility = gone ? 'hidden' : ''; };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run();
+})();
+
+/* 2026-12-24 (review) · phones: the floating WhatsApp button steps aside whenever a control (button, link, field)
+   or a card's call sits under it, so it never covers something you want to tap; it comes back once clear */
+(() => {
+  const fab = document.querySelector('.fab-wa'); if (!fab) return;
+  const mq = matchMedia('(max-width: 767px)');
+  const HIT = 'a, button, input, select, textarea, label, [role="button"], .btn';
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    if (!mq.matches) { fab.classList.remove('is-aside'); return; }
+    const r = fab.getBoundingClientRect(); if (!r.width) return;
+    const L = r.left - 8, R = r.right + 8, T = r.top - 8, B = r.bottom + 8;   /* the whole box (plus a little air), not a few points */
+    const hit = [...document.querySelectorAll('main :is(' + HIT + ')')].some((e) => { if (e.closest('.quote-bar, .fab-wa')) return false; const q = e.getBoundingClientRect(); return q.width && q.right > L && q.left < R && q.bottom > T && q.top < B && getComputedStyle(e).visibility !== 'hidden'; });
+    fab.classList.toggle('is-aside', hit);
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); mq.addEventListener('change', q); setTimeout(run, 800);
 })();
