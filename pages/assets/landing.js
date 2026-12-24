@@ -1333,7 +1333,8 @@
     const id = a.getAttribute('href').slice(1); if (!id) return;
     const el = document.getElementById(id); if (!el) return;
     e.preventDefault();
-    const mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    /* the same offset the browser uses for a native jump: the page's scroll-padding + the target's scroll-margin */
+    const mt = (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
     window.resvesScrollTo(el.getBoundingClientRect().top + scrollY - mt);
     history.pushState(null, '', '#' + id);
     setTimeout(() => el.focus && el.focus({ preventScroll: true }), 900);
@@ -1728,7 +1729,7 @@
     if (tt && ac) {
       const hdr = parseFloat(getComputedStyle(inv).paddingTop) || 72;
       const q0 = Math.min(1, Math.max(0, (vh - top) / (vh * 0.25)));
-      const gap = 28, collapse = Math.max(0, ac.offsetTop - (tt.offsetTop + tt.offsetHeight) - gap);   /* v147: the buttons close up under the headline as the location line fades */
+      const gap = 28, collapse = 0 * Math.max(0, ac.offsetTop - (tt.offsetTop + tt.offsetHeight) - gap);   /* 2026-12-24: the page's own text stays, so the buttons keep their place (no close-up) */   /* v147: the buttons close up under the headline as the location line fades */
       inv.style.setProperty('--fe-col', (-q0 * collapse).toFixed(1) + 'px');
       const visTop = inner.offsetTop + tt.offsetTop, visBot = inner.offsetTop + ac.offsetTop + ac.offsetHeight - q0 * collapse, c0 = (visTop + visBot) / 2;
       const stripTop = hdr + 12, stripBot = Math.min(vh, top), want = (stripTop + stripBot) / 2;
@@ -5241,11 +5242,14 @@ window.__railTo = (el, left, smooth) => {
     if (!mq.matches) { fab.classList.remove('is-aside'); return; }
     const r = fab.getBoundingClientRect(); if (!r.width) return;
     const L = r.left - 8, R = r.right + 8, T = r.top - 8, B = r.bottom + 8;   /* the whole box (plus a little air), not a few points */
+    /* sections that carry their own WhatsApp / contact chips (offices quote, contact booking): the button steps aside there */
+    if ([...document.querySelectorAll('#quote, #book')].some((s) => { const q = s.getBoundingClientRect(); return q.bottom > T && q.top < B; })) { fab.classList.add('is-aside'); return; }
     const hit = [...document.querySelectorAll('main :is(' + HIT + ')')].some((e) => { if (e.closest('.quote-bar, .fab-wa')) return false; const q = e.getBoundingClientRect(); return q.width && q.right > L && q.left < R && q.bottom > T && q.top < B && getComputedStyle(e).visibility !== 'hidden'; });
     fab.classList.toggle('is-aside', hit);
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(run); };
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); mq.addEventListener('change', q); setTimeout(run, 800);
+  if ('onscrollend' in window) addEventListener('scrollend', run); else addEventListener('scroll', () => { clearTimeout(run.t); run.t = setTimeout(run, 160); }, { passive: true });
 })();
 
 
@@ -5314,4 +5318,19 @@ window.__railTo = (el, left, smooth) => {
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
   mq.addEventListener('change', mode); still.addEventListener('change', mode); mode();
+})();
+
+
+/* 2026-12-24 (QA) · contact on phones: a route chip draws its line on the map above — bring the map into view
+   (it was off screen, so the tap seemed to do nothing) */
+(() => {
+  const map = document.querySelector('[data-nm]'); if (!map) return;
+  const mq = matchMedia('(max-width: 767px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', (e) => {
+    if (!mq.matches || !e.target.closest('.wl__row')) return;
+    const r = map.getBoundingClientRect(), hdr = (document.querySelector('[data-lp-header]') || {}).offsetHeight || 60;
+    if (r.top >= hdr && r.bottom <= innerHeight) return;   /* already in view */
+    const y = r.top + scrollY - hdr - 12;
+    if (window.resvesScrollTo && !still.matches) window.resvesScrollTo(y); else scrollTo({ top: y, behavior: still.matches ? 'auto' : 'smooth' });
+  }, true);   /* capture: the chip's own handler stops the click */
 })();
