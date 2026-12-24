@@ -55,42 +55,12 @@
    "endpoint": 0
   },
   {
-   "key": "field_ea02902209098",
-   "label": "Footer · photo",
-   "name": "footer_image",
-   "type": "image",
-   "instructions": "",
-   "required": 0,
-   "return_format": "array",
-   "preview_size": "medium",
-   "library": "all",
-   "mime_types": "webp,jpg,jpeg,png,svg"
-  },
-  {
    "key": "field_cfee38957860d",
    "label": "Footer · label",
    "name": "footer_label",
    "type": "text",
    "instructions": "",
    "required": 0
-  },
-  {
-   "key": "field_9a4cbcdd69f33",
-   "label": "Footer · title",
-   "name": "footer_title",
-   "type": "text",
-   "instructions": "Markup: *highlighted words*, _smaller words_.",
-   "required": 0
-  },
-  {
-   "key": "field_98d3e3d4b0609",
-   "label": "Footer · text",
-   "name": "footer_text",
-   "type": "textarea",
-   "instructions": "",
-   "required": 0,
-   "rows": 3,
-   "new_lines": ""
   },
   {
    "key": "field_496006e6e530b",

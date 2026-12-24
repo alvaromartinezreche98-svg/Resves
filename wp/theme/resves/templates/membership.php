@@ -20,6 +20,12 @@ $resves_page = array(
 	'preloader' => false,
 	'parts' => array( 'skip-link', 'header', 'footer', 'whatsapp', 'dialog-quote', 'dialog-visit' ),
 	'invite_id' => 'contact',
+	'ft_src' => '/img/members-at-desk-art-1600.webp',
+	'ft_srcset' => '/img/members-at-desk-art-800.webp 800w, /img/members-at-desk-art-1600.webp 1600w',
+	'ft_pre' => 'Find the',
+	'ft_word' => 'desk',
+	'ft_post' => 'that fits your week.',
+	'ft_text' => 'From a day pass to a desk of your own. Come for a visit and try the space.',
 );
 
 get_header( null, $resves_page );

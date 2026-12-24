@@ -20,6 +20,12 @@ $resves_page = array(
 	'preloader' => false,
 	'parts' => array( 'skip-link', 'header', 'footer', 'whatsapp', 'dialog-quote', 'dialog-visit' ),
 	'invite_id' => 'contact',
+	'ft_src' => '/img/community-coworking-1600.webp',
+	'ft_srcset' => '/img/community-coworking-800.webp 800w, /img/community-coworking-1600.webp 1600w, /img/community-coworking-2400.webp 2400w',
+	'ft_pre' => 'Come and meet the',
+	'ft_word' => 'community',
+	'ft_post' => 'in person.',
+	'ft_text' => 'Events, workshops and an international community of entrepreneurs, creatives and teams in Campo de Ourique.',
 );
 
 get_header( null, $resves_page );

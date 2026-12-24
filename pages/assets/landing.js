@@ -4239,8 +4239,9 @@ document.addEventListener('click', (e) => {
   let on = false, dist = 0, hold = 0, top = 0, run = 0, cur = -1, tl = 0, x0 = 0;
   const reset = () => { sec.style.removeProperty('height'); track.style.removeProperty('transform'); line.style.removeProperty('transform'); cards.forEach((c) => { c.style.removeProperty('opacity'); }); document.querySelectorAll('#plans .pk__pic img').forEach((im) => im.style.removeProperty('transform')); };
   const measure = () => {
-    const live = wide.matches && !still.matches;
-    root.classList.toggle('pk-hx', live); root.classList.toggle('pk-hx-still', wide.matches && still.matches);
+    /* 2026-12-24 (user/review): the four plans now stand side by side to compare (CSS grid) — no pinned run */
+    const live = false;
+    root.classList.toggle('pk-hx', live); root.classList.toggle('pk-hx-still', false);
     on = live; reset(); if (!on) return;
     const vh = innerHeight;
     tl = track.getBoundingClientRect().left;
@@ -5189,6 +5190,11 @@ window.__railTo = (el, left, smooth) => {
   if (rv) { const sl = [...rv.children];
     loopRail(rv, sl, sl.map((s, k) => clean(s.querySelector('.rv2__g-who') && s.querySelector('.rv2__g-who').textContent.replace(/^[A-Z]{1,3}(?=[A-Z][a-z])/, '')) || String(k + 1)), pt ? 'Avaliações' : 'Reviews', pt ? 'avaliação' : 'review', (n) => rv.after(n)); }   /* phones: the homepage's look — the card in front, the others peeking (CSS), looping */
 
+  /* Private offices (2026-12-24, user): on phones the four office cards are one swipe rail with the shared nav */
+  const ofg = document.querySelector('#offices .ofx__grid');
+  if (ofg) { const sl = [...ofg.querySelectorAll(':scope > .ofx__card')];
+    rail(ofg, sl, sl.map((s, k) => clean(s.querySelector('.ofx__nm') && s.querySelector('.ofx__nm').textContent) || String(k + 1)), pt ? 'Escritórios' : 'Offices', pt ? 'escritório' : 'office', (n) => ofg.after(n)); }
+
   /* Blog: "More stories" */
   const more = document.querySelector('.bl__grid--more');
   if (more) { const sl = [...more.querySelectorAll('.bl__card')];
@@ -5240,4 +5246,22 @@ window.__railTo = (el, left, smooth) => {
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(run); };
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); mq.addEventListener('change', q); setTimeout(run, 800);
+})();
+
+
+/* 2026-12-24 (user) · office cards: the bold line + two lines of the client's text; "Read more" opens the rest
+   (the whole text stays in the page for search and screen readers) */
+(() => {
+  const pt = document.documentElement.lang.startsWith('pt');
+  document.querySelectorAll('#offices .ofx__card .ofx__desc').forEach((d, k) => {
+    if (!d.querySelector('.ofx__tagline')) return;
+    d.classList.add('is-clamped'); d.id = d.id || `ofx-desc-${k}`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ofx__more-t';
+    b.setAttribute('aria-controls', d.id); b.setAttribute('aria-expanded', 'false');
+    const label = () => { b.textContent = d.classList.contains('is-open') ? (pt ? 'Ler menos' : 'Read less') : (pt ? 'Ler mais' : 'Read more'); };
+    label(); d.after(b);
+    b.addEventListener('click', () => { d.classList.toggle('is-open'); b.setAttribute('aria-expanded', String(d.classList.contains('is-open'))); label(); });
+    const fit = () => { if (d.classList.contains('is-open')) return; b.hidden = d.scrollHeight <= d.clientHeight + 2; };
+    fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  });
 })();

@@ -20,6 +20,12 @@ $resves_page = array(
 	'preloader' => false,
 	'parts' => array( 'skip-link', 'header', 'footer', 'whatsapp', 'dialog-quote', 'dialog-visit' ),
 	'invite_id' => 'contact',
+	'ft_src' => '/img/kitchen-coffee-corner-1600.webp',
+	'ft_srcset' => '/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w, /img/kitchen-coffee-corner-2400.webp 2400w',
+	'ft_pre' => 'Come and see the',
+	'ft_word' => 'space',
+	'ft_post' => 'for yourself.',
+	'ft_text' => 'Two floors, a kitchen where the coffee is free and a terrace for a break. We’ll show you around.',
 );
 
 get_header( null, $resves_page );

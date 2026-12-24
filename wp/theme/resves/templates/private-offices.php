@@ -20,6 +20,12 @@ $resves_page = array(
 	'preloader' => false,
 	'parts' => array( 'skip-link', 'header', 'footer', 'quote-bar', 'whatsapp', 'dialog-quote-offices', 'dialog-visit-offices' ),
 	'cta_plan' => 'private-office',
+	'ft_src' => '/img/private-office-whiteboard-1600.webp',
+	'ft_srcset' => '/img/private-office-whiteboard-800.webp 800w, /img/private-office-whiteboard-1600.webp 1600w, /img/private-office-whiteboard-2400.webp 2400w',
+	'ft_pre' => 'Your team’s own',
+	'ft_word' => 'office,',
+	'ft_post' => 'ready when you are.',
+	'ft_text' => 'Furnished private offices for teams of 6 to 20, from €1,100 a month + VAT. Come and see them before you decide.',
 	'wa_label' => 'Chat on WhatsApp',
 );
 

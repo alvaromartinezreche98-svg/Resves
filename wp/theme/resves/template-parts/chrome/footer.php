@@ -10,11 +10,11 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <footer class="fe on-dark fe--clean" data-tone="dark" aria-labelledby="ft-title">
   <div class="fe__invite"<?php $v = ( $args['invite_id'] ?? '' ); if ( '' !== $v ) { echo ' id="' . esc_attr( $v ) . '"'; } ?>>
-    <div class="fe__photo" aria-hidden="true"><img src="<?php echo esc_attr( resves_img_attr( resves_opt( 'footer_image' ), 'src', '/img/lounge-window-plants-1600.webp' ) ); ?>" srcset="<?php echo esc_attr( resves_img_attr( resves_opt( 'footer_image' ), 'srcset', '/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w, /img/lounge-window-plants-2400.webp 2400w' ) ); ?>" sizes="100vw" width="<?php echo esc_attr( resves_img_attr( resves_opt( 'footer_image' ), 'width', '1600' ) ); ?>" height="<?php echo esc_attr( resves_img_attr( resves_opt( 'footer_image' ), 'height', '1067' ) ); ?>" alt="" loading="lazy" decoding="async"></div>
+    <div class="fe__photo" aria-hidden="true"><img src="<?php echo esc_attr( ( $args['ft_src'] ?? '/img/lounge-window-plants-1600.webp' ) ); ?>" srcset="<?php echo esc_attr( ( $args['ft_srcset'] ?? '/img/lounge-window-plants-800.webp 800w, /img/lounge-window-plants-1600.webp 1600w, /img/lounge-window-plants-2400.webp 2400w' ) ); ?>" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
     <div class="container fe__invite-inner">
       <p class="label fe__label eyebrow"><span class="eyebrow__title"><?php echo esc_html( resves_opt( 'footer_label' ) ); ?></span></p>
-      <h2 class="fe__title" id="ft-title"><?php echo resves_marked( resves_opt( 'footer_title' ), array( 'hl' => 'tw-hl' ) ); ?></h2>
-      <p class="fe__desc"><?php echo esc_html( resves_opt( 'footer_text' ) ); ?></p>
+      <h2 class="fe__title" id="ft-title"><?php echo esc_attr( resves_t( ( $args['ft_pre'] ?? 'Your next' ) ) ); ?> <span class="tw-hl"><?php echo esc_attr( resves_t( ( $args['ft_word'] ?? 'chapter' ) ) ); ?></span> <span class="fe__t-post"><?php echo esc_attr( resves_t( ( $args['ft_post'] ?? 'starts here.' ) ) ); ?></span></h2>
+      <p class="fe__desc"><?php echo esc_attr( resves_t( ( $args['ft_text'] ?? 'A quiet street in Campo de Ourique, a 5-minute walk from Rato, close to Jardim da Estrela and great restaurants.' ) ) ); ?></p>
       <div class="fe__actions">
         <a class="btn btn--primary" href="<?php echo esc_url( resves_url( 'contact' ) ); ?>" data-open-dialog="visit" data-plan="coworking"><span class="btn__t"><?php echo esc_html( resves_t( 'Book a visit' ) ); ?></span><svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--on-dark" href="<?php echo esc_url( resves_url( 'private-offices' ) . '#quote' ); ?>" data-open-dialog="quote-dlg"><span class="btn__t"><?php echo esc_html( resves_t( 'Request a quote' ) ); ?></span><svg class="btn__icon btn__icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>

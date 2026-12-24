@@ -20,6 +20,11 @@ $resves_page = array(
 	'preloader' => false,
 	'parts' => array( 'header', 'footer', 'dialog-quote' ),
 	'header_class' => 'lp-header is-stuck is-veiled lp-header--static',
+	'ft_src' => '/img/plant-wall-art-1600.webp',
+	'ft_srcset' => '/img/plant-wall-art-800.webp 800w, /img/plant-wall-art-1600.webp 1600w',
+	'ft_pre' => 'Read the stories, then',
+	'ft_word' => 'visit',
+	'ft_post' => 'us in person.',
 );
 
 get_header( null, $resves_page );

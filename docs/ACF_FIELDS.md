@@ -620,10 +620,7 @@ Shown on: `options_page == resves-site-en`
 | `visit_morning` | text | Visits · morning slot |
 | `visit_afternoon` | text | Visits · afternoon slot |
 | **Footer** | tab | |
-| `footer_image` | image | Footer · photo |
 | `footer_label` | text | Footer · label |
-| `footer_title` | text | Footer · title — Markup: *highlighted words*, _smaller words_. |
-| `footer_text` | textarea | Footer · text |
 | `footer_tagline` | text | Footer · tagline — Markup: *highlighted words*, _smaller words_. |
 | `maps_url` | url | Google Maps link |
 | `address_line_1` | text | Address · street |

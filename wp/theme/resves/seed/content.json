@@ -4041,12 +4041,7 @@
  },
  "options": {
   "en": {
-   "footer_image": {
-    "media": "/img/lounge-window-plants-2400.webp"
-   },
    "footer_label": "Resvés Cowork · Campo de Ourique, Lisbon",
-   "footer_title": "Your _next_ *chapter* _starts_ here.",
-   "footer_text": "A quiet street in Campo de Ourique, a 5-minute walk from Rato, close to Jardim da Estrela and great restaurants.",
    "footer_tagline": "Work _independently,_ *not alone.*",
    "maps_url": "https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa",
    "address_line_1": "Rua Saraiva de Carvalho 1C",
@@ -4283,12 +4278,7 @@
    "visit_afternoon": "Afternoon · 14:00–17:00"
   },
   "pt": {
-   "footer_image": {
-    "media": "/img/lounge-window-plants-2400.webp"
-   },
    "footer_label": "Resvés Cowork · Campo de Ourique, Lisboa",
-   "footer_title": "O teu _próximo_ *capítulo* _começa_ aqui.",
-   "footer_text": "Numa rua calma de Campo de Ourique, a 5 minutos do Largo do Rato, perto do Jardim da Estrela e de bons restaurantes.",
    "footer_tagline": "Trabalho _independente,_ *não sozinho.*",
    "maps_url": "https://maps.google.com/?q=Rua+Saraiva+de+Carvalho+1C,+1250-240+Lisboa",
    "address_line_1": "Rua Saraiva de Carvalho 1C",
@@ -4677,6 +4667,29 @@
   "%d min read": "%d min de leitura",
   "Directions": "Como chegar",
   "Ask on WhatsApp": "Fala connosco no WhatsApp",
+  "Your next": "O teu próximo",
+  "chapter": "capítulo",
+  "starts here.": "começa aqui.",
+  "A quiet street in Campo de Ourique, a 5-minute walk from Rato, close to Jardim da Estrela and great restaurants.": "Numa rua calma de Campo de Ourique, a 5 minutos do Largo do Rato, perto do Jardim da Estrela e de bons restaurantes.",
+  "Your team’s own": "Um",
+  "office,": "escritório",
+  "ready when you are.": "só da tua equipa, pronto quando quiseres.",
+  "Furnished private offices for teams of 6 to 20, from €1,100 a month + VAT. Come and see them before you decide.": "Escritórios privados mobilados para equipas de 6 a 20 pessoas, desde 1.100 € por mês + IVA. Vem vê-los antes de decidires.",
+  "Find the": "Encontra a",
+  "desk": "secretária",
+  "that fits your week.": "certa para a tua semana.",
+  "From a day pass to a desk of your own. Come for a visit and try the space.": "Do passe diário a uma secretária só tua. Vem visitar-nos e experimenta o espaço.",
+  "Come and see the": "Vem ver o",
+  "space": "espaço",
+  "for yourself.": "com os teus olhos.",
+  "Two floors, a kitchen where the coffee is free and a terrace for a break. We’ll show you around.": "Dois pisos, uma cozinha onde o café é grátis e um terraço para uma pausa. Nós mostramos-te o espaço.",
+  "Come and meet the": "Vem conhecer a",
+  "community": "comunidade",
+  "in person.": "em pessoa.",
+  "Events, workshops and an international community of entrepreneurs, creatives and teams in Campo de Ourique.": "Eventos, workshops e uma comunidade internacional de empreendedores, criativos e equipas em Campo de Ourique.",
+  "Read the stories, then": "Lê as histórias e depois",
+  "visit": "visita-nos",
+  "us in person.": "em pessoa.",
   "of": "de"
  },
  "generated": "tools/wp/build.py",
@@ -5016,10 +5029,7 @@
    "visit_days": "field_e422d12762887",
    "visit_morning": "field_f658663aa8ed8",
    "visit_afternoon": "field_5b2a2de1d973c",
-   "footer_image": "field_ea02902209098",
    "footer_label": "field_cfee38957860d",
-   "footer_title": "field_9a4cbcdd69f33",
-   "footer_text": "field_98d3e3d4b0609",
    "footer_tagline": "field_496006e6e530b",
    "maps_url": "field_b36261126b439",
    "address_line_1": "field_87d3f93489120",

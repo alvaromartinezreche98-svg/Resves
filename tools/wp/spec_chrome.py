@@ -6,6 +6,17 @@ from spec_shared import *
 E_T = __import__('engine').TSTRINGS
 E_T.update({'Directions': 'Como chegar', 'Ask on WhatsApp': 'Fala connosco no WhatsApp', 'Chat on WhatsApp': 'Fala connosco no WhatsApp'})
 
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1]))
+import cta_pages as _cp
+_CTA_SRC = {k: _cp.img_attrs(v[0])[0] for k, v in _cp.DATA.items()}
+_CTA_SET = {k: _cp.img_attrs(v[0])[1] for k, v in _cp.DATA.items()}
+_CTA_T = {k: v[1] for k, v in _cp.DATA.items()}
+_CTA_D = {k: v[3][0] for k, v in _cp.DATA.items()}
+for _k, _v in _cp.DATA.items():
+    E_T.update({a: b for a, b in zip(_v[1], _v[2])})
+    E_T[_v[3][0]] = _v[3][1]
+
 STATIC_HEADER = ('privacy-policy', 'thank-you-quote', 'thank-you-visit', 'blog')
 OFFICES = ('private-offices',)
 
@@ -18,10 +29,14 @@ header = [
 
 footer = [
     Arg('.fe__invite', 'invite_id', attr='id', whole=True, values={k: 'contact' for k in ('the-space', 'membership', 'about')}),
-    Opt(Img('footer_image', 'Footer · photo', '.fe__photo img', alt=False)),
+    # 2026-12-24 (user): the final call is per page (tools/cta_pages.py): line in three parts, text and photo
+    Arg('.fe__photo img', 'ft_src', attr='src', default=_CTA_SRC['home'], values=_CTA_SRC),
+    Arg('.fe__photo img', 'ft_srcset', attr='srcset', default=_CTA_SET['home'], values=_CTA_SET),
+    Arg('h2.fe__title', 'ft_pre', default=_CTA_T['home'][0], values={k: v[0] for k, v in _CTA_T.items()}, translate=True),
+    Arg('h2.fe__title > .tw-hl', 'ft_word', default=_CTA_T['home'][1], values={k: v[1] for k, v in _CTA_T.items()}, translate=True),
+    Arg('h2.fe__title > .fe__t-post', 'ft_post', default=_CTA_T['home'][2], values={k: v[2] for k, v in _CTA_T.items()}, translate=True),
+    Arg('p.fe__desc', 'ft_text', default=_CTA_D['home'], values=_CTA_D, translate=True),
     Opt(Eyebrow('footer_label', 'Footer · label', 'p.fe__label')),
-    Opt(Marked('footer_title', 'Footer · title', 'h2.fe__title')),
-    Opt(Text('footer_text', 'Footer · text', 'p.fe__desc', area=True)),
     Opt(Marked('footer_tagline', 'Footer · tagline', 'p.fe__tag')),
     Opt(Url('maps_url', 'Google Maps link', 'a.fe__addr', attr='href')),
     Opt(Text('address_line_1', 'Address · street', 'a.fe__addr > span', node='first')),
