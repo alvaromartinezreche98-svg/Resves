@@ -179,7 +179,7 @@ Shown on: `page_template == templates/private-offices.php`
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `price` | text | Price |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `price_unit` | text | Price · unit |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `availability` | text | Availability |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | text | Short text |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `text` | textarea | Text (bold title line + description) — Inline HTML allowed: <b>, <em>, <br>, <a>. |
 | `offices_more` | text | Link under the cards |
 | `team_divider` | text | Divider line above the team space — Markup: *highlighted words*, _smaller words_. |
 | `team_photos` | repeater | Premium Team Space · photos |
@@ -189,7 +189,7 @@ Shown on: `page_template == templates/private-offices.php`
 | `team_tags` | repeater | Team space · tags |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `tag` | text | Tag |
 | `team_title` | text | Team space · title — Markup: *highlighted words*, _smaller words_. |
-| `team_text` | textarea | Team space · text |
+| `team_text` | textarea | Team space · text — Inline HTML allowed: <b>, <em>, <br>, <a>. |
 | `team_stats` | repeater | Team space · figures |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `value` | text | Figure |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `unit` | text | Unit |

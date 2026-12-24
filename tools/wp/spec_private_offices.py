@@ -48,7 +48,7 @@ offices = [
         Text('price', 'Price', 'p.ofx__price > b'),
         Text('price_unit', 'Price · unit', 'p.ofx__price > span'),
         TextAfter('availability', 'Availability', 'p.ofx__avail'),
-        Text('text', 'Short text', 'p.ofx__desc'),
+        Html('text', 'Text (bold title line + description)', 'p.ofx__desc'),
         Tpl('a.ofx__visit', 'Hub {number}', attr='data-plan'),
         Tpl('a.ofx__visit', 'ofx-o{i}', attr='aria-describedby'),
         Tpl('a.ofx__quote', 'Hub {number}', attr='data-office'),
@@ -74,7 +74,7 @@ offices += [
     Text('team_hub', 'Team space · hub name', 'b.ofx__team-hub'),
     Rep('team_tags', 'Team space · tags', 'span.ofx__team-tag', [Text('tag', 'Tag', None, prefix=' · ')]),
     Marked('team_title', 'Team space · title', 'h3.ofx__team-title'),
-    Text('team_text', 'Team space · text', 'p.ofx__team-text', area=True),
+    Html('team_text', 'Team space · text', 'p.ofx__team-text'),
     Rep('team_stats', 'Team space · figures', 'ul.ofx__stats > li', [
         Text('value', 'Figure', 'p > b'),
         Text('unit', 'Unit', 'p > span'),

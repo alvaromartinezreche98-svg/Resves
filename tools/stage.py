@@ -181,6 +181,7 @@ def main(out):
         (out / dest).write_text(html)
     import concept_v2; used |= concept_v2.finish(out)   # the homepages need the built offices pages (chrome.py needs the homepages first)
     import content_audit; content_audit.apply(out, strict=not only)   # 2026-12-22: content audit vs client email + questionnaires (last word on copy)
+    import client_answers; client_answers.apply(out, strict=not only)   # 2026-12-24: client answers email (notice, bills, meeting room, team space, office texts)
     used |= {'assets/vendor/gsap.min.js', 'assets/vendor/MorphSVGPlugin.min.js'}   # loaded by the <head> intro script
     for rel in sorted(used):
         src = (PAGES / rel) if not rel.startswith('design-system/') else (ROOT / rel)

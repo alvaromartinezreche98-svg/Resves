@@ -74,3 +74,14 @@ Applied without client data: tools/content_audit.py (the last build step). Open,
 12. Premium Team Space: is €6,000 final (priceRange in JSON-LD stops at €3,100 until then)? "Upper floor by the entrance" = ground floor?
 13. Facebook, LinkedIn (Eliza Q42), Google Business Profile URLs; the specific Livro de Reclamações link.
 14. Real blog posts (the three are samples; the footer link is hidden until there are three real ones).
+
+## 2026-12-24 · Client answers (email) → applied by tools/client_answers.py
+- Testimonials: two office teams asked; texts, company details, logos + permission expected in January. **Open.**
+- Client logos: keep the existing ones (past clients/partners); current teams' logos added after approval.
+- Notice: dedicated desks 30 days; private offices 90 days' notice for non-renewal, negotiable. **Applied** (offices FAQ, membership cards).
+- Bills (offices): electricity + water, fibre + Ethernet, weekly cleaning, shared facilities, portable heater; no extra charge. **Applied.**
+- Meeting room: included, shared with dedicated desk members, subject to availability; no daily limit on the site. **Applied** (3 h/day removed everywhere).
+- Premium Team Space: €6,000 + VAT confirmed ("Indicative" dropped); availability TBC; ground floor by the entrance, natural light. Once rented, Cosy Dedicated Desks end (only Sunny stay) — nothing on the site yet. **Applied.**
+- Office texts: client's titles + descriptions for Hubs 6/8/12/20 and the Team Space (PT translated, "tu"). Hubs = lower ground floor, small windows: not stressed. **Applied.**
+- Photos: client checks which photos belong to which office and may send more. **Open.**
+- Still unanswered from 2026-12-22: services list, virtual office seat, privacy, EN terms, "No supplier contracts", social URLs, real blog posts.

@@ -305,7 +305,7 @@
          "text": "17 m²"
         }
        ],
-       "text": "A private office for a small team.",
+       "text": "A cosy home for your team.",
        "link": {
         "url": "page:private-offices#hub-6",
         "title": "See the details",
@@ -327,7 +327,7 @@
          "text": "30 m²"
         }
        ],
-       "text": "More room to work side by side.",
+       "text": "A space to focus and connect.",
        "link": {
         "url": "page:private-offices#hub-8",
         "title": "See the details",
@@ -349,7 +349,7 @@
          "text": "40 m²"
         }
        ],
-       "text": "Plenty of space for a growing team.",
+       "text": "Room for your team to grow.",
        "link": {
         "url": "page:private-offices#hub-12",
         "title": "See the details",
@@ -371,7 +371,7 @@
          "text": "70 m²"
         }
        ],
-       "text": "Two offices joined, for teams of up to 20.",
+       "text": "More space, more possibilities.",
        "link": {
         "url": "page:private-offices#hub-20",
         "title": "See the details",
@@ -393,7 +393,7 @@
          "text": "~90 m²"
         }
        ],
-       "text": "An open-plan area on the upper floor, by the entrance, with plenty of natural light.",
+       "text": "Your team’s own home at Resvés: on the ground floor, by the entrance, filled with natural light.",
        "link": {
         "url": "page:private-offices#team-space",
         "title": "See the details",
@@ -856,7 +856,7 @@
          "text": "17 m²"
         }
        ],
-       "text": "Um escritório privado para uma equipa pequena.",
+       "text": "Uma casa acolhedora para a tua equipa.",
        "link": {
         "url": "page:private-offices#hub-6",
         "title": "Ver os detalhes",
@@ -878,7 +878,7 @@
          "text": "30 m²"
         }
        ],
-       "text": "Mais espaço para trabalharem lado a lado.",
+       "text": "Um espaço para focar e ligar.",
        "link": {
         "url": "page:private-offices#hub-8",
         "title": "Ver os detalhes",
@@ -900,7 +900,7 @@
          "text": "40 m²"
         }
        ],
-       "text": "Espaço de sobra para uma equipa a crescer.",
+       "text": "Espaço para a tua equipa crescer.",
        "link": {
         "url": "page:private-offices#hub-12",
         "title": "Ver os detalhes",
@@ -922,7 +922,7 @@
          "text": "70 m²"
         }
        ],
-       "text": "Dois escritórios juntos, para equipas até 20 pessoas.",
+       "text": "Mais espaço, mais possibilidades.",
        "link": {
         "url": "page:private-offices#hub-20",
         "title": "Ver os detalhes",
@@ -944,7 +944,7 @@
          "text": "~90 m²"
         }
        ],
-       "text": "Uma área em open space no piso de cima, junto à entrada, com muita luz natural.",
+       "text": "A casa da tua equipa no Resvés: no rés-do-chão, junto à entrada, cheia de luz natural.",
        "link": {
         "url": "page:private-offices#team-space",
         "title": "Ver os detalhes",
@@ -1220,7 +1220,7 @@
        "price": "€1,100",
        "price_unit": "/ month + VAT",
        "availability": "Available from January 2027",
-       "text": "A private office for a small team."
+       "text": "<b class=\"ofx__tagline\">A cosy home for your team</b> An intimate and welcoming private office for small teams who value focus, comfort and connection. With a generous shared desk, ergonomic seating and a whiteboard for brainstorming, it’s a lovely space to bring ideas to life and grow together."
       },
       {
        "combined": false,
@@ -1235,7 +1235,7 @@
        "price": "€1,450",
        "price_unit": "/ month + VAT",
        "availability": "Available from January 2027",
-       "text": "More room to work side by side."
+       "text": "<b class=\"ofx__tagline\">A space to focus and connect</b> A comfortable, thoughtfully arranged private workspace for close-knit teams. It balances focused individual work with everyday collaboration: the privacy of your own office and all the benefits of the Resvés community."
       },
       {
        "combined": false,
@@ -1250,7 +1250,7 @@
        "price": "€1,650",
        "price_unit": "/ month + VAT",
        "availability": "Available from January 2027",
-       "text": "Plenty of space for a growing team."
+       "text": "<b class=\"ofx__tagline\">Room for your team to grow</b> A welcoming, spacious private office for growing teams. Its collaborative layout creates a comfortable place where ideas flow, connections develop and your team can make the space its own."
       },
       {
        "combined": true,
@@ -1265,7 +1265,7 @@
        "price": "€3,100",
        "price_unit": "/ month + VAT",
        "availability": "Available from January 2027",
-       "text": "Two offices joined, for teams of up to 20."
+       "text": "<b class=\"ofx__tagline\">More space, more possibilities</b> A generous, versatile private workspace that brings larger teams together under one roof. With two large communal desks and comfortable ergonomic seating, it gives you the independence of a private office with the warmth and energy of a coworking community."
       }
      ],
      "offices_more": "Premium Team Space below",
@@ -1305,7 +1305,7 @@
      "team_hub": "Hub 24",
      "team_tags": [
       {
-       "tag": "Upper floor"
+       "tag": "Ground floor"
       },
       {
        "tag": "By the entrance"
@@ -1315,7 +1315,7 @@
       }
      ],
      "team_title": "Premium *Team Space*",
-     "team_text": "An open-plan area on the upper floor, by the entrance, with plenty of natural light. Rented as a whole to one company or team.",
+     "team_text": "<b class=\"ofx__tagline\">Your team’s own home at Resvés.</b> A welcoming workspace filled with natural light, on the ground floor by the entrance. For companies looking for more than a traditional office: comfort, flexibility and character, a working environment your team makes its own, still connected to the whole Resvés community.",
      "team_stats": [
       {
        "value": "~90",
@@ -1343,7 +1343,7 @@
        "text": "Access to all of Resvés’ shared spaces and amenities"
       }
      ],
-     "team_price_label": "Indicative price",
+     "team_price_label": "Monthly price",
      "team_price": "€6,000",
      "team_price_unit": "/ month + VAT",
      "included_images": [
@@ -1386,15 +1386,15 @@
         },
         {
          "icon": "wi-wifi",
-         "text": "High-speed internet."
+         "text": "Fibre internet and Ethernet."
         },
         {
-         "icon": "wi-chair",
-         "text": "Ergonomic chairs."
+         "icon": "wi-bolt",
+         "text": "Electricity, water and a heater."
         },
         {
          "icon": "wi-clean",
-         "text": "Cleaning."
+         "text": "Weekly cleaning."
         }
        ]
       },
@@ -1540,12 +1540,12 @@
        "answer": "<p>Four options are free from January 2027: Hub 6 (up to 6 people, 17 m²), Hub 8 (up to 8, 30 m²), Hub 12 (up to 12, 40 m²) and Hub 20, Hubs 8 and 12 joined (up to 20, 70 m²). For up to 24, ask about Hub 24, the Premium Team Space. You can move in as soon as your office is free and the first payment is made.</p>"
       },
       {
-       "question": "What are the contract terms, minimum stay and deposit?",
-       "answer": "<p>You pay monthly, prices are + VAT, and there is no minimum stay. A deposit of two months’ rent is paid at the start.</p>"
+       "question": "What are the contract terms: minimum stay, notice and deposit?",
+       "answer": "<p>You pay monthly, prices are + VAT, and there is no minimum stay. A deposit of two months’ rent is paid at the start. To leave, give 90 days’ notice before your agreement renews; we’re happy to adapt this to your company’s needs. (Dedicated desks: 30 days’ notice.)</p>"
       },
       {
        "question": "What’s included in the monthly price?",
-       "answer": "<p>Desks and ergonomic chairs, fibre internet, cleaning, coffee and tea, 24/7 access, the phone booths, printing, a company address with mail handling and our community events. You’re also free to decorate your office.</p>"
+       "answer": "<p>Desks and ergonomic chairs, fibre internet and Ethernet, weekly cleaning, electricity and water, a portable heater, coffee and tea, 24/7 access, the phone booths, printing, a company address with mail handling and our community events. You’re also free to decorate your office.</p>"
       },
       {
        "question": "When can our team access the space?",
@@ -1553,7 +1553,7 @@
       },
       {
        "question": "Can we use the meeting room?",
-       "answer": "<p>Yes. Each office includes up to 3 hours a day in the meeting room, subject to availability. For calls, the phone booths are always there.</p>"
+       "answer": "<p>Yes. Meeting room access is included: you share it with our dedicated desk members and book it subject to availability. For calls, the phone booths are always there.</p>"
       },
       {
        "question": "Can we visit the offices before deciding?",
@@ -1693,7 +1693,7 @@
        "price": "1.100 €",
        "price_unit": "/ mês + IVA",
        "availability": "Disponível a partir de janeiro de 2027",
-       "text": "Um escritório privado para uma equipa pequena."
+       "text": "<b class=\"ofx__tagline\">Uma casa acolhedora para a tua equipa</b> Um escritório privado intimista e acolhedor, para equipas pequenas que valorizam o foco, o conforto e a ligação. Com uma mesa partilhada generosa, cadeiras ergonómicas e um quadro branco para o brainstorming, é o sítio ideal para dar vida às ideias e crescerem juntos."
       },
       {
        "combined": false,
@@ -1708,7 +1708,7 @@
        "price": "1.450 €",
        "price_unit": "/ mês + IVA",
        "availability": "Disponível a partir de janeiro de 2027",
-       "text": "Mais espaço para trabalharem lado a lado."
+       "text": "<b class=\"ofx__tagline\">Um espaço para focar e ligar</b> Um escritório privado confortável e bem pensado para equipas próximas. Equilibra o trabalho individual concentrado com a colaboração do dia a dia: a privacidade do vosso escritório e todas as vantagens da comunidade Resvés."
       },
       {
        "combined": false,
@@ -1723,7 +1723,7 @@
        "price": "1.650 €",
        "price_unit": "/ mês + IVA",
        "availability": "Disponível a partir de janeiro de 2027",
-       "text": "Espaço de sobra para uma equipa a crescer."
+       "text": "<b class=\"ofx__tagline\">Espaço para a tua equipa crescer</b> Um escritório privado acolhedor e espaçoso, para equipas em crescimento. A disposição colaborativa cria um ambiente confortável onde as ideias fluem, as ligações crescem e a equipa faz do espaço o seu."
       },
       {
        "combined": true,
@@ -1738,7 +1738,7 @@
        "price": "3.100 €",
        "price_unit": "/ mês + IVA",
        "availability": "Disponível a partir de janeiro de 2027",
-       "text": "Dois escritórios juntos, para equipas até 20 pessoas."
+       "text": "<b class=\"ofx__tagline\">Mais espaço, mais possibilidades</b> Um espaço de trabalho privado, amplo e versátil, que junta equipas maiores sob o mesmo teto. Com duas grandes mesas comuns e cadeiras ergonómicas confortáveis, dá-te a independência de um escritório privado com o calor e a energia de uma comunidade de coworking."
       }
      ],
      "offices_more": "Premium Team Space mais abaixo",
@@ -1778,7 +1778,7 @@
      "team_hub": "Hub 24",
      "team_tags": [
       {
-       "tag": "Piso de cima"
+       "tag": "Rés-do-chão"
       },
       {
        "tag": "Junto à entrada"
@@ -1788,7 +1788,7 @@
       }
      ],
      "team_title": "Premium *Team Space*",
-     "team_text": "Uma área em open space no piso de cima, junto à entrada, com muita luz natural. Arrenda-se inteira a uma só empresa ou equipa.",
+     "team_text": "<b class=\"ofx__tagline\">A casa da tua equipa no Resvés.</b> Um espaço de trabalho acolhedor e cheio de luz natural, no rés-do-chão, junto à entrada. Para empresas que procuram mais do que um escritório tradicional: conforto, flexibilidade e carácter, um ambiente de trabalho que a tua equipa faz seu, sempre ligada a toda a comunidade Resvés.",
      "team_stats": [
       {
        "value": "~90",
@@ -1816,7 +1816,7 @@
        "text": "Acesso a todos os espaços e serviços partilhados do Resvés"
       }
      ],
-     "team_price_label": "Preço indicativo",
+     "team_price_label": "Preço mensal",
      "team_price": "6.000 €",
      "team_price_unit": "/ mês + IVA",
      "included_images": [
@@ -1859,15 +1859,15 @@
         },
         {
          "icon": "wi-wifi",
-         "text": "Internet rápida."
+         "text": "Internet por fibra e Ethernet."
         },
         {
-         "icon": "wi-chair",
-         "text": "Cadeiras ergonómicas."
+         "icon": "wi-bolt",
+         "text": "Eletricidade, água e aquecedor."
         },
         {
          "icon": "wi-clean",
-         "text": "Limpeza."
+         "text": "Limpeza semanal."
         }
        ]
       },
@@ -2013,12 +2013,12 @@
        "answer": "<p>Há quatro opções livres a partir de janeiro de 2027: Hub 6 (até 6 pessoas, 17 m²), Hub 8 (até 8, 30 m²), Hub 12 (até 12, 40 m²) e Hub 20, os Hubs 8 e 12 juntos (até 20, 70 m²). Para até 24 pessoas, pergunta-nos pelo Hub 24, o Premium Team Space. Podes mudar-te assim que o escritório estiver livre e o primeiro pagamento estiver feito.</p>"
       },
       {
-       "question": "Como funciona o contrato: permanência mínima e caução?",
-       "answer": "<p>Pagas ao mês, aos preços acresce IVA e não há permanência mínima. No início pagas uma caução de dois meses de renda.</p>"
+       "question": "Como funciona o contrato: permanência mínima, pré-aviso e caução?",
+       "answer": "<p>Pagas ao mês, aos preços acresce IVA e não há permanência mínima. No início pagas uma caução de dois meses de renda. Para saíres, avisa com 90 dias de antecedência antes da renovação; podemos ajustar este prazo às necessidades da tua empresa. (Secretárias dedicadas: 30 dias de pré-aviso.)</p>"
       },
       {
        "question": "O que está incluído no preço mensal?",
-       "answer": "<p>Secretárias e cadeiras ergonómicas, internet por fibra, limpeza, café e chá, acesso 24/7, phone booths, impressão, morada fiscal com receção de correio e os nossos eventos. E podes decorar o escritório à tua maneira.</p>"
+       "answer": "<p>Secretárias e cadeiras ergonómicas, internet por fibra e Ethernet, limpeza semanal, eletricidade e água, um aquecedor portátil, café e chá, acesso 24/7, phone booths, impressão, morada fiscal com receção de correio e os nossos eventos. E podes decorar o escritório à tua maneira.</p>"
       },
       {
        "question": "Quando é que a equipa pode usar o espaço?",
@@ -2026,7 +2026,7 @@
       },
       {
        "question": "Podemos usar a sala de reuniões?",
-       "answer": "<p>Sim. Cada escritório inclui até 3 horas por dia na sala de reuniões, conforme a disponibilidade. Para chamadas, tens sempre as cabines.</p>"
+       "answer": "<p>Sim. O acesso à sala de reuniões está incluído: partilhas a sala com os membros de secretária dedicada e reservas conforme a disponibilidade. Para chamadas, tens sempre as cabines.</p>"
       },
       {
        "question": "Podemos visitar os escritórios antes de decidir?",
@@ -2659,7 +2659,7 @@
         }
        ],
        "line": "Your own desk, for stability & community.",
-       "text": "Ergonomic chair included. Bring your monitor or rent one.",
+       "text": "Ergonomic chair included. Bring your monitor or rent one. 30 days’ notice to leave.",
        "image": {
         "file": "/img/plant-wall-art-1600.webp",
         "width": "1600",
@@ -2740,7 +2740,7 @@
         }
        ],
        "line": "Fewer distractions, more collaboration.",
-       "text": "Furnished, with ergonomic chairs and premium worktables, plus the meeting room, phone booths, events, coffee and tea.",
+       "text": "Furnished, with ergonomic chairs and premium worktables, plus the meeting room, phone booths, events, coffee and tea. 90 days’ notice, adaptable to your team.",
        "image": {
         "file": "/img/private-office-wood-door-1600.webp",
         "width": "1600",
@@ -2951,7 +2951,7 @@
         }
        ],
        "line": "Uma secretária só tua, com estabilidade e comunidade.",
-       "text": "Cadeira ergonómica incluída. Traz o teu monitor ou aluga um.",
+       "text": "Cadeira ergonómica incluída. Traz o teu monitor ou aluga um. Pré-aviso de 30 dias para saíres.",
        "image": {
         "file": "/img/plant-wall-art-1600.webp",
         "width": "1600",
@@ -3032,7 +3032,7 @@
         }
        ],
        "line": "Menos distrações, mais colaboração.",
-       "text": "Mobilados, com cadeiras ergonómicas e mesas premium, e ainda a sala de reuniões, phone booths, eventos, café e chá.",
+       "text": "Mobilados, com cadeiras ergonómicas e mesas premium, e ainda a sala de reuniões, phone booths, eventos, café e chá. Pré-aviso de 90 dias, ajustável à tua equipa.",
        "image": {
         "file": "/img/private-office-wood-door-1600.webp",
         "width": "1600",
@@ -5086,7 +5086,7 @@
     "title": "Inside Resvés: two floors, 84 seats",
     "slug": "inside-resves-two-floors",
     "excerpt": "Shared desks and lounges on the ground floor and four private offices one floor down.",
-    "content": "<p>Resvés opened in February 2019 as a locally-owned coworking space for people who value collaboration, authenticity and creativity. Today it has 84 seats over two floors.</p>\n<h2>The ground floor</h2>\n<p>Shared desks, lounge areas and phone booths, with a fully-equipped kitchen where coffee and tea are free. The design is simple and lets the natural light and the artwork do the work.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"The kitchen corner with the coffee station\" loading=\"lazy\" decoding=\"async\"><figcaption>The kitchen corner with the coffee station</figcaption></figure>\n<h2>One floor down</h2>\n<p>Four private offices for teams, furnished and ready, from six to twenty people (offices 3 and 4 can be joined). Each office includes up to 3 hours a day in the meeting room, subject to availability.</p>\n<blockquote class=\"bp__quote\"><p>Work independently, not alone.</p></blockquote>\n<ul class=\"bp__list\"><li>Meeting room and phone booths</li><li>Printer and mail services</li><li>Pet-friendly</li><li>24/7 access with a dedicated desk or office</li></ul>",
+    "content": "<p>Resvés opened in February 2019 as a locally-owned coworking space for people who value collaboration, authenticity and creativity. Today it has 84 seats over two floors.</p>\n<h2>The ground floor</h2>\n<p>Shared desks, lounge areas and phone booths, with a fully-equipped kitchen where coffee and tea are free. The design is simple and lets the natural light and the artwork do the work.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"The kitchen corner with the coffee station\" loading=\"lazy\" decoding=\"async\"><figcaption>The kitchen corner with the coffee station</figcaption></figure>\n<h2>One floor down</h2>\n<p>Four private offices for teams, furnished and ready, from six to twenty people (offices 3 and 4 can be joined). Meeting room access is included, shared with our dedicated desk members and booked subject to availability.</p>\n<blockquote class=\"bp__quote\"><p>Work independently, not alone.</p></blockquote>\n<ul class=\"bp__list\"><li>Meeting room and phone booths</li><li>Printer and mail services</li><li>Pet-friendly</li><li>24/7 access with a dedicated desk or office</li></ul>",
     "date": "2026-12-09 10:00:00",
     "category": "The space",
     "category_slug": "the-space",
@@ -5098,7 +5098,7 @@
     "title": "Por dentro do Resvés: dois pisos, 84 lugares",
     "slug": "por-dentro-do-resves-dois-pisos",
     "excerpt": "Secretárias partilhadas e lounges no piso térreo e quatro escritórios privados um piso abaixo.",
-    "content": "<p>O Resvés abriu em fevereiro de 2019, um espaço de coworking local para quem valoriza a colaboração, a autenticidade e a criatividade. Hoje tem 84 lugares em dois pisos.</p>\n<h2>O piso térreo</h2>\n<p>Secretárias partilhadas, zonas de lounge e phone booths, com uma cozinha totalmente equipada onde o café e o chá são gratuitos. O design é simples e deixa a luz natural e a arte falarem por si.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"O canto da cozinha com a estação de café\" loading=\"lazy\" decoding=\"async\"><figcaption>O canto da cozinha com a estação de café</figcaption></figure>\n<h2>Um piso abaixo</h2>\n<p>Quatro escritórios privados para equipas, mobilados e prontos, de seis a vinte pessoas (os escritórios 3 e 4 podem ser unidos). Cada escritório inclui até 3 horas por dia na sala de reuniões, conforme a disponibilidade.</p>\n<blockquote class=\"bp__quote\"><p>Trabalho independente, não sozinho.</p></blockquote>\n<ul class=\"bp__list\"><li>Sala de reuniões e phone booths</li><li>Impressora e serviço de correio</li><li>Pet-friendly</li><li>Acesso 24/7 com secretária dedicada ou escritório</li></ul>",
+    "content": "<p>O Resvés abriu em fevereiro de 2019, um espaço de coworking local para quem valoriza a colaboração, a autenticidade e a criatividade. Hoje tem 84 lugares em dois pisos.</p>\n<h2>O piso térreo</h2>\n<p>Secretárias partilhadas, zonas de lounge e phone booths, com uma cozinha totalmente equipada onde o café e o chá são gratuitos. O design é simples e deixa a luz natural e a arte falarem por si.</p>\n<figure class=\"bp__fig\"><img src=\"/img/kitchen-coffee-corner-1600.webp\" srcset=\"/img/kitchen-coffee-corner-800.webp 800w, /img/kitchen-coffee-corner-1600.webp 1600w\" sizes=\"(min-width: 900px) 46rem, 100vw\" width=\"1600\" height=\"1067\" alt=\"O canto da cozinha com a estação de café\" loading=\"lazy\" decoding=\"async\"><figcaption>O canto da cozinha com a estação de café</figcaption></figure>\n<h2>Um piso abaixo</h2>\n<p>Quatro escritórios privados para equipas, mobilados e prontos, de seis a vinte pessoas (os escritórios 3 e 4 podem ser unidos). O acesso à sala de reuniões está incluído, partilhado com os membros de secretária dedicada e reservado conforme a disponibilidade.</p>\n<blockquote class=\"bp__quote\"><p>Trabalho independente, não sozinho.</p></blockquote>\n<ul class=\"bp__list\"><li>Sala de reuniões e phone booths</li><li>Impressora e serviço de correio</li><li>Pet-friendly</li><li>Acesso 24/7 com secretária dedicada ou escritório</li></ul>",
     "date": "2026-12-09 10:00:00",
     "category": "O espaço",
     "category_slug": "the-space",
