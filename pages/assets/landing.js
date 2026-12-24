@@ -4392,7 +4392,7 @@ document.addEventListener('click', (e) => {
     const track = root.querySelector('[data-ofx-track]'), prev = root.querySelector('[data-ofx-prev]'), next = root.querySelector('[data-ofx-next]'), now = root.querySelector('[data-ofx-now]');
     const n = track.children.length;
     const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    const go = (i) => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const go = (i) => { i = Math.max(0, Math.min(n - 1, i)); window.__railTo(track, i * track.clientWidth, !matchMedia('(prefers-reduced-motion: reduce)').matches); };
     const thumbs = [...(root.closest('.ofx__team-media') || root).querySelectorAll('[data-ofx-go]')];   /* v2: the gallery strip under the photo */
     thumbs.forEach((b) => b.addEventListener('click', () => { go(+b.dataset.ofxGo); if (typeof auto === 'function') auto(); }));
     const sync = () => { const i = idx(); now.textContent = i + 1; prev.disabled = i <= 0; next.disabled = i >= n - 1;
@@ -4409,7 +4409,7 @@ document.addEventListener('click', (e) => {
     let hold = false, seen = false, timer = 0;
     var auto = () => { clearInterval(timer); if (reduce || n < 2) return;
       timer = setInterval(() => { if (hold || !seen || document.hidden) return; const i = idx();
-        if (i >= n - 1) track.scrollTo({ left: 0, behavior: 'smooth' }); else go(i + 1); }, 4500); };
+        if (i >= n - 1) window.__railTo(track, 0, true); else go(i + 1); }, 4500); };
     [prev, next].forEach((b) => b.addEventListener('click', auto));
     root.addEventListener('pointerenter', () => { hold = true; }); root.addEventListener('pointerleave', () => { hold = false; });
     root.addEventListener('focusin', () => { hold = true; }); root.addEventListener('focusout', () => { hold = false; });
@@ -4458,9 +4458,9 @@ document.addEventListener('click', (e) => {
     const step = () => { const c = track.children[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth; };
     const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     const go = (d) => {
-      if (d > 0 && atEnd()) track.scrollTo({ left: 0, behavior });
-      else if (d < 0 && track.scrollLeft < 4) track.scrollTo({ left: track.scrollWidth, behavior });
-      else track.scrollBy({ left: d * step(), behavior });
+      if (d > 0 && atEnd()) window.__railTo(track, 0, behavior === 'smooth');
+      else if (d < 0 && track.scrollLeft < 4) window.__railTo(track, track.scrollWidth, behavior === 'smooth');
+      else window.__railTo(track, track.scrollLeft + d * step(), behavior === 'smooth');
     };
     let hold = false, seen = false, timer = 0;
     const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!hold && seen && !document.hidden) go(1); }, 5000); };
@@ -4883,12 +4883,24 @@ document.addEventListener('click', (e) => {
    Safari (iOS) can ignore or undo a smooth scrollTo on a rail with scroll-snap-type: mandatory, so the snap is
    switched off while the rail moves and put back when it stops; without smooth support it simply jumps there. */
 window.__railTo = (el, left, smooth) => {
-  const prevSnap = el.style.scrollSnapType;
+  /* 2026-12-24 (user: arrows did nothing on a real phone): no native smooth scrollTo — iOS Safari drops or snaps back a
+     programmatic smooth scroll on a scroll-snap rail. The move is drawn frame by frame by setting scrollLeft (works in
+     every browser), with snapping off during the move and back on at the end. */
+  if (el.__railRaf) cancelAnimationFrame(el.__railRaf);
+  const prevSnap = el.__railSnap != null ? el.__railSnap : el.style.scrollSnapType;
+  el.__railSnap = prevSnap;
   el.style.scrollSnapType = 'none';
-  let done = false;
-  const end = () => { if (done) return; done = true; el.style.scrollSnapType = prevSnap; el.removeEventListener('scrollend', end); };
-  if (smooth && 'scrollBehavior' in document.documentElement.style) { el.scrollTo({ left, behavior: 'smooth' }); el.addEventListener('scrollend', end); setTimeout(end, 900); }
-  else { el.scrollLeft = left; requestAnimationFrame(end); }
+  const max = el.scrollWidth - el.clientWidth, to = Math.max(0, Math.min(max, left)), from = el.scrollLeft;
+  const finish = () => { el.scrollLeft = to; requestAnimationFrame(() => { el.style.scrollSnapType = prevSnap; el.__railSnap = null; el.__railRaf = 0; }); };
+  if (!smooth || Math.abs(to - from) < 2) { finish(); return; }
+  const dur = Math.min(650, 260 + Math.abs(to - from) * 0.35), t0 = performance.now();
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur);
+    el.scrollLeft = from + (to - from) * ease(t);
+    if (t < 1) el.__railRaf = requestAnimationFrame(step); else finish();
+  };
+  el.__railRaf = requestAnimationFrame(step);
 };
 
 /* 2026-12-20 · homepage offices slider (#offices-home, tools/concept_v2.py): a native scroll-snap track (touch, trackpad,
@@ -5038,7 +5050,7 @@ window.__railTo = (el, left, smooth) => {
   const pills = slots.map((s, k) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'mb__pill';
     const nm = s.querySelector('.mb__name'); b.textContent = nm ? nm.textContent.replace(/\s+/g, ' ').trim() : String(k + 1);
-    b.addEventListener('click', () => rail.scrollTo({ left: slots[k].offsetLeft - slots[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' }));
+    b.addEventListener('click', () => window.__railTo(rail, slots[k].offsetLeft - slots[0].offsetLeft, !still.matches));
     row.append(b); return b;
   });
   const vp = sec.querySelector('.mb__vp'); (vp || rail).after(row);
