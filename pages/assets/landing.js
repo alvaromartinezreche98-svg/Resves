@@ -108,6 +108,9 @@
     const veil = () => {
       raf = 0;
       if (!header.classList.contains('is-stuck')) { header.classList.remove('is-veiled'); return; }
+      /* 2026-12-24 (review): the point sampling missed text and photos under the bar (they showed through the
+         logo and the links) → once stuck, the header is always frosted */
+      if (!root.classList.contains('hdr-sample')) { header.classList.add('is-veiled'); return; }
       const h = header.offsetHeight, w = innerWidth, ys = [h * 0.5, h - 3];
       let hit = false;
       for (const y of ys) { for (let i = 1; i < 6 && !hit; i++) { hit = document.elementsFromPoint(w * i / 6, y).some(under); } if (hit) break; }
@@ -1735,7 +1738,13 @@
       inv.style.setProperty('--fe-sc', (1 - q * (1 - fit)).toFixed(3));
       inv.style.setProperty('--fe-oy', (c0 - inner.offsetTop).toFixed(1) + 'px');
     }
-    inv.style.setProperty('--fe-s', (1 - p * 0.18).toFixed(4));   /* v182: the framed photo narrows a little more as the footer rises */
+    const sc = 1 - p * 0.08;   /* 2026-12-24: narrows less, so it stays near the footer's columns */
+    inv.style.setProperty('--fe-s', sc.toFixed(4));   /* v182: the framed photo narrows a little more as the footer rises */
+    /* 2026-12-24 (review): the rising footer used to cut the photo with a flat edge; now the photo ends 24px above
+       the footer with its own rounded corners (clip in the photo's own, unscaled pixels) */
+    const ph = inv.querySelector('.fe__photo'), pr = ph.getBoundingClientRect();
+    const cut = Math.max(0, pr.bottom - (top - 24)) / sc, rad = (parseFloat(getComputedStyle(ph).borderTopLeftRadius) || 24) / sc;
+    ph.style.clipPath = cut > 0 ? `inset(0 0 ${cut.toFixed(1)}px round ${rad.toFixed(1)}px)` : '';
   };
   const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; q(); }, { rootMargin: '10% 0px' }).observe(fe);
@@ -5199,4 +5208,14 @@ window.__railTo = (el, left, smooth) => {
   }
 
   /* About hero: keeps its own segment nav on phones too (2026-12-23, user) — no .cn here */
+})();
+
+/* 2026-12-24 (review): the plans progress row ("04 / 04 · Private offices") stayed pinned under the header after
+   the plans had scrolled away; it fades out as soon as its section's end reaches the header */
+(() => {
+  const sec = document.querySelector('#plans'), hx = sec && sec.querySelector('.pk__hx'), hdr = document.querySelector('[data-lp-header]');
+  if (!hx) return;
+  let raf = 0;
+  const run = () => { raf = 0; const gone = sec.getBoundingClientRect().bottom < (hdr ? hdr.offsetHeight : 72) + 120; hx.style.opacity = gone ? '0' : ''; hx.style.visibility = gone ? 'hidden' : ''; };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run();
 })();

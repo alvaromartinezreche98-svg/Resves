@@ -95,7 +95,7 @@
       "media": "/img/hero/hero-office-door.webp"
      },
      "intro_label": "Who we are",
-     "intro_title": "More than | *a place to work.*",
+     "intro_title": "More than | a place to *work.*",
      "intro_lead": "For those who value collaboration, authenticity and creativity.",
      "intro_text": "A space where people feel welcome and safe, with what they need to work, create and grow.",
      "intro_offer": "Rent a desk for one, or a group of desks for your company. Teams who want privacy can take one of four private offices.",
@@ -139,7 +139,7 @@
         "media": "/img/lounge-window-plants-800.webp"
        },
        "image_alt": "Lounge by the street window in Campo de Ourique, with plants, a grey sofa and yellow cushions",
-       "title": "Natural light _&_ *quirky artwork*",
+       "title": "Natural light _&_ quirky *artwork*",
        "text": "Simple design, natural light and quirky art: a calm place to focus."
       },
       {
@@ -148,7 +148,7 @@
         "media": "/img/kitchen-coffee-corner-800.webp"
        },
        "image_alt": "Kitchen corner with a coffee station, yellow chairs and a wall of postcards",
-       "title": "Small details _in_ *every corner.*",
+       "title": "Small details _in_ every *corner.*",
        "text": "Phone booths, lounge areas, an outdoor terrace and a fully-equipped kitchen with free coffee, tea and fresh fruit."
       },
       {
@@ -384,7 +384,7 @@
        },
        "image_alt": "Open-plan team space with long shared tables, artwork and daylight from the entrance",
        "kicker": "Whole area · monthly",
-       "name": "Premium *Team Space*",
+       "name": "Premium Team *Space*",
        "chips": [
         {
          "text": "24 people"
@@ -461,7 +461,7 @@
       }
      ],
      "other_label": "Other Solutions",
-     "other_title": "Solutions for your business *& growth.*",
+     "other_title": "Solutions for your business & *growth.*",
      "other_lead": "Not ready for a membership? Use our address or host a workshop.",
      "other_solutions": [
       {
@@ -531,7 +531,7 @@
       "media": "/img/hero/hero-reception.webp"
      },
      "connection_label": "Community",
-     "connection_title": "Work independently, *not alone.*",
+     "connection_title": "Work independently, not *alone.*",
      "connection_text": "A clean, warm space, activities that bring people together, and simply doing good.",
      "connection_cta": {
       "url": "page:about#community",
@@ -550,7 +550,7 @@
      },
      "og_image_alt": "Resvés Cowork, coworking space in Campo de Ourique, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-home.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€3,100 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\"\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-home.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€6,000 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\"\n }\n]"
     }
    },
    "pt": {
@@ -646,7 +646,7 @@
       "media": "/img/hero/hero-office-door.webp"
      },
      "intro_label": "Quem somos",
-     "intro_title": "Mais do que | *um sítio para trabalhar.*",
+     "intro_title": "Mais do que | um sítio para *trabalhar.*",
      "intro_lead": "Para quem valoriza a colaboração, a autenticidade e a criatividade.",
      "intro_text": "Um espaço onde as pessoas se sentem bem-vindas e seguras, com o que precisam para trabalhar, criar e crescer.",
      "intro_offer": "Aluga uma secretária individual ou várias para a tua empresa. As equipas que procuram privacidade podem escolher um dos quatro escritórios privados.",
@@ -690,7 +690,7 @@
         "media": "/img/lounge-window-plants-800.webp"
        },
        "image_alt": "Sala de estar junto à montra, em Campo de Ourique, com plantas, sofá cinzento e almofadas amarelas",
-       "title": "Luz natural _e_ *arte original*",
+       "title": "Luz natural _e_ *arte* original",
        "text": "Design simples, luz natural e arte original: um lugar calmo para te concentrares."
       },
       {
@@ -699,7 +699,7 @@
         "media": "/img/kitchen-coffee-corner-800.webp"
        },
        "image_alt": "Canto da cozinha com estação de café, cadeiras amarelas e uma parede de postais",
-       "title": "Pequenos detalhes _em_ *cada canto.*",
+       "title": "Pequenos detalhes _em_ cada *canto.*",
        "text": "Phone booths, zonas de lounge, esplanada exterior e cozinha equipada com café, chá e fruta grátis."
       },
       {
@@ -935,7 +935,7 @@
        },
        "image_alt": "Espaço de equipa em open space com mesas compridas partilhadas, arte e luz natural vinda da entrada",
        "kicker": "Área inteira · mensal",
-       "name": "Premium *Team Space*",
+       "name": "Premium Team *Space*",
        "chips": [
         {
          "text": "24 pessoas"
@@ -1012,7 +1012,7 @@
       }
      ],
      "other_label": "Outras Soluções",
-     "other_title": "Soluções para o teu negócio *e crescimento.*",
+     "other_title": "Soluções para o teu negócio e *crescimento.*",
      "other_lead": "Ainda sem plano? Usa a nossa morada ou organiza um workshop.",
      "other_solutions": [
       {
@@ -1082,7 +1082,7 @@
       "media": "/img/hero/hero-reception.webp"
      },
      "connection_label": "Comunidade",
-     "connection_title": "Trabalho independente, *não sozinho.*",
+     "connection_title": "Trabalho independente, não *sozinho.*",
      "connection_text": "Um espaço limpo e acolhedor, atividades que aproximam as pessoas e a vontade de fazer o bem.",
      "connection_cta": {
       "url": "page:about#community",
@@ -1101,7 +1101,7 @@
      },
      "og_image_alt": "Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-home.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–3.100 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\"\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-home.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–6.000 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\"\n }\n]"
     }
    }
   },
@@ -1314,7 +1314,7 @@
        "tag": "One company or team"
       }
      ],
-     "team_title": "Premium *Team Space*",
+     "team_title": "Premium Team *Space*",
      "team_text": "<b class=\"ofx__tagline\">Your team’s own home at Resvés.</b> A welcoming workspace filled with natural light, on the ground floor by the entrance. For companies looking for more than a traditional office: comfort, flexibility and character, a working environment your team makes its own, still connected to the whole Resvés community.",
      "team_stats": [
       {
@@ -1459,7 +1459,7 @@
      "reviews_title": "What our *members* say",
      "reviews_lead": "Reviews from people who work at Resvés, on Google.",
      "reviews_more": "See all reviews on Google",
-     "life_title": "Work independently, *not alone.*",
+     "life_title": "Work independently, not *alone.*",
      "life_lead": "Events, workshops and an international community of entrepreneurs, creatives and teams, right outside your office door.",
      "life_photos": [
       {
@@ -1577,7 +1577,7 @@
      },
      "og_image_alt": "Private office at Resvés Cowork, Campo de Ourique, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"additionalType\": \"https://schema.org/CoworkingSpace\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-private-offices.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€1,100–€3,100 / month + VAT\",\n  \"makesOffer\": [\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 6\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 6\",\n     \"description\": \"Private office, 17 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 8\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1450,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 8\",\n     \"description\": \"Private office, 30 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 12\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1650,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 12\",\n     \"description\": \"Private office, 40 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 20\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 3100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 20\",\n     \"description\": \"Private office, 70 m²\"\n    }\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Home\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Private offices\",\n    \"item\": \"https://resvescowork.pt/private-offices/\"\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"inLanguage\": \"en-GB\",\n  \"mainEntity\": [\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Which offices are available, and from when?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Four options are free from January 2027: Hub 6 (up to 6 people, 17 m²), Hub 8 (up to 8, 30 m²), Hub 12 (up to 12, 40 m²) and Hub 20, Hubs 8 and 12 joined (up to 20, 70 m²). For up to 24, ask about Hub 24, the Premium Team Space. You can move in as soon as your office is free and the first payment is made.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"When can our team access the space?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Any time. Your team has access to the building and to your office 24 hours a day, 7 days a week.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Can we visit the offices before deciding?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Absolutely! Come and see the space.\"\n    }\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"additionalType\": \"https://schema.org/CoworkingSpace\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-private-offices.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€1,100–€6,000 / month + VAT\",\n  \"makesOffer\": [\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 6\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 6\",\n     \"description\": \"Private office, 17 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 8\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1450,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 8\",\n     \"description\": \"Private office, 30 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 12\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1650,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 12\",\n     \"description\": \"Private office, 40 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 20\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 3100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 20\",\n     \"description\": \"Private office, 70 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Premium Team Space\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 6000,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Premium Team Space\",\n     \"description\": \"Team space for up to 24 people, approx. 90 m², ground floor\"\n    }\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Home\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Private offices\",\n    \"item\": \"https://resvescowork.pt/private-offices/\"\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"inLanguage\": \"en-GB\",\n  \"mainEntity\": [\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Which offices are available, and from when?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Four options are free from January 2027: Hub 6 (up to 6 people, 17 m²), Hub 8 (up to 8, 30 m²), Hub 12 (up to 12, 40 m²) and Hub 20, Hubs 8 and 12 joined (up to 20, 70 m²). For up to 24, ask about Hub 24, the Premium Team Space. You can move in as soon as your office is free and the first payment is made.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"When can our team access the space?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Any time. Your team has access to the building and to your office 24 hours a day, 7 days a week.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Can we visit the offices before deciding?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Absolutely! Come and see the space.\"\n    }\n   }\n  ]\n }\n]"
     }
    },
    "pt": {
@@ -1787,7 +1787,7 @@
        "tag": "Só para uma empresa ou equipa"
       }
      ],
-     "team_title": "Premium *Team Space*",
+     "team_title": "Premium Team *Space*",
      "team_text": "<b class=\"ofx__tagline\">A casa da tua equipa no Resvés.</b> Um espaço de trabalho acolhedor e cheio de luz natural, no rés-do-chão, junto à entrada. Para empresas que procuram mais do que um escritório tradicional: conforto, flexibilidade e carácter, um ambiente de trabalho que a tua equipa faz seu, sempre ligada a toda a comunidade Resvés.",
      "team_stats": [
       {
@@ -1932,7 +1932,7 @@
      "reviews_title": "O que dizem os nossos *membros*",
      "reviews_lead": "Avaliações no Google de quem trabalha no Resvés.",
      "reviews_more": "Ver todas as avaliações no Google",
-     "life_title": "Trabalho independente, *não sozinho.*",
+     "life_title": "Trabalho independente, não *sozinho.*",
      "life_lead": "Eventos, workshops e uma comunidade internacional de empreendedores, criativos e equipas, mesmo à porta do teu escritório.",
      "life_photos": [
       {
@@ -2050,7 +2050,7 @@
      },
      "og_image_alt": "Escritório privado no Resvés Cowork, Campo de Ourique, Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"additionalType\": \"https://schema.org/CoworkingSpace\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-private-offices.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"1.100 €–3.100 € / mês + IVA\",\n  \"makesOffer\": [\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 6\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 6\",\n     \"description\": \"Escritório privado, 17 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 8\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1450,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 8\",\n     \"description\": \"Escritório privado, 30 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 12\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1650,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 12\",\n     \"description\": \"Escritório privado, 40 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 20\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 3100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 20\",\n     \"description\": \"Escritório privado, 70 m²\"\n    }\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Início\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Escritórios privados\",\n    \"item\": \"https://resvescowork.pt/pt/escritorios-privados/\"\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"inLanguage\": \"pt-PT\",\n  \"mainEntity\": [\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Que escritórios estão livres, e a partir de quando?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Há quatro opções livres a partir de janeiro de 2027: Hub 6 (até 6 pessoas, 17 m²), Hub 8 (até 8, 30 m²), Hub 12 (até 12, 40 m²) e Hub 20, os Hubs 8 e 12 juntos (até 20, 70 m²). Para até 24 pessoas, pergunta-nos pelo Hub 24, o Premium Team Space. Podes mudar-te assim que o escritório estiver livre e o primeiro pagamento estiver feito.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Quando é que a equipa pode usar o espaço?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Sempre. A tua equipa tem acesso ao edifício e ao escritório 24 horas por dia, 7 dias por semana.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Podemos visitar os escritórios antes de decidir?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Claro! Vem conhecer o espaço.\"\n    }\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"additionalType\": \"https://schema.org/CoworkingSpace\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-private-offices.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"1.100 €–6.000 € / mês + IVA\",\n  \"makesOffer\": [\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 6\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 6\",\n     \"description\": \"Escritório privado, 17 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 8\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1450,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 8\",\n     \"description\": \"Escritório privado, 30 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 12\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 1650,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 12\",\n     \"description\": \"Escritório privado, 40 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Hub 20\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 3100,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Hub 20\",\n     \"description\": \"Escritório privado, 70 m²\"\n    }\n   },\n   {\n    \"@type\": \"Offer\",\n    \"name\": \"Premium Team Space\",\n    \"priceSpecification\": {\n     \"@type\": \"UnitPriceSpecification\",\n     \"price\": 6000,\n     \"priceCurrency\": \"EUR\",\n     \"unitText\": \"MONTH\",\n     \"valueAddedTaxIncluded\": false\n    },\n    \"itemOffered\": {\n     \"@type\": \"Service\",\n     \"name\": \"Premium Team Space\",\n     \"description\": \"Espaço de equipa até 24 pessoas, cerca de 90 m², rés-do-chão\"\n    }\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Início\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Escritórios privados\",\n    \"item\": \"https://resvescowork.pt/pt/escritorios-privados/\"\n   }\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"inLanguage\": \"pt-PT\",\n  \"mainEntity\": [\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Que escritórios estão livres, e a partir de quando?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Há quatro opções livres a partir de janeiro de 2027: Hub 6 (até 6 pessoas, 17 m²), Hub 8 (até 8, 30 m²), Hub 12 (até 12, 40 m²) e Hub 20, os Hubs 8 e 12 juntos (até 20, 70 m²). Para até 24 pessoas, pergunta-nos pelo Hub 24, o Premium Team Space. Podes mudar-te assim que o escritório estiver livre e o primeiro pagamento estiver feito.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Quando é que a equipa pode usar o espaço?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Sempre. A tua equipa tem acesso ao edifício e ao escritório 24 horas por dia, 7 dias por semana.\"\n    }\n   },\n   {\n    \"@type\": \"Question\",\n    \"name\": \"Podemos visitar os escritórios antes de decidir?\",\n    \"acceptedAnswer\": {\n     \"@type\": \"Answer\",\n     \"text\": \"Claro! Vem conhecer o espaço.\"\n    }\n   }\n  ]\n }\n]"
     }
    }
   },
@@ -2136,7 +2136,7 @@
      ],
      "features_drawing_alt": "A drawing of a corner of Resvés: the yellow duct, the \"foi por um triz\" neon, hanging plants, the pine counter with a laptop and the coffee machine, lockers, a meeting table with yellow chairs, the printer and a plant.",
      "features_label": "Features",
-     "features_title": "Every _feature,_ *in detail*",
+     "features_title": "Every _feature,_ in *detail*",
      "features_lead": "What you’ll find on the two floors.",
      "feature_groups": [
       {
@@ -2287,7 +2287,7 @@
      },
      "og_image_alt": "The lounge by the shop window at Resvés Cowork, Campo de Ourique, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-features.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€3,100 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"The space\",\n    \"item\": \"https://resvescowork.pt/the-space/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-features.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€6,000 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"The space\",\n    \"item\": \"https://resvescowork.pt/the-space/\"\n   }\n  ]\n }\n]"
     }
    },
    "pt": {
@@ -2521,7 +2521,7 @@
      },
      "og_image_alt": "A sala lounge junto à montra do Resvés Cowork, em Campo de Ourique, Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-features.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–3.100 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"O espaço\",\n    \"item\": \"https://resvescowork.pt/pt/o-espaco/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-features.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–6.000 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"O espaço\",\n    \"item\": \"https://resvescowork.pt/pt/o-espaco/\"\n   }\n  ]\n }\n]"
     }
    }
   },
@@ -2568,7 +2568,7 @@
      "hero_poster": {
       "media": "/img/hero/hero-office-desks.webp"
      },
-     "intro_title": "Every plan, *from a single day to a year.*",
+     "intro_title": "Every plan, from a single day to a *year.*",
      "intro_text": "Passes, a monthly hot desk, your own desk, team space and a company address. Private offices have their own page.",
      "hero_prices_sr": [
       {
@@ -2761,7 +2761,7 @@
       }
      ],
      "other_label": "Other solutions",
-     "other_title": "Solutions _for_ *your growth.*",
+     "other_title": "Solutions _for_ your *growth.*",
      "other_lead": "Not ready for a membership? Use our address, book the meeting room or host a workshop.",
      "other_solutions": [
       {
@@ -2816,7 +2816,7 @@
      },
      "og_image_alt": "Members working at the shared desks at Resvés Cowork, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-memberships.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€3,100 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Memberships\",\n    \"item\": \"https://resvescowork.pt/membership/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-memberships.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€6,000 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Memberships\",\n    \"item\": \"https://resvescowork.pt/membership/\"\n   }\n  ]\n }\n]"
     }
    },
    "pt": {
@@ -2860,7 +2860,7 @@
      "hero_poster": {
       "media": "/img/hero/hero-office-desks.webp"
      },
-     "intro_title": "Todos os planos, *de um só dia a um ano.*",
+     "intro_title": "Todos os planos, de um só dia a um *ano.*",
      "intro_text": "Passes e hot desk mensal para semanas flexíveis, uma secretária só tua, espaço para equipas de passagem e uma morada para a tua empresa. Os escritórios privados têm a sua própria página.",
      "hero_prices_sr": [
       {
@@ -3053,7 +3053,7 @@
       }
      ],
      "other_label": "Outras soluções",
-     "other_title": "Soluções _para o_ *teu crescimento.*",
+     "other_title": "Soluções _para o_ teu *crescimento.*",
      "other_lead": "Ainda sem plano? Usa a nossa morada, reserva a sala de reuniões ou organiza um workshop.",
      "other_solutions": [
       {
@@ -3108,7 +3108,7 @@
      },
      "og_image_alt": "Membros a trabalhar nas secretárias partilhadas do Resvés Cowork, em Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-memberships.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–3.100 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Planos\",\n    \"item\": \"https://resvescowork.pt/pt/planos/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-memberships.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–6.000 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Planos\",\n    \"item\": \"https://resvescowork.pt/pt/planos/\"\n   }\n  ]\n }\n]"
     }
    }
   },
@@ -3180,7 +3180,7 @@
       "target": ""
      },
      "intro_label": "Who we are",
-     "intro_title": "Independent, | *locally owned.*",
+     "intro_title": "Independent, | locally *owned.*",
      "intro_lead": "A coworking space in Campo de Ourique for those who value collaboration, authenticity and creativity.",
      "intro_image": {
       "media": "/img/lounge-window-plants-1600.webp"
@@ -3364,7 +3364,7 @@
      },
      "og_image_alt": "Resvés Cowork, coworking space in Campo de Ourique, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-about.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€3,100 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"About and community\",\n    \"item\": \"https://resvescowork.pt/about/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-about.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€6,000 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"About and community\",\n    \"item\": \"https://resvescowork.pt/about/\"\n   }\n  ]\n }\n]"
     }
    },
    "pt": {
@@ -3433,7 +3433,7 @@
       "target": ""
      },
      "intro_label": "Quem somos",
-     "intro_title": "Independente, | *de gestão local.*",
+     "intro_title": "Independente, | de gestão *local.*",
      "intro_lead": "Um espaço de coworking em Campo de Ourique, para quem valoriza a colaboração, a autenticidade e a criatividade.",
      "intro_image": {
       "media": "/img/lounge-window-plants-1600.webp"
@@ -3617,7 +3617,7 @@
      },
      "og_image_alt": "Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-about.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–3.100 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Sobre nós\",\n    \"item\": \"https://resvescowork.pt/pt/sobre-nos/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-about.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–6.000 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Sobre nós\",\n    \"item\": \"https://resvescowork.pt/pt/sobre-nos/\"\n   }\n  ]\n }\n]"
     }
    }
   },
@@ -3681,7 +3681,7 @@
      },
      "og_image_alt": "Resvés Cowork, coworking space in Campo de Ourique, Lisbon",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-contact.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€3,100 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Contact\",\n    \"item\": \"https://resvescowork.pt/contact/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/\",\n  \"inLanguage\": \"en-GB\",\n  \"image\": \"https://resvescowork.pt/img/og-contact.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"€25–€6,000 + VAT\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Contact\",\n    \"item\": \"https://resvescowork.pt/contact/\"\n   }\n  ]\n }\n]"
     }
    },
    "pt": {
@@ -3742,7 +3742,7 @@
      },
      "og_image_alt": "Resvés Cowork, espaço de coworking em Campo de Ourique, Lisboa",
      "robots": "index, follow, max-image-preview:large",
-     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-contact.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–3.100 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Contacto\",\n    \"item\": \"https://resvescowork.pt/pt/contacto/\"\n   }\n  ]\n }\n]"
+     "schema": "[\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://resvescowork.pt/#business\",\n  \"name\": \"Resvés Cowork\",\n  \"url\": \"https://resvescowork.pt/pt/\",\n  \"inLanguage\": \"pt-PT\",\n  \"image\": \"https://resvescowork.pt/img/og-contact.jpg\",\n  \"telephone\": \"+351932034939\",\n  \"email\": \"hello@resvescowork.pt\",\n  \"address\": {\n   \"@type\": \"PostalAddress\",\n   \"streetAddress\": \"Rua Saraiva de Carvalho 1C\",\n   \"postalCode\": \"1250-240\",\n   \"addressLocality\": \"Lisboa\",\n   \"addressRegion\": \"Lisboa\",\n   \"addressCountry\": \"PT\"\n  },\n  \"geo\": {\n   \"@type\": \"GeoCoordinates\",\n   \"latitude\": 38.71853,\n   \"longitude\": -9.15784\n  },\n  \"openingHoursSpecification\": [\n   {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n     \"Monday\",\n     \"Tuesday\",\n     \"Wednesday\",\n     \"Thursday\",\n     \"Friday\"\n    ],\n    \"opens\": \"09:00\",\n    \"closes\": \"18:00\"\n   }\n  ],\n  \"priceRange\": \"25 €–6.000 € + IVA\",\n  \"sameAs\": [\n   \"https://www.instagram.com/resvescowork/\"\n  ]\n },\n {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\": \"Resvés Cowork\",\n    \"item\": \"https://resvescowork.pt/pt/\"\n   },\n   {\n    \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Contacto\",\n    \"item\": \"https://resvescowork.pt/pt/contacto/\"\n   }\n  ]\n }\n]"
     }
    }
   },
