@@ -82,6 +82,13 @@ RULES += [
     (MB_PT, 'Cadeira ergonómica incluída. Traz o teu monitor ou aluga um.', 'Cadeira ergonómica incluída. Traz o teu monitor ou aluga um. Pré-aviso de 30 dias para saíres.'),
     (MB_EN, 'plus the meeting room, phone booths, events, coffee and tea.', 'plus the meeting room, phone booths, events, coffee and tea. 90 days’ notice, adaptable to your team.'),
     (MB_PT, 'e ainda a sala de reuniões, phone booths, eventos, café e chá.', 'e ainda a sala de reuniões, phone booths, eventos, café e chá. Pré-aviso de 90 dias, ajustável à tua equipa.'),
+    # 6 · €6,000 confirmed → the structured data (Google) gets it too: price ranges + the Team Space offer
+    (lambda p: True, '"priceRange": "€25–€3,100 + VAT"', '"priceRange": "€25–€6,000 + VAT"'),
+    (lambda p: True, '"priceRange": "25 €–3.100 € + IVA"', '"priceRange": "25 €–6.000 € + IVA"'),
+    (OFF_EN, '"priceRange": "€1,100–€3,100 / month + VAT"', '"priceRange": "€1,100–€6,000 / month + VAT"'),
+    (OFF_PT, '"priceRange": "1.100 €–3.100 € / mês + IVA"', '"priceRange": "1.100 €–6.000 € / mês + IVA"'),
+    (OFF_EN, '"description": "Private office, 70 m²"}}]}', '"description": "Private office, 70 m²"}}, {"@type": "Offer", "name": "Premium Team Space", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 6000, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Premium Team Space", "description": "Team space for up to 24 people, approx. 90 m², ground floor"}}]}'),
+    (OFF_PT, '"description": "Escritório privado, 70 m²"}}]}', '"description": "Escritório privado, 70 m²"}}, {"@type": "Offer", "name": "Premium Team Space", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 6000, "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "Premium Team Space", "description": "Espaço de equipa até 24 pessoas, cerca de 90 m², rés-do-chão"}}]}'),
 ]
 
 
