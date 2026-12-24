@@ -5265,3 +5265,53 @@ window.__railTo = (el, left, smooth) => {
     fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   });
 })();
+
+/* 2026-12-24 (user) · Memberships "Pick your plan" as a plan deck: on wide screens the section holds for about two
+   scrolls; on the left the four plans as a list (number, name, from-price) with a progress line, on the right one
+   large card — scrolling (or a click on a plan) brings the next one forward. Phones, tablets and reduced motion keep
+   the plain cards. */
+(() => {
+  const sec = document.querySelector('#plans'); if (!sec) return;
+  const side = sec.querySelector('.pk__side'), cards = [...sec.querySelectorAll('.pk__cards > .pk__card')];
+  if (!side || cards.length < 2) return;
+  const root = document.documentElement, pt = root.lang.startsWith('pt');
+  const mq = matchMedia('(min-width: 1024px) and (min-height: 640px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const list = document.createElement('ol'); list.className = 'pk__tabs'; list.setAttribute('aria-label', pt ? 'Planos' : 'Plans');
+  cards.forEach((c, k) => {
+    if (!c.id) c.id = `pk-card-${k}`;
+    const name = ((c.querySelector('.pk__name') || {}).textContent || '').trim();
+    const price = c.querySelector('.pk__price');
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'pk__tab'; b.setAttribute('aria-controls', c.id);
+    b.innerHTML = '<span class="pk__tab-n"></span><span class="pk__tab-name"></span><span class="pk__tab-price"></span>';
+    b.querySelector('.pk__tab-n').textContent = String(k + 1).padStart(2, '0');
+    b.querySelector('.pk__tab-name').textContent = name;
+    b.querySelector('.pk__tab-price').textContent = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
+    li.append(b); list.append(li);
+  });
+  const nav = document.createElement('div'); nav.className = 'pk__nav';
+  const bar = document.createElement('span'); bar.className = 'pk__tabs-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+  nav.append(bar, list); side.append(nav);
+  const tabs = [...list.querySelectorAll('.pk__tab')], fill = bar.querySelector('i'), n = cards.length;
+  let on = false, cur = -1, raf = 0;
+  const run = () => Math.max(1, sec.offsetHeight - innerHeight);
+  const set = (k) => {
+    if (k === cur) return; cur = k;
+    cards.forEach((c, i) => { const a = i === k; c.classList.toggle('is-active', a); c.inert = on && !a; if (on && !a) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden'); });
+    tabs.forEach((t, i) => { t.classList.toggle('is-active', i === k); t.setAttribute('aria-current', i === k ? 'true' : 'false'); });
+  };
+  const tick = () => { raf = 0; if (!on) return; const p = Math.max(0, Math.min(1, -sec.getBoundingClientRect().top / run())); fill.style.transform = `scaleY(${p.toFixed(3)})`; set(Math.min(n - 1, Math.floor(p * n))); };
+  const mode = () => {
+    on = mq.matches && !still.matches; root.classList.toggle('pk-deck', on); cur = -1;
+    if (!on) { cards.forEach((c) => { c.inert = false; c.removeAttribute('aria-hidden'); c.classList.remove('is-active'); }); return; }
+    tick();
+  };
+  tabs.forEach((t, k) => t.addEventListener('click', () => {
+    if (!on) { cards[k].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); return; }
+    const y = sec.getBoundingClientRect().top + scrollY + run() * (k + 0.5) / n;
+    if (window.resvesScrollTo) window.resvesScrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
+  }));
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
+  mq.addEventListener('change', mode); still.addEventListener('change', mode); mode();
+})();
