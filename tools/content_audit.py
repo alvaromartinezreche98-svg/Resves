@@ -112,7 +112,7 @@ def apply(out, strict=True):   # strict = full-site build (a landing-only build 
             if where(rel) and old in new:
                 hits[i] += new.count(old)
                 new = new.replace(old, rep)
-        new, n = BLOG_LI.subn('', new); blog += n
+        blog += len(BLOG_LI.findall(new))   # 2026-12-25 (user): the footer Blog link stays (it was hidden until real posts)
         new, n = TBC.subn(r'\1', new); tbc += n
         if new != html:
             f.write_text(new)

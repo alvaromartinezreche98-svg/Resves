@@ -19768,9 +19768,6 @@ html.pk-deck:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5
 /* ==========================================================================================================
    2026-12-24 · QA round 5 fixes
    ========================================================================================================== */
-/* final call (desktop): each page's own line stays readable; the buttons keep their place under it */
-html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .fe--clean .fe__invite-inner .fe__desc { opacity: 1 !important; }
-html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .fe--clean .fe__invite-inner .fe__actions { transform: none !important; }
 /* PT footer: the longer legal links met "Voltar ao topo" in the shared row → its own row up to 1700px */
 @media (min-width: 900px) and (max-width: 1700px) { html[lang^="pt"]:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .fe .fe__back { grid-row: 3 !important; margin-top: var(--space-4, 16px) !important; } }
 /* plan deck: the heading and list are there with the card (no late entrance) */
@@ -19788,3 +19785,11 @@ html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):
 @media (max-width: 899px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .sf-hero :is(.hx__ic, .hx__pin) svg * { stroke-width: 2 !important; } }
 /* article "More stories": air between its slider nav and the final call on phones */
 @media (max-width: 767px) { html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp main:has(.bl__grid--more) { padding-bottom: 64px !important; } }
+/* 2026-12-25 (user): the final call's title one step smaller on every page, and a little wider, so the longer
+   page lines (offices) sit on two lines */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp .fe__invite-inner .fe__title { font-size: clamp(2rem, 0.9rem + 2.6vw, 3.4rem) !important; max-width: 28ch !important; }
+/* 2026-12-25 (user) · "Read more" opens only its own card: a closed text keeps its two lines even when the card
+   beside it grows (the clamped box used to stretch with the row and show the rest) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp #offices .ofx__desc.is-clamped:not(.is-open) { flex: 0 0 auto !important; height: auto !important; align-self: stretch; }
+/* the one tertiary link: a single underline (the old gradient underline drew a second line) */
+html:is(#_t1, html):is(#_t2, html):is(#_t3, html):is(#_t4, html):is(#_t5, html):is(#_t6, html):is(#_t7, html):is(#_t8, html):is(#_t9, html):is(#_t10, html):is(#_t11, html):is(#_t12, html):is(#_t13, html):is(#_t14, html) body.lp :is(a.link, a.mj__jump, a.fu__link, a.fh__more):not(.aw3__more) { background-image: none !important; padding-bottom: 2px !important; }

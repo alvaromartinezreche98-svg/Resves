@@ -1729,7 +1729,7 @@
     if (tt && ac) {
       const hdr = parseFloat(getComputedStyle(inv).paddingTop) || 72;
       const q0 = Math.min(1, Math.max(0, (vh - top) / (vh * 0.25)));
-      const gap = 28, collapse = 0 * Math.max(0, ac.offsetTop - (tt.offsetTop + tt.offsetHeight) - gap);   /* 2026-12-24: the page's own text stays, so the buttons keep their place (no close-up) */   /* v147: the buttons close up under the headline as the location line fades */
+      const gap = 28, collapse = Math.max(0, ac.offsetTop - (tt.offsetTop + tt.offsetHeight) - gap);   /* v147: the buttons close up under the headline as the location line fades */
       inv.style.setProperty('--fe-col', (-q0 * collapse).toFixed(1) + 'px');
       const visTop = inner.offsetTop + tt.offsetTop, visBot = inner.offsetTop + ac.offsetTop + ac.offsetHeight - q0 * collapse, c0 = (visTop + visBot) / 2;
       const stripTop = hdr + 12, stripBot = Math.min(vh, top), want = (stripTop + stripBot) / 2;
@@ -1746,6 +1746,9 @@
     const ph = inv.querySelector('.fe__photo'), pr = ph.getBoundingClientRect();
     const cut = Math.max(0, pr.bottom - (top - 24)) / sc, rad = (parseFloat(getComputedStyle(ph).borderTopLeftRadius) || 24) / sc;
     ph.style.clipPath = cut > 0 ? `inset(0 0 ${cut.toFixed(1)}px round ${rad.toFixed(1)}px)` : '';
+    /* 2026-12-25 (user): as the frame closes from below, the picture moves up by half the cut, so the visible part
+       is the middle of the photo, not its top */
+    const img = ph.querySelector('img'); if (img) img.style.translate = cut > 0 ? `0 ${(-cut / 2).toFixed(1)}px` : '';
   };
   const q = () => { if (on && !raf) raf = requestAnimationFrame(run); };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; q(); }, { rootMargin: '10% 0px' }).observe(fe);

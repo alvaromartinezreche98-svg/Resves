@@ -37,6 +37,7 @@ defined( 'ABSPATH' ) || exit;
             <li><a href="<?php echo esc_url( resves_url( 'membership' ) ); ?>"<?php resves_current_attr( 'membership' ); ?>><span><?php echo esc_html( resves_t( 'Memberships' ) ); ?></span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
             <li><a href="<?php echo esc_url( resves_url( 'the-space' ) ); ?>"<?php resves_current_attr( 'the-space' ); ?>><span><?php echo esc_html( resves_t( 'The space' ) ); ?></span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
             <li><a href="<?php echo esc_url( resves_url( 'about' ) ); ?>"<?php resves_current_attr( 'about' ); ?>><span><?php echo esc_html( resves_t( 'About and community' ) ); ?></span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="<?php echo esc_url( resves_url( 'blog' ) ); ?>"<?php resves_current_attr( 'blog' ); ?>><span>Blog</span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
             <li><a href="<?php echo esc_url( resves_url( 'contact' ) ); ?>"<?php resves_current_attr( 'contact' ); ?>><span><?php echo esc_html( resves_t( 'Contact' ) ); ?></span><svg class="fe__go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </nav>
